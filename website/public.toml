@@ -1,0 +1,148 @@
+# Each entry admits the record files at stable public routes.
+# Multiple versions share one concept route and keep their own texts and provenance.
+[[concept]]
+slug = "conjugacy-equation"
+label = "Conjugacy equations"
+records = ["library/laws/conjugacy-equation.md"]
+related = {fine-wilf = "Periods of common prefixes"}
+
+[[concept]]
+slug = "fine-wilf"
+label = "Fine–Wilf and period graphs"
+records = ["library/laws/fine-wilf.md"]
+related = {three-period-fine-wilf = "A third edge length", period-sets = "Gcd constraints on gaps"}
+
+[[concept]]
+slug = "central-words"
+label = "Central words"
+records = ["library/constructions/central-words.md"]
+related = {critical-factorisation = "Words with extremal runs of cuts"}
+
+[[concept]]
+slug = "three-period-fine-wilf"
+label = "Three periods"
+records = ["library/laws/fine-wilf-three-periods.md"]
+
+[[concept]]
+slug = "critical-factorisation"
+label = "Critical factorisation"
+records = ["library/constructions/critical-factorisation/critical-factorisation-theorem.md"]
+related = {central-words = "Central words and sharpness"}
+
+[[concept]]
+slug = "local-period"
+label = "Central local period"
+records = ["library/constructions/critical-factorisation/local-period.md"]
+related = {critical-factorisation = "From a local square to a global period"}
+
+[[concept]]
+slug = "maximal-suffix-critical-cut"
+label = "Maximal-suffix cut"
+records = ["library/constructions/critical-factorisation/maximal-suffix-cut.md"]
+
+[[concept]]
+slug = "period-sets"
+label = "Period sets"
+records = ["library/structures/period-set/period-set.md"]
+related = {fine-wilf = "The two-period bound", binary-period-realisation = "The constructive converse"}
+
+[[concept]]
+slug = "binary-period-realisation"
+label = "Binary realisation"
+records = ["library/constructions/binary-period-realisation/binary-period-realisation.md"]
+
+[[concept]]
+slug = "plactic-monoid"
+label = "Plactic monoid"
+records = [
+  "library/structures/plactic-monoid/plactic-monoid.md",
+  "library/structures/plactic-monoid.md",
+]
+versions = ["plactic-monoid-investigation", "plactic-cross-section-investigation"]
+related = {operation-preserving-forgetting = "Knuth equivalence and which observations descend"}
+comparisons = [
+  {label = "Repeated greatest letters: placement of the removed box and standing", links = [
+    {label = "Erasure and standardisation argument", target = "plactic-monoid/plactic-monoid-investigation.md#arguments-independently-written"},
+    {label = "Operator record's scope of proof", target = "schensted-insertion/plactic-monoid-investigation.md#algebraic-meaning"},
+    {label = "All-maxima argument", target = "operation-preserving-forgetting.md#theorem-cross-section"},
+  ]},
+  {label = "Mirroring permutations: use in transport and standing of Problem 5.2.1", links = [
+    {label = "Transport claim", target = "plactic-monoid/plactic-monoid-investigation.md#transport"},
+    {label = "Exercise evidence", target = "plactic-monoid/plactic-monoid-investigation.md#exercises-in-range"},
+    {label = "Descent table", target = "operation-preserving-forgetting.md#descent-table-which-observations-factor-through-pla"},
+  ]},
+  {label = "Two-letter realisations", links = [
+    {label = "Bicyclic factor and length", target = "plactic-monoid/plactic-monoid-investigation.md#boundary-and-small-cases"},
+    {label = "Bicyclic factor and evaluation", target = "plactic-monoid/plactic-cross-section-investigation.md#the-two-letter-plactic-monoid-independently-proved"},
+  ]},
+]
+
+[[concept]]
+slug = "schensted-insertion"
+label = "Schensted insertion"
+records = [
+  "library/operators/schensted-insertion/schensted-insertion.md",
+  "library/constructions/schensted-insertion.md",
+]
+versions = ["plactic-monoid-investigation", "plactic-cross-section-investigation"]
+related = {robinson-schensted = "Recording the corners in insertion order"}
+comparisons = [
+  {label = "Inversion symmetry: source argument and finite evidence", links = [
+    {label = "Robinson–Schensted relation record", target = "robinson-schensted.md#consequences-derived-with-derivation-links"},
+    {label = "Insertion and correspondence record", target = "schensted-insertion/plactic-cross-section-investigation.md#robinsonschensted-correspondence"},
+  ]},
+]
+
+[[concept]]
+slug = "robinson-schensted"
+label = "Robinson–Schensted"
+records = ["library/derivations/robinson-schensted/robinson-schensted.md"]
+related = {biword-commutation = "Another use of the biword representation"}
+
+[[concept]]
+slug = "operation-preserving-forgetting"
+label = "Knuth equivalence and forgetting"
+records = ["library/laws/knuth-equivalence-cross-section.md"]
+
+[[concept]]
+slug = "biword-commutation"
+label = "Biword commutation"
+records = ["library/constructions/biword-commutation-algorithm.md"]
+
+[[concept]]
+slug = "statistic-transport"
+label = "Statistic transport"
+records = ["library/laws/maj-den-equidistribution.md"]
+
+[provenance]
+plactic-monoid-investigation = {label = "Plactic monoid investigation", integration = 9}
+plactic-cross-section-investigation = {label = "Plactic cross-section investigation", integration = 11}
+
+[review]
+default = "No independent second reading is recorded for this version."
+
+# These are outbound links to reviewed, mathematical evidence in the public repository.
+# The files are never copied into the deployment. Other evidence locators remain text.
+[evidence]
+files = [
+  "research/equations-and-constraints/conjugacy-equation/check.py",
+  "research/factorisation-and-periodicity/fine-wilf-extremal/check.py",
+  "research/factorisation-and-periodicity/critical-factorisation/witness.py",
+  "research/factorisation-and-periodicity/period-sets/witness.py",
+  "research/factorisation-and-periodicity/period-sets/audit.md",
+  "research/factorisation-and-periodicity/three-period-fine-wilf/three_periods.py",
+  "research/factorisation-and-periodicity/three-period-fine-wilf/inverse_construction.py",
+  "research/factorisation-and-periodicity/three-period-fine-wilf/table-B40.tsv",
+  "research/factorisation-and-periodicity/three-period-fine-wilf/inverse-B40.tsv",
+  "research/algebra-and-congruences/plactic-monoid/witness.py",
+  "research/algebra-and-congruences/plactic-cross-section/check_plactic.py",
+  "research/algebra-and-congruences/plactic-cross-section/check_addendum.py",
+  "research/algebra-and-congruences/plactic-cross-section/check_addendum2.py",
+  "research/transformations-and-realisations/biword-commutation-algorithm/biword.py",
+  "research/transformations-and-realisations/biword-commutation-algorithm/check.py",
+  "research/transformations-and-realisations/biword-commutation-algorithm/check_family.py",
+  "research/transformations-and-realisations/biword-commutation-algorithm/results.txt",
+  "research/transformations-and-realisations/biword-commutation-algorithm/results_family.txt",
+]
+[ evidence.sections ]
+"research/transformations-and-realisations/biword-commutation-algorithm/README.md" = "L60-L91"
