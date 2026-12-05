@@ -1,0 +1,1208 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research on words, periods, tableaux and the operations that connect them.">
+      
+      
+      
+        <link rel="canonical" href="https://spin-arb.github.io/word-algebra/conjugacy-equation/">
+      
+      
+      
+        <link rel="prev" href="./..">
+      
+      
+        <link rel="next" href="../fine-wilf/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/mark.svg">
+      <meta name="generator" content="zensical-0.0.71">
+    
+    
+      
+        <title>Conjugacy equations - Word algebra</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.68ef4dbf.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/vendor/katex.min.css">
+    
+      <link rel="stylesheet" href="../assets/site.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Word algebra" class="md-header__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Word algebra
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Conjugacy equations
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Word algebra" class="md-nav__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    Word algebra
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Word algebra
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conjugacy equations
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conjugacy equations
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-source-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What the source states
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-canonical-parametrisation-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The canonical parametrisation (independently-proved)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consequences-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Consequences (independently-proved)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#transport" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Transport
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boundary-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Boundary cases
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#information" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Information
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Open
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fine–Wilf and period graphs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../central-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-period-fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three periods
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../critical-factorisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Critical factorisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-period/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central local period
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maximal-suffix-critical-cut/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Maximal-suffix cut
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Period sets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-realisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Binary realisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plactic-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plactic monoid
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schensted-insertion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Schensted insertion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../robinson-schensted/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Robinson–Schensted
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operation-preserving-forgetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Knuth equivalence and forgetting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-commutation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Biword commutation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statistic-transport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistic transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sources and standing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-source-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What the source states
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-canonical-parametrisation-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The canonical parametrisation (independently-proved)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consequences-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Consequences (independently-proved)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#transport" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Transport
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boundary-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Boundary cases
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#information" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Information
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Open
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="the-conjugacy-equation-xz-zy-canonical-parametrisation">The conjugacy equation xz = zy: canonical parametrisation<a class="headerlink" href="#the-conjugacy-equation-xz-zy-canonical-parametrisation" title="Permanent link">&para;</a></h1>
+<div class="record-statement">
+<p>Φ(u,v,k) = (uv, vu, (uv)^k u) is a bijection from A* × A⁺ × ℕ onto the solutions (x,y,z) of xz = zy with x ≠ ε. The inverse takes k = ⌊|z|/|x|⌋ and u = the prefix of x of length |z| − k|x|.</p>
+<p class="record-standing"><strong>Standing</strong> mixed: existence source-stated; canonical form, inverse, counting, coset law and transport independently-proved; all corroborated by computational-evidence</p>
+</div>
+
+<h2 id="what-the-source-states">What the source states<a class="headerlink" href="#what-the-source-states" title="Permanent link">&para;</a></h2>
+<p>Lothaire, <em>Combinatorics on Words</em>, §1.3, Proposition 1.3.4 (manuscript <code>cow-ch1-ms</code>, p. 8;
+standing <strong>source-stated</strong>). Two words x, y ∈ A⁺ are conjugate iff <span class="arithmatex">\(xz = zy\)</span> for some z ∈ A<em>.
+More precisely, <span class="arithmatex">\(xz = zy\)</span> holds iff there are u, v ∈ A</em> with x = uv, y = vu and z ∈ u(vu)*.</p>
+<p>The proposition asserts existence only. Its proof picks n with n|x| ≥ |z| ≥ (n−1)|x|. When |z|
+is a multiple of |x| two values of n satisfy this, so the proof yields two decompositions:
+(u, v) = (x, ε) and (u, v) = (ε, x). The canonical form below removes this ambiguity.</p>
+<h2 id="the-canonical-parametrisation-independently-proved">The canonical parametrisation (independently-proved)<a class="headerlink" href="#the-canonical-parametrisation-independently-proved" title="Permanent link">&para;</a></h2>
+<p>Let S = {(x, y, z) ∈ A⁺ × A* × A* : <span class="arithmatex">\(xz = zy\)</span>} and <span class="arithmatex">\(T = A\)</span>* × A⁺ × ℕ.</p>
+<ul>
+<li><strong>Forward.</strong> Φ(u, v, k) = (uv, vu, (uv)ᵏu).</li>
+<li><strong>Inverse.</strong> Ψ(x, y, z) = (x[0, r), x[r, |x|), k), where k = ⌊|z|/|x|⌋ and <span class="arithmatex">\(r = |z| - k\)</span>|x|.
+    Here x[0, r) is the prefix of x of length r and x[r, |x|) is the remaining suffix.</li>
+</ul>
+<p><strong>Theorem.</strong> Φ maps T into S, and Φ and Ψ are mutually inverse bijections T ⇄ S.</p>
+<p><em>Lemma (prefix lemma).</em> If <span class="arithmatex">\(xz = zy\)</span> and <span class="arithmatex">\(x \ne  \varepsilon\)</span>, then z is a prefix of x^ω.
+Proof by induction on |z|. Since z is a prefix of <span class="arithmatex">\(zy = xz\)</span>, if <span class="arithmatex">\(|z| \le  |x|\)</span> then z is a prefix of x.
+If |z| &gt; |x|, write z = xz′. Then xxz′ = xz′y, so xz′ = z′y with |z′| &lt; |z|. By induction z′ is
+a prefix of x^ω, and so is z = xz′. ∎</p>
+<p><em>Proof of the theorem.</em></p>
+<ul>
+<li><em>Φ lands in S.</em> uv·(uv)ᵏu = (uv)ᵏu·vu, and <span class="arithmatex">\(uv \ne  \varepsilon\)</span> because <span class="arithmatex">\(v \ne  \varepsilon\)</span>.</li>
+<li>
+<p><em>Ψ∘Φ = id.</em> With <span class="arithmatex">\(x = uv\)</span> we have <span class="arithmatex">\(|z| = k\)</span>|x| + |u|, and <span class="arithmatex">\(0 \le  |u|\)</span> &lt; |x| because <span class="arithmatex">\(v \ne  \varepsilon\)</span>. So
+    ⌊|z|/|x|⌋ = k, <span class="arithmatex">\(r = |u|\)</span>, and the length-|u| prefix of uv is u.</p>
+</li>
+<li>
+<p><em>Φ∘Ψ = id on S.</em> By the lemma, z = xᵏu where <span class="arithmatex">\(u = x\)</span>[0, r). Put <span class="arithmatex">\(v = x\)</span>[r, |x|), which is
+    nonempty since r &lt; |x|. Then <span class="arithmatex">\(xz = zy\)</span> reads (uv)ᵏ⁺¹u = (uv)ᵏu·y, and (uv)ᵏ⁺¹u = (uv)ᵏu·vu.
+    Cancelling (uv)ᵏu on the left gives <span class="arithmatex">\(y = vu\)</span>. ∎</p>
+</li>
+</ul>
+<p>Ψ needs only the lengths of x and z and a prefix of x. Solving and verifying are linear in
+|x| + |z|.</p>
+<h2 id="consequences-independently-proved">Consequences (independently-proved)<a class="headerlink" href="#consequences-independently-proved" title="Permanent link">&para;</a></h2>
+<ol>
+<li>
+<p><strong>One solution per length.</strong> For every x ∈ A⁺ and every <span class="arithmatex">\(m \ge  0\)</span> there is exactly one pair
+    (y, z) with <span class="arithmatex">\(|z| = m\)</span> and <span class="arithmatex">\(xz = zy\)</span>. In it, z is the length-m prefix of x^ω and y is x rotated by
+    m mod |x|: <span class="arithmatex">\(y = x\)</span>[r, |x|)·x[0, r) with <span class="arithmatex">\(r = m\)</span> mod |x|. This follows from the theorem because Ψ
+    depends only on x and |z|. Hence S has exactly qⁿ elements with <span class="arithmatex">\(|x| = n\)</span> and <span class="arithmatex">\(|z| = m\)</span>. The
+    number does not depend on m.</p>
+</li>
+<li>
+<p><strong>Coset law for a fixed pair.</strong> Let x, y ∈ A⁺ be conjugate, with primitive roots p and q.
+    By Prop. 1.3.3 there is exactly one pair (u₀, v₀) with <span class="arithmatex">\(v_{0} \ne  \varepsilon\)</span>, p = u₀v₀ and q = v₀u₀. Then
+    Z(x, y) = {z : <span class="arithmatex">\(xz = zy\)</span>} = p<em>u₀ = u₀q</em>.
+    Proof:</p>
+<ul>
+<li>pu₀ = u₀v₀u₀ = u₀q, so p<em>u₀ = u₀q</em>.</li>
+<li>⊇: write x = pᵉ. By Prop. 1.3.3, y = qᵉ. Then x·pⁱu₀ = pⁱu₀·qᵉ.</li>
+<li>⊆: take z ∈ Z(x, y) with Ψ(x, y, z) = (u, v, k). Since u is a prefix of x = pᵉ, write
+ u = pʲu₁ with |u₁| &lt; |p|. Then <span class="arithmatex">\(y = vu\)</span> is the rotation of pᵉ by |u₁|, which equals
+ (p[|u₁|, |p|)·u₁)ᵉ with <span class="arithmatex">\(u_{1} = p\)</span>[0, |u₁|). The primitive root is unique (Prop. 1.3.1), so
+ <span class="arithmatex">\(q = p\)</span>[|u₁|, |p|)·u₁. Uniqueness of the pair (u₀, v₀) then gives <span class="arithmatex">\(u_{1} = u_{0}\)</span>, and
+ z = xᵏu = p^{ek+j}u₀. ∎</li>
+</ul>
+</li>
+</ol>
+<p>So Z(x, y) contains a word of length m iff m ≡ |u₀| (mod |p|), and then exactly one. If y is
+   not a conjugate of x, Z(x, y) = ∅. Z(x, x) = p* recovers Prop. 1.3.2. Ψ alone keeps the
+   fixed-pair picture hidden: it fixes x but lets y vary with |z|.</p>
+<ol start="3">
+<li><strong>Commutation case.</strong> <span class="arithmatex">\(x = y\)</span> iff <span class="arithmatex">\(uv = vu\)</span>, iff u and v are powers of one word (Prop. 1.3.2).
+    In the canonical form, <span class="arithmatex">\(x = y\)</span> iff |u| is a multiple of |p|.</li>
+</ol>
+<h2 id="transport">Transport<a class="headerlink" href="#transport" title="Permanent link">&para;</a></h2>
+<ul>
+<li>
+<p><strong>Nonerasing morphisms (natural).</strong> Let h : A* → B* be a morphism with h(A⁺) ⊆ B⁺. Then
+    Ψ(h(x), h(y), h(z)) = (h(u), h(v), k), where (u, v, k) = Ψ(x, y, z). Proof: (h(x), h(y), h(z))
+    = Φ(h(u), h(v), k), and h(v) ≠ ε, so (h(u), h(v), k) ∈ T. Ψ∘Φ = id then gives the identity.
+    So Ψ is a natural transformation between the functors S and T on the category of free
+    monoids with nonerasing morphisms, where a morphism h acts on T by h × h × id. The exponent
+    k is invariant.</p>
+</li>
+<li>
+<p><strong>Erasing morphisms (fails).</strong> Take h(a) = a and h(b) = ε. The solution (ab, ba, a) has
+    parameters (a, b, 0). Its image (a, a, a) has canonical parameters (ε, a, 1), not the
+    image (a, ε, 0), which lies outside T. An erasing morphism can also send x to ε, and then
+    the image leaves S altogether (see the boundary <span class="arithmatex">\(x = \varepsilon\)</span>). Both behaviours occur in the recorded
+    run of check.py.</p>
+</li>
+<li>
+<p><strong>Reversal (an anti-automorphism).</strong> (x, y, z) ∈ S iff (rev y, rev x, rev z) ∈ S. The
+    parameters (u, v, k) correspond to (rev u, rev v, k): rev y = rev u·rev v, and
+    rev z = (rev u·rev v)ᵏ rev u.</p>
+</li>
+</ul>
+<h2 id="boundary-cases">Boundary cases<a class="headerlink" href="#boundary-cases" title="Permanent link">&para;</a></h2>
+<ul>
+<li>
+<p><strong>x = ε.</strong> Comparing lengths forces <span class="arithmatex">\(y = \varepsilon\)</span>, and then every z ∈ A* is a solution. The family is
+    outside S. Read literally with <span class="arithmatex">\(u = v = \varepsilon\)</span>, Eq. (1.3.3) would allow only <span class="arithmatex">\(z = \varepsilon\)</span>. The source
+    takes x, y ∈ A⁺ throughout the proposition and its proof, so this is not a discrepancy.</p>
+</li>
+<li>
+<p><strong>z = ε.</strong> <span class="arithmatex">\(k = 0\)</span>, <span class="arithmatex">\(u = \varepsilon\)</span>, <span class="arithmatex">\(v = x\)</span>, <span class="arithmatex">\(y = x\)</span>.</p>
+</li>
+<li><strong>|z| a multiple of |x|.</strong> <span class="arithmatex">\(u = \varepsilon\)</span>, <span class="arithmatex">\(v = x\)</span>, <span class="arithmatex">\(y = x\)</span>, z = xᵏ. This is where the source's proof
+    admits two decompositions.</li>
+</ul>
+<h2 id="information">Information<a class="headerlink" href="#information" title="Permanent link">&para;</a></h2>
+<p>Φ is a bijection and forgets nothing. The triple (x, |z|) already determines the whole solution:
+the map (x, m) ↦ (x, y, z) is a bijection from A⁺ × ℕ onto S. It is the composite of Φ with
+(x, m) ↦ (x[0, m mod |x|), x[m mod |x|, |x|), ⌊m/|x|⌋).</p>
+<h2 id="computational-evidence">Computational evidence<a class="headerlink" href="#computational-evidence" title="Permanent link">&para;</a></h2>
+<p><a href="https://github.com/spin-arb/word-algebra/blob/bc5d8463d9a04d192096414dc89012405b5608f9/research/equations-and-constraints/conjugacy-equation/check.py">check.py</a> runs with the
+Python standard library only, and the recorded run passes.</p>
+<ul>
+<li>
+<p>All claims were checked exhaustively over {a, b} with <span class="arithmatex">\(|x| \le  7\)</span> and <span class="arithmatex">\(|z| \le  9\)</span>, and over
+    {a, b, c} with <span class="arithmatex">\(|x| \le  4\)</span> and <span class="arithmatex">\(|z| \le  6\)</span>.</p>
+</li>
+<li>
+<p>The coset law was checked over {a, b} with <span class="arithmatex">\(|x| \le  6\)</span>, <span class="arithmatex">\(|z| \le  8\)</span>, and over {a, b, c} with
+    <span class="arithmatex">\(|x| \le  3\)</span>, <span class="arithmatex">\(|z| \le  6\)</span>.</p>
+</li>
+<li>
+<p>Transport was checked on 200 seeded random morphisms {a, b, c}<span class="arithmatex">\(\to  \{a, b\}\)</span>.</p>
+</li>
+</ul>
+<p>These checks corroborate the proofs above. They do not replace them.</p>
+<h2 id="open">Open<a class="headerlink" href="#open" title="Permanent link">&para;</a></h2>
+<ul>
+<li>
+<p>The free-group analogue (cow Problem 1.3.1). x = gyg⁻¹ is solved by a coset of the
+    centraliser of x, which is the cyclic group generated by its primitive root. How does that
+    coset restrict to the coset law above inside A*?</p>
+</li>
+<li>
+<p>Simultaneous conjugacy xᵢz = zyᵢ.</p>
+</li>
+<li>Whether acow or appcw states the canonical form: unknown, not searched.</li>
+</ul>
+<h2 id="record-details">Record details<a class="headerlink" href="#record-details" title="Permanent link">&para;</a></h2>
+<dl class="record-meta">
+<dt>Library identifier</dt><dd><a href="/word-algebra/conjugacy-equation/">law:conjugacy-equation-canonical-parametrisation</a></dd>
+<dt>Record type</dt><dd>law</dd>
+<dt>Notation</dt><dd>A alphabet, q = Card(A); A* free monoid, ε empty word; |w| length; w^ω the infinite power; rev(w) reversal; p* = {p^i : i ≥ 0}</dd>
+<dt>Hypotheses</dt><dd>x ≠ ε (for x = ε see Boundary cases)</dd>
+<dt>Source locators</dt><dd><ul><li>cow / cow-ch1-ms, manuscript p. 8, ch. 1 §1.3, Proposition 1.3.4 and Eqs. (1.3.2)-(1.3.5); printed page unknown</li><li>cow / cow-ch1-ms, p. 8, Proposition 1.3.3 (unique pair for primitive conjugates)</li><li>cow / cow-ch1-ms, p. 7, Propositions 1.3.1-1.3.2 (primitive root, commutation)</li></ul></dd>
+<dt>Dependencies</dt><dd><ul><li>cow Prop. 1.3.1 (unique primitive root)</li><li>cow Prop. 1.3.2 (commutation)</li><li>cow Prop. 1.3.3 (conjugates of primitive words)</li></ul></dd>
+<dt>Evidence locators</dt><dd><ul><li>research/equations-and-constraints/conjugacy-equation/README.md</li><li><a href="https://github.com/spin-arb/word-algebra/blob/bc5d8463d9a04d192096414dc89012405b5608f9/research/equations-and-constraints/conjugacy-equation/check.py">research/equations-and-constraints/conjugacy-equation/check.py</a></li></ul></dd>
+<dt>Second reading</dt><dd>No independent second reading is recorded for this version.</dd>
+</dl>
+
+<p><a href="https://github.com/spin-arb/word-algebra/blob/bc5d8463d9a04d192096414dc89012405b5608f9/library/laws/conjugacy-equation.md">Library file at its recorded revision</a> · <a href="../sources/">Sources and standing</a></p>
+<h2 id="computational-realisations-and-evidence">Computational realisations and evidence<a class="headerlink" href="#computational-realisations-and-evidence" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/bc5d8463d9a04d192096414dc89012405b5608f9/research/equations-and-constraints/conjugacy-equation/check.py">check.py</a></li>
+</ul>
+<h2 id="read-alongside">Read alongside<a class="headerlink" href="#read-alongside" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../fine-wilf/">Periods of common prefixes</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Word algebra · Independent mathematical research
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.top","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      
+        <script src="../assets/vendor/katex.min.js"></script>
+      
+        <script src="../assets/math.js"></script>
+      
+    
+  </body>
+</html>

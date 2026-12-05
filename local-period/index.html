@@ -1,0 +1,928 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research on words, periods, tableaux and the operations that connect them.">
+      
+      
+      
+        <link rel="canonical" href="https://spin-arb.github.io/word-algebra/local-period/">
+      
+      
+      
+        <link rel="prev" href="../critical-factorisation/">
+      
+      
+        <link rel="next" href="../maximal-suffix-critical-cut/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/mark.svg">
+      <meta name="generator" content="zensical-0.0.71">
+    
+    
+      
+        <title>Central local period - Word algebra</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.68ef4dbf.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/vendor/katex.min.css">
+    
+      <link rel="stylesheet" href="../assets/site.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Word algebra" class="md-header__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Word algebra
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Central local period
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Word algebra" class="md-nav__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    Word algebra
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Word algebra
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conjugacy-equation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conjugacy equations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fine–Wilf and period graphs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../central-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-period-fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three periods
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../critical-factorisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Critical factorisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central local period
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central local period
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maximal-suffix-critical-cut/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Maximal-suffix cut
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Period sets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-realisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Binary realisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plactic-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plactic monoid
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schensted-insertion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Schensted insertion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../robinson-schensted/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Robinson–Schensted
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operation-preserving-forgetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Knuth equivalence and forgetting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-commutation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Biword commutation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statistic-transport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistic transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sources and standing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="central-local-period">Central local period<a class="headerlink" href="#central-local-period" title="Permanent link">&para;</a></h1>
+<div class="record-statement">
+<p>π_ρ(w, i) is the least period of a word z = xy with |x| = |y|, ord(z) ≥ ρ, x suffix-comparable with a_1⋯a_i and y prefix-comparable with a_{i+1}⋯a_n. Equivalently, it is the least q ≥ 1 such that w restricted to positions [i − ⌈ρq/2⌉ + 1, i + ⌈ρq/2⌉] ∩ [1, n] has period q.</p>
+<p class="record-standing"><strong>Standing</strong> source-stated definition (acow-ms p. 249–250), with the &#x27;order at least ρ&#x27; reading justified below; window criterion independently proved; tables computationally checked</p>
+</div>
+
+<p><strong>Formation.</strong> Let w = a_1⋯a_n and <span class="arithmatex">\(1 \le  i\)</span> &lt; n, and call (w, i) the cut after a_i. Two words are <em>suffix-comparable</em> when one is a suffix of the other. A pair (x, y) <em>matches</em> (w, i) when x is suffix-comparable with a_1⋯a_i and y is prefix-comparable with a_{i+1}⋯a_n. A <em>central repetition</em> at i is a word <span class="arithmatex">\(z = xy\)</span> with <span class="arithmatex">\(|x| = |y|\)</span> and (x, y) matching. The pair places z with its midpoint on the cut, and z may overhang either end of w. The <em>order</em> of a non-empty word is ord(z) = |z|/p(z), where p is the least period.</p>
+<p><strong>Two readings of "order ρ" (observed discrepancy).</strong> The definition on acow-ms p. 249 says ord(z) = ρ, and a rendered image of the page confirms the equality sign. That reading is incompatible with the rest of the section:</p>
+<ul>
+<li>For irrational ρ no word has order exactly ρ, yet π_ρ is used for every real ρ &gt; 1 (p. 251, Proposition 8.2.3, <span class="arithmatex">\(\rho  \ge  2\)</span>|w|).</li>
+<li>Under equality, an order of exactly 8/5 forces the period to be a multiple of 5. The printed π_1.6 row of Example 8.2.2 contains the values 1, 2 and 3. The computed exact-reading row is [5,5,5,5,5,5,5,15,15,15,10,5,5]; the computed "at least" row reproduces the printed one.</li>
+</ul>
+<p>This record therefore uses ord(z) ≥ ρ. For <span class="arithmatex">\(\rho  = 2\)</span> the two readings agree, because a minimal central square has a primitive root (see below). The critical factorisation theorem is stated only at <span class="arithmatex">\(\rho  = 2\)</span>.</p>
+<p><strong>Window criterion (independently proved).</strong> Fix <span class="arithmatex">\(q \ge  1\)</span> and <span class="arithmatex">\(h \ge  1\)</span>. Place a candidate z of length 2h on the virtual positions i − h + 1, …, i + h. Matching then says exactly that z agrees with w at every position of that window that lies in [1, n]. Hence a central repetition with <span class="arithmatex">\(|x| = h\)</span> and period q exists if and only if the clipped window W = [i − h + 1, i + h] ∩ [1, n] of w has period q:</p>
+<ul>
+<li>(⇒) Agreeing letters inherit the period q of z.</li>
+<li>(⇐) Extend w|W periodically with period q to the whole window.</li>
+</ul>
+<p>The condition ord(z) ≥ ρ needs 2h ≥ ρ · p(z). If such a z exists it has period q with 2h ≥ ρq. Conversely, the periodic extension has p(z) ≤ q and so order at least 2h/<span class="arithmatex">\(q \ge  \rho\)</span>. Enlarging h only enlarges W, which adds constraints. So the least admissible q is attained with h = ⌈ρq/2⌉, which proves the stated equivalence.</p>
+<p><strong>Basic bounds (independently proved).</strong></p>
+<ul>
+<li>1 ≤ π_ρ(w, i) ≤ p(w), since w itself has period p(w) on every window.</li>
+<li>π_ρ is non-decreasing in ρ under the "at least" reading, because ⌈ρq/2⌉ is non-decreasing.</li>
+<li>π_ρ(w, i) = 1 if and only if the clipped window for h = ⌈ρ/2⌉ is unary. For <span class="arithmatex">\(\rho  = 2\)</span> this means a_i = a_{i+1}.</li>
+</ul>
+<p><strong>ρ = 2.</strong> The criterion becomes the following: π(w, i) is the least r such that a_j = a_{j+r} whenever <span class="arithmatex">\(i - r + 1 \le  j \le  i\)</span>, <span class="arithmatex">\(j \ge  1\)</span> and <span class="arithmatex">\(j + r \le  n\)</span>. The root x of a minimal central square is unbordered. A border t of x would give a shorter central square with root t, because t is a suffix and a prefix of x and so inherits both comparabilities. This is acow-ms p. 252, Proposition 8.2.4, re-proved here. Hence p(xx) = |x| and ord(xx) = 2 exactly. In appcw-ms p. 422 notation this is MLP_w(i), and its footnote fixes the period of the square xx as |x|.</p>
+<p><strong>Boundary cases.</strong></p>
+<ul>
+<li>For <span class="arithmatex">\(n \le  1\)</span> there is no cut and the operator has an empty domain.</li>
+<li>At the end cuts <span class="arithmatex">\(i = 0\)</span> or <span class="arithmatex">\(i = n\)</span>, if admitted (appcw leaves this open), every <span class="arithmatex">\(r \ge  1\)</span> is admissible for <span class="arithmatex">\(\rho  = 2\)</span> on one side, so the value is 1.</li>
+<li>For a unary word every π_ρ is 1.</li>
+</ul>
+<p><strong>Transport.</strong> π_ρ is invariant under injective letter renaming. Reversal maps the cut i of w to the cut n − i of the reversed word and preserves π_ρ, because the window criterion is symmetric about the cut.</p>
+<p><strong>Evidence.</strong></p>
+<ul>
+<li>Example 8.2.2 and its continuation on p. 251 are reproduced exactly by <code>witness.py</code>: π_2 = [2,3,1,5,2,2,8,1,3,3,1,3,2], π_1.6 = [2,3,1,5,2,2,5,1,3,3,1,3,2], P_2 = 8, C_2 = {7}, P_1.<span class="arithmatex">\(6 = 5\)</span>, C_1.6 = {4, 7}.</li>
+<li>The research log gives full results.</li>
+</ul>
+<h2 id="record-details">Record details<a class="headerlink" href="#record-details" title="Permanent link">&para;</a></h2>
+<dl class="record-meta">
+<dt>Library identifier</dt><dd><a href="/word-algebra/local-period/">central-local-period</a></dd>
+<dt>Record type</dt><dd>operator</dd>
+<dt>Notation</dt><dd>π_ρ(w, i) for a word w = a_1⋯a_n, a cut 1 ≤ i &lt; n and a real ρ &gt; 1; π(w, i) := π_2(w, i)</dd>
+<dt>Hypotheses</dt><dd><ul><li>n ≥ 2</li><li>1 ≤ i ≤ n − 1</li><li>ρ &gt; 1 real</li></ul></dd>
+<dt>Source locators</dt><dd><ul><li>acow, acow-ms p. 249 (§8.2, pointed word, matching pair; §8.2.1 central repetition), p. 250 (π_ρ, Example 8.2.2), p. 251 (P_ρ, C_ρ, Z_ρ, S_ρ)</li><li>appcw, appcw-ms p. 421–422 (§8.7, MLP_w(i), same notion for ρ = 2)</li></ul></dd>
+<dt>Dependencies</dt><dd><ul><li><a href="https://github.com/spin-arb/word-algebra/blob/2e0c1aa78275e102816c1e08b29a3f4715571faf/research/factorisation-and-periodicity/critical-factorisation/witness.py">research/factorisation-and-periodicity/critical-factorisation/witness.py</a></li></ul></dd>
+<dt>Second reading</dt><dd>No independent second reading is recorded for this version.</dd>
+</dl>
+
+<p><a href="https://github.com/spin-arb/word-algebra/blob/2e0c1aa78275e102816c1e08b29a3f4715571faf/library/constructions/critical-factorisation/local-period.md">Library file at its recorded revision</a> · <a href="../sources/">Sources and standing</a></p>
+<h2 id="computational-realisations-and-evidence">Computational realisations and evidence<a class="headerlink" href="#computational-realisations-and-evidence" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/2e0c1aa78275e102816c1e08b29a3f4715571faf/research/factorisation-and-periodicity/critical-factorisation/witness.py">witness.py</a></li>
+</ul>
+<h2 id="read-alongside">Read alongside<a class="headerlink" href="#read-alongside" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../critical-factorisation/">From a local square to a global period</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Word algebra · Independent mathematical research
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.top","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      
+        <script src="../assets/vendor/katex.min.js"></script>
+      
+        <script src="../assets/math.js"></script>
+      
+    
+  </body>
+</html>

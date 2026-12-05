@@ -1,0 +1,912 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research on words, periods, tableaux and the operations that connect them.">
+      
+      
+      
+        <link rel="canonical" href="https://spin-arb.github.io/word-algebra/schensted-insertion/plactic-cross-section-investigation/">
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/mark.svg">
+      <meta name="generator" content="zensical-0.0.71">
+    
+    
+      
+        <title>Schensted insertion and the Robinson–Schensted correspondence - Word algebra</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/classic/main.68ef4dbf.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/vendor/katex.min.css">
+    
+      <link rel="stylesheet" href="../../assets/site.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Word algebra" class="md-header__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Word algebra
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Schensted insertion and the Robinson–Schensted correspondence
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Word algebra" class="md-nav__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    Word algebra
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Word algebra
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../conjugacy-equation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conjugacy equations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fine–Wilf and period graphs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../central-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../three-period-fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three periods
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../critical-factorisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Critical factorisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../local-period/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central local period
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maximal-suffix-critical-cut/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Maximal-suffix cut
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../period-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Period sets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../binary-period-realisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Binary realisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plactic-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plactic monoid
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Schensted insertion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../robinson-schensted/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Robinson–Schensted
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operation-preserving-forgetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Knuth equivalence and forgetting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../biword-commutation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Biword commutation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistic-transport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistic transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sources and standing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objects" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Objects
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#row-insertion-and-its-inverse" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Row insertion and its inverse
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tableau-insertion" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tableau insertion
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#robinsonschensted-correspondence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Robinson–Schensted correspondence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-construction-remembers-and-forgets" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What the construction remembers and forgets
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cost-of-realisation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Cost of realisation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="schensted-insertion-and-the-robinsonschensted-correspondence">Schensted insertion and the Robinson–Schensted correspondence<a class="headerlink" href="#schensted-insertion-and-the-robinsonschensted-correspondence" title="Permanent link">&para;</a></h1>
+<p><a href="../../schensted-insertion/">Schensted insertion</a> / Plactic cross-section investigation</p>
+<div class="record-statement">
+<p>Row insertion is invertible given the bumped letter; iterated insertion gives a tableau P(w); with the recording tableau Q(w), w -&gt; (P(w), Q(w)) is a bijection from A^m onto pairs (tableau, standard tableau of size m) of equal shape, with explicit inverse by reverse bumping.</p>
+<p class="record-standing"><strong>Standing</strong> source-stated (acow 5.1, 5.3.1); proofs below independently-proved; computational-evidence for the finite checks named</p>
+</div>
+
+<h2 id="objects">Objects<a class="headerlink" href="#objects" title="Permanent link">&para;</a></h2>
+<p>A <strong>row</strong> is a nondecreasing word, a <strong>column</strong> a strictly decreasing word. Write a word uniquely as <span class="arithmatex">\(w = u_1 u_2 \ldots  u_k\)</span> with each <span class="arithmatex">\(u_i\)</span> a maximal row. Then <code>w</code> is a <strong>tableau</strong> when <span class="arithmatex">\(u_1\)</span> dominates <span class="arithmatex">\(u_2\)</span>, …, <span class="arithmatex">\(u_{k-1}\)</span> dominates <span class="arithmatex">\(u_k\)</span>, where a row <span class="arithmatex">\(x_1\ldots x_r\)</span> dominates <span class="arithmatex">\(y_1\ldots y_s\)</span> when <span class="arithmatex">\(r \le  s\)</span> and <span class="arithmatex">\(x_i &gt; y_i\)</span> for <span class="arithmatex">\(i \le  r\)</span>. Stacking the rows with <span class="arithmatex">\(u_k\)</span> at the bottom gives the planar (French) picture: rows weakly increase to the right, columns strictly increase upwards, row lengths weakly decrease upwards. The row lengths read from the bottom form the <strong>shape</strong>, a partition <code>λ</code>. A tableau is <strong>standard</strong> when its letters are <code>1,…,m</code>, each once. (Source: ms p. 145.)</p>
+<p>Boundary cases: the empty word is the empty tableau of shape <code>()</code>. Every row and every column is a tableau (one row, resp. one column); for words of length ≤ 2 every word is one or the other.</p>
+<h2 id="row-insertion-and-its-inverse">Row insertion and its inverse<a class="headerlink" href="#row-insertion-and-its-inverse" title="Permanent link">&para;</a></h2>
+<p><em>Forward.</em> For a row <code>v</code> and a letter <code>x</code>: if <code>vx</code> is a row, the result is <code>vx</code> with nothing bumped. Otherwise let <code>y</code> be the leftmost letter of <code>v</code> strictly greater than <code>x</code>; replace that occurrence by <code>x</code> to get the row <code>v'</code>, and bump <code>y</code>.</p>
+<p><em>Inverse.</em> Given the result row <code>v'</code> and the bumped letter <code>y</code>, the replaced position is the <strong>rightmost</strong> position of <code>v'</code> holding a letter <span class="arithmatex">\(&lt; y\)</span>, and restoring <code>y</code> there recovers <code>v</code>, with <code>x</code> the letter removed. Argument: in <code>v</code> every letter left of the replaced position is <span class="arithmatex">\(\le  x &lt; y\)</span>, the position now holds <span class="arithmatex">\(x &lt; y\)</span>, and every letter to its right is <span class="arithmatex">\(\ge  y\)</span> (it was <code>≥</code> the old letter <code>y</code>). So the position is characterised by <code>v'</code> and <code>y</code> alone. Conversely any pair <code>(v', y)</code> with some letter of <code>v'</code> below <code>y</code> arises exactly once. When nothing is bumped, the inverse needs instead the position of the new box (the last cell of the row).</p>
+<h2 id="tableau-insertion">Tableau insertion<a class="headerlink" href="#tableau-insertion" title="Permanent link">&para;</a></h2>
+<p>To insert <code>x</code> into a tableau, row-insert it into the bottom row; if a letter is bumped, row-insert that letter into the next row up, and so on, until a letter is placed at the end of a row (possibly a new top row of length 1). Define <span class="arithmatex">\(P(\varepsilon ) = \varepsilon\)</span> and <span class="arithmatex">\(P(wx) = P(P(w) x)\)</span>, i.e. insert the letters of <code>w</code> from left to right. The <strong>recording tableau</strong> <code>Q(w)</code> places <code>i</code> in the cell created when the <code>i</code>-th letter is inserted.</p>
+<p><strong>Insertion preserves the tableau property (independently proved).</strong> Suppose <code>x</code> bumps <code>y</code> from row <code>r</code> at column <code>i</code> (columns 0-indexed). In row <code>r+1</code>, either its length <span class="arithmatex">\(L \le  i\)</span> and <code>y</code> is appended at column <span class="arithmatex">\(L \le  i\)</span>, or its letter at column <code>i</code> lies above the old <code>y</code> and so exceeds <code>y</code>, making the leftmost letter <span class="arithmatex">\(&gt; y\)</span> sit at a column <span class="arithmatex">\(j \le  i\)</span>. In both cases <code>y</code> lands at a column <span class="arithmatex">\(j \le  i\)</span>. Below it, row <code>r</code> holds either a letter left of column <code>i</code> (all such letters are <span class="arithmatex">\(\le  x &lt; y\)</span>) or, when <span class="arithmatex">\(j = i\)</span>, the new <span class="arithmatex">\(x &lt; y\)</span>: columns stay strict. Above it, the displaced letter exceeded <code>y</code> and was below the row-<code>r+2</code> letter, so strictness holds there too. Rows stay nondecreasing because only the leftmost letter exceeding the inserted one is replaced. An appended cell at column <span class="arithmatex">\(j \le  i\)</span> sits on an existing cell of row <code>r</code>, so the shape remains a partition. Exactly one cell is added per inserted letter, so <code>Q(w)</code> is a standard tableau of the same shape as <code>P(w)</code>.</p>
+<p>Worked example (checked by <code>check_plactic.py</code>): <code>P(132541)</code> has rows, bottom first, <code>114</code>, <code>25</code>, <code>3</code>, so reading word <code>325114</code> and shape <code>(3,2,1)</code>; <code>Q(132541)</code> has rows <code>124</code>, <code>35</code>, <code>6</code>. The source gives the same example (ms p. 146, p. 150).</p>
+<h2 id="robinsonschensted-correspondence">Robinson–Schensted correspondence<a class="headerlink" href="#robinsonschensted-correspondence" title="Permanent link">&para;</a></h2>
+<p><strong>Theorem (acow Theorem 5.3.1, ms p. 150).</strong> For each <code>m</code>, <span class="arithmatex">\(w \mapsto  (P(w), Q(w))\)</span> is a bijection from <span class="arithmatex">\(A^m\)</span> onto the set of pairs <code>(t, q)</code> with <code>t</code> a tableau over <code>A</code>, <code>q</code> a standard tableau with entries <code>1..m</code>, and <code>t</code>, <code>q</code> of the same shape.</p>
+<p><em>Inverse (independently written).</em> Given <code>(t, q)</code>, for <code>ℓ = m, m-1, …, 1</code>: find the cell of <code>q</code> labelled <code>ℓ</code> (it is a corner, since <code>q</code> is standard and <code>ℓ</code> is its largest remaining entry), remove the letter <code>z</code> from the same cell of <code>t</code>, then descend row by row: in each lower row replace the rightmost letter strictly smaller than the carried letter by it and carry the replaced letter down. The letter carried out of the bottom row is the <code>ℓ</code>-th letter of <code>w</code>. Each step is the inverse of one tableau insertion by the row-level inverse above, so the composite in either order is the identity. The intermediate pairs stay tableau/standard pairs of equal shape, because they are exactly the pairs produced at the corresponding forward step.</p>
+<p><strong>Consequences.</strong> (i) For each tableau <code>t</code> of shape <code>λ</code>, <code>Q</code> restricted to the fibre <span class="arithmatex">\(P^{-1}(t)\)</span> is a bijection onto standard tableaux of shape <code>λ</code>, so the fibre has <span class="arithmatex">\(f^\lambda\)</span> elements (acow Corollary 5.3.2), with <span class="arithmatex">\(f^\lambda\)</span> given by the hook-length formula. (ii) Restricted to permutations of <code>{1..n}</code>, the map is a bijection <code>S_n → ⊔_λ STab(λ) × STab(λ)</code>, whence <code>n! = Σ_λ (f^λ)²</code>.</p>
+<p><strong>Symmetry (source-stated, computational-evidence only here).</strong> For a permutation <code>σ</code>, <code>Q(σ) = P(σ^{-1})</code> (acow Theorem 5.3.3, ms p. 150; proved there through Greene's invariants). Here only checked on all of <span class="arithmatex">\(S_0 \ldots  S_8\)</span>. For a general word, <span class="arithmatex">\(Q(w) = Q(\operatorname{std}(w)) = P(\operatorname{std}(w)^{-1})\)</span> (acow Lemma 5.3.6 and Corollary 5.3.7, ms p. 152; checked for C11 of the frozen rule).</p>
+<h2 id="what-the-construction-remembers-and-forgets">What the construction remembers and forgets<a class="headerlink" href="#what-the-construction-remembers-and-forgets" title="Permanent link">&para;</a></h2>
+<p><code>P</code> forgets exactly the Knuth class (see the law record): it is the normal-form map of the plactic monoid. <code>Q</code> forgets the letters but keeps the growth of shapes; it is <strong>not</strong> constant on plactic classes (a class of shape <code>λ</code> meets <span class="arithmatex">\(f^\lambda\)</span> different values of <code>Q</code>). The pair forgets nothing.</p>
+<h2 id="cost-of-realisation">Cost of realisation<a class="headerlink" href="#cost-of-realisation" title="Permanent link">&para;</a></h2>
+<p>Inserting one letter visits at most <code>h + 1</code> rows, where <code>h</code> is the current height, which by Greene's theorem (law record) is the length of the longest strictly decreasing subword read so far. Locating the bumped position by binary search costs <code>O(log s)</code> in a row of length <code>s</code>. So <code>P(w)</code> and <code>Q(w)</code> cost <code>O(m (h+1) log m)</code> comparisons, at most <code>O(m² log m)</code>. Inversion costs the same. This bound is elementary and independently proved. No cost statement is attributed to the source.</p>
+<h2 id="evidence">Evidence<a class="headerlink" href="#evidence" title="Permanent link">&para;</a></h2>
+<p><code>research/algebra-and-congruences/plactic-cross-section/check_plactic.py</code>, check C4: for alphabets of size 1–4 and all lengths in the frozen range (125 109 words), the pair <code>(P, Q)</code> is injective, <code>Q</code> is standard of the same shape and reverse bumping reconstructs every word. Fibre sizes equal the hook-length count. C5 covers <span class="arithmatex">\(S_0 \ldots  S_8\)</span>. Output: <code>check-output.txt</code> in that directory.</p>
+<h2 id="record-details">Record details<a class="headerlink" href="#record-details" title="Permanent link">&para;</a></h2>
+<dl class="record-meta">
+<dt>Library identifier</dt><dd><a href="/word-algebra/schensted-insertion/">schensted-insertion</a></dd>
+<dt>Record type</dt><dd>construction</dd>
+<dt>Notation</dt><dd>A totally ordered alphabet; row = nondecreasing word; column = strictly decreasing word; tableau t stored by rows, reading word = rows from top (shortest) to bottom (longest); P(w) insertion tableau; Q(w) recording tableau</dd>
+<dt>Hypotheses</dt><dd><ul><li>A totally ordered (finite for the counting statements)</li></ul></dd>
+<dt>Source locators</dt><dd><ul><li>acow / acow-ms, ms pp. 145-147, ch. 5 sec. 5.1 (insertion, Theorem 5.1.1); ms pp. 149-150, sec. 5.3, Theorem 5.3.1, Corollary 5.3.2; printed 2002 locators unknown</li></ul></dd>
+<dt>Dependencies</dt><dd><ul><li><a href="/word-algebra/operation-preserving-forgetting/">library/laws/knuth-equivalence-cross-section.md</a> (uses this construction)</li><li><a href="https://github.com/spin-arb/word-algebra/blob/52b1b73e3b36eacb474a6bee45bec4c835779ca4/research/algebra-and-congruences/plactic-cross-section/check_plactic.py">research/algebra-and-congruences/plactic-cross-section/check_plactic.py</a></li></ul></dd>
+<dt>Second reading</dt><dd>No independent second reading is recorded for this version.</dd>
+</dl>
+
+<p><a href="https://github.com/spin-arb/word-algebra/blob/52b1b73e3b36eacb474a6bee45bec4c835779ca4/library/constructions/schensted-insertion.md">Library file at its recorded revision</a> · <a href="https://github.com/spin-arb/word-algebra/pull/11">Integration #11</a> · <a href="../../sources/">Sources and standing</a></p>
+<h2 id="computational-realisations-and-evidence">Computational realisations and evidence<a class="headerlink" href="#computational-realisations-and-evidence" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/52b1b73e3b36eacb474a6bee45bec4c835779ca4/research/algebra-and-congruences/plactic-cross-section/check_plactic.py">check_plactic.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/52b1b73e3b36eacb474a6bee45bec4c835779ca4/research/algebra-and-congruences/plactic-cross-section/check_addendum.py">check_addendum.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/52b1b73e3b36eacb474a6bee45bec4c835779ca4/research/algebra-and-congruences/plactic-cross-section/check_addendum2.py">check_addendum2.py</a></li>
+</ul>
+<h2 id="read-alongside">Read alongside<a class="headerlink" href="#read-alongside" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../robinson-schensted/">Recording the corners in insertion order</a></li>
+<li><a href="../../operation-preserving-forgetting/">Knuth equivalence and forgetting</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Word algebra · Independent mathematical research
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.top","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a2388154.min.js"></script>
+      
+        <script src="../../assets/vendor/katex.min.js"></script>
+      
+        <script src="../../assets/math.js"></script>
+      
+    
+  </body>
+</html>

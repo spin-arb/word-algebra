@@ -1,0 +1,1201 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research on words, periods, tableaux and the operations that connect them.">
+      
+      
+      
+        <link rel="canonical" href="https://spin-arb.github.io/word-algebra/three-period-fine-wilf/">
+      
+      
+      
+        <link rel="prev" href="../central-words/">
+      
+      
+        <link rel="next" href="../critical-factorisation/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/mark.svg">
+      <meta name="generator" content="zensical-0.0.71">
+    
+    
+      
+        <title>Three periods - Word algebra</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.68ef4dbf.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/vendor/katex.min.css">
+    
+      <link rel="stylesheet" href="../assets/site.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Word algebra" class="md-header__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Word algebra
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Three periods
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Word algebra" class="md-nav__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    Word algebra
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Word algebra
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conjugacy-equation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conjugacy equations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fine–Wilf and period graphs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../central-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three periods
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three periods
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#notation-source-stated-acow-ms-pp-238-240241" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Notation (source-stated, acow ms pp. 238, 240–241)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assertions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assertions
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Assertions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-f-is-an-integer-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. f is an integer. <em>(independently proved)</em>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-reduction-identities-source-used-in-the-proof-of-thm-817-independently-checked" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Reduction identities. <em>(source-used in the proof of Thm 8.1.7; independently checked)</em>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-lower-bound-fq-q3-whenever-q2-1-independently-proved-computational-check-for-all-triples-with-entries-40" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Lower bound f(q) ≥ q₃ whenever q₂ ≥ 1. <em>(independently proved; computational check for all triples with entries ≤ 40)</em>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-theorem-817-source-stated-ms-p-241-source-proof-has-a-gap-repaired-here-independently-proved-computational-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Theorem 8.1.7. <em>(source-stated, ms p. 241; source proof has a gap, repaired here: independently proved; computational check)</em>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-good-triples-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Good triples. <em>(independently proved)</em>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-inverse-construction-extremal-words-independently-proved-computational-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Inverse construction: extremal words. <em>(independently proved; computational check)</em>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-tightness-and-problem-818-independently-proved-from-56-computational-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7. Tightness and Problem 8.1.8. <em>(independently proved from 5–6; computational check)</em>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-coincidence-classes-the-period-graph-of-lawfine-wilf-with-three-edge-lengths-computational-evidence-entries-40-conjecture-beyond" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        8. Coincidence classes (the period graph of law.fine-wilf with three edge lengths). <em>(computational evidence, entries ≤ 40; conjecture beyond)</em>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-and-unchecked" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Open and unchecked
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../critical-factorisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Critical factorisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-period/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central local period
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maximal-suffix-critical-cut/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Maximal-suffix cut
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Period sets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-realisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Binary realisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plactic-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plactic monoid
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schensted-insertion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Schensted insertion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../robinson-schensted/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Robinson–Schensted
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operation-preserving-forgetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Knuth equivalence and forgetting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-commutation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Biword commutation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statistic-transport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistic transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sources and standing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#notation-source-stated-acow-ms-pp-238-240241" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Notation (source-stated, acow ms pp. 238, 240–241)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assertions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Assertions
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Assertions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-f-is-an-integer-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. f is an integer. <em>(independently proved)</em>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-reduction-identities-source-used-in-the-proof-of-thm-817-independently-checked" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Reduction identities. <em>(source-used in the proof of Thm 8.1.7; independently checked)</em>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-lower-bound-fq-q3-whenever-q2-1-independently-proved-computational-check-for-all-triples-with-entries-40" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Lower bound f(q) ≥ q₃ whenever q₂ ≥ 1. <em>(independently proved; computational check for all triples with entries ≤ 40)</em>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-theorem-817-source-stated-ms-p-241-source-proof-has-a-gap-repaired-here-independently-proved-computational-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Theorem 8.1.7. <em>(source-stated, ms p. 241; source proof has a gap, repaired here: independently proved; computational check)</em>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-good-triples-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Good triples. <em>(independently proved)</em>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-inverse-construction-extremal-words-independently-proved-computational-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Inverse construction: extremal words. <em>(independently proved; computational check)</em>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-tightness-and-problem-818-independently-proved-from-56-computational-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7. Tightness and Problem 8.1.8. <em>(independently proved from 5–6; computational check)</em>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-coincidence-classes-the-period-graph-of-lawfine-wilf-with-three-edge-lengths-computational-evidence-entries-40-conjecture-beyond" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        8. Coincidence classes (the period graph of law.fine-wilf with three edge lengths). <em>(computational evidence, entries ≤ 40; conjecture beyond)</em>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-and-unchecked" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Open and unchecked
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="finewilf-for-three-periods">Fine–Wilf for three periods<a class="headerlink" href="#finewilf-for-three-periods" title="Permanent link">&para;</a></h1>
+<div class="record-statement">
+<p>A word with periods p1 &lt;= p2 &lt;= p3 and length &gt;= f(p) has period gcd(p); for good triples the bound is attained exactly when p3 &lt;= p1+p2-3, by a word obtained by running the proof&#x27;s induction backwards</p>
+<p class="record-standing"><strong>Standing</strong> mixed; see each assertion below</p>
+</div>
+
+<h2 id="notation-source-stated-acow-ms-pp-238-240241">Notation (source-stated, acow ms pp. 238, 240–241)<a class="headerlink" href="#notation-source-stated-acow-ms-pp-238-240241" title="Permanent link">&para;</a></h2>
+<p>A positive integer <span class="arithmatex">\(p \le  |w|\)</span> is a <strong>period</strong> of <em>w = a₁⋯aₙ</em> if <span class="arithmatex">\(a_{i+p} = a_i\)</span> for <span class="arithmatex">\(1 \le  i \le  n - p\)</span> (ms p. 238). This record also uses a <strong>weak period</strong>: any positive <em>p</em> with the same condition and no requirement <span class="arithmatex">\(p \le  |w|\)</span> (so every <span class="arithmatex">\(p \ge  |w|\)</span> is a weak period). The two notions agree when <span class="arithmatex">\(p \le  |w|\)</span>.</p>
+<p>For an ordered triple <span class="arithmatex">\(p = (p_{1} \le  p_{2} \le  p_{3})\)</span> of non-negative integers, <em>O</em> sorts a triple, <span class="arithmatex">\(R(p) = (p_{1}, p_{2} - p_{1}, p_{3} - p_{1})\)</span> if <span class="arithmatex">\(p_{1} \ne  0\)</span> and <span class="arithmatex">\((0, p_{2}, p_{3} - p_{2})\)</span> if <span class="arithmatex">\(p_{1} = 0\)</span>, and <em>S = O∘R</em>. The sequence <span class="arithmatex">\(p^{(0)} = p, p^{(k+1)} = S(p^{(k)})\)</span> is a three-term Euclid algorithm; <em>|p|</em> is the sum of entries, <span class="arithmatex">\(m(p) = \operatorname{min}\{k : p_{1}^{(k)} = 0\}\)</span>, <em>h(p) = |p⁽ᵐ⁽ᵖ⁾⁾|</em> and</p>
+<div class="arithmatex">\[
+f(p) = \tfrac{1}{2} [ p_{1} + p_{2} + p_{3} - 2 \operatorname{gcd}(p) + h(p) ].
+\]</div>
+<p>A triple is <strong>good</strong> if <span class="arithmatex">\(h(p) = \operatorname{gcd}(p) = 1\)</span> (Problem 8.1.8, ms p. 270). For <span class="arithmatex">\(p = (0, p, q)\)</span>, <span class="arithmatex">\(h = p + q\)</span> and <span class="arithmatex">\(f = p + q - \operatorname{gcd}(p, q)\)</span>, the two-period Fine–Wilf bound (Remark 8.1.8, ms p. 241).</p>
+<h2 id="assertions">Assertions<a class="headerlink" href="#assertions" title="Permanent link">&para;</a></h2>
+<h3 id="1-f-is-an-integer-independently-proved">1. f is an integer. <em>(independently proved)</em><a class="headerlink" href="#1-f-is-an-integer-independently-proved" title="Permanent link">&para;</a></h3>
+<p>When <span class="arithmatex">\(p_{1} \ne  0\)</span>, <span class="arithmatex">\(|R(p)| = |p| - 2p_{1}\)</span>, so every step before index <em>m(p)</em> preserves the parity of the sum; hence <span class="arithmatex">\(h(p) \equiv  |p| (\operatorname{mod} 2)\)</span> and <em>|p| + h(p)</em> is even. The source does not state this.</p>
+<h3 id="2-reduction-identities-source-used-in-the-proof-of-thm-817-independently-checked">2. Reduction identities. <em>(source-used in the proof of Thm 8.1.7; independently checked)</em><a class="headerlink" href="#2-reduction-identities-source-used-in-the-proof-of-thm-817-independently-checked" title="Permanent link">&para;</a></h3>
+<p>For <span class="arithmatex">\(p_{1} \ge  1\)</span> and <span class="arithmatex">\(p' = S(p)\)</span>: <span class="arithmatex">\(\operatorname{gcd}(p') = \operatorname{gcd}(p)\)</span> (subtracting <span class="arithmatex">\(p_{1}\)</span> from the other entries); <span class="arithmatex">\(h(p') = h(p)\)</span> because <span class="arithmatex">\(m(p) \ge  1\)</span> and the sequence from <em>p′</em> is the tail of the sequence from <em>p</em> (the source says "by definition", ms p. 240); therefore</p>
+<div class="arithmatex">\[
+f(p) = p_{1} + f(p').
+\]</div>
+<h3 id="3-lower-bound-fq-q3-whenever-q2-1-independently-proved-computational-check-for-all-triples-with-entries-40">3. Lower bound f(q) ≥ q₃ whenever q₂ ≥ 1. <em>(independently proved; computational check for all triples with entries ≤ 40)</em><a class="headerlink" href="#3-lower-bound-fq-q3-whenever-q2-1-independently-proved-computational-check-for-all-triples-with-entries-40" title="Permanent link">&para;</a></h3>
+<p>Induction on <em>|q|</em>. If <span class="arithmatex">\(q_{1} = 0\)</span>: <span class="arithmatex">\(f(0, q_{2}, q_{3}) = q_{2} + q_{3} - \operatorname{gcd}(q_{2}, q_{3}) \ge  q_{3}\)</span> since <span class="arithmatex">\(q_{2} \ge  \operatorname{gcd}\)</span>. If <span class="arithmatex">\(q_{1} \ge  1\)</span> and <span class="arithmatex">\(q = (a, a, a)\)</span>: <span class="arithmatex">\(f = a = q_{3}\)</span> (the sequence is <span class="arithmatex">\((a,a,a) \to  (0,0,a)\)</span>, <span class="arithmatex">\(h = a\)</span>, <span class="arithmatex">\(\operatorname{gcd} = a\)</span>). Otherwise <span class="arithmatex">\(q' = S(q)\)</span> contains the entry <span class="arithmatex">\(q_{3} - q_{1} \ge  1\)</span> and a second non-zero entry (<span class="arithmatex">\(q_{1}\)</span>, or <span class="arithmatex">\(q_{2} - q_{1}\)</span> when that is the larger), so its middle entry <span class="arithmatex">\(is \ge  1\)</span>, <span class="arithmatex">\(|q'| &lt; |q|\)</span>, and by induction and assertion 2, <span class="arithmatex">\(f(q) = q_{1} + f(q') \ge  q_{1} + \operatorname{max}(q') \ge  q_{1} + (q_{3} - q_{1}) = q_{3}\)</span>. The hypothesis <span class="arithmatex">\(q_{2} \ge  1\)</span> cannot be dropped: <span class="arithmatex">\(f(0, 0, a) = 0\)</span>.</p>
+<h3 id="4-theorem-817-source-stated-ms-p-241-source-proof-has-a-gap-repaired-here-independently-proved-computational-check">4. Theorem 8.1.7. <em>(source-stated, ms p. 241; source proof has a gap, repaired here: independently proved; computational check)</em><a class="headerlink" href="#4-theorem-817-source-stated-ms-p-241-source-proof-has-a-gap-repaired-here-independently-proved-computational-check" title="Permanent link">&para;</a></h3>
+<p><em>If w has periods p₁ ≤ p₂ ≤ p₃ (p₁ ≥ 1) and |w| ≥ f(p), then w has period gcd(p).</em></p>
+<p>The source proves this by induction on <span class="arithmatex">\(p_{1}(p_{1} + p_{2} + p_{3})\)</span>: write <span class="arithmatex">\(w = uv\)</span> with <span class="arithmatex">\(|u| = p_{1}\)</span>; by Lemma 8.1.1 <em>v</em> has periods <span class="arithmatex">\(p_{2} - p_{1}\)</span> and <span class="arithmatex">\(p_{3} - p_{1}\)</span> (and <span class="arithmatex">\(p_{1}\)</span>, as a factor), <span class="arithmatex">\(|v| \ge  f(p) - p_{1} = f(p')\)</span>, so by induction <em>v</em> has period <em>gcd(p)</em>; then Lemma 8.1.3 (a word with period <em>q</em> having a factor of length ≥ <em>q</em> with period <em>r | q</em> has period <em>r</em>) is applied with <span class="arithmatex">\(q = p_{1}\)</span>.</p>
+<p><strong>Gap.</strong> Lemma 8.1.3 needs <span class="arithmatex">\(|v| \ge  p_{1}\)</span>, i.e. <span class="arithmatex">\(|w| \ge  2p_{1}\)</span>; the proof does not check it, and it is false for <span class="arithmatex">\(p = (a, a, a)\)</span>, where <span class="arithmatex">\(f = a\)</span> and <em>v</em> may be empty. <strong>Repair.</strong> If <span class="arithmatex">\(p_{1} = p_{2} = p_{3}\)</span> the conclusion is the hypothesis. Otherwise <span class="arithmatex">\(p' = S(p)\)</span> has middle entry ≥ 1 (if <span class="arithmatex">\(p_{2} &gt; p_{1}\)</span> its entries include <span class="arithmatex">\(p_{1}\)</span> and <span class="arithmatex">\(p_{3} - p_{1} \ge  1\)</span>; if <span class="arithmatex">\(p_{2} = p_{1} &lt; p_{3}\)</span> it is <span class="arithmatex">\((0, p_{1}, p_{3} - p_{1})\)</span>), and <span class="arithmatex">\(p_{1}\)</span> is one of its entries, so assertion 3 gives <span class="arithmatex">\(|v| \ge  f(p') \ge  \operatorname{max}(p') \ge  p_{1}\)</span>. The induction measure decreases (<span class="arithmatex">\(p'_{1} \le  p_{1}\)</span> and <span class="arithmatex">\(|p'| = |p| - 2p_{1}\)</span>), and every terminal triple <em>(0, a, b)</em> reached this way has <span class="arithmatex">\(a \ge  1\)</span>, the two-period theorem. Entries equal to 0 are not periods and impose nothing. Computationally (coincidence graph, below) no word of length ≥ <em>f(p)</em> with the three periods lacks period <em>gcd(p)</em> for any ordered triple with entries ≤ 40, under either the source or the weak-period convention.</p>
+<h3 id="5-good-triples-independently-proved">5. Good triples. <em>(independently proved)</em><a class="headerlink" href="#5-good-triples-independently-proved" title="Permanent link">&para;</a></h3>
+<p>(a) <em>p</em> is good with <span class="arithmatex">\(p_{1} \ge  1\)</span> iff its sequence reaches <em>(1, 1, 1)</em> (then <em>(0, 0, 1)</em>, so <span class="arithmatex">\(h = 1\)</span>): the only triple with non-zero first entry whose image under <em>S</em> is <em>(0, 0, 1)</em> is <em>(1, 1, 1)</em>.
+(b) A good triple with <span class="arithmatex">\(p_{1} = 1\)</span> is <em>(1, k, k)</em>: from <em>(1, a, b)</em> the sequence runs to <span class="arithmatex">\((1, 1, b - a + 1) \to  (0, 1, b - a)\)</span>, with <span class="arithmatex">\(h = b - a + 1\)</span>.
+(c) For good <em>p</em>, <span class="arithmatex">\(f = (p_{1} + p_{2} + p_{3} - 1)/2\)</span>, <em>|p|</em> is odd (assertion 1), and assertion 3 gives <span class="arithmatex">\(p_{3} \le  p_{1} + p_{2} - 1\)</span>; the parity excludes <span class="arithmatex">\(p_{3} = p_{1} + p_{2} - 2\)</span>. Hence either <span class="arithmatex">\(p_{3} = p_{1} + p_{2} - 1\)</span> (then <span class="arithmatex">\(f = p_{3}\)</span>) or <span class="arithmatex">\(p_{3} \le  p_{1} + p_{2} - 3\)</span> (then <span class="arithmatex">\(f - 1 \ge  p_{3}\)</span>).
+(d) Good triples with <span class="arithmatex">\(p_{1} \ge  2\)</span> have <span class="arithmatex">\(p_{1} &lt; p_{2} &lt; p_{3}\)</span> (observed for all 443 with entries ≤ 40; <em>unknown</em> in general beyond that check — not needed below).</p>
+<h3 id="6-inverse-construction-extremal-words-independently-proved-computational-check">6. Inverse construction: extremal words. <em>(independently proved; computational check)</em><a class="headerlink" href="#6-inverse-construction-extremal-words-independently-proved-computational-check" title="Permanent link">&para;</a></h3>
+<p>Define <span class="arithmatex">\(W(1, 1, 1) = \varepsilon\)</span> and, for a good <span class="arithmatex">\(p \ne  (1,1,1)\)</span>, <span class="arithmatex">\(W(p) = x \cdot  W(S(p))\)</span> where <span class="arithmatex">\(|x| = p_{1}\)</span>, <span class="arithmatex">\(x[i] = W(S(p))[i]\)</span> for <span class="arithmatex">\(i &lt; |W(S(p))|\)</span> and <em>x[i]</em> a new letter otherwise. This is the source's induction run backwards.</p>
+<p><em>For every good triple, W(p) has length f(p) − 1 and weak periods p₁, p₂, p₃; if p₁ ≥ 2 it does not have period 1.</em></p>
+<p>Proof. By 5(a) the recursion descends through good triples with <span class="arithmatex">\(p_{1} \ge  1\)</span> to <em>(1,1,1)</em>. Length: assertion 2 and <span class="arithmatex">\(f(1,1,1) - 1 = 0\)</span>. Periods, by induction with <span class="arithmatex">\(v = W(p')\)</span>: <span class="arithmatex">\(w = xv\)</span> has weak period <span class="arithmatex">\(p_{1}\)</span> (for <span class="arithmatex">\(i &lt; p_{1}\)</span> with <span class="arithmatex">\(i + p_{1} &lt; |w|\)</span>, <span class="arithmatex">\(w[i] = x[i] = v[i] = w[i + p_{1}]\)</span>; for <span class="arithmatex">\(i \ge  p_{1}\)</span>, <span class="arithmatex">\(w[i] = v[i - p_{1}]\)</span> and <span class="arithmatex">\(w[i + p_{1}] = v[i]\)</span>, and <span class="arithmatex">\(p_{1}\)</span> is an entry of <em>p′</em>); and if <em>w</em> has weak period <span class="arithmatex">\(p_{1}\)</span> and its suffix <em>v</em> of length <span class="arithmatex">\(|w| - p_{1}\)</span> has weak period <em>q</em>, then <em>w</em> has weak period <span class="arithmatex">\(p_{1} + q\)</span> (<span class="arithmatex">\(w[i] = w[i + p_{1}] = v[i] = v[i + q] = w[i + p_{1} + q]\)</span>), giving <span class="arithmatex">\(p_{2}\)</span> and <span class="arithmatex">\(p_{3}\)</span> from the entries <span class="arithmatex">\(p_{2} - p_{1}\)</span>, <span class="arithmatex">\(p_{3} - p_{1}\)</span> of <em>p′</em>. (The same composition is stated for periods at ms p. 242 and Problem 8.1.1.) Period 1: along the sequence of a good <em>p</em> with <span class="arithmatex">\(p_{1} \ge  2\)</span> the first triple with first entry 1 is some <em>(1, k, k)</em> (5b), <em>W(1, k, k)</em> is constant of length <em>k − 1</em>, and its predecessor has first entry ≥ 2, so it is <em>(k, k + 1, 2k)</em> with <span class="arithmatex">\(k \ge  2\)</span>; there <span class="arithmatex">\(|x| = k &gt; k - 1\)</span>, a new letter enters, and every later word has this one as a suffix. ∎</p>
+<p><strong>Example.</strong> <span class="arithmatex">\((2,3,4) \to  (1,2,2) \to  (1,1,1)\)</span> gives <em>W(2,3,4) = aba</em>; <span class="arithmatex">\((4,6,7) \to  (2,3,4)\)</span> gives <em>abacaba</em>; <span class="arithmatex">\((7,11,13) \to  (4,6,7)\)</span> gives <em>abacabaabacaba</em>, exactly the word of Example 8.1.10 (ms p. 242; source-stated length 14, periods 7, 11, 13, <span class="arithmatex">\(f = 15\)</span>; checked mechanically).</p>
+<h3 id="7-tightness-and-problem-818-independently-proved-from-56-computational-check">7. Tightness and Problem 8.1.8. <em>(independently proved from 5–6; computational check)</em><a class="headerlink" href="#7-tightness-and-problem-818-independently-proved-from-56-computational-check" title="Permanent link">&para;</a></h3>
+<ul>
+<li>For good <em>p</em> with <span class="arithmatex">\(p_{1} \ge  2\)</span> and <span class="arithmatex">\(p_{3} \le  p_{1} + p_{2} - 3\)</span>, <em>W(p)</em> has length <span class="arithmatex">\(f(p) - 1 \ge  p_{3}\)</span>, so it has the three periods in the source sense and lacks period 1: the bound of Theorem 8.1.7 is attained. This proves Problem 8.1.8 (ms p. 270) for these triples, reading it, as Remark 8.1.9 intends, with "and not period gcd" (as printed the problem omits that clause, and <em>aⁿ</em> would satisfy it).</li>
+<li>For good <em>p</em> with <span class="arithmatex">\(p_{3} = p_{1} + p_{2} - 1\)</span> (for example <em>(2,3,4)</em>, <em>(2,5,6)</em>, <em>(3,4,6)</em>), <span class="arithmatex">\(f(p) - 1 = p_{3} - 1 &lt; p_{3}\)</span>, so no word of length <em>f(p) − 1</em> has period <span class="arithmatex">\(p_{3}\)</span> in the source's sense (ms p. 238 requires <span class="arithmatex">\(p \le  |w|\)</span>), and every word with the three periods has length ≥ <em>f</em>: <strong>Problem 8.1.8 as printed fails for these triples; the smallest is (2, 3, 4)</strong>. With weak periods it holds (<em>W(2,3,4) = aba</em>). In this case <em>W(p)</em> is a two-period Fine–Wilf extremal word for <span class="arithmatex">\((p_{1}, p_{2})\)</span> (length <span class="arithmatex">\(p_{1} + p_{2} - 2\)</span>).</li>
+<li>Good triples with <em><span class="arithmatex">\(p_{1} = 1\)</span></em> are <em>(1, k, k)</em>; every word has period 1, so the bound is never attained there.</li>
+<li>Two letters always suffice for bare tightness: identifying letters preserves every period, and a word lacking period <em>gcd</em> keeps that property under any identification leaving two letters in different classes. The three letters of Problem 8.1.8 are those of the generic word.</li>
+</ul>
+<h3 id="8-coincidence-classes-the-period-graph-of-lawfine-wilf-with-three-edge-lengths-computational-evidence-entries-40-conjecture-beyond">8. Coincidence classes (the period graph of law.fine-wilf with three edge lengths). <em>(computational evidence, entries ≤ 40; conjecture beyond)</em><a class="headerlink" href="#8-coincidence-classes-the-period-graph-of-lawfine-wilf-with-three-edge-lengths-computational-evidence-entries-40-conjecture-beyond" title="Permanent link">&para;</a></h3>
+<p>Join positions <em>i</em> and <em>i + pⱼ</em> of a length-<em>n</em> word. A word has the periods iff it is constant on components; components lie inside residues mod <em>gcd(p)</em>, so some word lacks period <em>gcd(p)</em> iff there are more than <em>min(n, gcd(p))</em> components, and then a binary one does. At length <em>f(p) − 1</em>, for each of the 218 good triples with <span class="arithmatex">\(p_{1} \ge  2\)</span> and <span class="arithmatex">\(p_{3} \le  p_{1} + p_{2} - 3\)</span> (entries ≤ 40) there are exactly <strong>3</strong> components and <em>W(p)</em> uses exactly 3 letters, so <em>W(p)</em> is, up to renaming letters, the unique word of that length with the three periods using three letters. For the 225 good triples with <span class="arithmatex">\(p_{3} = p_{1} + p_{2} - 1\)</span> there are 2 components (weak periods). Whether this holds for all good triples is a conjecture here; the Notes (ms p. 272) attribute a solution of Problem 8.1.8 to Castelli et al. 1999 and identify the words as Arnoux–Rauzy-type; neither paper was consulted (<em>unknown</em> beyond the attribution).</p>
+<h2 id="open-and-unchecked">Open and unchecked<a class="headerlink" href="#open-and-unchecked" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Theorem 8.1.7 also holds under weak periods in the computed range; the repaired proof above is written for the source convention (the weak version needs Lemma 8.1.1 for weak periods, not checked here).</li>
+<li>Exact threshold for non-good triples: the computed table (<code>table-B40.tsv</code>, column <code>N_strict</code>) gives it for entries ≤ 40; no formula is proposed.</li>
+<li>Generalisation to more periods (attributed to Justin 2000 in the Notes): not examined.</li>
+<li>This record has not had an independent second reading.</li>
+</ul>
+<h2 id="record-details">Record details<a class="headerlink" href="#record-details" title="Permanent link">&para;</a></h2>
+<dl class="record-meta">
+<dt>Library identifier</dt><dd><a href="/word-algebra/three-period-fine-wilf/">law.fine-wilf-three-periods</a></dd>
+<dt>Record type</dt><dd>law</dd>
+<dt>Notation</dt><dd>ordered triple p = (p1 &lt;= p2 &lt;= p3) of non-negative integers; O sort; R, S = O.R; h; f(p) = (p1+p2+p3 - 2 gcd(p) + h(p))/2</dd>
+<dt>Hypotheses</dt><dd>periods in the source sense (positive p &lt;= |w|) unless &#x27;weak period&#x27; is said; p2 &gt;= 1</dd>
+<dt>Source locators</dt><dd><ul><li>acow (acow-ms representation, sha256 24d07369…d8e): ms pp. 238-242 (§8.1.1-8.1.2), ms p. 269-270 (Problems 8.1.1-8.1.8), ms p. 272 (Notes); printed page and numbering correspondence unknown</li></ul></dd>
+<dt>Dependencies</dt><dd><ul><li>Lemmas 8.1.1-8.1.3 (acow ms pp. 238-239)</li><li>Fine-Wilf two-period theorem (acow Thm 8.1.4, ms p. 239); <a href="/word-algebra/fine-wilf/">library/laws/fine-wilf.md</a> (law.fine-wilf: period-graph proof and extremal words)</li></ul></dd>
+<dt>Evidence locators</dt><dd><ul><li>research/factorisation-and-periodicity/three-period-fine-wilf/log.md</li><li><a href="https://github.com/spin-arb/word-algebra/blob/84d0e395e8a5d9db334016d3e2aa64cd1c5216ad/research/factorisation-and-periodicity/three-period-fine-wilf/three_periods.py">research/factorisation-and-periodicity/three-period-fine-wilf/three_periods.py</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/84d0e395e8a5d9db334016d3e2aa64cd1c5216ad/research/factorisation-and-periodicity/three-period-fine-wilf/inverse_construction.py">research/factorisation-and-periodicity/three-period-fine-wilf/inverse_construction.py</a></li></ul></dd>
+<dt>Second reading</dt><dd>No independent second reading is recorded for this version.</dd>
+</dl>
+
+<p><a href="https://github.com/spin-arb/word-algebra/blob/84d0e395e8a5d9db334016d3e2aa64cd1c5216ad/library/laws/fine-wilf-three-periods.md">Library file at its recorded revision</a> · <a href="../sources/">Sources and standing</a></p>
+<h2 id="computational-realisations-and-evidence">Computational realisations and evidence<a class="headerlink" href="#computational-realisations-and-evidence" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/84d0e395e8a5d9db334016d3e2aa64cd1c5216ad/research/factorisation-and-periodicity/three-period-fine-wilf/three_periods.py">three_periods.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/84d0e395e8a5d9db334016d3e2aa64cd1c5216ad/research/factorisation-and-periodicity/three-period-fine-wilf/inverse_construction.py">inverse_construction.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/84d0e395e8a5d9db334016d3e2aa64cd1c5216ad/research/factorisation-and-periodicity/three-period-fine-wilf/table-B40.tsv">table-B40.tsv</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/84d0e395e8a5d9db334016d3e2aa64cd1c5216ad/research/factorisation-and-periodicity/three-period-fine-wilf/inverse-B40.tsv">inverse-B40.tsv</a></li>
+</ul>
+<h2 id="read-alongside">Read alongside<a class="headerlink" href="#read-alongside" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../fine-wilf/">Fine–Wilf and period graphs</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Word algebra · Independent mathematical research
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.top","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      
+        <script src="../assets/vendor/katex.min.js"></script>
+      
+        <script src="../assets/math.js"></script>
+      
+    
+  </body>
+</html>

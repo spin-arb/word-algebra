@@ -1,0 +1,1152 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research on words, periods, tableaux and the operations that connect them.">
+      
+      
+      
+        <link rel="canonical" href="https://spin-arb.github.io/word-algebra/robinson-schensted/">
+      
+      
+      
+        <link rel="prev" href="../schensted-insertion/">
+      
+      
+        <link rel="next" href="../operation-preserving-forgetting/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/mark.svg">
+      <meta name="generator" content="zensical-0.0.71">
+    
+    
+      
+        <title>Robinson–Schensted - Word algebra</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.68ef4dbf.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/vendor/katex.min.css">
+    
+      <link rel="stylesheet" href="../assets/site.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Word algebra" class="md-header__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Word algebra
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Robinson–Schensted
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Word algebra" class="md-nav__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    Word algebra
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Word algebra
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conjugacy-equation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conjugacy equations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fine–Wilf and period graphs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../central-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-period-fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three periods
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../critical-factorisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Critical factorisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-period/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central local period
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maximal-suffix-critical-cut/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Maximal-suffix cut
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Period sets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-realisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Binary realisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plactic-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plactic monoid
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schensted-insertion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Schensted insertion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Robinson–Schensted
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Robinson–Schensted
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#relation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Relation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#forward-construction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Forward construction
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inverse-construction-and-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Inverse construction and verification
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consequences-derived-with-derivation-links" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Consequences derived (with derivation links)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#naturality" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Naturality
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knuths-extension-to-biletter-monomials" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Knuth's extension to biletter monomials
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Boundaries
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operation-preserving-forgetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Knuth equivalence and forgetting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-commutation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Biword commutation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statistic-transport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistic transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sources and standing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#relation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Relation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#forward-construction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Forward construction
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inverse-construction-and-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Inverse construction and verification
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consequences-derived-with-derivation-links" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Consequences derived (with derivation links)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#naturality" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Naturality
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knuths-extension-to-biletter-monomials" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Knuth's extension to biletter monomials
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Boundaries
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="robinsonschensted-as-a-natural-bijection">Robinson–Schensted as a natural bijection<a class="headerlink" href="#robinsonschensted-as-a-natural-bijection" title="Permanent link">&para;</a></h1>
+<div class="record-statement">
+<p>Robinson–Schensted is a bijection from words over A to pairs (insertion tableau, recording standard tableau) of the same shape. Its first component is the plactic projection and its second component parametrises each plactic class. It is natural for order embeddings and standardisation, and it intertwines inversion of permutations with swapping the pair.</p>
+<p class="record-standing"><strong>Standing</strong> source-stated bijection (acow Thm 5.3.1); inverse, naturality and symmetries as marked</p>
+</div>
+
+<h2 id="relation">Relation<a class="headerlink" href="#relation" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>from:</strong> A* (words over a totally ordered alphabet)</li>
+<li><strong>to:</strong> ⊔_λ Tab(λ, A) × STab(λ). Pairs consist of a tableau over A of shape λ and a standard tableau of the same shape, with entries 1..|λ|.</li>
+<li><strong>relation:</strong> a bijection (acow Thm 5.3.1, p. 150; source-stated). The first component P is the plactic projection, followed by the cross-section. The second component Q is a coordinate on each plactic class.</li>
+</ul>
+<h2 id="forward-construction">Forward construction<a class="headerlink" href="#forward-construction" title="Permanent link">&para;</a></h2>
+<p>Insert w = a₁⋯a_m letter by letter (schensted-insertion). The shapes of P(a₁), P(a₁a₂), …, P(w) form a chain of partitions, each obtained from the previous one by adding one box. Q(w) is the standard tableau that writes k in the box added at step k (acow p. 149). Worked check (witness <code>example-p146-P</code>): P(132541) has rows 114 / 25 / 3 and Q(132541) has rows 124 / 35 / 6.</p>
+<h2 id="inverse-construction-and-verification">Inverse construction and verification<a class="headerlink" href="#inverse-construction-and-verification" title="Permanent link">&para;</a></h2>
+<p>Given (t, s) of a common shape with |λ| = m: for <span class="arithmatex">\(k = m\)</span>, m−1, …, 1, find the box holding k in s. Reverse-bump t from that corner (schensted-insertion) and record the ejected letter as a_k. The output is a₁⋯a_m.</p>
+<p><em>Verification</em> (independently-proved). Each insertion step and the reverse bump from the corner it created are mutually inverse (operator record). Q records exactly those corners. Hence inverse ∘ <span class="arithmatex">\(RS = id\)</span> on A*. Conversely, starting from any (t, s), each reverse bump yields a tableau with one box fewer, of the shape obtained by removing the box of k from s. Re-inserting the ejected letters rebuilds (t, s). So RS ∘ inverse = id. <em>Computational evidence</em> (witness <code>thm-5.3.1-RS-bijection</code>): the forward map is injective; the inverse round-trips; and the image equals the full set of same-shape pairs counted independently. This covers all 15 822 words with |A| ≤ 3 and length ≤ 8, and with |A| = 4 and length ≤ 6, including the empty word.</p>
+<h2 id="consequences-derived-with-derivation-links">Consequences derived (with derivation links)<a class="headerlink" href="#consequences-derived-with-derivation-links" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Plactic class sizes</strong> (acow Cor. 5.3.2). Fix <span class="arithmatex">\(P = t\)</span>. Then Q gives a bijection from the class of t onto STab(shape t), so the class has f^λ elements. Standing: source-stated; witness <code>cor-5.3.2-class-size</code>.</li>
+<li><strong>Frobenius' identity</strong> n! = Σ_{|λ|=n} (f^λ)². Restrict RS to permutations, viewed as standard words: P is then standard too, giving S_n ≅ ⊔ STab(λ)² (acow (5.3.1), p. 150). Standing: source-stated; witness <code>frobenius-identity</code>, <span class="arithmatex">\(n \le  9\)</span>.</li>
+<li><strong>Inversion symmetry</strong> (acow Thm 5.3.3, p. 150; Schützenberger). For σ ∈ S_n, Q(σ) = P(σ⁻¹), equivalently RS(σ⁻¹) = (Q(σ), P(σ)). The source proves it through Lemma 5.3.4. A biword (u over v) has two lexicographic rearrangements: v′, sorted with priority on the top row, and u″, sorted with priority on the bottom row. Their tableaux have the same shape, because a nondecreasing subword of one corresponds to a nondecreasing subword of the other, and Greene's theorem applies. Apply this to each left factor σ₁⋯σ_k. P(σ₁⋯σ_k) then has the shape of P of the restriction of σ⁻¹ to the values 1..k, so the two shape chains coincide. Standing: source-stated with this argument; witness <code>thm-5.3.3-Q-is-P-of-inverse</code>, all permutations of length ≤ 8.</li>
+<li><strong>Involutions.</strong> σ = σ⁻¹ iff P(σ) = Q(σ). So the number of involutions equals the number of standard tableaux of size n, with EGF e^{z+z²/2} (acow Problem 5.3.1, p. 170). Solution standing: independently-proved from item 3; witness <code>prob-5.3.1-involutions</code>, <span class="arithmatex">\(n \le  9\)</span>.</li>
+<li><strong>Standardisation</strong> (acow Lemmas 5.3.5–5.3.6, Cor. 5.3.7, p. 152). P(std w) = std P(w), Q(w) = Q(std w), and hence Q(w) = P(std(w)⁻¹). Standing: source-stated; witnesses <code>lemma-5.3.5-std-commutes</code>, <code>lemma-5.3.6-Q-std</code>, <code>cor-5.3.7</code>.</li>
+<li><strong>Erdős–Szekeres</strong> (acow Problem 5.1.1). See the plactic-monoid record.</li>
+</ol>
+<h2 id="naturality">Naturality<a class="headerlink" href="#naturality" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>transformation</th>
+<th>effect on (P, Q)</th>
+<th>standing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>order embedding φ: A → B applied letterwise</td>
+<td>(φP, Q)</td>
+<td>independently-proved: insertion only compares letters, so bumping paths and recording are unchanged; RS is a natural transformation between the functors A ↦ A* and A ↦ ⊔ Tab(λ, A) × STab(λ) on order embeddings</td>
+</tr>
+<tr>
+<td>standardisation w ↦ std w</td>
+<td>(std P, Q)</td>
+<td>source-stated (item 5)</td>
+</tr>
+<tr>
+<td>inversion σ ↦ σ⁻¹ on S_n</td>
+<td>(Q, P)</td>
+<td>source-stated (item 3)</td>
+</tr>
+<tr>
+<td>mirror σ ↦ σ_m⋯σ₁ on S_n</td>
+<td>P ↦ Pᵀ (transpose)</td>
+<td>acow Problem 5.2.1 (p. 169): computational-evidence, permutations of length ≤ 7; the shape statement follows from Greene; false for repeated letters (witness <code>prob-5.2.1-needs-standard</code>); the effect on Q is not recorded here</td>
+</tr>
+<tr>
+<td>merging map of alphabets</td>
+<td>no induced map on P</td>
+<td>counterexample in the plactic-monoid record</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Information preserved and forgotten.</strong> P keeps exactly the Knuth class (cross-section theorem). Q keeps exactly the position of w inside its class. Shape keeps exactly Greene's invariants (l_k)_k, equivalently (l′_k)_k. The evaluation of P is the evaluation of w. Q forgets the letters and keeps only the order in which boxes were created, which depends on w only through std w.</p>
+<h2 id="knuths-extension-to-biletter-monomials">Knuth's extension to biletter monomials<a class="headerlink" href="#knuths-extension-to-biletter-monomials" title="Permanent link">&para;</a></h2>
+<p>A monomial in commuting biletters (u_i over v_i) is a multiset of pairs. Let v′ be its bottom row after sorting by (top, bottom), and u″ its top row after sorting by (bottom, top). <strong>RSK</strong> sends it to (P(v′), P(u″)) (acow Def. 5.3.8, p. 153).</p>
+<table>
+<thead>
+<tr>
+<th>statement</th>
+<th>standing</th>
+<th>evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P(v′) and P(u″) have the same shape.</td>
+<td>source-stated (Lemma 5.3.4)</td>
+<td><code>def-5.3.8-knuth-correspondence-bijective</code></td>
+</tr>
+<tr>
+<td>RSK is a bijection from degree-m monomials over A × A to pairs of same-shape tableaux over A with m boxes.</td>
+<td>source-stated (p. 153, "it will follow"); computational-evidence, |A| ≤ 3, m ≤ 5</td>
+<td>same</td>
+</tr>
+<tr>
+<td>P(u″) is the unique tableau of its evaluation whose standardisation is Q(v′).</td>
+<td>source-stated (Prop. 5.3.9)</td>
+<td><code>prop-5.3.9</code></td>
+</tr>
+<tr>
+<td>Exchanging top and bottom rows exchanges the pair.</td>
+<td>source-stated (built into the definition, p. 153)</td>
+<td><code>def-5.3.8-symmetry</code></td>
+</tr>
+<tr>
+<td>Symmetric monomials correspond to the pairs (t, t). Counting them gives Σ_α d_α ξ^α = ∏<em>i(1−ξ_i)^{−1}∏</em>{i&lt;j}(1−ξ_iξ_j)^{−1}.</td>
+<td>source-stated (Thm 5.3.10)</td>
+<td><code>thm-5.3.10-generating-function</code></td>
+</tr>
+</tbody>
+</table>
+<p>Inverse RSK (p. 153): apply the inverse of RS to (t, std t′) to recover v′, then pair it with the nondecreasing word of evaluation ev(t′) as top row. Standing: provisional. The extracted text of this formula is partly garbled, so this is a reading of it. The bijectivity check above does not use it.</p>
+<h2 id="boundaries">Boundaries<a class="headerlink" href="#boundaries" title="Permanent link">&para;</a></h2>
+<p>The empty word ↔ (∅, ∅). For length 1, a ↔ (a, 1). A row ↔ a one-row pair with Q = 1 2 ⋯ m. A column (strictly decreasing word) ↔ a one-column pair. For a one-letter alphabet every Q is a single row.</p>
+<h2 id="record-details">Record details<a class="headerlink" href="#record-details" title="Permanent link">&para;</a></h2>
+<dl class="record-meta">
+<dt>Library identifier</dt><dd><a href="/word-algebra/robinson-schensted/">robinson-schensted</a></dd>
+<dt>Record type</dt><dd>derivation</dd>
+<dt>Notation</dt><dd>RS: A* → ⊔_λ Tab(λ, A) × STab(λ), w ↦ (P(w), Q(w)); RSK: biletter monomials → pairs of same-shape tableaux</dd>
+<dt>Hypotheses</dt><dd>A totally ordered; counting statements for finite A.</dd>
+<dt>Source locators</dt><dd><ul><li>acow / acow-ms, manuscript pp. 149–154 (§5.3: Thm 5.3.1, Cor 5.3.2, (5.3.1), Thm 5.3.3, Lemmas 5.3.4–5.3.6, Cor 5.3.7, Def 5.3.8, Prop 5.3.9, Thm 5.3.10, Cor 5.3.11); problems pp. 169–170; printed locators unknown</li></ul></dd>
+<dt>Dependencies</dt><dd><ul><li><a href="/word-algebra/plactic-monoid/">plactic-monoid</a></li><li><a href="/word-algebra/schensted-insertion/">schensted-insertion</a></li></ul></dd>
+<dt>Evidence locators</dt><dd><a href="https://github.com/spin-arb/word-algebra/blob/7ad7936d502234e5a95cd7e7c0c5402eaa58ab5e/research/algebra-and-congruences/plactic-monoid/witness.py">research/algebra-and-congruences/plactic-monoid/witness.py</a></dd>
+<dt>Second reading</dt><dd>No independent second reading is recorded for this version.</dd>
+</dl>
+
+<p><a href="https://github.com/spin-arb/word-algebra/blob/7ad7936d502234e5a95cd7e7c0c5402eaa58ab5e/library/derivations/robinson-schensted/robinson-schensted.md">Library file at its recorded revision</a> · <a href="../sources/">Sources and standing</a></p>
+<h2 id="computational-realisations-and-evidence">Computational realisations and evidence<a class="headerlink" href="#computational-realisations-and-evidence" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/7ad7936d502234e5a95cd7e7c0c5402eaa58ab5e/research/algebra-and-congruences/plactic-monoid/witness.py">witness.py</a></li>
+</ul>
+<h2 id="read-alongside">Read alongside<a class="headerlink" href="#read-alongside" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../biword-commutation/">Another use of the biword representation</a></li>
+<li><a href="../plactic-monoid/">Plactic monoid</a></li>
+<li><a href="../schensted-insertion/">Schensted insertion</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Word algebra · Independent mathematical research
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.top","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      
+        <script src="../assets/vendor/katex.min.js"></script>
+      
+        <script src="../assets/math.js"></script>
+      
+    
+  </body>
+</html>

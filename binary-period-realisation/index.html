@@ -1,0 +1,1115 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research on words, periods, tableaux and the operations that connect them.">
+      
+      
+      
+        <link rel="canonical" href="https://spin-arb.github.io/word-algebra/binary-period-realisation/">
+      
+      
+      
+        <link rel="prev" href="../period-sets/">
+      
+      
+        <link rel="next" href="../plactic-monoid/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/mark.svg">
+      <meta name="generator" content="zensical-0.0.71">
+    
+    
+      
+        <title>Binary realisation - Word algebra</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.68ef4dbf.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/vendor/katex.min.css">
+    
+      <link rel="stylesheet" href="../assets/site.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Word algebra" class="md-header__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Word algebra
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Binary realisation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Word algebra" class="md-nav__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    Word algebra
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Word algebra
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conjugacy-equation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conjugacy equations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fine–Wilf and period graphs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../central-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-period-fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three periods
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../critical-factorisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Critical factorisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-period/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central local period
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maximal-suffix-critical-cut/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Maximal-suffix cut
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Period sets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Binary realisation
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Binary realisation
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#domain-and-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Domain and output
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#construction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Construction
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#correctness" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Correctness
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-filler-lemma" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The filler lemma
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comparison-with-the-sources-case-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Comparison with the source's Case 1
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#further-uses-not-developed-here" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Further uses (not developed here)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plactic-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plactic monoid
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schensted-insertion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Schensted insertion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../robinson-schensted/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Robinson–Schensted
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operation-preserving-forgetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Knuth equivalence and forgetting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-commutation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Biword commutation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statistic-transport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistic transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sources and standing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#domain-and-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Domain and output
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#construction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Construction
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#correctness" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Correctness
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-filler-lemma" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The filler lemma
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comparison-with-the-sources-case-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Comparison with the source's Case 1
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#further-uses-not-developed-here" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Further uses (not developed here)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="realising-a-period-set-over-two-letters">Realising a period set over two letters<a class="headerlink" href="#realising-a-period-set-over-two-letters" title="Permanent link">&para;</a></h1>
+<div class="record-statement">
+<p>For every Π satisfying condition 4 of the period-set characterisation, an explicit deterministic recursion over the tail sets Π_s, …, Π_0 yields a binary word with period set exactly Π. The only non-trivial step uses the filler lemma: for nonempty w and distinct letters a ≠ b, one of w a^m w and w b^m w has least period |w| + m.</p>
+<p class="record-standing"><strong>Standing</strong> independently-proved; computational-evidence for n ≤ 18 (rule E2) and for the filler lemma (rule E3)</p>
+</div>
+
+<h2 id="domain-and-output">Domain and output<a class="headerlink" href="#domain-and-output" title="Permanent link">&para;</a></h2>
+<p>The input is a set Π = {0 = p_0 &lt; ⋯ &lt; p_s = n} that satisfies condition 4 of <a href="../period-sets/">period-set</a>, together with two distinct letters a and b. The output is a word over {a, b} of length n whose period set is exactly Π. Notation follows the structure record: δ_h = p_h − p_{h−1}, tail sets Π_h, and h is short when δ_h ≤ n − p_h.</p>
+<h2 id="construction">Construction<a class="headerlink" href="#construction" title="Permanent link">&para;</a></h2>
+<p>Set w_s = ε. For <span class="arithmatex">\(h = s\)</span>, s−1, …, 1, write w = w_h and ℓ = <span class="arithmatex">\(|w| = n\)</span> − p_h, and define w_{h−1} as follows.</p>
+<ul>
+<li>
+<p><strong>Case 1, h not short (δ_h &gt; ℓ).</strong> Let m = δ_h − ℓ ≥ 1.</p>
+<ul>
+<li>If <span class="arithmatex">\(w = \varepsilon\)</span>, set w_{h−1} = a b^{m−1}. This word is unbordered.</li>
+<li>Otherwise set w_{h−1} = w a^m w if that word has least period δ_h, and w_{h−1} = w b^m w if it does not.</li>
+</ul>
+</li>
+<li>
+<p><strong>Case 2, h short (δ_h ≤ ℓ).</strong> Set w_{h−1} = (prefix of w of length δ_h) · w.</p>
+</li>
+</ul>
+<p>Output w_0. Each w_h is a suffix of w_{h−1}, and |w_{h−1}| = |w_h| + δ_h.</p>
+<p><em>Cost.</em> There are s steps. A Case 1 step computes one least period in time linear in the length, using the border (failure) function, so the total time is O(ns). <em>Standing: independently-proved (direct count); not optimised.</em></p>
+<p><em>Worked example.</em> For Π = {0, 11, 14, 17, 18}, the source's example set, the construction gives w_3 = a, then w_2 = a b b a, then w_1 = abb · abba, and finally w_0 = abbabba · aaaa · abbabba = abbabbaaaaaabbabba. This is the same word the source exhibits, although the source chooses the filler letters differently. Per(w_0) = {0, 11, 14, 17, 18} was checked by computer. <em>Standing: computational-evidence.</em></p>
+<h2 id="correctness">Correctness<a class="headerlink" href="#correctness" title="Permanent link">&para;</a></h2>
+<p><strong>Invariant.</strong> Per(w_h) = Π_h for <span class="arithmatex">\(h = s\)</span>, …, 0. Base: Per(ε) = {0} = Π_s.</p>
+<p><strong>Extension lemma.</strong> Let w′ have period <span class="arithmatex">\(d \ge  1\)</span>, and let w be its suffix of length |w′| − d. Then for every <span class="arithmatex">\(q \ge  0\)</span>, d + q ∈ Per(w′) if and only if q ∈ Per(w).</p>
+<ul>
+<li>(⇐) is (F2).</li>
+<li>(⇒), for q &gt; 0, is (F1) applied to the periods d &lt; d + q.</li>
+</ul>
+<p>Hence Per(w′) ∩ [d, |w′|] = d + Per(w).</p>
+<p>Apply this with d = δ_h, w′ = w_{h−1} and w = w_h. Since Π_{h−1} = {0} ∪ (δ_h + Π_h), it remains, in each case, to show two things: that δ_h is a period of w_{h−1}, and that w_{h−1} has no period t with 0 &lt; t &lt; δ_h.</p>
+<p><strong>Case 1.</strong> w_h is a border of w_{h−1}, so δ_h = |w_{h−1}| − |w_h| is a period.</p>
+<ul>
+<li>If w_h = ε, then w_{h−1} is unbordered of length δ_h, so it has no smaller period.</li>
+<li>Otherwise, the filler lemma below guarantees that the chosen word has least period δ_h.</li>
+</ul>
+<p>Condition 4 is not used in Case 1.</p>
+<p><strong>Case 2.</strong> Condition (4a) says p_h + δ_h ∈ Π, so δ_h ∈ Π_h = Per(w_h). A word whose suffix w_h has period δ_h, extended on the left by the prefix of w_h of length δ_h, has period δ_h.</p>
+<p>Now suppose 0 &lt; t &lt; δ_h and t ∈ Per(w_{h−1}).</p>
+<ul>
+<li>t ≤ ℓ, so t is a period of the suffix w_h.</li>
+<li>By (F1) applied to t &lt; δ_h, the suffix of w_{h−1} of length |w_{h−1}| − t has period δ_h − t. That suffix contains w_h as a suffix, so δ_h − t ∈ Per(w_h).</li>
+</ul>
+<p>Because ℓ ≥ δ_h &gt; 0, h &lt; s and the least positive period of w_h is δ_{h+1}. So δ_{h+1} ≤ t and δ_{h+1} ≤ δ_h − t.</p>
+<ul>
+<li>Then δ_{h+1} + t ≤ δ_h ≤ ℓ, so Fine–Wilf (F3) makes gcd(δ_{h+1}, t) a period of w_h. Minimality of δ_{h+1} gives δ_{h+1} | t.</li>
+<li>In the same way, δ_{h+1} | δ_h − t.</li>
+</ul>
+<p>Hence δ_{h+1} | δ_h with quotient δ_h/δ_{h+1} ≥ 2, because δ_{h+1} ≤ t &lt; δ_h. This contradicts (4b).</p>
+<p>Therefore Per(w_0) = Π_0 = Π. <em>Standing: independently-proved.</em> The Case 2 argument follows the same lines as the source's Case 2. The Case 1 step replaces the source's.</p>
+<h2 id="the-filler-lemma">The filler lemma<a class="headerlink" href="#the-filler-lemma" title="Permanent link">&para;</a></h2>
+<p><strong>Lemma.</strong> Let w be a nonempty word of length k over any alphabet, let <span class="arithmatex">\(a \ne  b\)</span> be letters and let <span class="arithmatex">\(m \ge  1\)</span>. Then at least one of s_a = w a^m w and s_b = w b^m w has least period <span class="arithmatex">\(K = k + m\)</span>. Equivalently, it has no border longer than k.</p>
+<p><em>Standing: independently-proved here. Exhaustively checked for binary w with |w| ≤ 14 and m ≤ |w| + 3, and for ternary w with |w| ≤ 8, m ≤ |w| + 2 and all ordered letter pairs (rule E3, 1 609 520 cases, no failure). Relation to the published literature: unknown; not found in acow Section 8.1.</em></p>
+<p><em>Proof.</em> Both words have length N = 2k + m, and K is a period of each, because w is a border. Suppose s_c fails for c ∈ {a, b}, and let p be its least period, so p &lt; K. Three cases arise.</p>
+<ul>
+<li><strong>(i) k ≤ p &lt; K.</strong> Then the border of length <span class="arithmatex">\(L = N - p\)</span> satisfies k &lt; <span class="arithmatex">\(L \le  K\)</span>. Comparing that prefix and suffix gives w c^j = c^j w with <span class="arithmatex">\(j = L - k \ge  1\)</span>. A word that commutes with c^j is a power of c, so w = c^k.</li>
+<li><strong>(ii) p ≤ m.</strong> The factor c^m is at least one period long, so every residue class modulo p contains a c, and s_c = c^N. Again w = c^k.</li>
+<li><strong>(iii) m &lt; p &lt; k.</strong></li>
+</ul>
+<p>If w = a^k, then s_b = a^k b^m a^k has no border longer than k. Take a border of length L with k &lt; L &lt; N.</p>
+<ul>
+<li>If <span class="arithmatex">\(L \le  K\)</span>, the prefix begins with a and the suffix begins with b.</li>
+<li>If L &gt; K, look at position <span class="arithmatex">\(L - K + 1 \le  k\)</span>: the prefix has a there and the suffix has b.</li>
+</ul>
+<p>So if s_a fails in case (i) or (ii), then s_b succeeds, and symmetrically. Hence if both fail, both fail in case (iii), with least periods p and q in (m, k). In particular k &gt; m, so K &gt; 2m.</p>
+<p><strong>Step 1: p divides K.</strong> s_a has periods p and K, and <span class="arithmatex">\(N = K + k\)</span> &gt; <span class="arithmatex">\(K + p \ge  p + K\)</span> − gcd(p, K). By Fine–Wilf, gcd(p, K) is a period of s_a. Minimality of p forces gcd(p, K) = p. Likewise q | K. Both are proper divisors of K, so p, <span class="arithmatex">\(q \le  K\)</span>/2.</p>
+<p><strong>Step 2: circular words.</strong> s_a is the prefix of length <span class="arithmatex">\(N \ge  K + p\)</span> of the K-periodic word (w a^m)^ω and has period p. So the circular word c_a = w a^m, indexed by Z_K, is invariant under the rotation i ↦ i + p. Likewise c_b = w b^m is invariant under i ↦ i + q. The two words agree except on the block B = {k+1, …, k+m}.</p>
+<p><strong>Step 3: contradiction.</strong> Let <span class="arithmatex">\(j = k + 1\)</span> ∈ B.</p>
+<ul>
+<li>Since m &lt; <span class="arithmatex">\(p \le  K\)</span>/2 &lt; K − m, the position j + p lies outside B. Likewise j + q lies outside B.</li>
+<li>If <span class="arithmatex">\(p = q\)</span>, then a = c_a(j) = c_a(j+p) = c_b(j+p) = c_b(j) = b.</li>
+<li>If <span class="arithmatex">\(p \ne  q\)</span>, then 2m &lt; p + q &lt; K, so j + p + q also lies outside B. Then</li>
+</ul>
+<div class="arithmatex">\[
+a = c_a(j) = c_a(j+p) = c_b(j+p) = c_b(j+p+q) = c_a(j+p+q) = c_a(j+q) = c_b(j+q) = c_b(j) = b.
+\]</div>
+<p>The steps alternate between rotation invariance and the agreement of c_a and c_b outside B.</p>
+<p>Either way <span class="arithmatex">\(a = b\)</span>, a contradiction. ∎</p>
+<p><strong>Boundaries.</strong></p>
+<ul>
+<li>The lemma is false for <span class="arithmatex">\(w = \varepsilon\)</span> and <span class="arithmatex">\(m \ge  2\)</span>, since c^m has period 1. Hence the separate unbordered filler.</li>
+<li>A single constant filler does not suffice. For w = aba and <span class="arithmatex">\(m = 1\)</span>, the word w b w = abababa has period 2 (log entry 2). Both letters are genuinely needed.</li>
+<li>Which of the two letters works is decided here by computing a least period. A closed-form rule for the choice is unknown.</li>
+</ul>
+<h2 id="comparison-with-the-sources-case-1">Comparison with the source's Case 1<a class="headerlink" href="#comparison-with-the-sources-case-1" title="Permanent link">&para;</a></h2>
+<p>The source chooses the m filler letters one at a time, in a centre-first order. Each choice ensures that the partial word has no period below the current length bound, and the source argues inductively that a choice always exists (acow-ms pp. 243–245). The written inductive step is incomplete: see <a href="https://github.com/spin-arb/word-algebra/blob/470579d9df51f4f2316dce2d81582eace71be894/research/factorisation-and-periodicity/period-sets/audit.md">audit.md</a>, item A2. The greedy procedure itself never got stuck in an exploratory exhaustive check, for binary <span class="arithmatex">\(|w| \le  11\)</span> and <span class="arithmatex">\(m \le  |w| + 3\)</span>, under two readings of the order. The constant filler above removes the need for that procedure. <em>Standing of the exploratory check: computational-evidence, not a frozen rule.</em></p>
+<h2 id="further-uses-not-developed-here">Further uses (not developed here)<a class="headerlink" href="#further-uses-not-developed-here" title="Permanent link">&para;</a></h2>
+<p>The lemma says that any nonempty w can be completed to an unbordered-beyond-|w| "w-sandwich" with a constant middle. It may serve other autocorrelation constructions, such as realising prescribed border sets of factors or periods of partial words. Untested.</p>
+<h2 id="record-details">Record details<a class="headerlink" href="#record-details" title="Permanent link">&para;</a></h2>
+<dl class="record-meta">
+<dt>Library identifier</dt><dd><a href="/word-algebra/binary-period-realisation/">binary-period-realisation</a></dd>
+<dt>Record type</dt><dd>construction</dd>
+<dt>Notation</dt><dd>realise(Π) ∈ {a, b}^n with Per(realise(Π)) = Π</dd>
+<dt>Hypotheses</dt><dd><ul><li>Π = {0 = p_0 &lt; … &lt; p_s = n} satisfies condition 4 of <a href="/word-algebra/period-sets/">library/structures/period-set/period-set.md</a></li><li>a ≠ b letters</li></ul></dd>
+<dt>Source locators</dt><dd><ul><li>acow, acow-ms, manuscript pp. 243–245, proof of Theorem 8.1.11 (4 ⇒ 1), whose recursion over the sets Π_h and Case 2 step this follows; the filler lemma and the constant-filler Case 1 are not in the source</li></ul></dd>
+<dt>Dependencies</dt><dd><ul><li>period-set (<a href="/word-algebra/period-sets/">library/structures/period-set/period-set.md</a>)</li><li>Fine–Wilf (acow Theorem 8.1.4)</li><li>acow Lemma 8.1.1, Problem 8.1.1</li></ul></dd>
+<dt>Evidence locators</dt><dd><ul><li><a href="https://github.com/spin-arb/word-algebra/blob/470579d9df51f4f2316dce2d81582eace71be894/research/factorisation-and-periodicity/period-sets/witness.py">research/factorisation-and-periodicity/period-sets/witness.py</a> (rules E2, E3; function realise)</li><li><a href="https://github.com/spin-arb/word-algebra/blob/470579d9df51f4f2316dce2d81582eace71be894/research/factorisation-and-periodicity/period-sets/audit.md">research/factorisation-and-periodicity/period-sets/audit.md</a></li></ul></dd>
+<dt>Second reading</dt><dd>No independent second reading is recorded for this version.</dd>
+</dl>
+
+<p><a href="https://github.com/spin-arb/word-algebra/blob/470579d9df51f4f2316dce2d81582eace71be894/library/constructions/binary-period-realisation/binary-period-realisation.md">Library file at its recorded revision</a> · <a href="../sources/">Sources and standing</a></p>
+<h2 id="computational-realisations-and-evidence">Computational realisations and evidence<a class="headerlink" href="#computational-realisations-and-evidence" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/470579d9df51f4f2316dce2d81582eace71be894/research/factorisation-and-periodicity/period-sets/witness.py">witness.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/470579d9df51f4f2316dce2d81582eace71be894/research/factorisation-and-periodicity/period-sets/audit.md">audit.md</a></li>
+</ul>
+<h2 id="read-alongside">Read alongside<a class="headerlink" href="#read-alongside" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../period-sets/">Period sets</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Word algebra · Independent mathematical research
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.top","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      
+        <script src="../assets/vendor/katex.min.js"></script>
+      
+        <script src="../assets/math.js"></script>
+      
+    
+  </body>
+</html>

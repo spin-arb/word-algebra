@@ -1,0 +1,1139 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research on words, periods, tableaux and the operations that connect them.">
+      
+      
+      
+        <link rel="canonical" href="https://spin-arb.github.io/word-algebra/biword-commutation/">
+      
+      
+      
+        <link rel="prev" href="../operation-preserving-forgetting/">
+      
+      
+        <link rel="next" href="../statistic-transport/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/mark.svg">
+      <meta name="generator" content="zensical-0.0.71">
+    
+    
+      
+        <title>Biword commutation - Word algebra</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.68ef4dbf.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/vendor/katex.min.css">
+    
+      <link rel="stylesheet" href="../assets/site.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Word algebra" class="md-header__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Word algebra
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Biword commutation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Word algebra" class="md-nav__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    Word algebra
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Word algebra
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conjugacy-equation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conjugacy equations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fine–Wilf and period graphs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../central-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-period-fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three periods
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../critical-factorisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Critical factorisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-period/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central local period
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maximal-suffix-critical-cut/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Maximal-suffix cut
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Period sets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-realisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Binary realisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plactic-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plactic monoid
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schensted-insertion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Schensted insertion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../robinson-schensted/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Robinson–Schensted
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operation-preserving-forgetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Knuth equivalence and forgetting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Biword commutation
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Biword commutation
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objects" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Objects
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#theorem-bijection-with-proof-outline" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem (bijection), with proof outline
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boundary-and-empty-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Boundary and empty cases
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#transport" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Transport
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#standing-by-part" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Standing by part
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Source notes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statistic-transport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistic transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sources and standing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objects" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Objects
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#theorem-bijection-with-proof-outline" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem (bijection), with proof outline
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boundary-and-empty-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Boundary and empty cases
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#transport" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Transport
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#standing-by-part" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Standing by part
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Source notes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="the-biword-commutation-algorithm-t-com_q">The biword commutation algorithm T(·, Com_Q)<a class="headerlink" href="#the-biword-commutation-algorithm-t-com_q" title="Permanent link">&para;</a></h1>
+<div class="record-statement">
+<p>For every commutation rule Q that is bi-symmetric on quadruples with z != t, the main algorithm T(-, Com_Q) is a bijection of each rearrangement class R(c), with inverse T^{-1}(-, Com_Q) = bottom o SORTB o Delta; T depends only on Q restricted to x != y, z != t.</p>
+<p class="record-standing"><strong>Standing</strong> independently-proved</p>
+</div>
+
+<h2 id="objects">Objects<a class="headerlink" href="#objects" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Alphabet and classes.</strong> Let X = {1, …, r} with its usual order. For a word b over X, R(b) is its <em>rearrangement class</em>: all words with the same letter multiset as b.</li>
+<li><strong>Biwords and circuits.</strong> A <em>biword</em> is a pair (h, b) of equal-length words: the top h and the bottom b. Its <em>biletters</em> are the columns, each a top letter over a bottom letter. A <em>circuit</em> is a biword whose top is a rearrangement of its bottom.</li>
+<li><strong>Γ(b), the standard circuit.</strong> The sorted rearrangement of b on top, b on the bottom.</li>
+<li><strong>Increasing factorisation.</strong> A nonempty word u is <em>dominated</em> if its first letter is strictly larger than each of its other letters. Every word factorises uniquely as u¹u²⋯, a product of dominated words whose first letters are nondecreasing. A new factor starts exactly at each left-to-right weak maximum, that is, at each letter at least as large as every earlier letter.</li>
+<li><strong>Δ(b), the well-factorised circuit.</strong> Replace each factor u by the <em>dominated cycle</em> with u on the bottom and its left rotation on top. (The left rotation moves the first letter to the end.) Both Γ and Δ are injective. A word is recovered from either circuit as its bottom.</li>
+<li>
+<p><strong>Com_Q, commutation at place i.</strong> Let Q be a Boolean function on X⁴. At place i the top letters h_i and h_{i+1} always swap. The bottom letters b_i, b_{i+1} stay in place if Q(h_i, h_{i+1}, b_i, b_{i+1}) holds, and swap otherwise.</p>
+<ul>
+<li>Q ≡ false swaps whole biletters.</li>
+<li>Q_CF(x,y,z,t) = [<span class="arithmatex">\(x = y\)</span>] is the Cartier–Foata rule.</li>
+<li>Q_H(x,y,z,t) = [(z − x⁺)(z − y⁺)(t − x⁺)(t − y⁺) &gt; 0], with x⁺ = x + ½, is the contextual rule. Equivalently, z and t are both in or both out of the cyclic interval ]x, y]. For <span class="arithmatex">\(x \ne  y\)</span>, this says z and t lie on the same side of the linear interval (min(x,y), max(x,y)].</li>
+</ul>
+</li>
+<li>
+<p><strong>SORTB.</strong> While the top word is not sorted, commute at its smallest strict descent.</p>
+</li>
+<li>
+<p><strong>T(b, Com_Q).</strong> Start from Γ(b). Repeatedly take D, the rightmost place not yet in a finished cycle, and M = h_D. Then follow bottoms:</p>
+<ul>
+<li>Let B be the bottom at D.</li>
+<li>If <span class="arithmatex">\(B = M\)</span>, the places from D to the cycle's start form a finished cycle.</li>
+<li>Otherwise, take the rightmost place j &lt; D whose top is B. Commute at j, j+1, …, D−2, which brings B to the top at D−1. Then set D := D−1.</li>
+</ul>
+<p>The output is the final bottom word.</p>
+</li>
+<li>
+<p><strong>T⁻¹(β, Com_Q)</strong> = bottom(SORTB(Δ(β))).</p>
+</li>
+</ul>
+<h2 id="theorem-bijection-with-proof-outline">Theorem (bijection), with proof outline<a class="headerlink" href="#theorem-bijection-with-proof-outline" title="Permanent link">&para;</a></h2>
+<p><strong>Theorem.</strong> Suppose Com_Q is involutive. Then T(·, Com_Q) maps each class R(c) bijectively onto itself, and T⁻¹(·, Com_Q) is its inverse. Com_Q is involutive exactly when Q is bi-symmetric, meaning symmetric in {x,y} and in {z,t}, on all quadruples with <span class="arithmatex">\(z \ne  t\)</span>. Values with <span class="arithmatex">\(z = t\)</span> never matter.</p>
+<p>The full arguments are proofs P1, P3 and P4 in the <a href="https://github.com/spin-arb/word-algebra/blob/3f220caf09a4467c10f8c89706d1ddcf8da598a1/research/transformations-and-realisations/biword-commutation-algorithm/README.md#L60-L91">investigation log</a>.</p>
+<ol>
+<li><strong>Prefix invariant.</strong> Whenever T reaches its "carry B" step with current D, the top letters at places 1…D−1 are sorted. Consequently every letter that B passes over is strictly greater than B. <em>Every commutation inside T has distinct top letters.</em> The same holds for SORTB, which only commutes at strict descents.</li>
+<li><strong>Shape of the result.</strong> Each finished cycle is dominated, and its first bottom letter is the largest letter still unused. Cycles are added right to left with nonincreasing first letters. By uniqueness of the increasing factorisation, the final circuit is Δ(T(b)).</li>
+<li><strong>Trace reversal.</strong> On Δ(T(b)), SORTB performs exactly the commutations T performed, at the same places in reverse order. This depends only on top words, so it holds for every Q. Since each commutation is involutive, SORTB returns Γ(b). So T⁻¹ ∘ <span class="arithmatex">\(T = id\)</span>, and T is a bijection of the finite set R(c).</li>
+</ol>
+<p><strong>Corollaries.</strong></p>
+<ul>
+<li><em>Relevance.</em> T and T⁻¹ depend only on Q restricted to <span class="arithmatex">\(x \ne  y\)</span> and <span class="arithmatex">\(z \ne  t\)</span>. In particular, φ = T(·, Com_CF) equals T(·, Q ≡ false), and T(·, Q ≡ true) is the identity.</li>
+<li><em>Family.</em> Suppose Q ⇒ Q_H on <span class="arithmatex">\(x \ne  y\)</span>, <span class="arithmatex">\(z \ne  t\)</span>. Then exc is invariant under Com_Q, so exc w = des T(w, Com_Q) by the argument of the <a href="../statistic-transport/">law record</a>. Q_H is the largest such rule and Q ≡ false (= Q_CF in effect) the smallest. For <span class="arithmatex">\(r = 3\)</span> there are 2¹² = 4096 such rules on the relevant domain. Whether they give pairwise distinct maps was <strong>not checked</strong>.</li>
+</ul>
+<h2 id="boundary-and-empty-cases">Boundary and empty cases<a class="headerlink" href="#boundary-and-empty-cases" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Empty word.</strong> T(ε) = ε.</li>
+<li><strong>Length 1, or r = 1.</strong> There are no commutations, and T is the identity.</li>
+<li><strong>Rule Q ≡ true.</strong> T is the identity for every word.</li>
+<li><strong>Fixed points.</strong> Words whose increasing factorisation has only one-letter factors are exactly the nondecreasing words. For these Γ(b) = Δ(b), no commutation occurs, and T(b) = b for every Q.</li>
+</ul>
+<h2 id="transport">Transport<a class="headerlink" href="#transport" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Preserved.</strong> T preserves the letter multiset, so it acts inside each class R(c). It is equivariant under no letter permutation in general, since the order of X is used throughout.</li>
+<li><strong>What T forgets.</strong> T keeps all information: it is a bijection of each class. The intermediate circuit records the cycle structure of the output's increasing factorisation.</li>
+<li><strong>What SORTB forgets.</strong> SORTB alone forgets the commutation history. Only its reversal on Δ(T(b)) is canonical.</li>
+</ul>
+<h2 id="standing-by-part">Standing by part<a class="headerlink" href="#standing-by-part" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>part</th>
+<th>standing</th>
+<th>evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Com_Q involutive ⇔ Q bi-symmetric on z ≠ t</td>
+<td>independently-proved (sharpens Lemma 10.6.2, whose proof the source omits)</td>
+<td>P1; 800 sampled rules, r = 3</td>
+</tr>
+<tr>
+<td>Prop. 10.7.1 (cyclic-interval form of Q_H)</td>
+<td>independently-proved</td>
+<td>P2; exhaustive for r ≤ 7</td>
+</tr>
+<tr>
+<td>T bijective with inverse T⁻¹, for every involutive Q</td>
+<td>independently-proved (the source's argument is brief; Property 10.9.1)</td>
+<td>P3, P4; all 51,737 words of R1, both rules; 400 involutive random rules</td>
+</tr>
+<tr>
+<td>Non-involutive rules</td>
+<td>computational-evidence: all 400 sampled non-involutive rules made T non-injective. That non-involutivity always breaks bijectivity is <strong>unknown</strong></td>
+<td>R3</td>
+</tr>
+<tr>
+<td>φ = T(·, Q ≡ false), T(·, Q ≡ true) = id</td>
+<td>independently-proved</td>
+<td>P5; F2, F7</td>
+</tr>
+<tr>
+<td>Worked examples 10.5.1, 10.6.3, 10.8.1</td>
+<td>reproduced exactly</td>
+<td><code>results.txt</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="source-notes">Source notes<a class="headerlink" href="#source-notes" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Manuscript locators only. The pinned representation is a pre-publication manuscript dated 30 May 2001, and its correspondence with the printed pages is unknown.</li>
+<li>The step "Com(h, c; j, j+1, …, D−2)" on manuscript p. 307 was read from the rendered page.</li>
+<li>The chapter notes credit the common biword-commutation frame to Foata and Han 1998, and φ to Foata 1965. They credit the Denert-transporting bijection for words to Han 1994. These attributions are bibliographical provenance only; the papers were not consulted.</li>
+</ul>
+<h2 id="record-details">Record details<a class="headerlink" href="#record-details" title="Permanent link">&para;</a></h2>
+<dl class="record-meta">
+<dt>Library identifier</dt><dd><a href="/word-algebra/biword-commutation/">biword-commutation-algorithm</a></dd>
+<dt>Record type</dt><dd>construction</dd>
+<dt>Notation</dt><dd>Gamma, Delta, Com_Q, SORTB, T(-, Com_Q), T^{-1}(-, Com_Q); phi = T(-, Com_CF), Psi = T(-, Com_H)</dd>
+<dt>Hypotheses</dt><dd><ul><li>X = {1..r} totally ordered</li><li>Q : X^4 -&gt; Bool bi-symmetric on {z != t} (necessary and sufficient for Com_Q to be involutive)</li></ul></dd>
+<dt>Source locators</dt><dd><ul><li>acow / acow-ms, manuscript pp. 301-309, sections 10.5-10.9: Definition 10.6.1, Lemma 10.6.2, Algorithm SORTB, section 10.7 (Q_CF, Q_H), section 10.8 (algorithm T, (10.8.1)), section 10.9 (T^{-1}, (10.9.1), (10.9.2), Property 10.9.1, Remark 10.9.2); printed 2002 locators unknown</li></ul></dd>
+<dt>Dependencies</dt><dd><ul><li><a href="/word-algebra/statistic-transport/">library/laws/maj-den-equidistribution.md</a></li></ul></dd>
+<dt>Evidence locators</dt><dd><ul><li><a href="https://github.com/spin-arb/word-algebra/blob/3f220caf09a4467c10f8c89706d1ddcf8da598a1/research/transformations-and-realisations/biword-commutation-algorithm/README.md#L60-L91">research/transformations-and-realisations/biword-commutation-algorithm/README.md</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/3f220caf09a4467c10f8c89706d1ddcf8da598a1/research/transformations-and-realisations/biword-commutation-algorithm/results.txt">research/transformations-and-realisations/biword-commutation-algorithm/results.txt</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/3f220caf09a4467c10f8c89706d1ddcf8da598a1/research/transformations-and-realisations/biword-commutation-algorithm/results_family.txt">research/transformations-and-realisations/biword-commutation-algorithm/results_family.txt</a></li></ul></dd>
+<dt>Second reading</dt><dd>No independent second reading is recorded for this version.</dd>
+</dl>
+
+<p><a href="https://github.com/spin-arb/word-algebra/blob/3f220caf09a4467c10f8c89706d1ddcf8da598a1/library/constructions/biword-commutation-algorithm.md">Library file at its recorded revision</a> · <a href="../sources/">Sources and standing</a></p>
+<h2 id="computational-realisations-and-evidence">Computational realisations and evidence<a class="headerlink" href="#computational-realisations-and-evidence" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/3f220caf09a4467c10f8c89706d1ddcf8da598a1/research/transformations-and-realisations/biword-commutation-algorithm/biword.py">biword.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/3f220caf09a4467c10f8c89706d1ddcf8da598a1/research/transformations-and-realisations/biword-commutation-algorithm/check.py">check.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/3f220caf09a4467c10f8c89706d1ddcf8da598a1/research/transformations-and-realisations/biword-commutation-algorithm/check_family.py">check_family.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/3f220caf09a4467c10f8c89706d1ddcf8da598a1/research/transformations-and-realisations/biword-commutation-algorithm/results.txt">results.txt</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/3f220caf09a4467c10f8c89706d1ddcf8da598a1/research/transformations-and-realisations/biword-commutation-algorithm/results_family.txt">results_family.txt</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/3f220caf09a4467c10f8c89706d1ddcf8da598a1/research/transformations-and-realisations/biword-commutation-algorithm/README.md#L60-L91">README.md</a></li>
+</ul>
+<h2 id="read-alongside">Read alongside<a class="headerlink" href="#read-alongside" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../statistic-transport/">Statistic transport</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Word algebra · Independent mathematical research
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.top","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      
+        <script src="../assets/vendor/katex.min.js"></script>
+      
+        <script src="../assets/math.js"></script>
+      
+    
+  </body>
+</html>
