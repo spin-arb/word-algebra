@@ -114,5 +114,5 @@ jobs:
           status=$(python3 -c "import tomllib;print(tomllib.load(open('frontier/config.toml','rb'))['status_issue'])")
           louis=$(python3 -c "import tomllib;print(tomllib.load(open('frontier/config.toml','rb'))['needs_louis_issue'])")
           gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/${status}" -F body=@frontier/STATUS.md >/dev/null
-          awk '/^## Needs Louis/{f=1} /^## Open flags/{f=0} f' frontier/STATUS.md > needs.md
+          awk '/^## /{show=($0 == "## Needs Louis")} show' frontier/STATUS.md > needs.md
           gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/${louis}" -F body=@needs.md >/dev/null

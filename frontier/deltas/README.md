@@ -15,7 +15,7 @@ evidence: <commit SHAs, PR numbers, evidence digests, file paths>
 **Caveats:** what the result does not show.
 **Sensed:** anything that went wrong or nearly did (optional); link an incident rather than retell it.
 **Incidents:** none | persisted frontier/incidents/<file> | unpersisted: <short report and blocker>
-**Utility:** 0–3 | what concretely changes for the decoder, a release or the frontier (optional).
+**Utility:** 0–3 | what concretely changes for the mathematics, its realisation or the frontier (optional).
 **Enjoyment:** 1–5 or n/a. **Strain:** 1–5 or n/a. (optional)
 **Most enjoyed:** one sentence, or none. **Friction:** one sentence, or none. (optional)
 **Flag:** <claim-id> | rest/merge/narrow/defer/focus | specific reason (optional, at most one).
