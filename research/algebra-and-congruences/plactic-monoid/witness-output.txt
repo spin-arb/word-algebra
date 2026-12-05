@@ -1,0 +1,36 @@
+PASS empty-word: P(empty) is the empty tableau and RS inverts it
+PASS example-p146-insert: P(t.3) = 8 66 4555 223347 1112344
+PASS example-p146-P: P(132541) = 3 25 114 and Q(132541) = 6 35 124 (p. 150)
+PASS example-p152-std: std(31156442) = 41278563
+PASS thm-5.2.5-cross-section: Knuth classes equal P-fibres, n<=3 len<=8 and n=4 len<=6 (15822 words)
+PASS thm-5.2.5-one-tableau: each Knuth class contains exactly one tableau word, n<=3 len<=8 and n=4 len<=6 (15822 words)
+PASS prop-5.2.3-P-is-tableau-word: P(w) read as a word is a tableau word that factors back to P(w), n<=3 len<=8 and n=4 len<=6 (15822 words)
+PASS cor-5.3.2-class-size: |class of t| = f^shape(t), n<=3 len<=8 and n=4 len<=6 (15822 words)
+PASS thm-5.3.1-RS-bijection: w -> (P,Q) injective, inverse by reverse bumping round-trips, image = all same-shape pairs, n<=3 len<=8 and n=4 len<=6 (15822 words)
+PASS lemma-5.3.5-std-commutes: P(std w) = std P(w), n<=3 len<=8 and n=4 len<=6 (15822 words)
+PASS lemma-5.3.6-Q-std: Q(w) = Q(std w), n<=3 len<=8 and n=4 len<=6 (15822 words)
+PASS H1-erase-last-greatest: erasing the z at the end of the lowest row of P(w) ending in z (z = max letter, last occurrence removed) gives P(uv), n<=3 len<=8 and n=4 len<=6 (15822 words)
+PASS H1-standard-class-closure: Knuth class of std(w) consists of permutations whose block labels occur left to right, n<=4 len<=6
+PASS H3-reverse-complement: w == w' implies rc(w) == rc(w'), n<=3 len<=8 and n=4 len<=6 (15822 words)
+PASS H2-interval-restriction: w == w' implies w|I == w'|I for every interval I, n<=3 len<=8 and n=4 len<=6 (15822 words)
+PASS obs-interval-restriction-of-tableau-word: restriction of a tableau word to an interval need not be a tableau word: witness n=3 I=[2,3] (2, 3, 1, 2) -> (2, 3, 2)
+PASS prob-5.2.4-column-reading: C(t) == t for every tableau t in n<=3 len<=8 and n=4 len<=6 (15822 words)
+PASS H2-merging-map-counterexample: 132 == 312 but their images 122, 212 under 1->1,2->2,3->2 are not congruent
+PASS H3-mirror-fails-with-repeats: 121 == 211 but their mirrors 121 and 112 are not congruent
+PASS nonstrict-relations-needed: strict-only relations leave 121 and 211 unrelated although P agrees
+PASS two-letter-bicyclic-embedding: w -> (bicyclic normal form, length) is injective on Pl({1<2}) with image {m >= i+j, m = i+j mod 2}, length <= 12
+PASS thm-5.2.1-greene: l_k(w) and l'_k(w) are partial sums of shape and conjugate shape, n<=3 len<=7 (3543 words)
+PASS thm-5.3.3-Q-is-P-of-inverse: Q(s) = P(s^-1) for all permutations of length <= 8
+PASS prob-5.2.1-mirror-transposes: P(reverse s) = transpose P(s) for permutations of length <= 7
+PASS prob-5.2.1-needs-standard: for the nonstandard word 11 the transpose of P is not a tableau, so standardness is needed
+PASS cor-5.3.7: Q(w) = P(std(w)^-1), n<=3 len<=6
+PASS def-5.3.8-knuth-correspondence-bijective: biletter monomials of degree m <-> pairs of same-shape tableaux over [n], n<=3 m<=5
+PASS def-5.3.8-symmetry: swapping the two rows of the monomial swaps the pair, n<=3 m<=5
+PASS prop-5.3.9: std(P(u'')) = Q(v'), n<=3 m<=5
+PASS thm-5.3.10-generating-function: d_alpha equals the coefficient of x^alpha, n<=3 deg<=8, n=4 deg<=6
+PASS cor-5.3.11-graded-cardinality: |Pl(A)_k| equals [z^k] (1-z)^-n (1-z^2)^-(n choose 2), same range
+PASS prob-5.3.1-involutions: #involutions = #standard tableaux of size m = [z^m/m!] exp(z+z^2/2), m<=9 (enumerated involutions m<=8)
+PASS frobenius-identity: m! = sum over partitions of f_lambda^2, m<=9
+PASS prob-5.1.1-erdos-szekeres: every permutation of 5 has a monotone subsequence of length 3; extremal permutations of k^2 for k<=4 have none longer than k
+
+all checks passed
