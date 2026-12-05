@@ -19,6 +19,7 @@ import json
 import os
 import pathlib
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -1240,25 +1241,27 @@ class TestFrontierStress(unittest.TestCase):
         r_chk = self.sb.run_frontier(shallow, "check")
         self.assertIn("protected files changed", r_chk.stdout)
 
-    def test_s8_workflow_fetches_master_and_stops_needs_louis_at_open_flags(self) -> None:
+    def test_s8_workflow_fetches_master_and_mirrors_only_needs_louis(self) -> None:
         """`.github/workflows/frontier.yml` fetches `master` and slices only `## Needs Louis`."""
         wf = (REPO_ROOT / ".github" / "workflows" / "frontier.yml").read_text()
         self.assertIn("fetch-depth: 0", wf)
         self.assertIn("origin/master", wf)
-        self.assertIn("/^## Open flags/{f=0}", wf)
         self.assertNotIn("## In progress", wf)
 
-        # Verify the awk filter against rendered STATUS.md stops cleanly before ## Open flags
+        # Exercise the actual workflow filter, including any intervening status sections.
+        [line] = [line.strip() for line in wf.splitlines() if line.strip().startswith("awk ")]
+        command = shlex.split(line)
+        self.assertEqual(command[-2:], [">", "needs.md"])
         a = self.sb.clone("agent-a")
         self.assertEqual(self.sb.run_frontier(a, "status").returncode, 0)
         res = subprocess.run(
-            ["awk", "/^## Needs Louis/{f=1} /^## Open flags/{f=0} f", "frontier/STATUS.md"],
+            command[:-2],
             cwd=str(a),
             capture_output=True,
             text=True,
             check=True,
         )
-        self.assertIn("## Needs Louis", res.stdout)
+        self.assertEqual(re.findall(r"^## .*", res.stdout, re.M), ["## Needs Louis"])
         self.assertIn("needs-louis", res.stdout)
         self.assertNotIn("## Open flags", res.stdout)
         self.assertNotIn("## The blog board", res.stdout)
