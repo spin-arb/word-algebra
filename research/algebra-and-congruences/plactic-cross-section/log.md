@@ -29,3 +29,17 @@ A finite check refutes or supports; it proves nothing general. General claims re
 ## 2026-12-05 20:30 UTC: computation under the frozen rule
 
 `check_plactic.py` run once: all 14 checks PASS (output in `check-output.txt`; 125 109 words for C1/C2/C4/C6–C11, 30 557 words for C3, all of S_0..S_8 for C5 and the standard part of C7; 73 s). Counterexamples found: restriction to the non-interval {1,3} separates 132 ≡ 312 into 13 and 31; plain reversal separates 121 ≡ 211 into 121 and 112. Mutation test: replacing x <= y by x < y in the first Knuth relation gives 12 classes instead of the 9 P-fibres for {1,2}^4, so C1 discriminates.
+
+## 2026-12-05 20:40 UTC: addendum rule (frozen before running `check_addendum.py`)
+
+While writing the proofs three further statements arose. Rule: on {1,2} with words of length <= 8 (and on {1,2,3} for A3), pass only if (A1) ab.a ≡ ba.a and b.ab ≡ b.ba with ab ≢ ba (two-sided non-cancellativity witness); (A2) the classes commuting with both generators are exactly those of (ba)^k, k <= 4; (A3) the order complement a_i -> a_{n+1-i} without reversal does not descend (counterexample recorded) on {1,2} and {1,2,3}; (A4) erasing all letters > c, and separately all letters < c, descends for every c on {1,2,3}^<=9 (the two halves of the interval lemma as proved).
+
+## 2026-12-05 21:00 UTC: second addendum rule (frozen before running `check_addendum2.py`)
+
+(A5) On {1,2,3}^<=9 and {1,2,3,4}^<=7: u ≡ v iff for every c the shapes of P(u|<=c) and P(v|<=c) agree (classes from P compared with classes from the shape chain). (A6) Exploratory, decides only whether the "unknown" in the structure record can be resolved by a counterexample: on {1,2,3}^<=9, do evaluation plus the restrictions to {1,2} and {2,3} separate plactic classes? A collision is a counterexample; no collision is evidence only.
+
+Result: A5 PASS for both ranges. A6: collision at once, `13` versus `31` (equal restrictions to {1,2} and {2,3}, equal evaluation, distinct tableaux). The structure record's open question on joint separation is therefore answered negatively, by this trivial counterexample. Output in `addendum2-output.txt`.
+
+## 2026-12-05 21:05 UTC: records written
+
+`library/constructions/schensted-insertion.md`, `library/laws/knuth-equivalence-cross-section.md`, `library/structures/plactic-monoid.md`. Proofs are independently worded. Step 4 of the cross-section proof erases all copies of the maximum letter, a variant of the source's single-occurrence erasure that handles repeated maxima explicitly. The l'_k exchange is written out case by case; the source does not spell it out. Source-only items, with computational evidence and no proof here: Theorem 5.3.3, Corollary 5.3.11, Problems 5.2.1 and 5.2.4.
