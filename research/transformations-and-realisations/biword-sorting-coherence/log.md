@@ -75,3 +75,11 @@ they are not used to infer new plactic or word-equation coherence claims.
 Standing: independent proofs, not independently reviewed proofs. The finite
 rule count remains computational evidence. Neither full higher coherence nor
 a symbolic classification for larger alphabets was attempted or established.
+
+## Preservation note
+
+The contract above was written in the local working tree before the checker
+was written or run; its first Git commit bundled it with the results. Thus
+there is no separate pre-data Git attestation of that freeze. The initial
+output file was restored exactly from the captured first-run tool output after
+the complete-traversal run replaced `results.txt`; it is not a second execution.
