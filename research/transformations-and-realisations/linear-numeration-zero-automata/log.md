@@ -96,3 +96,46 @@ of P_U, then c(n) = π_U(z0^n) is a non-zero sequence annihilated by R.
 Generating function: (1 − T(X))·U(X) = 1 + X + … + X^{m−1}, where T(X) = Σ t_i X^i and
 d_β(1) = t_1…t_m is finite. Hence P_{U_β} = B_t / gcd(B_t, (X^m − 1)/(X − 1)), with
 B_t = X^m − Σ t_i X^{m−i}. A check against Berlekamp–Massey over Q is in `census.py`.
+
+### A4. Census of canonical systems (census.py → census.tsv)
+
+All 17,342 admissible quasi-greedy expansions d*_β(1) = pre(per)^ω, with digits ≤ 3 and
+|pre| + |per| ≤ 7. The admissibility test is σ^n(s) ≤ s (the quasi-greedy form of acow Cor 7.2.10).
+For each, Berlekamp–Massey over Q equals B / gcd(B, [p]_X). Factorisation and root moduli use
+sympy, with numerical tolerance 1e-9 for the Pisot and dominance tests. The census takes about
+5 min on one core.
+
+| | Pisot | not Pisot |
+|---|---|---|
+| P_U = M_β | 4,377 (294 rescued by cancellation) | 12,463 (682 by cancellation): **outside** this law |
+| surviving cyclotomic factor | 257 | 230 |
+| surviving non-cyclotomic factor (always X³ + X² − 1 here) | 3 | 12 |
+| extra factor, dominance fails | 0 | 0 |
+
+### A5. Outcome against the frozen hypotheses
+
+- H1 confirmed (stability rule met; language equality with brute force; `results.txt` §1–2).
+- H2 **proved** in the strong form (i) for every cyclotomic factor, with no dominance or Pisot
+  hypothesis, and (ii) for non-cyclotomic factors under dominance. The canonical plastic system
+  fails already at γ = 1 (§5, §7).
+- H3 settled by the closed form P_U = B / gcd(B, [p]_X). Cancellation occurs (294 Pisot cases),
+  so the source's literal hypothesis is sufficient but not necessary; the right condition is on
+  P_U (§8).
+- Not proved: trim = minimal under P_U = M_β (conjecture); the non-Pisot P_U = M_β case;
+  sharp γ thresholds.
+
+### Run
+
+`python3 verify.py` (pure Python, about 7 s) → `results.txt`; `python3 census.py census.tsv`
+(needs sympy) → `census.tsv`.
+
+### A6. Reconciliation with the concurrently merged #32 (`numeration-zero-automata`, 88edcfa)
+
+#32 merged while this investigation was running. It contains the general carry automaton, the
+Fibonacci window, minimality and normaliser, Tribonacci γ = 1, 2, and the counterexamples
+u_n = n+1 and 2F_n − 1 (both via Φ_1). It also uses the construction id
+`construction:linear-numeration-zero-automaton`. To avoid duplication and an id collision, the
+planned construction record here was **not** created. A1's automaton/normaliser code and checks
+stay as this investigation's independent re-implementation: written without reading #32, they
+confirm the Fibonacci sizes 5, 29, 65 and Tribonacci 7, 91. The library contribution is the law
+record only. It frames #32's counterexamples as the Φ_1 instances of (i).

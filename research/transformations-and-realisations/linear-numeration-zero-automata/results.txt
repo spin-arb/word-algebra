@@ -1,11 +1,11 @@
 
 == 1. stable carry-vector zero automata (decision rule: same minimal size for 3 doublings)
-Fibonacci    gamma=1: minimal trim sizes for B=8..128 [5, 5, 5, 5, 5] -> 5 states, max |carry| = 2
-Fibonacci    gamma=2: minimal trim sizes for B=8..128 [29, 29, 29, 29, 29] -> 29 states, max |carry| = 6
-Fibonacci    gamma=3: minimal trim sizes for B=8..128 [59, 65, 65, 65, 65] -> 65 states, max |carry| = 9
-Tribonacci   gamma=1: minimal trim sizes for B=8..128 [7, 7, 7, 7, 7] -> 7 states, max |carry| = 4
-Tribonacci   gamma=2: minimal trim sizes for B=8..128 [81, 91, 91, 91, 91] -> 91 states, max |carry| = 9
-Tribonacci   gamma=3: minimal trim sizes for B=8..128 [161, 337, 337, 337, 337] -> 337 states, max |carry| = 14
+Fibonacci    gamma=1: minimal trim sizes for B=8..128 [5, 5, 5, 5, 5] -> 5 states (= trim carry vectors), max |carry| = 2
+Fibonacci    gamma=2: minimal trim sizes for B=8..128 [29, 29, 29, 29, 29] -> 29 states (= trim carry vectors), max |carry| = 6
+Fibonacci    gamma=3: minimal trim sizes for B=8..128 [59, 65, 65, 65, 65] -> 65 states (= trim carry vectors), max |carry| = 9
+Tribonacci   gamma=1: minimal trim sizes for B=8..128 [7, 7, 7, 7, 7] -> 7 states (= trim carry vectors), max |carry| = 4
+Tribonacci   gamma=2: minimal trim sizes for B=8..128 [81, 91, 91, 91, 91] -> 91 states (= trim carry vectors), max |carry| = 9
+Tribonacci   gamma=3: minimal trim sizes for B=8..128 [161, 337, 337, 337, 337] -> 337 states (= trim carry vectors), max |carry| = 14
 
 == 2. automaton language = brute-force zero words (all lengths <= Lmax)
 Fibonacci    gamma=1: agree on all 265720 words of length <= 11; 778 zero words
@@ -22,7 +22,7 @@ Tribonacci   C={0..2}: on 8927 padded inputs the normaliser outputs the padded g
 Tribonacci   C={0..3}: on 4413 padded inputs the normaliser outputs the padded greedy rep exactly when it fits, else nothing (max extra length 3)
 
 == 4. growth when P_U carries an extra factor (supporting evidence only)
-u_n=F_{n+1}-1, P_U=(X^2-X-1)(X-1): gamma=1 minimal trim sizes B=4..64: [11, 58, 177, 438, 1013] (strictly increasing)
+u_n=F_{n+1}-1, P_U=(X^2-X-1)(X-1): gamma=1 minimal trim sizes B=4..64: [11, 58, 177, 438, 1013] (strictly increasing); trim vectors [11, 67, 221, 591, 1533]
 
 == 5. cyclotomic separating words: z^j has residual {h : pi(h) = -j c(|h|)}
 u_n=F_{n+1}-1, P_U=(X^2-X-1)(X-1): z=(1, -1, -1), period 1, c(0..0)=[1]; pi(z^j 0^n)=j c(n) for j<25,n<40; 25x25 separation matrix is the identity (all digits in {-1,0,1})

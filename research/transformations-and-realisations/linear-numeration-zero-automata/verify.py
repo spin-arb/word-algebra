@@ -31,7 +31,8 @@ for S in (FIB, TRIB):
         stable = sizes[-1] == sizes[-2] == sizes[-3] == sizes[-4]
         assert stable, (S.name, g, sizes)
         STABLE[(S.name, g)] = bounded_zero_graph(S, g, 128)
-        print(f"{S.name:12s} gamma={g}: minimal trim sizes for B=8..128 {sizes} -> {sizes[-1]} states, "
+        assert len(STABLE[(S.name, g)][1]) == sizes[-1]  # trim carry vectors already minimal
+        print(f"{S.name:12s} gamma={g}: minimal trim sizes for B=8..128 {sizes} -> {sizes[-1]} states (= trim carry vectors), "
               f"max |carry| = {max(max(abs(x) for x in v) for v in STABLE[(S.name, g)][1])}")
 
 section("2. automaton language = brute-force zero words (all lengths <= Lmax)")
@@ -86,9 +87,10 @@ for S, pre, per, K in ((FIB, (), (1, 0), 1), (TRIB, (), (1, 1, 0), 1)):
 # ------------------------------------------------------------------ 4
 section("4. growth when P_U carries an extra factor (supporting evidence only)")
 for S in (ROOT1,):
-    sizes = [trim_minimal_size(S, 1, B)[0] for B in (4, 8, 16, 32, 64)]
+    res = [trim_minimal_size(S, 1, B) for B in (4, 8, 16, 32, 64)]
+    sizes, trims = [r[0] for r in res], [len(r[1]) for r in res]
     assert all(a < b for a, b in zip(sizes, sizes[1:]))
-    print(f"{S.name}: gamma=1 minimal trim sizes B=4..64: {sizes} (strictly increasing)")
+    print(f"{S.name}: gamma=1 minimal trim sizes B=4..64: {sizes} (strictly increasing); trim vectors {trims}")
 
 
 # ------------------------------------------------------------------ 5
@@ -167,6 +169,7 @@ for g in (1, 2):
     sizes = [trim_minimal_size(RESC3, g, B)[0] for B in (8, 16, 32, 64, 128)]
     assert sizes[-1] == sizes[-2] == sizes[-3] == sizes[-4], sizes
     start, good, tt = bounded_zero_graph(RESC3, g, 128)
+    assert len(good) == sizes[-1]  # trim carry vectors already minimal
     Lmax = 10 if g == 1 else 7
     for L in range(Lmax + 1):
         brute = brute_zero_words(RESC3, g, L)
