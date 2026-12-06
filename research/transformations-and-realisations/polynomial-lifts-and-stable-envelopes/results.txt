@@ -1,0 +1,113 @@
+=== V1: Return/hitting bounds, affine-shift drop, and F_q degree check ===
+  F_3 codim 1 (deg 2): dim O_lin = 7 <= dim F_{2k}(F_3^3) = 10
+  F_3 codim 2 (deg 4): dim O_lin = 13 <= dim F_{2k}(F_3^3) = 23
+  PASS: 450 random (d,k,shift) linear systems verified on all 2^d states.
+
+=== V2: Five-level observation hierarchy & infinite family P_d (+) J_2(1) ===
+  d=3 (ambient 5 bits): max_x LC=6 < dim O_lin=7 < deg mu_RM2=11 < D_RM=16 < dim O_alg=23 (on B: 8)
+  d=4 (ambient 6 bits): max_x LC=8 < dim O_lin=9 < deg mu_RM2=16 < D_RM=22 < dim O_alg=47 (on B: 16)
+  d=5 (ambient 7 bits): max_x LC=10 < dim O_lin=11 < deg mu_RM2=22 < D_RM=29 < dim O_alg=95 (on B: 32)
+  d=6 (ambient 8 bits): max_x LC=12 < dim O_lin=13 < deg mu_RM2=29 < D_RM=37 < dim O_alg=191 (on B: 64)
+  PASS: Exact closed-form 5-level strict separation verified for d=3..6.
+
+=== V3: Three collapses strictly inside Key's bound ===
+  (a) Theorem 6 block rotation on (F_2^2)^m (exact dim O_lin = cyclic period p(S)):
+      m=2, S=(0,) (k=2): dim O_lin=2 == p(S) <= ord(A)=2 << D_RM=11, affine_lb=2
+      m=2, S=(0, 1) (k=4): dim O_lin=1 == p(S) <= ord(A)=2 << D_RM=16
+      m=3, S=(0,) (k=2): dim O_lin=3 == p(S) <= ord(A)=3 << D_RM=22, affine_lb=3
+      m=3, S=(0, 1) (k=4): dim O_lin=3 == p(S) <= ord(A)=3 << D_RM=57
+      m=4, S=(0,) (k=2): dim O_lin=4 == p(S) <= ord(A)=4 << D_RM=37, affine_lb=4
+      m=4, S=(0, 1) (k=4): dim O_lin=4 == p(S) <= ord(A)=4 << D_RM=163
+      m=4, S=(0, 2) (k=4): dim O_lin=2 == p(S) <= ord(A)=4 << D_RM=163
+      m=5, S=(0,) (k=2): dim O_lin=5 == p(S) <= ord(A)=5 << D_RM=56, affine_lb=6
+      m=5, S=(0, 1) (k=4): dim O_lin=5 == p(S) <= ord(A)=5 << D_RM=386
+      m=32, S=(0,) (k=2): dim O_lin=32 << D_RM(64,2)=2081 << affine_lb=287627
+  (b) Unipotent Jordan block J_d(1) on RM(k, d):
+      d=2: k=1 -> deg(mu)=2; k=2..2 -> deg(mu)=2 (vs D_RM(d,d)=4)
+      d=3: k=1 -> deg(mu)=3; k=2..3 -> deg(mu)=4 (vs D_RM(d,d)=8)
+      d=4: k=1 -> deg(mu)=4; k=2..4 -> deg(mu)=4 (vs D_RM(d,d)=16)
+      d=5: k=1 -> deg(mu)=5; k=2..5 -> deg(mu)=8 (vs D_RM(d,d)=32)
+      d=6: k=1 -> deg(mu)=6; k=2..6 -> deg(mu)=8 (vs D_RM(d,d)=64)
+      d=7: k=1 -> deg(mu)=7; k=2..7 -> deg(mu)=8 (vs D_RM(d,d)=128)
+  (c) Subfield collapse for codimension-2 and F_{2^k}-hyperplane sections:
+      Codimension-2 exact subfield formula verified on all 18 (d, e|d) pairs (d in {4,6,8,9,10,12}).
+      F_{2^2}-hyp in F_{2^4}: Key= 11, dim O_lin=  5 (=1+(2)^2), Singer N=   5, max_gap= 5
+      F_{2^2}-hyp in F_{2^6}: Key= 22, dim O_lin= 10 (=1+(3)^2), Singer N=  21, max_gap=10
+      F_{2^3}-hyp in F_{2^6}: Key= 42, dim O_lin=  9 (=1+(2)^3), Singer N=   9, max_gap= 9
+      F_{2^2}-hyp in F_{2^8}: Key= 37, dim O_lin= 17 (=1+(4)^2), Singer N=  85, max_gap=11
+      F_{2^4}-hyp in F_{2^8}: Key=163, dim O_lin= 17 (=1+(2)^4), Singer N=  17, max_gap=17
+      F_{2^3}-hyp in F_{2^9}: Key=130, dim O_lin= 28 (=1+(3)^3), Singer N=  73, max_gap=22
+      F_{2^2}-hyp in F_{2^10}: Key= 56, dim O_lin= 26 (=1+(5)^2), Singer N= 341, max_gap=14
+      F_{2^2}-hyp in F_{2^12}: Key= 79, dim O_lin= 37 (=1+(6)^2), Singer N=1365, max_gap=21
+      F_{2^3}-hyp in F_{2^12}: Key=299, dim O_lin= 65 (=1+(4)^3), Singer N= 585, max_gap=34
+      F_{2^4}-hyp in F_{2^12}: Key=794, dim O_lin= 82 (=1+(3)^4), Singer N= 273, max_gap=62
+  PASS: All three collapse laws verified.
+
+=== V4: Guarded-algebra stability and 2^{d-1} blowup ===
+  d=3: dim O_lin(B0)=4, dim O_lin(B1)=3 | dim O_alg=8, on B=4
+  d=4: dim O_lin(B0)=5, dim O_lin(B1)=4 | dim O_alg=16, on B=8
+  d=5: dim O_lin(B0)=6, dim O_lin(B1)=5 | dim O_alg=32, on B=16
+  d=6: dim O_lin(B0)=7, dim O_lin(B1)=6 | dim O_alg=64, on B=32
+  d=7: dim O_lin(B0)=8, dim O_lin(B1)=7 | dim O_alg=128, on B=64
+  d=8: dim O_lin(B0)=9, dim O_lin(B1)=8 | dim O_alg=256, on B=128
+  Factor check (P_3 (+) P_3, B={x_0=0}): dim O_alg=8, on B=4, T_B^* permutes atoms exactly.
+  PASS: Guarded-algebra duality and blowup verified.
+
+=== V5: Universal maximal algebraic-degree blowup (exhaustive d=3..7) ===
+  d=3: all 4 invertible companion polys x 2 hyperplanes -> deg = 1, coeff(x_1..x_{d-3}x_{d-1}) = 1
+  d=4: all 8 invertible companion polys x 2 hyperplanes -> deg = 2, coeff(x_1..x_{d-3}x_{d-1}) = 1
+  d=5: all 16 invertible companion polys x 2 hyperplanes -> deg = 3, coeff(x_1..x_{d-3}x_{d-1}) = 1
+  d=6: all 32 invertible companion polys x 2 hyperplanes -> deg = 4, coeff(x_1..x_{d-3}x_{d-1}) = 1
+  d=7: all 64 invertible companion polys x 2 hyperplanes -> deg = 5, coeff(x_1..x_{d-3}x_{d-1}) = 1
+  Pure cyclic shift X^d+1 (d=4..10): deg(T_B0) = d-2 (maximal) while max orbit period = d-1 (linear).
+  PASS: 248 exhaustive companion cases + cyclic shift separation verified.
+
+=== V6: Exponential LC blowup under single hyperplane induction (d=3..12) ===
+  d= 3: ambient O_lin(A, B') <=   6 | induced LC(T_B1, B') =    3 in [   3,    3] | LC(T_B0, x1) =    2 (per=3)
+  d= 4: ambient O_lin(A, B') <=  10 | induced LC(T_B1, B') =    6 in [   5,    6] | LC(T_B0, x1) =    3 (per=7)
+  d= 5: ambient O_lin(A, B') <=  15 | induced LC(T_B1, B') =   12 in [   9,   13] | LC(T_B0, x1) =   14 (per=15)
+  d= 6: ambient O_lin(A, B') <=  21 | induced LC(T_B1, B') =   28 in [  17,   28] | LC(T_B0, x1) =   30 (per=31)
+  d= 7: ambient O_lin(A, B') <=  28 | induced LC(T_B1, B') =   59 in [  33,   59] | LC(T_B0, x1) =   56 (per=63)
+  d= 8: ambient O_lin(A, B') <=  36 | induced LC(T_B1, B') =  115 in [  65,  122] | LC(T_B0, x1) =  126 (per=127)
+  d= 9: ambient O_lin(A, B') <=  45 | induced LC(T_B1, B') =  246 in [ 129,  249] | LC(T_B0, x1) =  250 (per=255)
+  d=10: ambient O_lin(A, B') <=  55 | induced LC(T_B1, B') =  503 in [ 257,  504] | LC(T_B0, x1) =  510 (per=511)
+  d=11: ambient O_lin(A, B') <=  66 | induced LC(T_B1, B') = 1013 in [ 513, 1015] | LC(T_B0, x1) = 1022 (per=1023)
+  d=12: ambient O_lin(A, B') <=  78 | induced LC(T_B1, B') = 2038 in [1025, 2038] | LC(T_B0, x1) = 2046 (per=2047)
+  PASS: Exponential nested-return blowup verified for d=3..12.
+
+=== V7: Exact classification of affine hyperplane inductions (L7 & C3) ===
+  Exhaustive GL_4(F_2) (40,320 pairs): 0 errors in 4.06s | B0 affine=6496, nonaffine=13664 | B1 affine=7168, nonaffine=12992
+  GL_5(F_2) (1300 structured+random pairs): 0 errors.
+  GL_6(F_2) (1460 structured+random pairs): 0 errors.
+  High-d polynomial-time C3 test (d=16): affine exact on 200 samples; m=3 cocycle split (B0 nonaffine, B1 affine) confirmed.
+  High-d polynomial-time C3 test (d=32): affine exact on 200 samples; m=3 cocycle split (B0 nonaffine, B1 affine) confirmed.
+  High-d polynomial-time C3 test (d=64): affine exact on 200 samples; m=3 cocycle split (B0 nonaffine, B1 affine) confirmed.
+  PASS: L7 & C3 verified across all regimes.
+
+=== V8: Constant-on-orbits clock stability & clock-tower separation ===
+  Constant-on-orbits clock (h1=2, h2=3): 6-dim module g_2 V (+) g_3 V verified T_B^*-invariant.
+  Clock tower (h=3, m=8): dim O_lin=3, dim O_alg|_B=1 (timing trivial), while deg(T_B)=2 (arbitrary permutation).
+  PASS: Constant-on-orbits sufficiency and clock-tower separation verified.
+
+=== V9: Exact return executors C1/C2 agreement & cost ledger ===
+  BlockRot m=2 (d= 4, k=2, |B|=  4): 3-way EXACT | D_RM= 11, L= 2 | state_bits: dir=4, cond=6, mask=4 | affine_lb=2
+  BlockRot m=3 (d= 6, k=2, |B|= 16): 3-way EXACT | D_RM= 22, L= 3 | state_bits: dir=6, cond=9, mask=6 | affine_lb=3
+  BlockRot m=4 (d= 8, k=2, |B|= 64): 3-way EXACT | D_RM= 37, L= 4 | state_bits: dir=8, cond=12, mask=8 | affine_lb=4
+  BlockRot m=5 (d=10, k=2, |B|=256): 3-way EXACT | D_RM= 56, L= 5 | state_bits: dir=10, cond=15, mask=10 | affine_lb=6
+  BlockRot m=16, S=(0,) (k=2): 200 samples EXACT | D_RM=529, L<=16, mask_state=32b
+  BlockRot m=16, S=(0, 3, 7) (k=6): 200 samples EXACT | D_RM=1,149,017, L<=16, mask_state=32b
+  BlockRot m=32, S=(0,) (k=2): 200 samples EXACT | D_RM=2,081, L<=32, mask_state=64b
+  BlockRot m=32, S=(0, 5, 11) (k=6): 200 samples EXACT | D_RM=83,278,001, L<=32, mask_state=64b
+  PrimLFSR d=4 (k=2, |B|= 4): 2-way EXACT | D_RM=11, L=11, R=11 | dir_state=4b, cond_state=15b, linear_ops=11
+  PrimLFSR d=6 (k=2, |B|=16): 2-way EXACT | D_RM=22, L=22, R=15 | dir_state=6b, cond_state=28b, linear_ops=15
+  PrimLFSR d=8 (k=2, |B|=64): 2-way EXACT | D_RM=37, L=37, R=23 | dir_state=8b, cond_state=45b, linear_ops=23
+  PASS: All return executors agree identically on timing, destination, and emitted word.
+
+=== V10: Nonlinear de Bruijn exponential gap vs linear polynomial gap bound ===
+  d= 7: |G_d|=F_{d+2}= 34, explicit NFSR cycle 00-return gap= 36 (all 36 cyclic windows distinct) > D_RM(d,2)=29 >= prim LFSR max_tau=20
+  d= 8: |G_d|=F_{d+2}= 55, explicit NFSR cycle 00-return gap= 55 (all 55 cyclic windows distinct) > D_RM(d,2)=37 >= prim LFSR max_tau=23
+  d= 9: |G_d|=F_{d+2}= 89, explicit NFSR cycle 00-return gap= 83 (all 83 cyclic windows distinct) > D_RM(d,2)=46 >= prim LFSR max_tau=22
+  d=10: |G_d|=F_{d+2}=144, explicit NFSR cycle 00-return gap=126 (all 126 cyclic windows distinct) > D_RM(d,2)=56 >= prim LFSR max_tau=27
+  PASS: Explicit NFSR closed cycle strictly exceeds universal linear Key/polynomial bound for d=7..10.
+
+ALL 10 FROZEN CHECKS (V1-V10) PASSED in 9.49s.
