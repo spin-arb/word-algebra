@@ -1,0 +1,13 @@
+[V1 PASS] Theorem 1 (Two-Way Split Overlap Splice): 1557 valid cuts verified (exact Phi_ab, Phi_bc, M(s), round-trip) [0.22s]
+[V2 PASS] Theorem 2 (delta=1 PW-bin => Glob): 313/313 realised by O(n) one-way splice, 0 double descents in PW-bin (vs 335 in Adj-bin) [0.25s]
+[V3 PASS] Theorem 3 (Single-Descent & Middle-Dominant): 1950/1950 middle-dominant PW-bin + 2141/2141 extra single-descent PW-bin realised at s=clamp(d+1) (0 reversals in PW-bin vs 428 in Adj-bin) [1.58s]
+[V4 PASS] Theorem 4 (Prefix/Suffix Subdivision): 918 prefix + 918 suffix cases verified (all induce exact Phi_ac on B_a U B_c) [0.08s]
+[V5 PASS] Theorem 5 minimality: 0 Adj-bin failures across 2049 triples for N <= 17 (na,nc>=3, nb>=4); exactly 2 failures at N = 18 on (5,6,7) (+ 2 reversal duals on (7,6,5)) [0.30s]
+  [V6 CERT] N=18 Ex.1 (delta=1, double-descent) (5, 6, 7): m_ab=3 (w_ab=aabaabbbabb), m_bc=4 (w_bc=bbbccbccbcbcc), bwt_nodes=6641, flow_partitions=47125, fibre=EMPTY; PMC witnesses=(aabaacccccccbbbabb, aaaaabbccbccbcbccb, aabccbaaccbccbacbb)
+  [V6 CERT] N=18 Ex.2 (delta=1, double-descent) (5, 6, 7): m_ab=3 (w_ab=aababbaabbb), m_bc=4 (w_bc=bbcbccbbccbcc), bwt_nodes=6945, flow_partitions=47125, fibre=EMPTY; PMC witnesses=(aababbaacccccccbbb, aaaaabcbccbbccbccb, aabacbccbbaaccbccb)
+  [V6 CERT] N=19 Ex.3 (delta=4, single-descent) (6, 5, 8): m_ab=4 (w_ab=aabaabbabab), m_bc=5 (w_bc=bcbcbccbccbcc), bwt_nodes=8943, flow_partitions=61922, fibre=EMPTY; PMC witnesses=(aabaaccccccccbbabab, aaaaaacbcbccbccbccb, aacbccbbaaccbaccacb)
+[V6 PASS] Dual empty-fibre + Adj-bin cap PMC certification complete [1.02s]
+[V8 PASS] Extended PW-bin audit: ternary 7928 triples (up to N=30): 5791 twoway_split + 2075 subdiv = 7866/7928 (99.22%) in O(n), 62 fallback OK, 0 failures; quaternary 271 quadruples (up to N=24): 0 failures [2.43s]
+[V9 PASS] Boundary & small-block corollaries (n_b <= 3 or min(n_a, n_c) <= 2): 267/267 Adj-bin triples solved unconditionally by Two-Way Split [0.01s]
+
+ALL VERIFICATION CHECKS V1-V9 PASSED in 5.89s.
