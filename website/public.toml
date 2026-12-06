@@ -1,5 +1,12 @@
-# Each entry admits the record files at stable public routes.
-# Multiple versions share one concept route and keep their own texts and provenance.
+# Publication is automatic: website/build.py discovers every committed record under library/
+# with complete metadata (TOML or YAML front matter), a level-one title and no raw HTML.
+# Adding or changing a record needs no edit here.
+#
+# The [[concept]] entries below are the established routes published before discovery.
+# They are frozen so that their URLs, labels, versions, related links and comparisons persist;
+# do not add entries for new records. A new record takes the route of its file name (prefixed
+# by its folder inside a record folder); records sharing an identifier become versions of one
+# concept, with provenance from the commit that introduced each file.
 [[concept]]
 slug = "conjugacy-equation"
 label = "Conjugacy equations"
@@ -121,8 +128,10 @@ plactic-cross-section-investigation = {label = "Plactic cross-section investigat
 [review]
 default = "No independent second reading is recorded for this version."
 
-# These are outbound links to reviewed, mathematical evidence in the public repository.
-# The files are never copied into the deployment. Other evidence locators remain text.
+# Outbound evidence links are automatic: research files (.py, .tsv, .txt, .md, .json, .csv,
+# .sh) and folders that a published record names are linked at their pinned GitHub revision.
+# They are never copied into the deployment. The files below are the earlier reviewed set,
+# kept so established pages still list them; sections pin a reviewed line range.
 [evidence]
 files = [
   "research/equations-and-constraints/conjugacy-equation/check.py",
@@ -146,3 +155,8 @@ files = [
 ]
 [ evidence.sections ]
 "research/transformations-and-realisations/biword-commutation-algorithm/README.md" = "L60-L91"
+
+# Publication-safety exceptions: a library record or research path listed here is withheld
+# (with the reason, reported by the build) instead of being published or linked. Use it only
+# for copyright, private material or operational detail, never as a catalogue.
+[exclude]

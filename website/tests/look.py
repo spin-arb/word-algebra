@@ -13,7 +13,7 @@ from build import CONCEPTS, RECORDS, SITE  # noqa: E402
 
 
 PREFIX = "/word-algebra"
-routes = {"", "/sources/"}
+routes = {"", "/sources/", "/catalogue/"}
 routes.update(f"/{slug}/" for slug in CONCEPTS)
 routes.update(f"/{record.page.removesuffix('.md')}/" for record in RECORDS.values())
 
@@ -61,7 +61,9 @@ def check():
             page.goto(base + "/", wait_until="networkidle")
             if width < 500:
                 page.locator('.md-header label[for="__drawer"]').first.click()
-                page.locator(".md-sidebar--primary").get_by_role("link", name="Fine–Wilf and period graphs", exact=True).click()
+                sidebar = page.locator(".md-sidebar--primary")
+                sidebar.locator("label.md-nav__link", has_text="Laws").first.click()
+                sidebar.get_by_role("link", name="Fine–Wilf and period graphs", exact=True).click()
                 page.wait_for_url("**/fine-wilf/")
             else:
                 page.locator(".relation-grid").get_by_role("link", name="Periods and connected components", exact=True).click()
