@@ -58,7 +58,7 @@ No disagreement found. This is computational evidence for their claims, not a re
 
 ## Cut searches
 
-Recorded with their bounds in LOG.md once they end: M(2,4) (theirs ≥ 191), Z(3,3) (theirs ≥ 112), N(2,4,3) (theirs ≥ 165) and N(2,3,4) (theirs: no result). A depth-first lower bound is weak evidence: it is only the longest avoiding word met before the cut.
+Four larger searches produced no usable result. They were M(2,4) (exhaustive, budget 1.5·10^9 nodes), Z(3,3) (same), N(2,3,4) and N(2,4,3) (Python, 1800 s). Each was wrapped in `timeout` and ended with an empty output file. In this sandbox the wrapper's signal took down the process before any report: thresh_c.c had no interrupt handling then, and the Python handler never ran. After a fix, thresh_c.c reports its bound on SIGTERM; tested with a direct `kill`. A 3 s run then gave M(2,4) ≥ 191 (runs/star_k2_n4_cut3s.txt), the same lower bound the other investigation reports. So nothing here improves on their bounds: M(2,4) ≥ 191, Z(3,3) ≥ 112, N(2,3,4) ≥ 165. N(2,4,3) has no value from either investigation. A depth-first lower bound is weak evidence: it is only the longest avoiding word met before the cut, and here it is reached almost at once.
 
 ## Suggested fold-ins (not made: the paths belong to the other investigation)
 

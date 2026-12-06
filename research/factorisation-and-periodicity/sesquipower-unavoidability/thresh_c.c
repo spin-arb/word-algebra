@@ -7,6 +7,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <signal.h>
+static volatile sig_atomic_t stop_req = 0;
+static void on_term(int s) { (void)s; stop_req = 1; }
 #define MAXL 20000
 static char w[MAXL];
 static int D[MAXL];
@@ -27,7 +30,7 @@ static int bad(int j) { /* w[0..j) ; check suffixes */
 }
 static void dfs(int j, int used) {
   if (!complete) return;
-  if (++nodes > budget) { complete = 0; return; }
+  if (++nodes > budget || stop_req) { complete = 0; return; }
   if (j > best) { best = j; memcpy(wit, w, j); wit[j] = 0; }
   int lim = used + 1 < k ? used + 1 : k;
   for (int c = 0; c < lim; c++) {
@@ -39,6 +42,7 @@ static void dfs(int j, int used) {
 int main(int argc, char **argv) {
   mode = atoi(argv[1]); k = atoi(argv[2]); n = atoi(argv[3]);
   budget = argc > 4 ? atoll(argv[4]) : 4000000000000LL;
+  signal(SIGTERM, on_term);
   dfs(0, 0);
   printf("mode=%s k=%d n=%d max_avoiding_length=%d threshold=%s%d nodes=%lld complete=%s\n",
          mode ? "plus" : "star", k, n, best, complete ? "" : ">=", best + 1, nodes,
