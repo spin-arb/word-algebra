@@ -21,3 +21,21 @@ normalized words through n=12 by direct period comparisons, group histories with
 one observation erased, and compare the resulting full cores with the proposed
 classification. Verify the explicit single-flip rivals through n=32. A failure
 limits the claim to established parts and is recorded here.
+
+## Outcome
+
+The word beginning in 00 and continuing with ones supplies a single
+adversary for every nontrivial query. The lower bound applies to an
+adaptive decision tree because the entire transcript on the centre is
+shared with the rival for any omitted length. All these rivals have at
+most four runs. Prefix heredity, finite initial cases and one excluded
+extension classify all full-core words. The [law](../../../library/laws/adaptive-period-history-queries.md)
+contains the proofs. Standing is independently proved.
+
+Run `python3 research/factorisation-and-periodicity/adaptive-period-history-star/check.py`
+from the repository root. The frozen erasure-fibre census agreed on all
+4,096 normalized words through length 12, including the empty word.
+All 496 explicit rivals through length 32 differed on their designated
+coordinate only and had at most four runs. The direct census computes
+proper periods via shifted substring equality without using the forced-core
+criterion to identify the surviving words.
