@@ -1,0 +1,109 @@
+=== 1. BOUNDARY CASES AND FORWARD/INVERSE VERIFICATION ===
+All boundary checks and 612 forward/inverse roundtrips PASSED.
+
+=== 2. THEOREM 1: GLOBAL BINARY INJECTIVITY & EXACT COUNTS ===
+Exact binary table (n <= 12, na >= nb):
+  (na,nb)  N_prim  Formula  |C(na,nb)|   |Im|  All_fibre=1  Solver_exact
+  ( 1, 1)       1        1           1      1         True          True
+  ( 2, 1)       1        1           1      1         True          True
+  ( 2, 2)       1        1           1      1         True          True
+  ( 3, 1)       1        1           2      1         True          True
+  ( 3, 2)       2        2           2      2         True          True
+  ( 4, 1)       1        1           6      1         True          True
+  ( 3, 3)       3        3           4      3         True          True
+  ( 4, 2)       2        2           6      2         True          True
+  ( 5, 1)       1        1          24      1         True          True
+  ( 4, 3)       5        5          12      5         True          True
+  ( 5, 2)       3        3          24      3         True          True
+  ( 6, 1)       1        1         120      1         True          True
+  ( 4, 4)       8        8          36      8         True          True
+  ( 5, 3)       7        7          48      7         True          True
+  ( 6, 2)       3        3         120      3         True          True
+  ( 7, 1)       1        1         720      1         True          True
+  ( 5, 4)      14       14         144     14         True          True
+  ( 6, 3)       9        9         240      9         True          True
+  ( 7, 2)       4        4         720      4         True          True
+  ( 8, 1)       1        1        5040      1         True          True
+  ( 5, 5)      25       25         576     25         True          True
+  ( 6, 4)      20       20         720     20         True          True
+  ( 7, 3)      12       12        1440     12         True          True
+  ( 8, 2)       4        4        5040      4         True          True
+  ( 9, 1)       1        1       40320      1         True          True
+  ( 6, 5)      42       42        2880     42         True          True
+  ( 7, 4)      30       30        4320     30         True          True
+  ( 8, 3)      15       15       10080     15         True          True
+  ( 9, 2)       5        5       40320      5         True          True
+  (10, 1)       1        1      362880      1         True          True
+  ( 6, 6)      75       75       14400     75         True          True
+  ( 7, 5)      66       66       17280     66         True          True
+  ( 8, 4)      40       40       30240     40         True          True
+  ( 9, 3)      18       18       80640     18         True          True
+  (10, 2)       5        5      362880      5         True          True
+  (11, 1)       1        1     3628800      1         True          True
+Exhaustive binary injectivity verified for all n <= 20 (na >= nb): 62047 primitive necklaces, 0 collisions.
+
+=== 3. THEOREM 2: SHARP BINARY-VS-MULTILETTER INJECTIVITY DICHOTOMY ===
+Verified explicit non-injectivity witness pairs for all 207 k=3,4 Parikh vectors (n <= 9).
+
+=== 4 & 5. EMPTY PW-BIN & EXACT CATALYSIS THRESHOLDS FOR (rev_m, fwd_m) ===
+  Empty PW-bin confirmed at (1, 3, 1): |PW-bin| = 0, N_prim = 4
+  Empty PW-bin confirmed at (1, 4, 2): |PW-bin| = 0, N_prim = 15
+  Empty PW-bin confirmed at (2, 5, 2): |PW-bin| = 0, N_prim = 84
+  Empty PW-bin confirmed at (1, 5, 3): |PW-bin| = 0, N_prim = 56
+  Binary impossibility of (rev_m, fwd_m) verified via binary_solve_fibre for m = 3..8.
+  Outer catalysis threshold (n_c >= m - 2): necessity verified m=3..5; u_{m,nc} verified m=3..10.
+  Middle catalysis threshold (n_b >= 2m - 5): necessity verified m=3..5; v_{m,nb} verified m=3..10.
+
+=== 6. THEOREM 6: CHAIN SPLICE VERIFICATION ===
+  Verified 23 ternary Chain Splices (10 with binary-impossible (pi_a, pi_c)) and 1 quaternary Chain Splices at (3,3,3,3)!
+
+=== 7. THEOREM 7: STRICT COMPATIBILITY HIERARCHY ===
+  (3,3,3) ((0 1 2),(0 1 2),(0 1 2)): fibre=30, subword_exact=1 (aabcacbbc), induced_mono=0
+  (4,4,3) ((0 1 2 3),(0 1 2 3),(0 1 2)): fibre=44, subword_exact=0, induced_mono=0 (in PW-bin)
+  (4,4,4) ((0 2 3 1),(0 2 3 1),(0 2 3 1)): fibre=17, subword_exact=0, induced_mono=0 (in PW-bin)
+
+=== 8. MULTI-LETTER EXACT TABLES & BLOCK-FLOW SOLVER VERIFICATION ===
+  Parikh        N_prim     |C|   |Im|  |PW-bin|  |Cat|  min_f  max_f  Solver
+  (1, 1, 1)          2       1      1         1      0      2      2  exact
+  (2, 1, 1)          3       1      1         1      0      3      3  -
+  (2, 2, 1)          6       1      1         1      0      6      6  exact
+  (2, 2, 2)         14       1      1         1      0     14     14  -
+  (3, 1, 1)          4       2      2         1      1      1      3  exact
+  (1, 3, 1)          4       2      2         0      2      2      2  exact
+  (3, 2, 1)         10       2      2         1      1      3      7  exact
+  (3, 2, 2)         30       2      2         2      0     13     17  -
+  (3, 3, 1)         20       4      4         1      3      3      7  exact
+  (3, 1, 3)         20       4      4         1      3      2      6  exact
+  (1, 3, 3)         20       4      4         1      3      3      7  -
+  (3, 3, 2)         70       4      4         3      1     13     21  exact
+  (3, 2, 3)         70       4      4         3      1     10     20  -
+  (2, 3, 3)         70       4      4         3      1     13     21  -
+  (4, 3, 1)         35      12     10         1      9      1      8  -
+  (4, 1, 3)         35      12     10         1      9      1      6  -
+  (1, 4, 3)         35      12     12         1     11      1      7  -
+  (4, 4, 1)         70      36     29         1     28      1      9  -
+  (4, 1, 4)         70      36     24         1     23      1      6  -
+  (4, 4, 2)        312      36     36         2     34      2     28  -
+  (4, 2, 4)        312      36     34         3     31      2     24  -
+  (3, 3, 3)        186       8      8         4      4     15     30  -
+  (4, 3, 3)        420      24     24         6     18      5     36  -
+  (4, 4, 3)       1050      72     72         6     66      4     44  -
+  (4, 4, 4)       2880     216    216         8    208      1     55  -
+  (2, 2, 2, 1)      90       1      1         1      0     90     90  exact
+  (2, 2, 2, 2)     312       1      1         1      0    312    312  -
+  (3, 3, 1, 1)     140       4      4         1      3     26     45  -
+
+=== 9. EXTENDED CONJECTURE CHECK: PW-BIN => GLOB (OVERLAP REGIME) ===
+  (5, 5, 5)     : |PW-bin|= 26, missing=0
+  (5, 4, 5)     : |PW-bin|= 14, missing=0
+  (6, 4, 6)     : |PW-bin|= 25, missing=0
+  (6, 5, 6)     : |PW-bin|= 40, missing=0
+  (7, 3, 7)     : |PW-bin|= 38, missing=0
+  (3, 2, 2, 3)  : |PW-bin|=  3, missing=0
+  (4, 2, 2, 4)  : |PW-bin|=  3, missing=0
+  (3, 3, 3, 3)  : |PW-bin|=  5, missing=0
+  (4, 3, 3, 3)  : |PW-bin|=  7, missing=0
+  (3, 4, 3, 3)  : |PW-bin|=  6, missing=0
+Extended overlap check: 167 PW-bin tuples across 10 larger Parikh vectors, 0 counterexamples.
+
+ALL VERIFICATIONS PASSED in 8.47s.
