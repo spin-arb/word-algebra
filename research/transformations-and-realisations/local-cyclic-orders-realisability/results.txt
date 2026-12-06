@@ -1,0 +1,78 @@
+=== C1: Gessel-Reutenauer / BWT bijection & boundary cases ===
+PASS C1: k=1 boundaries, 2536 binary necklaces (N<=14), 8707 ternary necklaces (N<=10) round-trip exact.
+
+=== C2: Binary run-count identity & injectivity (all N <= 18) ===
+PASS C2: all 31040 binary primitive necklaces for 2 <= N <= 18 satisfy r(w)=r_lo(sa,sb), injectivity, exact O(N) reconstruction, and R(na,nb)=L(na,nb).
+
+=== C3: Exhaustive binary soundness/completeness & C1/C2 independence ===
+  (1,1): real=  1/  1  r>min=  0  C1_fail_only= 0  C2_fail_only= 0  both_C_fail=  0
+  (1,2): real=  1/  1  r>min=  0  C1_fail_only= 0  C2_fail_only= 0  both_C_fail=  0
+  (1,3): real=  1/  2  r>min=  1  C1_fail_only= 0  C2_fail_only= 0  both_C_fail=  0
+  (1,4): real=  1/  6  r>min=  5  C1_fail_only= 0  C2_fail_only= 0  both_C_fail=  0
+  (1,5): real=  1/ 24  r>min= 23  C1_fail_only= 0  C2_fail_only= 0  both_C_fail=  0
+  (1,6): real=  1/120  r>min=119  C1_fail_only= 0  C2_fail_only= 0  both_C_fail=  0
+  (2,2): real=  1/  1  r>min=  0  C1_fail_only= 0  C2_fail_only= 0  both_C_fail=  0
+  (2,3): real=  2/  2  r>min=  0  C1_fail_only= 0  C2_fail_only= 0  both_C_fail=  0
+  (2,4): real=  2/  6  r>min=  3  C1_fail_only= 0  C2_fail_only= 0  both_C_fail=  1
+  (2,5): real=  3/ 24  r>min= 20  C1_fail_only= 0  C2_fail_only= 0  both_C_fail=  1
+  (2,6): real=  3/120  r>min=115  C1_fail_only= 0  C2_fail_only= 0  both_C_fail=  2
+  (3,3): real=  3/  4  r>min=  0  C1_fail_only= 0  C2_fail_only= 0  both_C_fail=  1
+  (3,4): real=  5/ 12  r>min=  0  C1_fail_only= 1  C2_fail_only= 1  both_C_fail=  5
+  (3,5): real=  7/ 48  r>min= 24  C1_fail_only= 2  C2_fail_only= 2  both_C_fail= 13
+  (3,6): real=  9/240  r>min=200  C1_fail_only= 3  C2_fail_only= 3  both_C_fail= 25
+  (4,4): real=  8/ 36  r>min=  0  C1_fail_only= 3  C2_fail_only= 3  both_C_fail= 22
+  (4,5): real= 14/144  r>min=  0  C1_fail_only=11  C2_fail_only=11  both_C_fail=108
+  (4,6): real= 20/720  r>min=360  C1_fail_only=20  C2_fail_only=20  both_C_fail=300
+  (5,5): real= 25/576  r>min=  0  C1_fail_only=32  C2_fail_only=32  both_C_fail=487
+PASS C3: exhaustive agreement across 3556 binary cycle pairs (1<=na,nb<=6, na+nb<=10); C1 and C2 independence confirmed from (3,4) onward.
+
+=== C4: Binary single-block marginal counting & partition bijection ===
+PASS C4: exact partition count & bijection verified on 1848 single-block fibres (1<=na,nb<=6, na+nb<=12).
+
+=== C5: Motivating (3,3) obstruction & infinite (n,n) obstruction family ===
+  (3,3) motivating obstruction (0 2 1)/(0 1 2): realisable=False, r=2, cert=both_exit_patterns_mismatch, detail={'r': 2, 'std_sigma_a_Aab': (0, 1), 'std_tau_b': (1, 0), 'std_sigma_b_Bba': (0, 1), 'std_tau_a': (1, 0)}
+PASS C5: infinite (n,n) obstruction family verified for 3 <= n <= 12.
+
+=== C6: Christoffel / Sturmian binary words <-> pure modular rotation pairs ===
+PASS C6: all 71 coprime pairs (na, nb) with na+nb <= 15 realise the unique Christoffel necklace with BWT = b^nb a^na.
+
+=== C7: Alphabet-reversal equivariance & word-reversal non-equivariance ===
+PASS C7: alphabet-reversal symmetry verified on binary (N<=14) and ternary (N<=10); word reversal fails equivariance on aaababbb (comaj sa: 1 -> 2).
+
+=== C8: Ternary realisability, fibre explosion & N=11 minimality of pairwise-vs-global gap ===
+  (3,3,1) alphabet-extension witness for binary obstruction (0 2 1)/(0 1 2): aabbcab (all 4/4 pairs realised).
+  (3, 3, 3): necks= 186, real=  8/  8, |pw|=  8, pw_not_global= 0, max_fibre= 30
+  (4, 3, 3): necks= 420, real= 24/ 24, |pw|= 24, pw_not_global= 0, max_fibre= 36
+  (3, 4, 3): necks= 420, real= 24/ 24, |pw|= 24, pw_not_global= 0, max_fibre= 33
+  (3, 3, 4): necks= 420, real= 24/ 24, |pw|= 24, pw_not_global= 0, max_fibre= 36
+  (4, 4, 3): necks=1050, real= 72/ 72, |pw|= 72, pw_not_global= 0, max_fibre= 44
+  (4, 3, 4): necks=1050, real= 72/ 72, |pw|= 72, pw_not_global= 0, max_fibre= 41
+  (3, 4, 4): necks=1050, real= 72/ 72, |pw|= 72, pw_not_global= 0, max_fibre= 44
+  (5, 3, 3): necks= 840, real= 88/ 96, |pw|= 94, pw_not_global= 6, max_fibre= 38
+  (3, 5, 3): necks= 840, real= 94/ 96, |pw|= 96, pw_not_global= 2, max_fibre= 33
+  (3, 3, 5): necks= 840, real= 88/ 96, |pw|= 94, pw_not_global= 6, max_fibre= 38
+  (4, 4, 4): necks=2880, real=216/216, |pw|=216, pw_not_global= 0, max_fibre= 55
+  (5, 4, 3): necks=2310, real=263/288, |pw|=284, pw_not_global=21, max_fibre= 50
+  (4, 5, 3): necks=2310, real=281/288, |pw|=288, pw_not_global= 7, max_fibre= 47
+  (6, 3, 3): necks=1539, real=259/480, |pw|=283, pw_not_global=24, max_fibre= 38
+  (3, 6, 3): necks=1539, real=339/480, |pw|=372, pw_not_global=33, max_fibre= 33
+PASS C8: N=11 minimality of pairwise-vs-global gap verified; explicit (3,5,3) pairwise witnesses verified.
+
+=== C9: General k-letter bigram-matrix / entry-partition solver cross-validation ===
+  (3, 3)   : exact fibre agreement across all   4 cycle tuples (3 necklaces).
+  (4, 3)   : exact fibre agreement across all  12 cycle tuples (5 necklaces).
+  (3, 3, 1): exact fibre agreement across all   4 cycle tuples (20 necklaces).
+  (4, 2, 1): exact fibre agreement across all   6 cycle tuples (15 necklaces).
+  (4, 3, 1): exact fibre agreement across all  12 cycle tuples (35 necklaces).
+  (3, 3, 2): exact fibre agreement across all   4 cycle tuples (70 necklaces).
+  (3, 3, 3): exact fibre agreement across all   8 cycle tuples (186 necklaces).
+PASS C9: general bigram-partition solver matches exhaustive enumeration & directly certifies both (3,5,3) counterexamples.
+
+=== C10: General k-letter gap-word single-block fibre cross-validation ===
+  (3, 3, 1): gap_word_single_block_fibre matches exhaustive truth on all 3 blocks.
+  (3, 3, 2): gap_word_single_block_fibre matches exhaustive truth on all 3 blocks.
+  (3, 3, 3): gap_word_single_block_fibre matches exhaustive truth on all 3 blocks.
+  (3,5,3) block b fibre for (0 2 3 1 4): exact 8 words = ['aabbcbabccb', 'aabcabbcbbc', 'ababbcbabcc', 'ababccbabbc', 'abacbbabccb', 'abacbcbabbc', 'abaccbbabcb', 'abbcacbabcb']
+PASS C10: general gap-word fibre bijection verified.
+
+ALL FROZEN CHECKS C1-C10 PASSED.
