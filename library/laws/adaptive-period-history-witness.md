@@ -1,6 +1,7 @@
 ```toml
 id = "adaptive-period-history-witness"
 kind = "law"
+notation = "P_i(w) denotes the complete positive period set of the length-i prefix; u_n is 00 followed by n-2 ones."
 standing = "Independently proved here; not second-read."
 statement = "The exact adaptive worst-case query count for reconstructing an unrestricted binary word from its prefix period sets up to letter exchange is max(0,n-1). For n>=5 the unique normalized word forcing every nontrivial query is 00 followed by n-2 ones."
 hypotheses = ["known length n", "binary alphabet", "exact reconstruction", "one query reveals all positive periods of one prefix at a chosen length"]
