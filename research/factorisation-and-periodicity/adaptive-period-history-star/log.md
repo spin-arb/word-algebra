@@ -39,3 +39,19 @@ All 496 explicit rivals through length 32 differed on their designated
 coordinate only and had at most four runs. The direct census computes
 proper periods via shifted substring equality without using the forced-core
 criterion to identify the surviving words.
+
+## Concurrent integration and frozen extension
+
+PR #47 integrated the unrestricted bound and full-core classification
+independently at 168808c. Preserve the preceding verdict and use its library
+record as the canonical proof. The new record will address the run promise
+under which the four-run witnesses fit.
+
+Before running promised-input tests, freeze this extension. Give a decoder
+for at most three runs, within two queries of the logarithmic lower bound.
+Derive the terminal border formula and prove the query count, then show that
+permitting four runs already gives the exact unrestricted bound. Check every
+normalized word of at most three runs through n=48 against a direct shift
+oracle for reconstruction and query count, and retain the frozen four-run
+and unrestricted finite verification. Preserve empty and singleton cases.
+Accept bounds only with a proof and report failures.
