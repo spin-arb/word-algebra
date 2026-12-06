@@ -23,3 +23,20 @@ Decision rules, frozen:
 - HB/HC values are reported only when the exhaustive search terminates (every branch dies); the maximum surviving length + 1 is the threshold and one longest survivor is recorded as a witness. A search that hits its cap gives `unknown` plus the longest survivor found as a lower bound.
 - Finite prefixes in HD: blocks at the two ends of a prefix that may be incomplete are discarded at each level; the occurrence of s in the prefix is checked directly, so each reported witness is exact even though the infinite-word hypotheses are only approximated.
 - Budget: 90 minutes wall-clock of computation in total; per-threshold search cap 10 minutes; HD prefixes up to length 2·10^6.
+
+## Deviations and run notes (appended; the frozen rules above are unchanged)
+
+1. Argument order. `thresholds.py` takes `MODE k n p`. In the first batch I passed several triples intending (k, p, n), so some runs computed different triples from those intended (e.g. `shirshov-bi 2 4 2` is k=2, n=4, p=2). Every completed run is valid for the triple in its file name (`runs/MODE_k_n_p.txt`); the intended triples were then launched as well. The law record's table names each value by (k, p, n) as defined there.
+2. Memory. The first search implementation kept an explicit stack of all pending children and unbounded memo caches; with 12 searches on 4 cores and a shared memory limit the kernel killed `sesq 3 3`, and three other searches reached 2–4 GB. They were stopped. The search was rewritten to hold only the current path and bounded caches (`run_open.sh` reruns the five open cases, three then two at a time, `ulimit -v` 4 GB). The rewritten search reproduces M(2,3) = 13, Z(2,3) = 29 and N(2,3,3) = 61 exactly. N(3,2,3) = 90 was obtained by the first implementation (it terminated uncapped, 819 928 nodes, 31.7 s).
+3. Caps are wall-clock and were shared with other processes (12 concurrent searches in the first batch; 3 concurrent in the rerun plus the cross-checks), so a capped search received less CPU than its nominal 600 s. In the rewritten search the time is tested every 1024 nodes, so a cap can be overshot when nodes are expensive. A capped result is reported only as a lower bound.
+4. HA3 was decided by proof as well as by search: the adjacent criterion characterises n-divisions for all sequences (library/constructions/bi-ideal-sequences.md), so the hypothesised counterexample does not exist. Recorded as refuted, not as an unchanged retry.
+5. Part D was extended beyond the frozen plan with a third word (the characteristic Sturmian word of slope sqrt(2) − 1) and with printing of the block morphisms per level, after the first two words showed constant directive sequences. These are added observations, not changes to HD.
+
+## Results
+
+- HA1, HA2, HA4: no failure on 62 289 words / 120 071 bi-ideal sequences (`check_a.out`). All source examples reproduced (abababababa degree 3 with its two maximal sequences and two canonical factorisations; Example 4.2.1; Example 4.2.3 unique 3-division, no 4-division; Example 4.1.1).
+- HA3: refuted (no counterexample in range; then proved that none exists). Generalised criterion checked on 1 279 291 sequences with 0 disagreements (`check_general_division.out`).
+- HA5 (Problem 4.4.1): 19 320 sequences, no failure; also a corollary of the generalised criterion.
+- Decrease lemma for n-sequences: 0 violations.
+- HB/HC: see the table in library/laws/sesquipower-unavoidability.md; independent full-enumeration confirmation of 17 small values (`crosscheck.out`) and survivor checks for 4 larger ones (`witness_check.out`).
+- HD: all checks pass for n = 2..9 on prefixes of length 2·10^6 of the Fibonacci, Thue–Morse and slope sqrt(2)−1 Sturmian words (`descent.out`); directive sequences constant (Fibonacci, Thue–Morse from level 3) and period 2 (sqrt(2)−1).
