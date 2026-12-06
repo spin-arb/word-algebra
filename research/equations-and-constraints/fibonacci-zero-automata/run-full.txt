@@ -1,0 +1,13 @@
+[1] trim(Z(F,c)) == W_c and minimal complete DFA has |W_c|+1 states, c=1..25
+[2] automaton language equals Z(F,c) on all words: c=1 len<=13, c=2 len<=8, c=3 len<=6
+[3] N(c) formula == direct exact window count for c<=80; N(1..12) = [5, 29, 65, 121, 189, 269, 369, 481, 613, 757, 917, 1089]
+[4] c=1 states [(-1, -2), (-1, -1), (0, 0), (1, 1), (1, 2)]; edges [((-1, -2), 1, (-1, -1)), ((-1, -1), 0, (-1, -2)), ((-1, -1), 1, (0, 0)), ((0, 0), -1, (-1, -2)), ((0, 0), 0, (0, 0)), ((0, 0), 1, (1, 2)), ((1, 1), -1, (0, 0)), ((1, 1), 0, (1, 2)), ((1, 2), -1, (1, 1))]
+[5] normaliser K=1: trim product states 5, minimal pair-DFA states 4; exact on all inputs of length <= 14
+[5] normaliser K=2: trim product states 20, minimal pair-DFA states 19; exact on all inputs of length <= 9
+[5] normaliser K=3: trim product states 43, minimal pair-DFA states 41; exact on all inputs of length <= 7
+[6] fibre series R_1: dimension 5, equals brute-force fibre sizes up to length 15
+[6] fibre series R_2: dimension 20, equals brute-force fibre sizes up to length 9
+[7] MSD witness 01(01)^m{1,0}: first output digit differs; LSD witness 00 1^{2m} vs 01^{2m+1}: last output digit differs (m<=11)
+[8] skew binary: Z(U,1) = 0* on all words of length <= 14; prefixes (-1)1^m (m<40) completed to zero words with digits in {0,1,2}
+[9] skew binary normal forms (N < 4000) = no leading 0, a 2 only as the last nonzero digit
+[10] R_1 representation dimension 5, Hankel rank 4 (exact minimal dimension)
