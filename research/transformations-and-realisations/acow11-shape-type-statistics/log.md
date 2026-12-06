@@ -29,3 +29,41 @@ Conventions fixed now: words over N_k = {0..k}; permutations of [n] as words; sh
 - H11 (bridge). Gessel normalisation sigma satisfies sigma(pi(a)) = pi(succ(a)), where succ is the cyclic successor inside a Lyndon factor and pi the rank in the order of (11.5.1); i.e. sigma is the standard (FL) permutation of the eBWT of the multiset of Lyndon factors, with the letter order reversed. Rule: exhaustive check on words of length <= 7 over 3 letters; the equivalence with the GR bijection is then argued in the record.
 
 Budget: 60 min single-core CPU in total; any family not completed in budget is recorded with the completed range only. Two library records at most: `library/constructions/gessel-normalisation.md` and `library/laws/shape-determinant-equidistribution.md`.
+
+## Run notes (appended after measurement; the frozen rule above is unchanged)
+
+1. Scripts: `stats.py` (constructions from the definitions), `check.py` (H1-H10 except the series problems; output `results.txt`, about 2 s), `check_problems.py` (series problems 11.3.2, 11.3.3, 11.4.1 and H11; output `results_problems.txt`). Total CPU well under the 60-minute budget. Python 3 standard library only; H11 imports the existing `research/transformations-and-realisations/ebwt-multi-necklace-first-return/ebwt_first_return.py` unchanged as an independent eBWT implementation.
+2. After freezing, pages 340-341 (Problems 11.6.2-11.6.4 and the notes) were read. Two further checks were added there, outside the frozen family and labelled as such: Problem 11.6.2 (derangements and desarrangements) and Problem 11.6.4 (symmetry, with its n = 4 example).
+3. The quadratic recurrence of Problem 11.4.1 is garbled in the text extraction. It was read from a 110-dpi render of manuscript p. 339 (PostScript page 349): EUL_{n+1}(q) = Σ_{0≤j≤(n−1)/2} [n, 2j+1]_q q^{n−2j−1} EUL_{2j+1}(q) EUL_{n−2j−1}(q). The render shows the subscript typeset as `EUL_{2j(+1 q)}`, a misplaced parenthesis for EUL_{2j+1}(q).
+4. Problem 11.3.3's q-Eulerian generating function was rewritten before expansion as (1−u)/(1 − u e((1−u)t; q)) = 1/(1 − u Σ_{a≥1} (1−u)^{a−1} t^a/(q)_a). This is an algebraic identity, since e has constant term 1.
+
+## Results
+
+| H | verdict | range |
+|---|---|---|
+| H1 | all 12 example items reproduce (11.2.1, 11.3.1, 11.3.3, 11.3.6 BS and d, 11.4.1, 11.5.2, 11.5.3 both directions, 11.5.6 order and π/σ, 11.6.2) | as printed |
+| H2 | Prop 11.2.2 holds: 271 (a, b) cases, 0 failures | compositions n ≤ 5, nondecreasing b, b_k ≤ 2 |
+| H3 | Thm 11.3.2 holds: injective, conditions hold, image = admissible pairs | words n ≤ 6 over N_1, N_2 |
+| H4 | Prop 11.3.7 / Cor 11.3.5 hold exactly: 127 compositions, 0 mismatches. Each determinant term (q)_n/Π(q)_{m_j} is a q-multinomial, so the comparison is between exact polynomials | n ≤ 7 |
+| H5 | Props 11.4.2-11.4.3 hold: 0 failures. The W(a, N) counts equal the shape-class counts | all permutations n ≤ 7 |
+| H6 | Thm 11.4.4 holds: 255 shape classes, 0 failures | n ≤ 8 |
+| H7 | Prop 11.5.5 and Thm 11.6.1 hold: type preserved, compatibility holds, injective, image = admissible pairs | words n ≤ 6 over N_1, N_2 |
+| H8 | Cor 11.6.4 holds up to the stated degree D, for every partition | n ≤ 6 |
+| H9 | the claim is confirmed. The smallest counterexample is n = 3, type (3): inv distribution [0,0,2], maj [0,1,1]. For n ≤ 7, inv and maj are equidistributed only on (1^n), on (2) (n = 2) and on (2,2) (n = 4: both give {2, 4, 6}). They differ on every other type, including (2,2,2) | n ≤ 7 |
+| H10 | 11.2.1, 11.3.1 (n ≤ 8), 11.6.1 (Lyndon series, letters ≤ 4, n ≤ 6; n-cycles by imaj, n ≤ 7), 11.3.3 (n ≤ 8), and 11.3.2 with 11.4.1 (EUL_n(q) enumerates alternating permutations by imaj and by inv, n ≤ 9; the recurrence holds for n+1 ≤ 9; the q-differential equation holds in t-degrees ≤ 8) all agree | as stated |
+| H11 | confirmed on 3,533 words. Gessel normalisation σ satisfies σ(π(a)) = π(succ(a)), and σ equals the FL-map of the eBWT of the Lyndon factors of w with the letter order reversed, as computed by the existing eBWT code | words n ≤ 7 over N_1, N_2 |
+
+Added after reading pp. 340-341, outside the frozen family:
+
+- Problem 11.6.2 holds for n ≤ 7 when a desarrangement is read as "first ascent at an even position, with σ(n+1) = +∞". Under that reading, derangements and desarrangements have the same number of permutations for each backstep set, and the imaj series equals d_n(q). The text's parenthetical gloss is "its shape starts with an odd number of 1's", with the chapter's shape convention σ(n+1) = 0 (p. 327). That gloss misclassifies exactly one permutation, the decreasing one, for every n. For n = 1..7 the counts become 1, 0, 3, 8, 45, 264, 1855 against the derangement counts 0, 1, 2, 9, 44, 265, 1854. **Boundary discrepancy.** The definition in words ("first ascent is even") is the correct one, provided the ascent convention σ(n+1) = +∞ is used.
+- Problem 11.6.4: the symmetry holds on shape classes and type classes for n ≤ 6. Its example reproduces: the five permutations of shape (2,2) and their backsteps, and 3 permutations for each of the sets {2,3}, {1,3}, {1,2}.
+
+Locator discrepancies (labels only, not mathematics):
+- Problem 11.2.1 calls Prop 11.2.2 "Theorem 11.2.2" (p. 337).
+- The proof of Cor 11.3.4 calls Thm 11.3.2 "Proposition 11.3.2" (p. 328).
+- Problem 11.4.1 cites "Theorem 11.4.3" for the Foata-Schützenberger statement, which is Thm 11.4.4 (p. 339). Prop 11.4.3 is the Lehmer/W(a, N) bijection.
+- The proof of Prop 11.4.2 writes "0 ≤ ℓ_i ≤ i", where the statement has the sharper ℓ_i ≤ i−1 (p. 330).
+
+Whether the printed 2002 edition carries the same slips is **unknown**. The author's errata were not consulted in this pass.
+
+Standing: the source proofs of Props 11.2.2 and 11.5.5 and of Thms 11.3.2 and 11.6.1 were read and found complete at the level of the checks. Thm 11.4.4 is proved in the source by equality of the two determinants, and that argument was re-derived here (record `library/laws/shape-determinant-equidistribution.md`). H11 is argued in `library/constructions/gessel-normalisation.md`. The finite checks are evidence, not proofs of the general statements.
