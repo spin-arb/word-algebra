@@ -1,110 +1,85 @@
-# Fibonacci normaliser: explicit letter-to-letter transducer, fibre series and non-sequentiality
+# Fibonacci normalisation: minimal letter-to-letter normalisers, the source figures, and two-sided non-sequentiality
 
 ```toml
-id = "fibonacci-normaliser"
+id = "fibonacci-normaliser-minimality-and-sequentiality"
 kind = "construction"
-notation = "as in fibonacci-zero-automaton-states; nu_K: {0..K}^n -> {0,1}^n same-length normalisation; R_K(g) = number of f in {0..K}^{|g|} with U(f) = U(g)"
-standing = "independently-proved (construction correctness, functionality, non-sequentiality, Hankel-rank dimension of R_1); computational-evidence (state counts and agreement with brute force on finite ranges)"
-statement = "The pairs (f, nu_K(f)) are recognised by the trim product of the zero automaton Z(F,K) with the two-state automaton of words without 11; it is deterministic on pair letters, so fibre sizes form an N-rational series; nu_1 is neither left- nor right-sequential."
-hypotheses = "K >= 1; inputs padded on the left with enough zeros that the normal form fits in the input length"
-sources = ["acow / acow-ms, section 7.3.3: Theorem 7.3.9, Proposition 7.3.10, Corollary 7.3.12, Figure 7.4 (manuscript p. 226); section 7.1.1: Lemma 7.1.1 and Proposition 7.1.3 (contrast with integer bases)"]
-dependencies = ["library/laws/fibonacci-zero-automaton-states.md"]
-evidence = ["research/equations-and-constraints/fibonacci-zero-automata/fibzero.py", "research/equations-and-constraints/fibonacci-zero-automata/run-full.txt"]
+notation = "as in construction:linear-numeration-zero-automaton; nu_K: {0..K}^n -> {0,1}^n same-length normalisation (inputs left-padded so the normal form fits); pair-DFA = the normaliser read as a deterministic automaton over letters (f,g)"
+standing = "independently-proved (non-sequentiality in both reading directions; dimension bound); observed (figure comparisons on the rendered manuscript page); computational-evidence (minimal sizes)"
+statement = "The trim normaliser of #32 is deterministic over pair letters; Moore-minimised it has 4, 19, 41 states for K = 1, 2, 3 (4 = ACW Figure 7.4), equal to the minimal dimensions of the representation-count series on no-11 words found in #32; nu_1 is neither left- nor right-sequential."
+hypotheses = "K >= 1"
+sources = ["acow / acow-ms, section 7.3.3: Theorem 7.3.9, Proposition 7.3.10, Corollary 7.3.12, Figures 7.3 and 7.4 (manuscript p. 226, inspected on a local 110-dpi rendering of PostScript page ordinal 236); section 7.1.1: Proposition 7.1.3 (integer bases: right subsequential)"]
+dependencies = ["library/constructions/numeration-zero-automata.md (normaliser construction and correctness)", "library/laws/numeration-representation-counts.md (series and its minimal dimensions)", "library/laws/fibonacci-zero-automaton-states.md"]
+evidence = ["research/equations-and-constraints/fibonacci-zero-automata/fibzero.py (checks 4-7, 10)", "research/equations-and-constraints/fibonacci-zero-automata/run-full.txt"]
 ```
 
-## Source position
+## The source figures (observed)
 
-ACW Proposition 7.3.10 (source-stated) obtains the normalisation as the projection of an intersection of
-rational relations, so it proves existence of a finite transducer without exhibiting one; Figure 7.4
-(source-stated, manuscript p. 226) draws a four-state transducer for the normalisation on {0,1},
-"assuming that input and output words have the same length". For integer bases ACW Proposition 7.1.3
-(source-stated) gives normalisation as a right subsequential function; the Fibonacci case below shows
-that this sequential behaviour does not survive.
+The pinned text conversion garbles Figures 7.3 and 7.4, and #32 records their counts as unknown. A local
+raster rendering of the pinned PostScript (manuscript p. 226) is legible:
 
-## Construction (independently-proved)
+- **Figure 7.3** (Z(F,1)) has five states. With the carry states of
+  [the law](../../laws/fibonacci-zero-automaton-states.md) it is, edge for edge:
+  (0,0) loops on 0; (0,0) -1-> (1,2) -(-1)-> (1,1); (1,1) -0-> (1,2); (1,1) -(-1)-> (0,0); and the mirror
+  (0,0) -(-1)-> (-1,-2) -1-> (-1,-1) -0-> (-1,-2), (-1,-1) -1-> (0,0). The initial and final state is (0,0).
+- **Figure 7.4** (normalisation on {0,1}, same-length convention) has four states. That is the number of
+  states of the Moore-minimised pair-DFA below for K = 1. Its edge labels were not matched one by one.
 
-States are pairs `(sigma, l)` with sigma a state of the zero automaton of Z(F,K) (window W_K of
-[the law](../../laws/fibonacci-zero-automaton-states.md)) and l in {0,1} the last output digit
-(initially 0). On input digit f in {0..K} and output digit g in {0,1}:
+## Minimal pair-DFAs (computational-evidence)
 
-```
-(sigma, l) --f/g--> (sigma . (f - g), g)    allowed iff  not (l = 1 and g = 1)  and  sigma . (f - g) in W_K,
-```
+The normaliser of #32 (carry state x last output digit, trimmed) is deterministic over pair letters: the
+next state is a function of (state, f, g). Moore minimisation over the pair alphabet gives:
 
-accepting iff sigma = (0, y). Trim (accessible and co-accessible).
+| K | trim product states (agrees with #32) | minimal pair-DFA states | brute-force agreement of the transducer |
+|---|---|---|---|
+| 1 | 5 | 4 | all inputs of length <= 14 |
+| 2 (addition) | 20 | 19 | all inputs of length <= 9 |
+| 3 | 43 | 41 | all inputs of length <= 7 |
 
-*Correctness.* A path labelled (f, g), |f| = |g| = n, is accepting iff g has no factor 11 and the
-digitwise difference f - g (digits in [-1, K] ⊆ [-K, K]) lies in Z(F,K), i.e. U(f) = U(g). Words over
-{0,1} without 11 (leading zeros allowed) represent each integer at most once: after deleting leading
-zeros such a word satisfies the criterion of ACW Lemma 7.3.3 (source-stated: d_k...d_0 is normal iff
-d_i u_i + ... + d_0 u_0 < u_{i+1} for every i), because the largest value of a suffix d_i...d_0 without 11 is
-u_i + u_{i-2} + u_{i-4} + ... = u_{i+1} - 1 by the identities in the non-sequentiality section; and the normal
-representation is unique. So the transducer is
-functional and outputs exactly the left-padded normal form whenever it fits in n digits, and nothing
-otherwise.
+**Bound (independently-proved).** Summing a deterministic pair-DFA over the input letter gives a linear
+representation of the fibre-count series g -> #{f : (f,g) accepted} whose dimension is the number of
+states. So the minimal dimension of r_K restricted to no-11 words is at most the minimal pair-DFA size.
+#32 computed those minimal dimensions as 4, 19, 41. Here the Hankel rank of the K = 1 series is
+independently 4. So **the bound is attained for K = 1, 2, 3** (observation). Whether equality holds for
+every K is unknown.
 
-*Determinism on pairs.* From a state, the pair (f, g) determines the next state; so the trim product is
-a deterministic automaton over the pair alphabet (checked in code; immediate from the formula).
+## Theorem (nu_1 is not sequential in either direction) — independently-proved
 
-*Inverse map.* The inverse relation is the fibre: for a normal word g, the inputs f with nu_K(f) = g are
-the labels of accepting paths whose output projection is g. The value map U (a sum) inverts nu_K on its
-image: U(nu_K(f)) = U(f).
-
-## Sizes (computational-evidence)
-
-| K | input alphabet | trim product states | minimal pair-DFA states (Moore) | brute-force agreement |
-|---|---|---|---|---|
-| 1 | {0,1} | 5 | 4 | all inputs of length <= 14 |
-| 2 | {0,1,2} (addition, ACW Cor. 7.3.12) | 20 | 19 | all inputs of length <= 9 |
-| 3 | {0,1,2,3} | 43 | 41 | all inputs of length <= 7 |
-
-For K = 1 the minimal pair-DFA has four states, the same number as ACW Figure 7.4 (observed by
-counting the figure's states; its edges were not matched one by one here).
-
-## Fibre series (independently-proved form; computational check)
-
-For a word g over {0,1}, let `R_K(g) = #{ f in {0..K}^{|g|} : U(f) = U(g) }` when g has no 11 factor.
-Because the trim product is deterministic on pair letters, `R_K(g) = lambda mu(g_1) ... mu(g_n) gamma`
-with `mu(g)[q][r] = #{ f : q --f/g--> r }`, lambda the indicator of the initial state and gamma of the
-accepting states: R_K is an N-rational series of dimension at most the number of trim states (5 for
-K = 1, 20 for K = 2). Checked equal to brute-force fibre sizes for all values representable in length
-<= 15 (K = 1) and <= 9 (K = 2).
-
-For K = 1 and g the normal form of N, R_1(g) is the number of ways to write N as a sum of distinct
-terms of (u_n) (padding is harmless because u_{|g|} > N). This is the classical
-"number of representations as sums of distinct Fibonacci numbers" (bibliographic leads: Klarner 1966;
-J. Berstel, "An exercise on Fibonacci representations", 2001 — contents not consulted, relation to this
-representation unknown). The Hankel matrix of R_1 over prefixes and suffixes of length <= 6 has rank 4;
-since a representation of dimension 5 exists, rank is attained on words of length <= 4, so **the minimal
-linear representation of R_1 over Q has dimension exactly 4** (standard reduction argument; Hankel
-computation exact over Q).
-
-## Theorem (non-sequentiality of nu_1) — independently-proved
-
-nu_1 (same-length Fibonacci normalisation on {0,1}) is not computable by a sequential transducer reading
-most significant digit first, nor by one reading least significant digit first.
+#32 states without proof that the normaliser is not left-sequential. The full statement with proof:
+nu_1 is computed by no sequential transducer reading the most significant digit first, and by none
+reading the least significant digit first. Contrast ACW Proposition 7.1.3: in an integer base,
+normalisation is right subsequential.
 
 *Identities.* `sum_{j=0}^{m} u_{2j+1} = u_{2m+2} - 1` and `sum_{j=0}^{m} u_{2j} = u_{2m+1} - 1` (induction).
-Hence `(10)^{m+1}` is the normal form of u_{2m+2} - 1 and `(10)^m 1` that of u_{2m+1} - 1.
+Hence `(10)^{m+1}` is the normal form of u_{2m+2} - 1 and `(10)^m 1` that of u_{2m+1} - 1. A 0/1 word without
+11 satisfies ACW Lemma 7.3.3, because its largest suffix value from a 1 at index i is
+u_i + u_{i-2} + ... = u_{i+1} - 1. So such a word is the normal form of its value.
 
-*Most significant first.* Let `a_m = 0 1 (01)^m 1` and `b_m = 0 1 (01)^m 0`, length n = 2m + 3. b_m has no
-11, so nu_1(b_m) = b_m, starting with 0. Its 1s sit at odd indices 1, 3, ..., 2m+1, so
-U(b_m) = u_{2m+2} - 1 and U(a_m) = u_{2m+2}, whose padded normal form is 1 0^{2m+2}, starting with 1.
-A left sequential transducer reading the common prefix `0 1 (01)^m` (length 2m+2) can have emitted only a
-common prefix of the two outputs, i.e. nothing; after one more letter it emits at most a bounded number
-of letters (transition output plus final output), but must produce 2m + 3. Contradiction for large m.
+*Most significant digit first.* Let `a_m = 0 1 (01)^m 1` and `b_m = 0 1 (01)^m 0`, both of length
+n = 2m + 3. b_m has no 11, so nu_1(b_m) = b_m starts with 0. Its 1s sit at the odd indices 1, ..., 2m+1,
+so U(b_m) = u_{2m+2} - 1. Then U(a_m) = u_{2m+2}, whose padded normal form 1 0^{2m+2} starts with 1.
 
-*Least significant first.* Let `c_m = 0 0 1^{2m}` and `d_m = 0 1^{2m+1}` (length 2m + 2, common suffix
-1^{2m}). U(1^k) = S_k = u_{k+1} - 2. For k = 2m: u_{2m+1} - 1 has normal form (10)^m 1, so
-u_{2m+1} - 2 has normal form (10)^m 0, ending in 0. For k = 2m + 1: u_{2m+2} - 1 = (10)^{m+1}, so
-u_{2m+2} - 2 has normal form (10)^m 01, ending in 1. A right sequential transducer reading the common
-suffix 1^{2m} from the right must withhold every output digit (the outputs differ in their last digit),
-then emit 2m + 2 digits after two more letters: contradiction as before.
+Suppose a left sequential transducer computes nu_1. After reading the common prefix `0 1 (01)^m` it can
+have emitted only a common prefix of the two outputs, which is empty. One more letter yields at most a
+bounded number of output letters (one transition output plus one final output), but n = 2m + 3 are
+needed. This is a contradiction for large m.
 
-Both families are checked by the reference code for m <= 11.
+*Least significant digit first.* Let `c_m = 0 0 1^{2m}` and `d_m = 0 1^{2m+1}`. Both have length 2m + 2 and
+the common suffix 1^{2m}. Since U(1^k) = u_{k+1} - 2:
+
+- k = 2m: u_{2m+1} - 2 has normal form (10)^m 0, ending in 0;
+- k = 2m + 1: u_{2m+2} - 2 has normal form (10)^m 01, ending in 1.
+
+A right sequential transducer reading 1^{2m} from the right must withhold all output, because the
+two outputs already differ in their last digit. It must then produce 2m + 2 digits from two more
+letters, a contradiction.
+
+Both families are checked by `fibzero.py` for m <= 11.
+
+*Consequence.* Fibonacci normalisation is rational (ACW Theorem 7.3.9) and letter-to-letter after
+padding, but whichever direction it is read in, it needs a non-deterministic (unambiguous) transducer. A carry can travel arbitrarily far towards the most significant end (a_m), and the low
+digits can depend on the far top (c_m, d_m).
 
 ## Open
 
-- Is nu_2 (addition) realised by a transducer with fewer than 19 states if outputs may be longer than
-  inputs, or with a different alignment convention? Unknown.
-- A closed form for the trim product size as a function of K (5, 20, 43 for K = 1, 2, 3): unknown.
+- A closed form for the minimal pair-DFA size as a function of K (4, 19, 41 for K = 1, 2, 3).
+- Whether equality with the minimal series dimension holds for every K.

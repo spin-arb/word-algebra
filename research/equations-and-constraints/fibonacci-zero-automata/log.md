@@ -109,3 +109,22 @@ evidence only — the normal forms of 2^k carry an encoding of k in their low di
 Skew-binary normal forms of the value of 2^k (digits all 2, length k), k = 1..12:
 2, 101, 1100, 11020, 111012, 1111011, 11111010, 111111002, 1111111001, 11111111000,
 111111110200, 1111111110120; k = 26: 111111111111111111111102000.
+
+### Collision with a parallel investigation, and re-scoping (2026-12-06, after first push)
+
+At my first push, origin/master had advanced to 88edcfa (PR #32, claim
+`transformations-and-realisations--numeration-zero-automata`, mechanism
+`acow:ch7:linear-numeration-zero-automaton-and-normalisation`). It was claimed and merged in parallel
+under a different programme and mechanism, so neither claim was refused. Its records prove the same
+window theorem, minimality and asymptotic, the normaliser and the count series. I read them only after
+my derivation was complete. Decision: no duplicate statements in the library. My records now cite #32
+and keep only (a) the model-set identity, a different proof route; (b) the exact count formula; (c) the
+figure readings, which settle #32's open item (e); (d) minimal normaliser sizes; (e) two-sided
+non-sequentiality with proof; (f) the canonical skew-binary counterexample. They also record a
+second-reader verdict on #32: agreement, with no corrections. #32's `verify_all.py` was rerun at
+88edcfa: all checks pass, 24.8 s.
+
+Correction to A1 above: I called the backward greedy walk "a failed method". It fails only as a way to
+reach (0,0). #32 uses the same walk correctly: the eventual cycle lies in {0, ±phi} (in eta
+coordinates), and every point there is accessible, so the walk proves accessibility. The A1 entry
+stands as written (append-only); this note supersedes its judgement.

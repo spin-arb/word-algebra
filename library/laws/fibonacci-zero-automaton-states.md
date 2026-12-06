@@ -1,16 +1,35 @@
-# Fibonacci zero automata: exact state window, minimality and state count
+# Fibonacci zero automata: signed phi-polynomials as a model set, a second proof of the window, and the exact state count
 
 ```toml
 id = "fibonacci-zero-automaton-states"
 kind = "law"
-notation = "u_0=1, u_1=2, u_{n+2}=u_{n+1}+u_n; U(d_k...d_0)=sum d_i u_i; Z(F,c) = words over {-c..c} of value 0; phi=(1+sqrt5)/2, phi'=(1-sqrt5)/2"
-standing = "independently-proved (theorems 1-4); computational-evidence (checks, c <= 25 and c <= 80); conjecture (asymptotic error)"
-statement = "The trim states of the canonical zero automaton of Z(F,c) are exactly the integer points (x,y) with |phi x - y| < c and |y - phi' x| < c phi^3; with a sink they form the minimal complete DFA; N(c) = number of such points has an exact Beatty-floor formula, N(c) = (4 phi^3/sqrt5) c^2 + E(c)."
+notation = "u_0=1, u_1=2, u_{n+2}=u_{n+1}+u_n; U(d_k...d_0)=sum d_i u_i; Z(F,c) = words over {-c..c} of value 0; phi=(1+sqrt5)/2, phi'=(1-sqrt5)/2; P_c = finite sums sum b_k phi^k with |b_k|<=c"
+standing = "independently-proved (Theorem 1 model-set identity, Theorem 2 sharp co-reachability, Theorem 4 exact count; Theorems 1-3 re-derive construction:linear-numeration-zero-automaton by a different route); computational-evidence (checks); conjecture (asymptotic error)"
+statement = "P_c = {eta in Z[phi] : |eta*| < c phi^2}; hence a second, induction-on-c proof that the trim states of Z(F,c) are the window |phi x - y| < c, |y - phi' x| < c phi^3 (with exact boundary), agreeing with PR #32; and N(c) = |window| has an exact Beatty-floor formula, N(c) = (4 phi^3/sqrt5) c^2 + E(c), E(c) in (-8,4) for c <= 1200."
 hypotheses = "c >= 1 an integer; Fibonacci numeration of ACW Example 7.3.2"
 sources = ["acow / acow-ms, manuscript pp. 219-226, section 7.3: Example 7.3.2, Lemma 7.3.3, Theorem 7.3.9, Propositions 7.3.10 and 7.3.11, Figure 7.3 (p. 226)"]
-dependencies = ["library/constructions/fibonacci-zero-automata/README.md"]
+dependencies = ["library/constructions/numeration-zero-automata.md (construction:linear-numeration-zero-automaton: carry automaton, window Theorem 1, minimality Theorem 2, size Theorem 3)", "library/constructions/fibonacci-zero-automata/README.md"]
 evidence = ["research/equations-and-constraints/fibonacci-zero-automata/fibzero.py", "research/equations-and-constraints/fibonacci-zero-automata/run-full.txt"]
 ```
+
+## Relation to the integrated record
+
+[construction:linear-numeration-zero-automaton](../constructions/numeration-zero-automata.md) (merged in
+PR #32 while this investigation ran in parallel) already states and proves the window theorem, minimality
+and the O(d) asymptotic, by two greedy walks onto d-independent finite sets. This record was derived
+independently of it and adds:
+
+- **Theorem 1**: the identity "finite signed phi-polynomials = one-sided model set", proved by induction on
+  c through density of conjugates. It is stronger than accessibility of the window: it describes *all*
+  reachable states, including the non-co-reachable ones.
+- **Theorem 2**: co-reachability as an exact equivalence with the boundary points ±(2c,3c) identified,
+  via a completeness lemma for signed-digit values.
+- **Theorem 4**: an exact finite formula for the count, where #32 claims no closed form.
+- An edge-for-edge match of the c = 1 automaton with ACW Figure 7.3, which #32 records as unknown.
+
+As a second reading of #32's Theorems 1-3 (reached by a different argument and different code): the state
+sets, minimality and counts agree; this code's counts agree with #32's for every c <= 30 and extend
+to c <= 80 by a direct exact count and to c <= 1200 by the formula.
 
 ## Setting
 
@@ -24,7 +43,7 @@ size or minimality statement; Figure 7.3 (manuscript p. 226) draws the automaton
 Write `S_n = u_0 + ... + u_{n-1}`. Then `S_n = u_{n+1} - 2` (induction: S_0 = 0 = u_1 - 2 and
 S_{n+1} = u_{n+1} - 2 + u_n = u_{n+2} - 2).
 
-## Construction (independently-proved)
+## Construction (independently-proved; it is the carry automaton of #32, Lemma 0, for m = 2)
 
 For a word f over the integers put `s_n(f) = U(f 0^n)`. Since every index is non-negative,
 `u_{j+n+2} = u_{j+n+1} + u_{j+n}` gives `s_{n+2} = s_{n+1} + s_n` for all n >= 0, so the sequence is
@@ -89,7 +108,7 @@ co-reachable. If `|xi| > c phi^3` it tends to -infinity, so the inequality fails
 therefore (by monotonicity) for all n. If `|xi| = c phi^3 = c(2 + sqrt5)` then (x,y) = ±(2c, 3c), for
 which `s_n = ±c u_{n+1}` and `|s_n| = c S_n + 2c > c S_n` for every n: not co-reachable.
 
-## Theorem 3 (trim states and minimality) — independently-proved
+## Theorem 3 (trim states and minimality) — independently-proved; same statement as #32 Theorems 1-2, different proof
 
 The trim part of the automaton has state set
 
@@ -146,8 +165,9 @@ phi, which the formula of Theorem 4 reduces to; not proved here).
 
 ## Consequences and relations
 
-- Gives an exact form of ACW Proposition 7.3.11 for the Fibonacci system: the abstract right congruence
-  there has exactly N(c) + 1 classes on all words (N(c) on prefixes of Z(F,c)).
+- With #32, an exact form of ACW Proposition 7.3.11 for the Fibonacci system: the abstract right
+  congruence there has exactly N(c) + 1 classes on all words (N(c) on prefixes of Z(F,c)), and N(c) is now
+  given by a finite formula.
 - The trim state set is a two-dimensional cut-and-project (model) set: the lattice Z[phi] in its
   Minkowski embedding, cut by the box |xi| < c phi^3, |xi*| < c. Reachability alone is the
   one-sided model set |xi*| < c (Theorem 1), co-reachability alone the strip |xi| < c phi^3

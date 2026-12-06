@@ -8,9 +8,18 @@ standing = "independently-proved (theorem); computational-evidence (checks); con
 statement = "U = (2^{n+1}-1) is the canonical numeration system of the Pisot number 2 and L(U) is recognisable, but its characteristic polynomial (X-1)(X-2) is not the minimal polynomial of 2, and Z(U,2) is not recognisable (while Z(U,1) = 0*)."
 hypotheses = "none beyond the definitions"
 sources = ["acow / acow-ms, section 7.3: Theorem 7.3.8 (canonical system recurrence), Theorem 7.3.9 and Proposition 7.3.11 (hypothesis: characteristic polynomial equal to the minimal polynomial of a Pisot number), Proposition 7.3.10"]
-dependencies = ["library/laws/fibonacci-zero-automaton-states.md"]
+dependencies = ["library/laws/fibonacci-zero-automaton-states.md", "library/constructions/numeration-zero-automata.md (delimiting counterexamples u_n = n+1 and u_n = 2F_n - 1)"]
 evidence = ["research/equations-and-constraints/fibonacci-zero-automata/fibzero.py (checks 8 and 9)"]
 ```
+
+## Relation to #32
+
+[construction:linear-numeration-zero-automaton](../numeration-zero-automata.md) already shows the hypothesis of
+Prop 7.3.11 cannot be dropped, with u_n = n + 1 and u_n = 2F_n - 1, where Z(U,1) is not recognisable. The
+example here adds two features. First, U is the *canonical* system U_beta of a Pisot number (ACW Thm 7.3.8),
+so canonicity together with a Pisot dominant root does not rescue recognisability. Second, the failure depends
+on the digit bound: Z(U,1) is recognisable (it is 0*), while Z(U,2) is not. The mechanism is the same as
+there: the root 1 carries an undamped digit-sum counter.
 
 ## Why this system
 
