@@ -4,12 +4,12 @@
 id = "law:defect-graph-bound-refinement"
 kind = "law"
 notation = "X ⊆ A⁺ finite; G_X dependency graph (vertices X, edge x — x' iff xz = x'z' for some z, z' ∈ X*); c(X) its number of connected components; r(X) = Card base of the free hull; Y_0 = X, Y_1, … a flattening sequence (construction:free-hull-flattening)"
-standing = "mixed: r(X) ≤ c(X) ≤ Card X − 1 for non-codes source-stated (acow Prop 6.2.3); monotonicity along flattening, equality for c ≤ 2 and Card X ≤ 3, and the rank-function laws independently-proved; minimality of the strict example and absence of further patterns computational-evidence"
+standing = "mixed: r(X) ≤ c(X) ≤ Card X − 1 for non-codes source-stated (acow Prop 6.2.3); monotonicity along flattening, equality for c ≤ 2 and Card X ≤ 3, minimal Lg 7 and the rank-function laws independently-proved and second-reader checked (research/equations-and-constraints/free-hull-second-reading/log.md); minimality of the strict example and absence of further patterns computational-evidence"
 statement = "Along any flattening sequence c(Y_0) ≥ c(Y_1) ≥ … ≥ c(Y_end) = r(X). So every intermediate set gives a bound at least as sharp as acow Prop 6.2.3, and the last one is exact. r(X) = c(X) whenever c(X) ≤ 2, in particular when Card X ≤ 3. Strict inequality first occurs at X = {a, ab, ba, bb} (r = 2, c = 3), which over {a, b} has the least possible Lg = 7. The rank r is subadditive on unions but neither monotone nor submodular."
 hypotheses = "X finite, 1 ∉ X"
 sources = ["acow / acow-ms (gzip sha256 24d07369…abd8e), manuscript pp. 180–181, §6.2.1: definition of G_X, Prop 6.2.3 and proof, Example 6.1.1 (continued: G_{a,ab,ba} has two components); printed pages unknown", "cow / cow-ch1-ms (sha256 8b0490eb…4cb076), manuscript p. 6, Theorem 1.2.5 (defect); printed page unknown"]
 dependencies = ["construction:free-hull-flattening (library/constructions/free-hull.md)", "acow Prop 6.2.2 (First_Y(X) = Y)", "cow Cor 1.2.6 (two words form a code unless they are powers of one word)"]
-evidence = ["research/equations-and-constraints/defect-theorem-free-hull/README.md", "research/equations-and-constraints/defect-theorem-free-hull/check.py", "research/equations-and-constraints/defect-theorem-free-hull/results.txt"]
+evidence = ["research/equations-and-constraints/defect-theorem-free-hull/README.md", "research/equations-and-constraints/defect-theorem-free-hull/check.py", "research/equations-and-constraints/defect-theorem-free-hull/results.txt", "research/equations-and-constraints/free-hull-second-reading/log.md"]
 ```
 
 ## What the source states
@@ -68,8 +68,11 @@ proposition, this explains why acow's Example 6.1.1, X = {a, ab, ba}, is still e
 With Card X = 4 and Lg ≤ 6, the only length profile over two letters is (1, 1, 2, 2). That forces
 a, b ∈ X, and then each remaining word is joined to its first letter, so c = 2. Card X ≥ 5 needs
 Lg ≥ 8. Every binary set with Card 4 and Lg = 7 has all lengths ≤ 3 and lies in the exhaustive
-range. There, the least strict examples are {a, ab, ba, bb}, {b, aa, ab, ba} and
-{a, ab, ba, bba}. In total 148 strict sets occur in the range.
+range. Exactly two strict sets have Lg 7: {a, ab, ba, bb} and its image {b, aa, ab, ba} under
+a ↔ b. In total 148 strict sets occur in the range. (Second-reader correction: the first version
+also listed {a, ab, ba, bba}, which is strict but has Lg 8; it was the third entry of a truncated
+print, not a least example. Independent rerun: every flattening order, not just the recorded trace,
+keeps c non-increasing in the range and in all 26 404 binary 4-sets with a word of length 4.)
 
 ## Rank-function laws
 

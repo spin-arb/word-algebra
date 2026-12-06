@@ -4,12 +4,12 @@
 id = "law:hull-rank-chain"
 kind = "law"
 notation = "X ⊆ A⁺ finite; r(X) = min{Card(Y) : X ⊆ Y*} combinatorial rank; r_u, r_ω, r_ζ, r_f = Card of the base of the right-unitary, ω-free, ζ-free, free hull; H_u ⊇ H_ω ⊇ H_f the hull monoids (H_ω = finite words of the ω-free hull)"
-standing = "mixed: rank definitions and the chain statement source-stated (as an exercise); proofs of the chain, r_ζ ≤ r_ω, the rank-one collapse, disjoint-alphabet additivity, the Card ≥ 6 bound for full strictness and coding-morphism transport independently-proved; the binary minimum total length 17 and its four minimisers computational-evidence (exhaustive)"
+standing = "mixed: rank definitions and the chain statement source-stated (as an exercise); proofs of the chain, r_ζ ≤ r_ω, the rank-one collapse, disjoint-alphabet additivity, the Card ≥ 6 bound for full strictness and coding-morphism transport independently-proved and second-reader checked (research/equations-and-constraints/free-hull-second-reading/log.md); the binary minimum total length 17 and its four minimisers computational-evidence (exhaustive)"
 statement = "For finite X ⊆ A⁺: r ≤ r_u ≤ r_ω ≤ r_f ≤ Card(X) and r ≤ r_ζ ≤ r_ω, while r_ζ and r_u are incomparable. r = 1 forces all ranks to be 1, so the fully strict chain needs Card(X) ≥ 6; Card 6 is attained, and over a two-letter alphabet the least total length of a fully strict example is 17, attained by exactly four sets: {a, aa, aba, abb, baba, babb}, {a, aa, aba, abb, bbba, bbbb} and their images under a ↔ b."
 hypotheses = "X finite, X ⊆ A⁺"
 sources = ["acow / acow-ms (gzip sha256 24d07369…), ch. 6, Problem 6.2.5 (a) chain, (b) strict example, manuscript pp. 198–199; §6.2 Theorems 6.2.1, 6.2.4, Prop. 6.2.2, 6.2.3; §6.3 Theorems 6.3.2, 6.3.4, Example 6.3.5; printed pages unknown", "cow / cow-ch1-ms (sha256 8b0490eb…), manuscript p. 6, Theorem 1.2.5; printed page unknown"]
 dependencies = ["construction:certified-hull-rewriting (library/constructions/certified-free-hull.md)", "acow Prop. 6.1.6, 6.1.12 (free ⇔ stable)"]
-evidence = ["research/equations-and-constraints/certified-free-hulls/log.md", "research/equations-and-constraints/certified-free-hulls/verify_all.py", "research/equations-and-constraints/certified-free-hulls/results.txt", "research/equations-and-constraints/certified-free-hulls/search_chain6_exact.py", "research/equations-and-constraints/certified-free-hulls/search_chain6_exact.txt", "research/equations-and-constraints/certified-free-hulls/search_chain6_exact17.txt", "research/equations-and-constraints/certified-free-hulls/search_chain6.txt", "research/equations-and-constraints/certified-free-hulls/explore.txt"]
+evidence = ["research/equations-and-constraints/certified-free-hulls/log.md", "research/equations-and-constraints/certified-free-hulls/verify_all.py", "research/equations-and-constraints/certified-free-hulls/results.txt", "research/equations-and-constraints/certified-free-hulls/search_chain6_exact.py", "research/equations-and-constraints/certified-free-hulls/search_chain6_exact.txt", "research/equations-and-constraints/certified-free-hulls/search_chain6_exact17.txt", "research/equations-and-constraints/certified-free-hulls/search_chain6.txt", "research/equations-and-constraints/certified-free-hulls/explore.txt", "research/equations-and-constraints/free-hull-second-reading/log.md"]
 ```
 
 ## Source statement (source-stated)
@@ -55,7 +55,9 @@ Hence a fully strict chain has r ≥ 2 and Card(X) ≥ r + 4 ≥ 6.
 r, r_u, r_ω, r_ζ, r_f is the sum of its values on X₁ and X₂. *Proof.* For a hull H of X, H ∩ A_i*
 is again free / stable / unitary (each condition is closed under intersection with A_i*, because the
 premises and conclusion of stability or unitarity are factors of words in A_i*) and contains X_i, so
-it contains the hull of X_i; the union of the two bases is of the required type (a double
+it contains the hull of X_i (for the binoid hulls intersect with A_i^∞: a free finitary binoid Y^∞
+meets A_i^∞ in (Y ∩ A_i⁺)^∞, since a factorisation of a word over A_i uses only words over A_i); the
+union of the two bases is of the required type (a double
 factorisation splits along letters) and contains X, so it generates H. For r, the words used in
 factorising X_i are factors of X_i. ∎ (126 unions checked, 0 failures.)
 Each single gap is realised (shortest binary examples, rank vectors (r, r_u, r_ω, r_f, Card)):
@@ -82,8 +84,10 @@ the Card ≥ 6 bound, the minimum cardinality (6, any alphabet) and the binary m
 - acow Prop. 6.2.3 (Card(Y_f) ≤ c(X)) is strict for {a, ab, ba, bb}: c = 3 (components {a, ab},
   {ba}, {bb}) and Y_f = {a, b}. In the frozen domain it is strict for 148 of 1455 non-codes.
 - acow Theorem 6.3.4 is sharp with Card(X) = 4, which is forced (Card 3 would put X in z*): the
-  shortest binary code with neither X nor X̃ an ω-code is {aa, ab, bb, aab} (total length 9, ζ-hull
-  {a, b}), shorter than acow Example 6.3.5 (total length 10). Total length 9 is minimal over {a, b}:
+  shortest binary codes with neither X nor X̃ an ω-code have total length 9, and there are exactly
+  four: {aa, ab, bb, aab} and its images {aa, ab, bb, abb}, {aa, ba, bb, baa}, {aa, ba, bb, bba} under
+  reversal and a ↔ b (ζ-hull {a, b} in each case); this is shorter than acow Example 6.3.5 (total
+  length 10). Total length 9 is minimal over {a, b}:
   every 4-set of total length ≤ 8 has words of length ≤ 4 and was searched, a 5-set of total
   length ≤ 8 contains both letters and is therefore not a code, and larger sets exceed total length 8.
 
