@@ -1,0 +1,25 @@
+[L1] Complete-return prefix code, omega-order iso, primitivity/power, eBWT composition
+  PASS single exhaustive (binary n<=10, ternary n<=6, |w|<=n+2): 25304 (T,w) pairs
+  PASS single exhaustive composition (binary n<=8, all w, all v): 10763 triples
+  PASS multi-necklace eBWT (including 500 duplicate-necklace cases): 2500 systems
+[L2] Right-extension branching interval decomposition & Zero-Extra-Depth Order Law
+  PASS branching + zero-extra-depth order law: 6000 cases (single-context=5325, multi-context=675, plain-lex-disagrees=607)
+[L3] Universal eBWT run monotonicity, fb-deficit, return-alphabet bound & clustering closure
+  PASS exhaustive binary n<=12 & ternary n<=8: 132936 (T,w) pairs
+  PASS direct clustering d=3, n<=16: 1042 words, 54562 derivations, all clustering; minimal non-perfect-preserving length n=9 (4 (T,w) witnesses at n=9)
+    Minimal d=3 non-perfect witness: T=(0, 1, 0, 1, 1, 0, 1, 0, 2), w=(1, 0), D=(1, 0, 2), L_D=(1, 2, 0), eta={0: (1, 0), 1: (1, 0, 1), 2: (1, 0, 2, 0)}
+  PASS direct clustering d=4, n<=12: 3154 words, 266268 derivations, all clustering; minimal non-perfect-preserving length n=10 (4 (T,w) witnesses at n=10)
+  PASS multi-necklace eBWT monotonicity/fb-deficit/return-bound: 3000 systems
+[L4] Sum-of-widths identity, branching-width dichotomy, and k-bonacci exact nested BWT
+  PASS sum-of-widths identity exhaustive (binary n<=10, ternary n<=6): 15861 pairs
+  PASS k=2-bonacci (0<=n<=14, max |w|=987): exact BWT word + nested formula + run count formula
+  PASS k=3-bonacci (0<=n<=14, max |w|=5768): exact BWT word + nested formula + run count formula
+  PASS k=4-bonacci (0<=n<=13, max |w|=5536): exact BWT word + nested formula + run count formula
+  PASS k=5-bonacci (0<=n<=11, max |w|=1793): exact BWT word + nested formula + run count formula
+  PASS k=6-bonacci (0<=n<=12, max |w|=3840): exact BWT word + nested formula + run count formula
+  PASS Arnoux-Rauzy vs 3-IET dichotomy: t_8 had 4 bispecials all widths=[1,1,1]; 3-IET (n=40) had 13 right-specials (|R|=3) all widths=[1,2]
+[C2/C4] Direct verification of zero_extra_depth_branch (C2) & O(n) kbonacci_bwt_rle (C4)
+  PASS C2 zero_extra_depth_branch (strictly truncated eta_prefix of depth |x'|): 3000 cases
+  PASS C4 kbonacci_bwt_rle: 69 exact materialised matches; Tribonacci n=100 has |t_100|=331800673921785084815380861 and r(BWT)=134 computed in O(n)
+
+ALL VERIFICATION CHECKS PASSED.
