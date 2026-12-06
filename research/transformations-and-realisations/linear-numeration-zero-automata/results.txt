@@ -1,0 +1,41 @@
+
+== 1. stable carry-vector zero automata (decision rule: same minimal size for 3 doublings)
+Fibonacci    gamma=1: minimal trim sizes for B=8..128 [5, 5, 5, 5, 5] -> 5 states (= trim carry vectors), max |carry| = 2
+Fibonacci    gamma=2: minimal trim sizes for B=8..128 [29, 29, 29, 29, 29] -> 29 states (= trim carry vectors), max |carry| = 6
+Fibonacci    gamma=3: minimal trim sizes for B=8..128 [59, 65, 65, 65, 65] -> 65 states (= trim carry vectors), max |carry| = 9
+Tribonacci   gamma=1: minimal trim sizes for B=8..128 [7, 7, 7, 7, 7] -> 7 states (= trim carry vectors), max |carry| = 4
+Tribonacci   gamma=2: minimal trim sizes for B=8..128 [81, 91, 91, 91, 91] -> 91 states (= trim carry vectors), max |carry| = 9
+Tribonacci   gamma=3: minimal trim sizes for B=8..128 [161, 337, 337, 337, 337] -> 337 states (= trim carry vectors), max |carry| = 14
+
+== 2. automaton language = brute-force zero words (all lengths <= Lmax)
+Fibonacci    gamma=1: agree on all 265720 words of length <= 11; 778 zero words
+Fibonacci    gamma=2: agree on all 488281 words of length <= 8; 3405 zero words
+Fibonacci    gamma=3: agree on all 137257 words of length <= 6; 1671 zero words
+Tribonacci   gamma=1: agree on all 265720 words of length <= 11; 208 zero words
+Tribonacci   gamma=2: agree on all 488281 words of length <= 8; 1509 zero words
+Tribonacci   gamma=3: agree on all 137257 words of length <= 6; 947 zero words
+
+== 3. letter-to-letter normaliser = greedy representation (padded), product Z x L(U)
+Fibonacci    C={0..2}: on 10818 padded inputs the normaliser outputs the padded greedy rep exactly when it fits, else nothing (max extra length 3)
+Fibonacci    C={0..3}: on 5397 padded inputs the normaliser outputs the padded greedy rep exactly when it fits, else nothing (max extra length 4)
+Tribonacci   C={0..2}: on 8927 padded inputs the normaliser outputs the padded greedy rep exactly when it fits, else nothing (max extra length 2)
+Tribonacci   C={0..3}: on 4413 padded inputs the normaliser outputs the padded greedy rep exactly when it fits, else nothing (max extra length 3)
+
+== 4. growth when P_U carries an extra factor (supporting evidence only)
+u_n=F_{n+1}-1, P_U=(X^2-X-1)(X-1): gamma=1 minimal trim sizes B=4..64: [11, 58, 177, 438, 1013] (strictly increasing); trim vectors [11, 67, 221, 591, 1533]
+
+== 5. cyclotomic separating words: z^j has residual {h : pi(h) = -j c(|h|)}
+u_n=F_{n+1}-1, P_U=(X^2-X-1)(X-1): z=(1, -1, -1), period 1, c(0..0)=[1]; pi(z^j 0^n)=j c(n) for j<25,n<40; 25x25 separation matrix is the identity (all digits in {-1,0,1})
+canonical U_beta, d_beta(1)=10001: z=(1, 0, -1, -1, 0, 0), period 6, c(0..5)=[-1, -1, 0, 1, 1, 0]; pi(z^j 0^n)=j c(n) for j<25,n<40; 25x25 separation matrix is the identity (all digits in {-1,0,1})
+
+== 6. non-cyclotomic separating words: z 0^t, z = P_U/(X^2-2) = X^2-X-1
+u_n=G_n+2^floor(n/2), P_U=(X^2-X-1)(X^2-2): canonical digit bound K=1; c(n+2)=2c(n), c(0..5)=[0, -1, 0, -2, 0, -4]; all 66 pairs t<t'<12 separated by an explicit h (max |h| = 28)
+
+== 7. closed form P_{U_beta} = B_t / gcd(B_t, 1+X+...+X^{m-1}) on the plastic example
+U_beta(10001) satisfies X^5-X^4-1 but not X^3-X-1; its Phi_6-part is non-zero -> P_U = (X^3-X-1)Phi_6
+
+== 8. cancellation rescue: d_beta(1)=1101, B=(X^3-2X^2+X-1)(X+1) but P_U = M_beta
+same sequence, minimal recurrence: gamma=1 minimal trim sizes B=8..128 [13, 13, 13, 13, 13] (stable); language = brute force up to length 10
+same sequence, minimal recurrence: gamma=2 minimal trim sizes B=8..128 [111, 153, 153, 153, 153] (stable); language = brute force up to length 7
+
+ALL CHECKS PASSED
