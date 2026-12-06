@@ -1,0 +1,2547 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research on words, periods, tableaux and the operations that connect them.">
+      
+      
+      
+        <link rel="canonical" href="https://spin-arb.github.io/word-algebra/overlap-splice-and-compatibility-assembly/">
+      
+      
+      
+        <link rel="prev" href="../singer-transvection-first-return-code/">
+      
+      
+        <link rel="next" href="../critical-factorisation/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/mark.svg">
+      <meta name="generator" content="zensical-0.0.71">
+    
+    
+      
+        <title>Constructive Overlap Assembly, Monotone Middle-Letter Lifts, and Extreme-Rank Contraction - Word algebra</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.68ef4dbf.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/vendor/katex.min.css">
+    
+      <link rel="stylesheet" href="../assets/site.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Word algebra" class="md-header__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Word algebra
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Constructive Overlap Assembly, Monotone Middle-Letter Lifts, and Extreme-Rank Contraction
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Word algebra" class="md-nav__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    Word algebra
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Word algebra
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Catalogue
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Structures
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Structures
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Period sets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plactic-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plactic monoid
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operators
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Operators
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guarded-first-return-pullback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guarded first-return pullback and exact linearity classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schur-guarded-first-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operator: Schur-Complement Guarded First-Return Transfer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schensted-insertion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Schensted insertion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Constructions
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Constructions
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-order-assembly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Assembly of local first-return cyclic orders into a primitive necklace
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-realisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Binary realisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-commutation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Biword commutation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-block-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Block refinement, canonical cut insertion, and exact assembly for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-period/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central local period
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../central-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../certified-free-hull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Certified hull rewriting: free, ω-free, ζ-free and right-unitary hulls of a finite set of words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../derivation-branching-poset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compatible-Cut Derivation, Branching Posets, and Boundary-Annotated Linear Derivation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../singer-transvection-first-return-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Construction: Singer+Transvection First-Return Prefix Code
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Constructive Overlap Assembly, Monotone Middle-Letter Lifts, and Extreme-Rank Contraction
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Constructive Overlap Assembly, Monotone Middle-Letter Lifts, and Extreme-Rank Contraction
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#construction-1-exit-identity-bridge-splice-exit_identity_bridge_c4-exit_identity_bridge_c3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Construction 1: Exit-Identity Bridge Splice (<code>exit_identity_bridge_c4</code>, <code>exit_identity_bridge_c3</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#construction-2-monotone-middle-letter-insertion-c3_lift_word-c4_lift_word-and-on-specialisations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Construction 2: Monotone Middle-Letter Insertion (<code>c3_lift_word</code>, <code>c4_lift_word</code>) and <span class="arithmatex">\(O(N)\)</span> Specialisations
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#construction-3-universal-k-letter-diagonal-prefix-code-morphism-diagonal_lift_k-six_ternary_diagonal_lifts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Construction 3: Universal <span class="arithmatex">\(k\)</span>-Letter Diagonal Prefix-Code Morphism (<code>diagonal_lift_k</code>, <code>six_ternary_diagonal_lifts</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#construction-4-extreme-rank-run-contraction-contract_min_rank-contract_max_rank" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Construction 4: Extreme-Rank Run Contraction (<code>contract_min_rank</code>, <code>contract_max_rank</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#construction-5-sparse-matrix-constrained-bwt-l-solver-solve_profile_constrained" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Construction 5: Sparse-Matrix Constrained BWT-<span class="arithmatex">\(L\)</span> Solver (<code>solve_profile_constrained</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../critical-factorisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Critical factorisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-bifix-cut-advance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cut-advance permutations, cyclic derived bifix codes, coset automata, and internal-transformation surgery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ebwt-swap-surgery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  eBWT Adjacent-Swap Surgery and Closed-Form Binary Fibre Reconstruction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-transitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact binary period sets before and after appending
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../derived-ebwt-branching-oracle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact Derived-eBWT, Zero-Extra-Depth Branching Oracle, and O(n) k-Bonacci BWT-RLE Constructions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cycle-fibre-enumeration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact inversion and fibre enumeration for local first-return cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-observation-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact observation-space return constructions and affine-induction classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automata-normaliser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fibonacci normalisation: minimal letter-to-letter normalisers, the source figures, and two-sided non-sequentiality
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maximal-suffix-critical-cut/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Maximal-suffix cut
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../partial-period-histories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reconstructing a partially observed period history
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-history-observation-bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reconstructing after erasing prefix observations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-return-morphism-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The Finite Return-Morphism (S-adic) Graph and Exact Free-Group Algorithms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../free-hull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The free hull, computed: flattening, hull factorisation and transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automata-skew-binary-counterexample/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The minimal-polynomial hypothesis cannot be dropped: skew binary (canonical system of beta = 2)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-envelope-return-decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three-envelope return decomposition, Krylov return operation, and dimension vs. cost
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../universal-catalysed-cycle-assembly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Universal catalysed assembly, catalyst inflation, and threshold certification for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numeration-zero-automata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Zero automata of linear numeration systems: carry states, the Fibonacci window, minimality and normalisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Laws
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-dendric-bifix-codes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Complete bifix codes, finite-index bases, and multi-orbit decoding on finite cyclic dendric words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conjugacy-equation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conjugacy equations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numeration-representation-counts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Counting representations in the Fibonacci system: an ℕ-linear representation on normal forms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../defect-theorem-graph-bound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Defect along flattening: the dependency-graph bound, refined and delimited
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-dendric-return-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dendric Languages and Return-Word Theory on Finite Cyclic Words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-sorting-coherence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exactly when biword sorting schedules agree
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automaton-states/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fibonacci zero automata: signed phi-polynomials as a model set, a second proof of the window, and the exact state count
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../field-dependent-polynomial-lifts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Field-dependent Koopman observation spaces and Frobenius-twist polynomial lifts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fine–Wilf and period graphs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trace-swap-path-coherence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Independent-letter swaps: normal forms and path coherence
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operation-preserving-forgetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Knuth equivalence and forgetting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compatible-cut-derivation-composition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws of Compatible-Cut Return Derivation, Composition, and Branching
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module-rigidity-and-hankel-return-blowup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws: (U, P_B)-Module Rigidity, Noncommutative Hankel Blowup, and Envelope Separations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-letter-local-cyclic-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-letter compatibility, catalysis, and obstructions of local first-return cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multiletter-local-cycle-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-letter local cyclic orders: injectivity, compatibility, catalysis, and splicing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ebwt-multi-necklace-first-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-Necklace (eBWT) Local First-Return Realisability and Fibre Laws
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pbr-global-compatibility-and-obstructions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pairwise vs. Adjacent Binary Realisability, Higher-Order Obstructions, and Constructive Overlap Assembly
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../polynomial-lifts-and-stable-envelopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Polynomial lifting, finite-rank observation spaces, and stable envelopes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-order-realisability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Realisability, obstructions, and counting for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../return-derivation-branching-bwt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Return-Word Derivation Functoriality, Context Branching, eBWT Run Monotonicity, and Dendric-vs-BWT Separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statistic-transport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistic transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hull-rank-chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The hull rank chain r ≤ r_u ≤ r_ω ≤ r_f ≤ Card(X), its strictness and its transports
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-period-fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three periods
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cycle-catalysis-thresholds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Universal catalysis thresholds, position polarity, superlinear scaling, and multi-catalyst synergy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zero-automaton-recognisability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  When is the zero automaton of a linear numeration system finite?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Derivations
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Derivations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../robinson-schensted/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Robinson–Schensted
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sources and standing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#construction-1-exit-identity-bridge-splice-exit_identity_bridge_c4-exit_identity_bridge_c3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Construction 1: Exit-Identity Bridge Splice (<code>exit_identity_bridge_c4</code>, <code>exit_identity_bridge_c3</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#construction-2-monotone-middle-letter-insertion-c3_lift_word-c4_lift_word-and-on-specialisations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Construction 2: Monotone Middle-Letter Insertion (<code>c3_lift_word</code>, <code>c4_lift_word</code>) and <span class="arithmatex">\(O(N)\)</span> Specialisations
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#construction-3-universal-k-letter-diagonal-prefix-code-morphism-diagonal_lift_k-six_ternary_diagonal_lifts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Construction 3: Universal <span class="arithmatex">\(k\)</span>-Letter Diagonal Prefix-Code Morphism (<code>diagonal_lift_k</code>, <code>six_ternary_diagonal_lifts</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#construction-4-extreme-rank-run-contraction-contract_min_rank-contract_max_rank" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Construction 4: Extreme-Rank Run Contraction (<code>contract_min_rank</code>, <code>contract_max_rank</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#construction-5-sparse-matrix-constrained-bwt-l-solver-solve_profile_constrained" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Construction 5: Sparse-Matrix Constrained BWT-<span class="arithmatex">\(L\)</span> Solver (<code>solve_profile_constrained</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="constructive-overlap-assembly-monotone-middle-letter-lifts-and-extreme-rank-contraction">Constructive Overlap Assembly, Monotone Middle-Letter Lifts, and Extreme-Rank Contraction<a class="headerlink" href="#constructive-overlap-assembly-monotone-middle-letter-lifts-and-extreme-rank-contraction" title="Permanent link">&para;</a></h1>
+<div class="record-statement">
+<p>Five exact constructions assemble and reduce multi-letter Gessel-Reutenauer local cyclic profiles in the overlap regime m_{c-1} + m_c &gt; n_c: (C1) Exit-Identity Bridge Splice (c4/c3) assembles (pi_a, pi_b, pi_c) in O(N) time whenever m_ac &lt;= m_ab and E_c(m_ac) = id (or dual), with exact contraction inverse Phi|_{B_a u B_b} = Phi_ab; (C2) Monotone Middle-Letter Insertion (c3/c4-Lift) lifts w_ac by weakly decreasing b-runs into &#x27;ac&#x27; and a prefix of &#x27;cc&#x27; while preserving (pi_a, pi_c) identically (erasure inverse w|_{a,c} = w_ac) and yielding closed-form pi_b, specialising in O(N) time to the Saturation Uniform Lift (m_ac = n_b) and All-Ones Subinterval Contraction Lift; (C3) Universal Diagonal Prefix-Code Morphism lifts any binary diagonal (pi, pi) to (pi,...,pi) in O(kn) time for all k &gt;= 3; (C4) Extreme-Rank Run Contraction deletes rank 0 (when Phi(0) = 1) or N-1 (when Phi(N-1) = N-2) while preserving block-monotonicity and all other local cycles; (C5) Sparse-Matrix Constrained BWT-L Backtracking decides and enumerates fibres under forbidden block-transition sets.</p>
+<p class="record-standing"><strong>Standing</strong> independently-proved</p>
+</div>
+
+<p>All reference implementations live in <a href="https://github.com/spin-arb/word-algebra/blob/2e201518d72ee7f98e1fc456952e2c1535225cb6/research/transformations-and-realisations/pbr-global-compatibility-and-assembly/assembly.py"><code>assembly.py</code></a>, proofs (<code>P2</code>, <code>P4</code>–<code>P7</code>) in <a href="https://github.com/spin-arb/word-algebra/blob/2e201518d72ee7f98e1fc456952e2c1535225cb6/research/transformations-and-realisations/pbr-global-compatibility-and-assembly/README.md"><code>README.md</code></a>, and deterministic checks (<code>V5</code>–<code>V10</code>) in <a href="https://github.com/spin-arb/word-algebra/blob/2e201518d72ee7f98e1fc456952e2c1535225cb6/research/transformations-and-realisations/pbr-global-compatibility-and-assembly/verify_all.py"><code>verify_all.py</code></a>.</p>
+<hr />
+<h2 id="construction-1-exit-identity-bridge-splice-exit_identity_bridge_c4-exit_identity_bridge_c3">Construction 1: Exit-Identity Bridge Splice (<code>exit_identity_bridge_c4</code>, <code>exit_identity_bridge_c3</code>)<a class="headerlink" href="#construction-1-exit-identity-bridge-splice-exit_identity_bridge_c4-exit_identity_bridge_c3" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Domain / preconditions (<code>c4</code>):</strong> Ternary profile <span class="arithmatex">\((\pi_a, \pi_b, \pi_c)\)</span> on <span class="arithmatex">\((n_a, n_b, n_c)\)</span> such that <span class="arithmatex">\((\pi_a, \pi_b) \in \operatorname{im}(\mathcal{L}_{(n_a, n_b)})\)</span> (run count <span class="arithmatex">\(m_{ab}\)</span>, cycle <span class="arithmatex">\(\Phi_{ab}\)</span>), <span class="arithmatex">\((\pi_a, \pi_c) \in \operatorname{im}(\mathcal{L}_{(n_a, n_c)})\)</span> (run count <span class="arithmatex">\(m_{ac}\)</span>, cycle <span class="arithmatex">\(\Phi_{ac}\)</span>), <span class="arithmatex">\(m_{ac} \le m_{ab}\)</span>, and <span class="arithmatex">\(E_c(m_{ac}) = \mathrm{id}_{m_{ac}}\)</span>. <em>(No hypothesis on <span class="arithmatex">\((\pi_b, \pi_c)\)</span> is required.)</em></li>
+<li>
+<p><strong>Forward construction:</strong> Set <span class="arithmatex">\(S_{ac} = [n_a - m_{ac}, n_a) \subseteq B_a\)</span>, <span class="arithmatex">\(T_{ac}^{(ac)} = B_c \setminus \pi_c([m_{ac}, n_c)) \subseteq B_c\)</span>, and <span class="arithmatex">\(T_{cb} = \Phi_{ab}(S_{ac}) \subseteq B_b\)</span>. Define <span class="arithmatex">\(\Phi \in S_N\)</span> by:</p>
+<ul>
+<li>on <span class="arithmatex">\(B_a\)</span>: <span class="arithmatex">\(\Phi = \Phi_{ab}\)</span> on <span class="arithmatex">\([0, n_a - m_{ac})\)</span>, and <span class="arithmatex">\(\Phi : S_{ac} \xrightarrow{\mathrm{inc}} T_{ac}^{(ac)}\)</span>;</li>
+<li>on <span class="arithmatex">\(B_b\)</span>: <span class="arithmatex">\(\Phi|_{B_b} = \Phi_{ab}|_{B_b}\)</span>;</li>
+<li>on <span class="arithmatex">\(B_c\)</span>: <span class="arithmatex">\(\Phi : [0, m_{ac}) \xrightarrow{\mathrm{inc}} T_{cb}\)</span>, and <span class="arithmatex">\(\Phi = \pi_c\)</span> (shifted to <span class="arithmatex">\(B_c\)</span>) on <span class="arithmatex">\([m_{ac}, n_c)\)</span>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Exact inverse on its image:</strong> Contracting <span class="arithmatex">\(B_c\)</span> (taking the induced first-return map <span class="arithmatex">\(\Phi|_{B_a \cup B_b}\)</span>) recovers <span class="arithmatex">\(\Phi_{ab}\)</span> <strong>identically</strong> (Proof P5; verified 100% across 152 <code>c4</code> and 165 <code>c3</code> instances in <code>V6</code>).</p>
+</li>
+<li><strong>Dual (<code>c3</code>):</strong> Alphabet-reversal conjugate <code>rev_perm(exit_identity_bridge_c4(rev(pi_c), rev(pi_b), rev(pi_a)))</code>; succeeds whenever <span class="arithmatex">\((\pi_b, \pi_c), (\pi_a, \pi_c)\)</span> are binary-realisable with <span class="arithmatex">\(m_{ac} \le m_{bc}\)</span> and <span class="arithmatex">\(E_a(m_{ac}) = \mathrm{id}_{m_{ac}}\)</span>, with <span class="arithmatex">\(M_{ba} = M_{ac} = 0\)</span> and contraction inverse <span class="arithmatex">\(\Phi|_{B_b \cup B_c} = \Phi_{bc}\)</span>.</li>
+<li><strong>Cost:</strong> <span class="arithmatex">\(O(N)\)</span> time and space (after computing <span class="arithmatex">\(\Phi_{ab}, \Phi_{ac}\)</span> in <span class="arithmatex">\(O(N)\)</span> via <code>binary_realisation</code>); zero backtracking.</li>
+<li><strong>Boundary cases:</strong> At <span class="arithmatex">\(m_{ac} = m_{ab}\)</span>, <span class="arithmatex">\(M_{ab} = 0\)</span> and <span class="arithmatex">\(\Phi\)</span> is a pure 3-cycle <span class="arithmatex">\(B_a \to B_c \to B_b \to B_a\)</span> with internal self-loops. At <span class="arithmatex">\(n_c = 1\)</span> (<span class="arithmatex">\(m_{ac} = 1\)</span>, <span class="arithmatex">\(E_c(1) = \mathrm{id}_1\)</span>), <code>c4</code> reduces to canonical top-cut insertion (Construction 1 of <code>local-cyclic-block-refinement.md</code>).</li>
+</ul>
+<hr />
+<h2 id="construction-2-monotone-middle-letter-insertion-c3_lift_word-c4_lift_word-and-on-specialisations">Construction 2: Monotone Middle-Letter Insertion (<code>c3_lift_word</code>, <code>c4_lift_word</code>) and <span class="arithmatex">\(O(N)\)</span> Specialisations<a class="headerlink" href="#construction-2-monotone-middle-letter-insertion-c3_lift_word-c4_lift_word-and-on-specialisations" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Domain / preconditions (<code>c3</code>-Lift):</strong> A binary primitive necklace <span class="arithmatex">\(w_{ac} \in \mathcal{N}_{\mathrm{prim}}(n_a, n_c)\)</span> realising <span class="arithmatex">\((\pi_a, \pi_c)\)</span> with run count <span class="arithmatex">\(m = m_{ac}\)</span>, an integer <span class="arithmatex">\(t \in \{0, \dots, n_c - m\}\)</span>, and two weakly decreasing sequences of positive integers <span class="arithmatex">\(r_0 \ge \dots \ge r_{m-1} \ge 1\)</span> and <span class="arithmatex">\(s_0 \ge \dots \ge s_{t-1} \ge 1\)</span> summing to <span class="arithmatex">\(n_b\)</span>.</li>
+<li><strong>Forward construction:</strong> Sort the <span class="arithmatex">\(n_a + n_c\)</span> rotations of <span class="arithmatex">\(w_{ac}\)</span>. Insert <span class="arithmatex">\(b^{r_i}\)</span> immediately after the <span class="arithmatex">\(a\)</span> at rotation rank <span class="arithmatex">\(n_a - m + i\)</span> (<span class="arithmatex">\(0 \le i &lt; m\)</span>, inside <code>ac</code>), and insert <span class="arithmatex">\(b^{s_j}\)</span> immediately after the <span class="arithmatex">\(c\)</span> at rotation rank <span class="arithmatex">\(n_a + m + j\)</span> (<span class="arithmatex">\(0 \le j &lt; t\)</span>, inside <code>cc</code>).</li>
+<li><strong>Exact inverse on its image:</strong> Erasing the middle letter <span class="arithmatex">\(b\)</span> recovers <span class="arithmatex">\(w_{ac}\)</span> identically (<span class="arithmatex">\(w|_{\{a, c\}} = w_{ac}\)</span>); the run vectors <span class="arithmatex">\((r, s)\)</span> are recovered directly by reading the <span class="arithmatex">\(b\)</span>-run lengths following <span class="arithmatex">\(S_{ac}\)</span> and <span class="arithmatex">\([m, m+t)\)</span>.</li>
+<li><strong>Transport (Proof P6):</strong> The output <span class="arithmatex">\(w\)</span> is always primitive, has <span class="arithmatex">\(M_{ba} = M_{ac} = 0\)</span>, preserves <span class="arithmatex">\(\pi_a(w) = \pi_a\)</span> and <span class="arithmatex">\(\pi_c(w) = \pi_c\)</span> identically, and induces the exact closed-form middle cycle <span class="arithmatex">\(\pi_b(w)\)</span> computed by <code>pb_from_c3_lift</code> on <span class="arithmatex">\(\{(k, z) : z \in Z_t,\; 1 \le k \le \ell(z)\}\)</span> sorted by <span class="arithmatex">\((-k, z)\)</span>, where <span class="arithmatex">\(Z_t = B_c \setminus \pi_c([m + t, n_c))\)</span>.</li>
+<li><strong>Dual (<code>c4</code>-Lift):</strong> Alphabet-reversal conjugate inserting <span class="arithmatex">\(b^{r_i}\)</span> into <code>ca</code> and <span class="arithmatex">\(b^{s_j}\)</span> into the suffix of <code>aa</code> (<span class="arithmatex">\(M_{bc} = M_{ca} = 0\)</span>, <span class="arithmatex">\(w|_{\{a, c\}} = w_{ac}\)</span>).</li>
+<li>
+<p><strong>Two <span class="arithmatex">\(O(N)\)</span> closed-form specialisations:</strong></p>
+<ol>
+<li><strong><code>uniform_saturation_lift</code> (<span class="arithmatex">\(m_{ac} = n_b\)</span>):</strong> Sets <span class="arithmatex">\(t = 0, r = (1, \dots, 1)\)</span> (<code>ac -&gt; abc</code> when <span class="arithmatex">\(m_{ab} = n_b\)</span>, or <code>ca -&gt; cba</code> when <span class="arithmatex">\(m_{bc} = n_b\)</span>). Proves global realisability at the upper overlap boundary <span class="arithmatex">\(m_{ac} = n_b\)</span> (Proof P4).</li>
+<li><strong><code>all_ones_contraction_lift</code> (<span class="arithmatex">\(m_{ac} \le n_b \le n_c\)</span> or <span class="arithmatex">\(n_a\)</span>):</strong> Sets <span class="arithmatex">\(t = n_b - m_{ac}\)</span> and <span class="arithmatex">\(r = (1, \dots, 1), s = (1, \dots, 1)\)</span> whenever <span class="arithmatex">\(\pi_b = \operatorname{std}(\pi_c|_{B_c \setminus \pi_c([n_b, n_c))})\)</span> (or dual on <span class="arithmatex">\(B_a\)</span>). Covers 91.9% (4,669/5,078) of all <span class="arithmatex">\(N \le 21\)</span> ternary <span class="arithmatex">\(\text{PW-bin}\)</span> overlap triples (<code>V9</code>).</li>
+</ol>
+</li>
+<li>
+<p><strong>Cost distinction:</strong> Materialising a word given <span class="arithmatex">\((r, s)\)</span> takes <span class="arithmatex">\(O(N \log N)\)</span> (rotation sort of <span class="arithmatex">\(w_{ac}\)</span>) or <span class="arithmatex">\(O(N)\)</span> from <span class="arithmatex">\(\Phi_{ac}\)</span>; searching for a matching <span class="arithmatex">\((r, s)\)</span> via <code>find_monotone_lift</code> enumerates pairs of weakly decreasing integer partitions of <span class="arithmatex">\(n_b\)</span> of lengths <span class="arithmatex">\(m_{ac}\)</span> and <span class="arithmatex">\(t\)</span> (fast for small slack <span class="arithmatex">\(n_b - m_{ac}\)</span>, exponential in <span class="arithmatex">\(n_b - m_{ac}\)</span> in the worst case).</p>
+</li>
+<li><strong>Delimiting boundary:</strong> Does <strong>not</strong> exhaust all of <span class="arithmatex">\(\text{PW-bin}\)</span>: on <span class="arithmatex">\((8, 10, 9)\)</span> with <span class="arithmatex">\(\pi_a = (1,2,5,7,0,3,4,6)\)</span>, <span class="arithmatex">\(\pi_b = (3,5,6,7,8,9,0,1,2,4)\)</span>, <span class="arithmatex">\(\pi_c = (6,4,5,7,8,0,1,2,3)\)</span>, neither <code>c3</code>-Lift nor <code>c4</code>-Lift (nor any <code>c3</code>/<code>c4</code>/<code>c1</code>/<code>tridiag</code> matrix) realises the triple, whereas a <code>c2</code> (<span class="arithmatex">\(M_{ac} = M_{cb} = 0\)</span>) solution exists (<code>V10</code>).</li>
+</ul>
+<hr />
+<h2 id="construction-3-universal-k-letter-diagonal-prefix-code-morphism-diagonal_lift_k-six_ternary_diagonal_lifts">Construction 3: Universal <span class="arithmatex">\(k\)</span>-Letter Diagonal Prefix-Code Morphism (<code>diagonal_lift_k</code>, <code>six_ternary_diagonal_lifts</code>)<a class="headerlink" href="#construction-3-universal-k-letter-diagonal-prefix-code-morphism-diagonal_lift_k-six_ternary_diagonal_lifts" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Domain / preconditions:</strong> Any <span class="arithmatex">\(k \ge 2\)</span> and any <span class="arithmatex">\(\pi \in \mathrm{Cyc}(n)\)</span> with <span class="arithmatex">\((\pi, \pi) \in \operatorname{im}(\mathcal{L}_{(n, n)})\)</span>.</li>
+<li><strong>Forward construction:</strong> Compute the unique binary word <span class="arithmatex">\(w_{ab} \in \mathcal{N}_{\mathrm{prim}}(n, n)\)</span> realising <span class="arithmatex">\((\pi, \pi)\)</span> and apply the prefix-code morphism <span class="arithmatex">\(\mu(a) = a_1\)</span>, <span class="arithmatex">\(\mu(b) = a_2 a_3 \cdots a_k\)</span>.</li>
+<li><strong>Exact inverse on its image:</strong> Contracting each factor <span class="arithmatex">\(a_2 \cdots a_k \mapsto b\)</span> (equivalently erasing <span class="arithmatex">\(a_3, \dots, a_k\)</span> and renaming <span class="arithmatex">\(a_1 \mapsto a, a_2 \mapsto b\)</span>) recovers <span class="arithmatex">\(w_{ab}\)</span> identically.</li>
+<li><strong>Transport (Proof P7):</strong> Always primitive of Parikh vector <span class="arithmatex">\((n, \dots, n)\)</span> with local profile <span class="arithmatex">\((\pi, \dots, \pi)\)</span>, in <span class="arithmatex">\(O(kn)\)</span> time. For <span class="arithmatex">\(k = 3\)</span> and <span class="arithmatex">\(n \ge 2\)</span>, the six prefix-code morphisms yield six pairwise non-conjugate realisations (<code>V8</code>).</li>
+<li><strong>Boundary cases:</strong> For <span class="arithmatex">\(n = 1\)</span>, <span class="arithmatex">\(\pi = (0)\)</span> and <span class="arithmatex">\(w_{ab} = ab\)</span> lifts to <span class="arithmatex">\(a_1 a_2 \cdots a_k\)</span>; for <span class="arithmatex">\(k = 3, n = 1\)</span> the six morphisms collapse to the <span class="arithmatex">\(2\)</span> distinct cyclic orders <code>abc</code> and <code>acb</code> (the six-distinct count requires <span class="arithmatex">\(n \ge 2\)</span>).</li>
+</ul>
+<hr />
+<h2 id="construction-4-extreme-rank-run-contraction-contract_min_rank-contract_max_rank">Construction 4: Extreme-Rank Run Contraction (<code>contract_min_rank</code>, <code>contract_max_rank</code>)<a class="headerlink" href="#construction-4-extreme-rank-run-contraction-contract_min_rank-contract_max_rank" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Domain / preconditions:</strong> Any <span class="arithmatex">\(\Phi \in \operatorname{GR}(n_1, \dots, n_k)\)</span> (<span class="arithmatex">\(k \ge 2\)</span>) with <span class="arithmatex">\(n_1 \ge 2\)</span> and <span class="arithmatex">\(\Phi(0) = 1\)</span> (resp. <span class="arithmatex">\(n_k \ge 2\)</span> and <span class="arithmatex">\(\Phi(N - 1) = N - 2\)</span>).</li>
+<li><strong>Forward construction (<code>contract_min_rank</code>):</strong> Let <span class="arithmatex">\(x = \Phi^{-1}(0)\)</span>. Redirect <span class="arithmatex">\(x \mapsto 1\)</span>, delete <span class="arithmatex">\(0\)</span>, and shift all remaining labels down by <span class="arithmatex">\(1\)</span> to obtain <span class="arithmatex">\(\Phi' \in \operatorname{GR}(n_1 - 1, n_2, \dots, n_k)\)</span> in <span class="arithmatex">\(O(N)\)</span> time. (<code>contract_max_rank</code> is its alphabet-reversal conjugate.)</li>
+<li><strong>Transport and what is forgotten (Proof P2):</strong> Preserves block-monotonicity, single-cyclicity, and <span class="arithmatex">\(\pi_2, \dots, \pi_k\)</span> identically, while mapping <span class="arithmatex">\(\pi_1 \mapsto \operatorname{std}(\pi_1|_{B_1 \setminus \{0\}})\)</span>. On words, this deletes the first letter of the lexicographically minimal <span class="arithmatex">\(a_1\)</span>-run. It is <strong>not</strong> injective on <span class="arithmatex">\(\operatorname{GR}(\mathbf{n})\)</span> when multiple <span class="arithmatex">\(a_1\)</span>-runs tie for the new maximum length after contraction, and fails when <span class="arithmatex">\(\Phi(0) \neq 1\)</span> (either <span class="arithmatex">\(M_{1, 1} = 0\)</span>, or <span class="arithmatex">\(\Phi(0) \ge 2\)</span>, where redirecting <span class="arithmatex">\(x \mapsto \Phi(0)\)</span> can violate block-monotonicity if <span class="arithmatex">\(\Phi(x + 1) &lt; \Phi(0)\)</span>).</li>
+</ul>
+<hr />
+<h2 id="construction-5-sparse-matrix-constrained-bwt-l-solver-solve_profile_constrained">Construction 5: Sparse-Matrix Constrained BWT-<span class="arithmatex">\(L\)</span> Solver (<code>solve_profile_constrained</code>)<a class="headerlink" href="#construction-5-sparse-matrix-constrained-bwt-l-solver-solve_profile_constrained" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Domain:</strong> Any Parikh vector <span class="arithmatex">\(\mathbf{n}\)</span>, partial or full local profile <span class="arithmatex">\(\boldsymbol{\pi}\)</span>, and set <span class="arithmatex">\(F \subseteq [k]^2\)</span> of forbidden block transitions <span class="arithmatex">\((i, j)\)</span> (enforcing <span class="arithmatex">\(M_{i, j} = 0\)</span>).</li>
+<li><strong>Algorithm:</strong> Extends <code>solve_profile_direct</code> (<code>local-cyclic-block-refinement.md</code>) by skipping source block <span class="arithmatex">\(r\)</span> at destination position <span class="arithmatex">\(p \in B_d\)</span> whenever <span class="arithmatex">\((r, d) \in F\)</span>, while retaining online premature-cycle and partial-first-return pruning.</li>
+<li><strong>Cost distinction:</strong> Sound and complete for <span class="arithmatex">\(\Phi_{\mathbf{n}}^{-1}(\boldsymbol{\pi}) \cap \{\Phi : M_{i, j}(\Phi) = 0 \text{ for } (i, j) \in F\}\)</span>. Used both to certify non-existence under <span class="arithmatex">\(M_{aa} = 0\)</span> / <span class="arithmatex">\(M_{cc} = 0\)</span> in the 35-case base box of L1 (220,235 nodes in 0.98 s, versus scanning <span class="arithmatex">\(&gt; 10^{11}\)</span> necklaces at <span class="arithmatex">\((11, 6, 11)\)</span>) and to construct 2-off-diagonal-zero sparse realisations (<code>c1</code>–<code>c4</code>, <code>tridiag</code>) in milliseconds (<code>V2</code>, <code>V10</code>). Worst-case runtime remains exponential in <span class="arithmatex">\(N\)</span>.</li>
+</ul>
+<h2 id="record-details">Record details<a class="headerlink" href="#record-details" title="Permanent link">&para;</a></h2>
+<dl class="record-meta">
+<dt>Library identifier</dt><dd><a href="/word-algebra/overlap-splice-and-compatibility-assembly/">overlap-splice-and-compatibility-assembly</a></dd>
+<dt>Record type</dt><dd>construction</dd>
+<dt>Notation</dt><dd>GR(n), exit_identity_bridge_c4, exit_identity_bridge_c3, c3_lift_word, c4_lift_word, uniform_saturation_lift, all_ones_contraction_lift, diagonal_lift_k, contract_min_rank, contract_max_rank, solve_profile_constrained</dd>
+<dt>Hypotheses</dt><dd><ul><li>A = {a_1 &lt; ... &lt; a_k} finite totally ordered alphabet</li><li>Positive Parikh vectors n = (n_1, ..., n_k) with N = sum_r n_r</li><li>Binary realisations Phi_ab, Phi_bc, Phi_ac and run counts m_ab, m_bc, m_ac as in <a href="/word-algebra/multiletter-local-cycle-compatibility/">library/laws/multiletter-local-cycle-compatibility.md</a></li></ul></dd>
+<dt>Source locators</dt><dd><ul><li>I. M. Gessel and C. Reutenauer (1993), J. Combin. Theory Ser. A 64(2): 189-215 (bibliographic foundation)</li><li>M. Burrows and D. J. Wheeler (1994), DEC SRC Research Report 124 (bibliographic foundation)</li><li>Internal dependencies: <a href="/word-algebra/pbr-global-compatibility-and-obstructions/">library/laws/pbr-global-compatibility-and-obstructions.md</a>, <a href="/word-algebra/local-cyclic-block-refinement/">library/constructions/local-cyclic-block-refinement.md</a></li></ul></dd>
+<dt>Dependencies</dt><dd><ul><li><a href="/word-algebra/pbr-global-compatibility-and-obstructions/">library/laws/pbr-global-compatibility-and-obstructions.md</a></li><li><a href="/word-algebra/local-cyclic-block-refinement/">library/constructions/local-cyclic-block-refinement.md</a></li></ul></dd>
+<dt>Evidence locators</dt><dd><ul><li><a href="https://github.com/spin-arb/word-algebra/blob/2e201518d72ee7f98e1fc456952e2c1535225cb6/research/transformations-and-realisations/pbr-global-compatibility-and-assembly/README.md">research/transformations-and-realisations/pbr-global-compatibility-and-assembly/README.md</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/2e201518d72ee7f98e1fc456952e2c1535225cb6/research/transformations-and-realisations/pbr-global-compatibility-and-assembly/assembly.py">research/transformations-and-realisations/pbr-global-compatibility-and-assembly/assembly.py</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/2e201518d72ee7f98e1fc456952e2c1535225cb6/research/transformations-and-realisations/pbr-global-compatibility-and-assembly/verify_all.py">research/transformations-and-realisations/pbr-global-compatibility-and-assembly/verify_all.py</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/2e201518d72ee7f98e1fc456952e2c1535225cb6/research/transformations-and-realisations/pbr-global-compatibility-and-assembly/results.txt">research/transformations-and-realisations/pbr-global-compatibility-and-assembly/results.txt</a></li></ul></dd>
+</dl>
+
+<p><a href="https://github.com/spin-arb/word-algebra/blob/2e201518d72ee7f98e1fc456952e2c1535225cb6/library/constructions/overlap-splice-and-compatibility-assembly.md">Library file at its recorded revision</a> · <a href="https://github.com/spin-arb/word-algebra/pull/45">Integration #45</a> · <a href="../sources/">Sources and standing</a></p>
+<h2 id="computational-realisations-and-evidence">Computational realisations and evidence<a class="headerlink" href="#computational-realisations-and-evidence" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/2e201518d72ee7f98e1fc456952e2c1535225cb6/research/transformations-and-realisations/pbr-global-compatibility-and-assembly/assembly.py">assembly.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/2e201518d72ee7f98e1fc456952e2c1535225cb6/research/transformations-and-realisations/pbr-global-compatibility-and-assembly/README.md">README.md</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/2e201518d72ee7f98e1fc456952e2c1535225cb6/research/transformations-and-realisations/pbr-global-compatibility-and-assembly/verify_all.py">verify_all.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/2e201518d72ee7f98e1fc456952e2c1535225cb6/research/transformations-and-realisations/pbr-global-compatibility-and-assembly/results.txt">results.txt</a></li>
+</ul>
+<h2 id="read-alongside">Read alongside<a class="headerlink" href="#read-alongside" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../pbr-global-compatibility-and-obstructions/">Pairwise vs. Adjacent Binary Realisability, Higher-Order Obstructions, and Constructive Overlap Assembly</a></li>
+<li><a href="../local-cyclic-block-refinement/">Block refinement, canonical cut insertion, and exact assembly for local cyclic orders</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Word algebra · Independent mathematical research
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.top","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      
+        <script src="../assets/vendor/katex.min.js"></script>
+      
+        <script src="../assets/math.js"></script>
+      
+    
+  </body>
+</html>
