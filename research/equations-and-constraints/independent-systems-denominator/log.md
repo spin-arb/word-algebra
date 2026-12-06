@@ -15,3 +15,5 @@ Question: acow-13 had no page denominator and no record. Fix the denominator, th
 
 ## Not done (unknown, not zero)
 Sections 13.3.2-13.3.3 (monoid bounds, free-group system), 13.4.1 and 13.4.3, 13.5.2 to 13.5.3 (idempotent chain, Hopfian, varieties) beyond a witness for the bicyclic case; Lemma 13.2.3, Thm 13.2.4, 13.2.6-13.2.8 (Makanin-dependent); all problems.
+
+Integration: PR #56.
