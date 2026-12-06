@@ -1,0 +1,51 @@
+=== V1: Schur-Complement Guarded Return & Nested-Return Associativity ===
+  PASS: 40 unary bijective systems (incl. boundary B'=B, B=X) matched direct T_B and nested Crabtree-Haynsworth identity.
+  PASS: 15 2-letter non-bijective systems (incl. B=empty, wandering orbits) matched direct noncommutative first-return series up to length 5.
+  PASS: Word-emitting system with trapped non-recurrent cycle outside B gave exact return-word series {'abb': [[1]]}.
+
+=== V2: (U, P_B)-Module Rigidity, Bijectivity Boundary & Singer Tower ===
+  PASS: 50 random bijective systems (1- and 2-letter, over F_2 and F_5) verified A_K-submodule equivalence and dim W = sum |O|*d_O.
+  PASS: 4-point non-bijective counterexample T=[0,0,0,1], B={0}, W=span{delta_2+delta_3} is (U,P_B)-invariant but NOT an A_K-submodule.
+  PASS: Singer-tower separation verified for d=3..8: (d, dim_linear_induced, min_dim_UPB_orbit) = [(3, 2, 4), (4, 3, 8), (5, 4, 16), (6, 5, 32), (7, 6, 64), (8, 7, 128)]
+
+=== V3: Singer+Transvection First-Return Prefix Code (d = 2..7) ===
+  PASS d=2: rank_F2(L_B)=2 (=d), rank_F2(R_B)=3, rank_Fp(R_B)=3 (=2^(d-1)+1), explicit 3x3 unit-triangular Z-submatrix verified (max |w(y*)|=1).
+  PASS d=3: rank_F2(L_B)=3 (=d), rank_F2(R_B)=5, rank_Fp(R_B)=5 (=2^(d-1)+1), explicit 5x5 unit-triangular Z-submatrix verified (max |w(y*)|=5).
+  PASS d=4: rank_F2(L_B)=4 (=d), rank_F2(R_B)=9, rank_Fp(R_B)=9 (=2^(d-1)+1), explicit 9x9 unit-triangular Z-submatrix verified (max |w(y*)|=17).
+  PASS d=5: rank_F2(L_B)=5 (=d), rank_F2(R_B)=17, rank_Fp(R_B)=17 (=2^(d-1)+1), explicit 17x17 unit-triangular Z-submatrix verified (max |w(y*)|=35).
+  PASS d=6: rank_F2(L_B)=6 (=d), rank_F2(R_B)=33, rank_Fp(R_B)=33 (=2^(d-1)+1), explicit 33x33 unit-triangular Z-submatrix verified (max |w(y*)|=99).
+  PASS d=7: rank_F2(L_B)=7 (=d), rank_F2(R_B)=65, rank_Fp(R_B)=65 (=2^(d-1)+1), explicit 65x65 unit-triangular Z-submatrix verified (max |w(y*)|=258).
+  PASS Noncommutative Key bound (d=5, k=1, 2-letter): max observed dim O_F2 = 6 <= 6.
+  PASS Noncommutative Key bound (d=5, k=2, 2-letter): max observed dim O_F2 = 16 <= 16.
+  PASS Noncommutative Key bound (d=5, k=3, 2-letter): max observed dim O_F2 = 26 <= 26.
+
+=== V4: Theorem 6 Block Rotation — Key Lift vs Cyclic Space vs Orbit-Local Envelope ===
+  PASS m=2 (d= 4): affine_lb>=  2, RM(2,2m)= 11, dim O_F2(A,B)=2, |Y|=  4, max_orb=2, #orbs= 3 (4 states return-verified).
+  PASS m=3 (d= 6): affine_lb>=  3, RM(2,2m)= 22, dim O_F2(A,B)=3, |Y|=  8, max_orb=3, #orbs= 4 (16 states return-verified).
+  PASS m=4 (d= 8): affine_lb>=  4, RM(2,2m)= 37, dim O_F2(A,B)=4, |Y|= 16, max_orb=4, #orbs= 6 (64 states return-verified).
+  PASS m=5 (d=10): affine_lb>=  6, RM(2,2m)= 56, dim O_F2(A,B)=5, |Y|= 32, max_orb=5, #orbs= 8 (256 states return-verified).
+  PASS m=6 (d=12): affine_lb>=  8, RM(2,2m)= 79, dim O_F2(A,B)=6, |Y|= 64, max_orb=6, #orbs=14 (1000 states return-verified).
+  PASS m=7 (d=14): affine_lb>= 12, RM(2,2m)=106, dim O_F2(A,B)=7, |Y|=128, max_orb=7, #orbs=20 (1000 states return-verified).
+  PASS m=8 (d=16): affine_lb>= 18, RM(2,2m)=137, dim O_F2(A,B)=8, |Y|=256, max_orb=8, #orbs=36 (1000 states return-verified).
+
+=== V5: Unary Max-Return Point-Indicator Theorem & All Primitive LFSRs (d = 3..9) ===
+  PASS d=3: #prims= 2, M=2^(d-1)-1=  3, unique tau=d+1 at (0,1^(2)) verified, L_F2(x_1|_B) in [2, 2] (dist={2: 2}).
+  PASS d=4: #prims= 2, M=2^(d-1)-1=  7, unique tau=d+1 at (0,1^(3)) verified, L_F2(x_1|_B) in [3, 3] (dist={3: 2}).
+  PASS d=5: #prims= 6, M=2^(d-1)-1= 15, unique tau=d+1 at (0,1^(4)) verified, L_F2(x_1|_B) in [12, 14] (dist={12: 2, 14: 4}).
+  PASS d=6: #prims= 6, M=2^(d-1)-1= 31, unique tau=d+1 at (0,1^(5)) verified, L_F2(x_1|_B) in [30, 30] (dist={30: 6}).
+  PASS d=7: #prims=18, M=2^(d-1)-1= 63, unique tau=d+1 at (0,1^(6)) verified, L_F2(x_1|_B) in [56, 62] (dist={56: 2, 57: 2, 59: 4, 60: 2, 62: 8}).
+  PASS d=8: #prims=16, M=2^(d-1)-1=127, unique tau=d+1 at (0,1^(7)) verified, L_F2(x_1|_B) in [126, 126] (dist={126: 16}).
+  PASS d=9: #prims=48, M=2^(d-1)-1=255, unique tau=d+1 at (0,1^(8)) verified, L_F2(x_1|_B) in [246, 254] (dist={246: 2, 250: 10, 252: 14, 254: 22}).
+  PASS: All 98 primitive polynomials of degrees d = 3..9 verified.
+
+=== V6: Primitive Cyclic Fibonacci Words — Linear (U,P_B)-Rigidity vs Return-Word Rank ===
+  PASS n= 3: |w_n|=F_n= 2, |X/~_B|= 2 (min dim_K (U,P_B)-env =  2), trivial (1 return word 'ab', F_3=2).
+  PASS n= 4: |w_n|=F_n= 3, |X/~_B|= 3 (min dim_K (U,P_B)-env =  3), vocab=['a', 'ab'] (rank 2), derived ~= w_3 (len 2).
+  PASS n= 5: |w_n|=F_n= 5, |X/~_B|= 5 (min dim_K (U,P_B)-env =  5), vocab=['a', 'ab'] (rank 2), derived ~= w_4 (len 3).
+  PASS n= 6: |w_n|=F_n= 8, |X/~_B|= 8 (min dim_K (U,P_B)-env =  8), vocab=['a', 'ab'] (rank 2), derived ~= w_5 (len 5).
+  PASS n= 7: |w_n|=F_n=13, |X/~_B|=13 (min dim_K (U,P_B)-env = 13), vocab=['a', 'ab'] (rank 2), derived ~= w_6 (len 8).
+  PASS n= 8: |w_n|=F_n=21, |X/~_B|=21 (min dim_K (U,P_B)-env = 21), vocab=['a', 'ab'] (rank 2), derived ~= w_7 (len 13).
+  PASS n= 9: |w_n|=F_n=34, |X/~_B|=34 (min dim_K (U,P_B)-env = 34), vocab=['a', 'ab'] (rank 2), derived ~= w_8 (len 21).
+  PASS n=10: |w_n|=F_n=55, |X/~_B|=55 (min dim_K (U,P_B)-env = 55), vocab=['a', 'ab'] (rank 2), derived ~= w_9 (len 34).
+  PASS n=11: |w_n|=F_n=89, |X/~_B|=89 (min dim_K (U,P_B)-env = 89), vocab=['a', 'ab'] (rank 2), derived ~= w_10 (len 55).
+
