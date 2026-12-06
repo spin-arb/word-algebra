@@ -9,3 +9,5 @@ evidence: library/laws/adaptive-period-history-queries.md; research/factorisatio
 **Standing.** Independently proved. The three-run promise remains outside the result.
 **Incidents.** None.
 **Utility.** 2 | resolves an open adaptive reconstruction bound and classifies the inputs with a full forced core
+
+**Concurrent result and extension.** PR #47 integrated the unrestricted result and classification first. Its record is the canonical source for those statements. This contribution establishes a threshold in the run promise. Three runs permit reconstruction within two queries of ceil(log2 n), whereas four runs already require n−1 queries in the worst case. The terminal border formula and decoder were checked on all 18,473 promised words through length 48.

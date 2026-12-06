@@ -55,3 +55,12 @@ normalized word of at most three runs through n=48 against a direct shift
 oracle for reconstruction and query count, and retain the frozen four-run
 and unrestricted finite verification. Preserve empty and singleton cases.
 Accept bounds only with a proof and report failures.
+
+The three-run terminal border formula supplies the shorter outer run and
+one prefix query identifies which exponent to search. The decoder used at
+most ceil(log2 n)+2 queries on all 18,473 promised inputs through length
+48 (including the empty word). The largest observed excess over the
+two-run lower bound was two queries for this decoder. No claim is made for
+the optimal additive constant. The four-run star proves n−1 necessary.
+The frozen claim about unrestricted witnesses is preserved by the checker
+and [the integrated record](../../../library/laws/adaptive-period-history-witness.md).

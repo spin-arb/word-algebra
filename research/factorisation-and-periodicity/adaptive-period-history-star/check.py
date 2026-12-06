@@ -3,6 +3,8 @@ from collections import Counter
 from functools import cache
 from itertools import product
 
+from three_runs import reconstruct
+
 
 @cache
 def periods(prefix):
@@ -57,5 +59,31 @@ def verify():
     print(f"Single-coordinate differences and four-run bound: {rivals_checked} rivals, n = 2..32.")
 
 
+def check_decoder():
+    total = 0
+    largest_overhead = 0
+    for n in range(49):
+        words = ["0" * n]
+        for a in range(1, n):
+            for c in range(n - a):
+                words.append("0" * a + "1" * (n - a - c) + "0" * c)
+        for word in words:
+            asked = []
+
+            def query(i):
+                assert 1 <= i <= n
+                asked.append(i)
+                return periods(word[:i])
+
+            assert reconstruct(n, query) == word, (n, word, asked)
+            lower = (n - 1).bit_length() if n else 0
+            assert len(asked) <= lower + 2, (n, word, asked)
+            largest_overhead = max(largest_overhead, len(asked) - lower)
+            total += 1
+    print(f"Three-run decoder: {total} words, n = 0..48; "
+          f"largest cost minus ceil(log2 n) for n >= 1: {largest_overhead}.")
+
+
 if __name__ == "__main__":
     verify()
+    check_decoder()

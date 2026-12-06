@@ -1,93 +1,78 @@
 ```toml
 id = "adaptive-period-history-queries"
 kind = "law"
-notation = "P_i(w) is the set of positive periods of the length-i prefix, including i"
+notation = "Q_r(n) is the optimal worst-case number of complete prefix-period queries on normalized binary words of length n with at most r runs"
 standing = "independently-proved"
-statement = "Exact adaptive reconstruction of a binary word up to exchange takes max(0,n-1) prefix-period queries in the worst case. For n >= 5 the unique normalized word on which every query is indispensable is 00 followed by n-2 ones."
-hypotheses = ["known finite length n", "binary alphabet up to exchange", "one query returns the entire period set of any chosen prefix", "always-correct deterministic reconstruction"]
-sources = ["Independent argument in this record"]
-dependencies = ["period-history-observation-bases"]
+statement = "For n >= 1, ceil(log2 n) <= Q_3(n) <= ceil(log2 n)+2, while Q_r(n) = n-1 for every r >= 4."
+hypotheses = ["known finite length", "binary alphabet up to exchange", "the run promise is known to the decoder", "queries may adapt and must reconstruct exactly"]
+sources = ["Independent run-promise argument in this record"]
+dependencies = ["period-history-observation-bases", "adaptive-period-history-witness"]
 ```
 
-# Adaptive prefix-period queries
+# The three-run threshold for adaptive prefix-period queries
 
-Let a query at length $i$ reveal all shifts $1\le p\le i$ for which
-$w_j=w_{j+p}$ whenever $1\le j\le i-p$. Normalize any nonempty word by
-$w_1=0$. Call a length *indispensable for* $w$ if erasing that observation
-from its complete history leaves a second normalized word with the same
-remaining observations. Write $w^{(k)}$ for the word with letter $k$ flipped.
+A query at length $i$ returns all positive periods $p\le i$ of the prefix,
+including $i$. A proper border of length $b$ gives exactly the period $i-b$.
+Normalize a nonempty binary word by setting its first letter to 0. A
+length-one border then means the last letter is 0. A period of 1 means the
+whole prefix is constant.
 
-A query at $i\ge2$ identifies $w_i$, since $i-1$ is a period exactly when
-$w_i=w_1$. Consequently the only possible rival when length $k$ is erased
-is $w^{(k)}$. It is a rival exactly when all later prefixes have the same
-period sets in the two words. Earlier prefixes are identical. This is the
-forced-core criterion of the [observation-bases construction](../constructions/period-history-observation-bases.md).
+## Recovering three runs
 
-## One word forces the entire query path
+The empty word and the normalized singleton need no queries. For $n\ge2$,
+query the full length $n$. A period of 1 identifies $0^n$. If the word ends
+in 1, the promise of at most three runs forces the form $0^a1^{n-a}$.
+Binary search for the last constant prefix recovers $a$ in at most
+$\lceil\log_2(n-1)\rceil$ additional queries.
 
-For $n\ge2$ take $c_n=00\,1^{n-2}$. Every length $2\le k\le n$ is
-indispensable for $c_n$. To prove this, compare $c_n$ with $c_n^{(k)}$ on
-prefixes of length $i>k$. A proper border of length $b$ is an equal nonempty
-prefix and suffix with $b<i$, equivalent to period $i-b$.
+The remaining case is $0^a1^d0^c$, with $a,d,c\ge1$. Its positive proper
+border lengths are exactly $1,\ldots,\min(a,c)$. A border containing a 1
+would also contain the first transition from 0 to 1. The equal proper suffix
+would have to place this transition strictly later in the word, which has
+only one such transition. A border consisting entirely of zeros has length
+at most $\min(a,c)$, and every such length occurs.
 
-* For $k=2$ or $3$, both length-$i$ prefixes consist of a nonempty zero run
-  followed by a nonempty one run. Such a word has no proper border. A prefix
-  ending in 1 contains the whole initial zero run, while a proper suffix
-  contains fewer zeros.
-* For $k\ge4$, both prefixes start with their only occurrence of $00$, and
-  end in 1. A border of length one would have to end in 0. A longer border
-  would supply another occurrence of $00$. Thus both period sets equal
-  $\{i\}$.
+The first query therefore determines $b=\min(a,c)=n-\min P_n$. If
+$n=2b+1$, both outer runs have length $b$. Otherwise query $b+1$.
 
-At $k$ the diagonal period distinguishes the two words. Each flip therefore
-has a different history only at its own coordinate.
+* If that prefix is constant, then $a>b$ and $c=b$. Binary search for the
+  last constant prefix among lengths $b+1,\ldots,n-b-1$.
+* If that prefix is nonconstant, then $a=b$. To test whether $c\ge t$,
+  query the prefix of length $i=n-t+1$ and test for period $i-1$. For
+  $b\le t\le n-b-1$ this position lies strictly after the first zero run,
+  so the test detects exactly the final zero run. Binary search for $c$
+  in this interval.
 
-Run any exact adaptive reconstruction algorithm on $c_n$. If it terminates
-without querying $k$, it receives the same answers and makes the same choices
-on $c_n^{(k)}$, so its output is wrong on one of the two. This single input
-requires at least $n-1$ distinct queries. Querying every length from 2 through
-$n$ attains the bound by the diagonal test. Lengths zero and one require no
-queries. The lower bound also holds under the promise of **at most four
-runs**, since the centre and all its one-letter rivals obey that promise.
+Either branch recovers the remaining exponent as $d=n-a-c$. There are at
+most $n-2b$ candidates in the search after the first two queries. Bisection
+of an interval with $m$ candidates costs at most $\lceil\log_2 m\rceil$.
+This proves $Q_3(n)\le 2+\lceil\log_2 n\rceil$.
+The $n$ words $0^a1^{n-a}$ for $1\le a\le n$ already force
+$\lceil\log_2 n\rceil$ queries. On this subfamily every query returns
+either all shifts (the prefix is constant) or only its length (a two-run
+prefix ending in 1 has no proper border). Hence a depth-$q$ tree has at most
+$2^q$ distinguishable inputs. The exact additive constant for the three-run
+promise is left open. [Two-run construction](../constructions/period-history-observation-bases.md)
 
-## Classification of words with every length indispensable
+For example, at $00001100$ the full period set is $\{6,7,8\}$, giving
+$b=2$. The prefix at length 3 is constant, so the final zero run has length
+2 and the initial zero run has length 3, 4 or 5. A constant prefix at 4
+and a nonconstant prefix at 5 determine $a=4$.
 
-The property passes to prefixes. If all flips in $w$ change only their own
-history coordinate, truncation keeps this fact for every retained flip.
-Conversely, to test an extension of a qualifying prefix it suffices to check
-that flipping any earlier letter $k\ge2$ preserves the *final* period set.
-The final letter is always indispensable.
+## Four runs suffice to force every query
 
-The table starts at the empty word. At each row extend every survivor from
-the preceding row by either letter (using 0 at the first position). The last
-column gives each rejected word with an earlier flip $k$ and a shift $p$
-whose period membership at the final prefix changes. Survival can be checked
-by direct comparison at the remaining shifts. These finite base cases also
-give the boundary classifications.
+For $n\ge2$ put $u=00\,1^{n-2}$. The single-letter flip of $u$ at any
+$k=2,\ldots,n$ has exactly the same period history except at $k$, by the
+[adaptive witness theorem](adaptive-period-history-witness.md). Each rival
+has at most four runs. Flipping in the initial zeros shortens the initial
+run, and flipping a 1 can split the final run into at most three runs.
+Consequently all $n-1$ rivals are legal under any promise $r\ge4$. On
+input $u$, an algorithm omitting query $k$ gets identical answers on its
+legal rival, so it cannot reconstruct both. Conversely, querying every
+length $2,\ldots,n$ recovers the letters by testing whether $i-1$ is a
+period. Thus $Q_r(n)=n-1$ for $r\ge4$ and $n\ge1$.
 
-| Length | All surviving normalized words | Rejected extension $(w,k,p)$ |
-| --- | --- | --- |
-| 0 | empty word | |
-| 1 | 0 | |
-| 2 | 00, 01 | |
-| 3 | 001, 011 | (000,2,1), (010,2,1) |
-| 4 | 0011, 0110 | (0010,3,1), (0111,3,2) |
-| 5 | 00111 | (00110,4,3), (01100,2,3), (01101,2,3) |
-
-For $n\ge6$, assume the unique survivor at length $n-1$ is $c_{n-1}$.
-Appending 1 gives $c_n$, already proved to qualify. The extension ending in
-0 starts in $00$ and ends in $10$. Flipping its penultimate letter creates
-a terminal $00$, hence a border of length two, changing the final period
-$n-2$. Its penultimate query can therefore be omitted when all other
-answers are known. This proves uniqueness by induction. Word exchange
-restores the unnormalized classification.
-
-For example, on 00111 the rivals at lengths 2, 3, 4 and 5 are respectively
-01111, 00011, 00101 and 00110. Each supplies the same answers at the other
-three lengths, regardless of the order of the queries.
-
-The [verification](../../research/factorisation-and-periodicity/adaptive-period-history-star/check.py)
-computes one-erasure fibres by grouping directly evaluated histories and
-checks the explicit rivals on a separate range. The bounds concern the
-number of queried prefixes. They place no restriction on the work used to
-choose a query or decode its answer.
+The [decoder](../../research/factorisation-and-periodicity/adaptive-period-history-star/three_runs.py)
+takes a prefix-period oracle. Its [checker](../../research/factorisation-and-periodicity/adaptive-period-history-star/check.py)
+reconstructs every promised word through length 48 with periods evaluated
+by direct shifted substring comparison.
