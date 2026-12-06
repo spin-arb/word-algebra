@@ -1,0 +1,44 @@
+=== 1. BIJECTION, BOUNDARY CASES, AND LYNDON GENERATOR CROSS-CHECK ===
+  cross-checked (3, 3): 3 Lyndon words, forward/inverse GR & BWT exact
+  cross-checked (2, 2, 2): 14 Lyndon words, forward/inverse GR & BWT exact
+  cross-checked (3, 2, 1): 10 Lyndon words, forward/inverse GR & BWT exact
+
+=== 2. ANTI-MONOTONE FAMILY (rev_m, fwd_m) & EXACT CATALYSIS THRESHOLDS ===
+  binary (m, m): (rev_m, fwd_m) impossible for all m=3..7; rev_m alone has unique fibre with rho_b=rev_m
+  closed-form W_m (top/bottom, n_c=m-2) and U_m (middle, n_x=2m-5) verified for all m=3..25
+  top catalysis lower bound: (m, m, m-3) has 0 witnesses for m=4..8
+  middle catalysis lower bound: (m, 2m-6, m) has 0 witnesses for m=4..6
+  structural inequalities (top: k_aa+k_ab-k_bc <= 2; middle: k_aa+k_ab+k_ba+k_bb <= 5) verified on all solutions
+  n_c=1 catalysis of (3,3) [1 forbidden]: bottom=1, middle=1, top=1
+  n_c=1 catalysis of (3,4) [7 forbidden]: bottom=5, middle=5, top=7
+  n_c=1 catalysis of (4,3) [7 forbidden]: bottom=7, middle=5, top=5
+  n_c=1 catalysis of (4,4) [28 forbidden]: bottom=21, middle=16, top=21
+  n_c=1 catalysis of (3,5) [41 forbidden]: bottom=15, middle=15, top=18
+  n_c=1 catalysis of (5,3) [41 forbidden]: bottom=18, middle=15, top=15
+  n_c=2 catalysis of (4,4) [28 forbidden]: bottom=28, middle=26, top=28
+
+=== 3. MASTER CYCLIC-DESCENT TRANSITION ISOMORPHISM ===
+  verified exact cycle isomorphism & cdes/casc bounds across 4996 block-pair transitions
+
+=== 4. INDUCED TWO-BLOCK MONOTONICITY (ITBM) & CANONICAL CUT INSERTION ===
+  singleton-omission exact iff ITBM criterion verified on 90 GR cycles
+  guaranteed middle-omission ITBM for (2,m,1) & (1,m,2) (m=1..7) verified on 238 GR cycles
+  canonical cut insertion verified exact (GR validity, exact induced sigma, local profile preservation) on 328 cases
+
+=== 5. THREE-WAY COMPATIBILITY: ALL-ITBM vs GLOBAL vs PMC vs PBR ===
+  (3,3,3) ((0 1 2),(0 1 2),(0 1 2)): PBR=True, |fibre|=30, all-ITBM=0
+  ternary n <= 10: 0 PMC-Borromean obstructions (all Parikh vectors with min(n_r)>=3 are 100% globally surjective)
+  ternary (3, 5, 3) (n=11): glob=94/96, PMC-Borromean=2
+  ternary (5, 3, 3) (n=11): glob=88/96, PMC-Borromean=6
+  ternary (3, 3, 5) (n=11): glob=88/96, PMC-Borromean=6
+  PBR => Global verified with 0 counterexamples across 149 PBR tuples (up to (6,6,6) and (4,4,4,4))
+
+=== 6. RANK-SPLITTING BLOCK REFINEMENT & DELIMITING COUNTEREXAMPLES ===
+  rank-splitting refinement R_{pi,n} verified exact on 100 primitive necklaces
+  delimitation 1: w=acbc is primitive, sigma not in GR(2,2), pi_*(w)=XcXc loses primitivity
+  delimitation 2: w=aacbabb is primitive, pi_*(w)=XXcXXXX stays primitive, but sigma changes and rho_X|_{B_a} != rho_a(w)
+
+=== 7. DIRECT SOLVER CROSS-VALIDATION vs EXHAUSTIVE ENUMERATION ===
+  solve_profile_direct matched exhaustive enumeration on ALL 142 profiles (0 discrepancies)
+
+ALL CHECKS PASSED.
