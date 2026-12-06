@@ -1,0 +1,8 @@
+kind	statement	evidence	assumptions
+operation	Flattening (replace y'=yw by w when wY*∩Y*≠∅) computes the base of the free hull in at most Lg(X)−Card Alph(X) steps, independent of choices, each step certified by a relation	library/constructions/free-hull.md Operation 2; hull.py free_hull; check.py vs independent brute hull	X finite, 1∉X
+operation	Hull factorisation: X = Y∘Z with Y a code and Z hull-full (H(Z)=B*), unique up to renaming; a hull-full code is an alphabet	library/constructions/free-hull.md Operation 3	X finite
+law	H(θX)=H(θ(H X)) for every morphism; H(θX)=θ(H X) for injective θ; fails for X={a,b}, θ(a)=aa, θ(b)=aaa	library/constructions/free-hull.md Operation 4	empty word discarded from images
+law	Dependency-graph component count is non-increasing along flattening and ends at the rank; r=c whenever c≤2 (so for Card X≤3)	library/laws/defect-theorem-graph-bound.md	X finite
+counterexample	{a,ab,ba,bb}: r=2 < c=3, least Lg over {a,b} for strict acow 6.2.3	library/laws/defect-theorem-graph-bound.md; check.py	binary alphabet for minimality
+counterexample	Free rank is not submodular: I={aa,ab,ba,bb}, X1=I+a, X2=I+b give 2+4 > 2+2	library/laws/defect-theorem-graph-bound.md; check.py	none
+operation	Conjugacy hull: for canonical x=uv,y=vu,z=(uv)^k u, base H{x,y,z} = {u,v} if uv≠vu else {t^gcd(i,j)}	library/constructions/free-hull.md Corollary; check.py H7	x≠1, v≠1
