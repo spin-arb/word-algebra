@@ -1,0 +1,30 @@
+=== V1. Exact minimality N = 18 for Adj-bin \ Glob (all ternary N <= 18) ===
+  PASS: N <= 17 checked 4029 Adj-bin triples (na<=nc): 0 failures.
+  PASS: N = 18 unique failing vector (up to reversal) is (5,6,7) with 2 triples (both Adj-bin cap PMC, non-PBR, d=1). [1.50s]
+=== V2. Infinite 2-parameter Adj-bin cap PMC \ Glob family on (5+s, 6, 7+t) ===
+  PASS: Explicit binary + PMC witnesses & (C2) non-PBR verified for 0 <= s,t <= 6.
+  PASS: Law 2 cutoffs (s >= 7, t >= 5) verified; 35-case minimal base box certified (0 solutions, 220235 nodes). [0.98s]
+=== V3. Unimodal (|Des(pi_b)| = 1) Adj-bin cap PMC \ Glob at (8, 5, 8) ===
+  PASS: (8,5,8) unimodal witness (m_ab=5, m_bc=4, d=4) is Adj-bin cap PMC, non-PBR, globally impossible (6863 nodes). [0.61s]
+=== V4. Adj-bin descent-count bound and middle-catalysis separation ===
+  PASS: Descent-count bound verified on 937 Adj-bin middle cycles; middle-catalysis separation verified for m=3..8. [0.72s]
+=== V5. Extreme-Rank Run Contraction Lemma ===
+  PASS: Extreme-Rank Run Contraction verified on 536 min-rank and 536 max-rank necklaces. [0.06s]
+=== V6. Exit-Identity Bridge Splice (c4 and c3) ===
+  PASS: c4 bridge verified on 152 triples (95 non-PBR); c3 bridge verified on 165 triples (102 non-PBR); 100% exact contraction inverse. [0.03s]
+=== V7. Monotone Middle-Letter Insertion Lift, Saturation, and All-Ones Contraction ===
+  PASS: c3_lift_word, c4_lift_word, erasure inverse, and closed-form pb_from_c3_lift verified on 125 lifts. [0.02s]
+=== V8. Universal k-letter Diagonal Prefix-Code Morphism (k=3,4,5) and 6 ternary lifts ===
+  PASS: Universal diagonal lifts verified across 117 (n, k) instances (n=2..7, k=3..5) and 6 distinct ternary lifts per diagonal cycle. [0.02s]
+=== V9. Exhaustive ternary PW-bin coverage across ALL N <= 21 (min >= 3, na <= nc) ===
+  PASS: All 8040 PW-bin triples (N <= 21, min >= 3, na <= nc) constructively realised (0 failures):
+    Balanced (Chain Splice):            2962/8040
+    Overlap Saturation (m_ac = n_b):    1372/5078 (27.0%)
+    Overlap Exit-Identity Bridge:       4469/5078 (88.0%)
+    Overlap All-Ones Contraction:       4669/5078 (91.9%)
+    Overlap Closed-Form Union:          5055/5078 (99.5%)
+    Remaining Overlap via Monotone Lift:23/23 (100.0%) [1.75s]
+=== V10. Quaternary PW-bin and delimiting boundary of Monotone c3/c4-Lift ===
+  PASS: 149 quaternary PW-bin overlap tuples verified (0 failures); delimiting (8,10,9) & (9,12,9) cases verified (c3=c4=c1=tridiag=False, c2=True). [0.10s]
+
+ALL 10 CHECKS (V1-V10) PASSED in 5.79s.
