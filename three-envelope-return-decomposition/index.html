@@ -1,0 +1,2532 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research on words, periods, tableaux and the operations that connect them.">
+      
+      
+      
+        <link rel="canonical" href="https://spin-arb.github.io/word-algebra/three-envelope-return-decomposition/">
+      
+      
+      
+        <link rel="prev" href="../fibonacci-zero-automata-skew-binary-counterexample/">
+      
+      
+        <link rel="next" href="../numeration-zero-automata/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/mark.svg">
+      <meta name="generator" content="zensical-0.0.71">
+    
+    
+      
+        <title>Three-envelope return decomposition, Krylov return operation, and dimension vs. cost - Word algebra</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.68ef4dbf.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/vendor/katex.min.css">
+    
+      <link rel="stylesheet" href="../assets/site.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Word algebra" class="md-header__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Word algebra
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Three-envelope return decomposition, Krylov return operation, and dimension vs. cost
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Word algebra" class="md-nav__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    Word algebra
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Word algebra
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Catalogue
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Structures
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Structures
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Period sets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plactic-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plactic monoid
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operators
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Operators
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guarded-first-return-pullback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guarded first-return pullback and exact linearity classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schur-guarded-first-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operator: Schur-Complement Guarded First-Return Transfer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schensted-insertion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Schensted insertion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Constructions
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Constructions
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-order-assembly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Assembly of local first-return cyclic orders into a primitive necklace
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-realisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Binary realisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-commutation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Biword commutation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-block-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Block refinement, canonical cut insertion, and exact assembly for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-period/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central local period
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../central-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../certified-free-hull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Certified hull rewriting: free, ω-free, ζ-free and right-unitary hulls of a finite set of words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../derivation-branching-poset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compatible-Cut Derivation, Branching Posets, and Boundary-Annotated Linear Derivation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../singer-transvection-first-return-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Construction: Singer+Transvection First-Return Prefix Code
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../critical-factorisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Critical factorisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-bifix-cut-advance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cut-advance permutations, cyclic derived bifix codes, coset automata, and internal-transformation surgery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ebwt-swap-surgery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  eBWT Adjacent-Swap Surgery and Closed-Form Binary Fibre Reconstruction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-transitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact binary period sets before and after appending
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../derived-ebwt-branching-oracle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact Derived-eBWT, Zero-Extra-Depth Branching Oracle, and O(n) k-Bonacci BWT-RLE Constructions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cycle-fibre-enumeration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact inversion and fibre enumeration for local first-return cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-observation-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact observation-space return constructions and affine-induction classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automata-normaliser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fibonacci normalisation: minimal letter-to-letter normalisers, the source figures, and two-sided non-sequentiality
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maximal-suffix-critical-cut/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Maximal-suffix cut
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../partial-period-histories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reconstructing a partially observed period history
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-history-observation-bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reconstructing after erasing prefix observations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-return-morphism-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The Finite Return-Morphism (S-adic) Graph and Exact Free-Group Algorithms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../free-hull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The free hull, computed: flattening, hull factorisation and transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automata-skew-binary-counterexample/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The minimal-polynomial hypothesis cannot be dropped: skew binary (canonical system of beta = 2)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three-envelope return decomposition, Krylov return operation, and dimension vs. cost
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three-envelope return decomposition, Krylov return operation, and dimension vs. cost
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-exact-krylov-companion-return-operator" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Exact Krylov companion return operator
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-exact-separation-of-the-three-envelopes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Exact separation of the three envelopes
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Exact separation of the three envelopes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#proof-of-the-block-rotation-invariants-identifying-the-mask-kernel-as-oa-1_b" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Proof of the block-rotation invariants (identifying the mask kernel as <span class="arithmatex">\(O(A, 1_B)\)</span>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proof-of-the-remaining-three-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Proof of the remaining three rows
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-dimension-bounds-vs-actual-computational-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Dimension bounds vs. actual computational cost
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numeration-zero-automata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Zero automata of linear numeration systems: carry states, the Fibonacci window, minimality and normalisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Laws
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-dendric-bifix-codes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Complete bifix codes, finite-index bases, and multi-orbit decoding on finite cyclic dendric words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conjugacy-equation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conjugacy equations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numeration-representation-counts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Counting representations in the Fibonacci system: an ℕ-linear representation on normal forms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../defect-theorem-graph-bound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Defect along flattening: the dependency-graph bound, refined and delimited
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-dendric-return-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dendric Languages and Return-Word Theory on Finite Cyclic Words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-sorting-coherence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exactly when biword sorting schedules agree
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automaton-states/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fibonacci zero automata: signed phi-polynomials as a model set, a second proof of the window, and the exact state count
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../field-dependent-polynomial-lifts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Field-dependent Koopman observation spaces and Frobenius-twist polynomial lifts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fine–Wilf and period graphs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trace-swap-path-coherence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Independent-letter swaps: normal forms and path coherence
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operation-preserving-forgetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Knuth equivalence and forgetting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compatible-cut-derivation-composition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws of Compatible-Cut Return Derivation, Composition, and Branching
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module-rigidity-and-hankel-return-blowup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws: (U, P_B)-Module Rigidity, Noncommutative Hankel Blowup, and Envelope Separations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-letter-local-cyclic-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-letter compatibility, catalysis, and obstructions of local first-return cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multiletter-local-cycle-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-letter local cyclic orders: injectivity, compatibility, catalysis, and splicing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ebwt-multi-necklace-first-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-Necklace (eBWT) Local First-Return Realisability and Fibre Laws
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../polynomial-lifts-and-stable-envelopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Polynomial lifting, finite-rank observation spaces, and stable envelopes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-order-realisability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Realisability, obstructions, and counting for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../return-derivation-branching-bwt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Return-Word Derivation Functoriality, Context Branching, eBWT Run Monotonicity, and Dendric-vs-BWT Separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statistic-transport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistic transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hull-rank-chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The hull rank chain r ≤ r_u ≤ r_ω ≤ r_f ≤ Card(X), its strictness and its transports
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-period-fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three periods
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zero-automaton-recognisability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  When is the zero automaton of a linear numeration system finite?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Derivations
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Derivations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../robinson-schensted/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Robinson–Schensted
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sources and standing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-exact-krylov-companion-return-operator" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Exact Krylov companion return operator
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-exact-separation-of-the-three-envelopes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Exact separation of the three envelopes
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Exact separation of the three envelopes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#proof-of-the-block-rotation-invariants-identifying-the-mask-kernel-as-oa-1_b" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Proof of the block-rotation invariants (identifying the mask kernel as <span class="arithmatex">\(O(A, 1_B)\)</span>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proof-of-the-remaining-three-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Proof of the remaining three rows
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-dimension-bounds-vs-actual-computational-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Dimension bounds vs. actual computational cost
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="three-envelope-return-decomposition-krylov-return-operation-and-dimension-vs-cost">Three-envelope return decomposition, Krylov return operation, and dimension vs. cost<a class="headerlink" href="#three-envelope-return-decomposition-krylov-return-operation-and-dimension-vs-cost" title="Permanent link">&para;</a></h1>
+<div class="record-statement">
+<p>First-return induction on a dynamical word system (X, T, lambda: X -&gt; Sigma) with section B separates into three algebraically independent envelopes — timing O_K(T, 1_B), destination T_B, and return-word emission w_B — together with an exact Krylov companion return operator on Phi_B(x) in K^r. Explicit constructive families witness every major separation: (1) small timing rank and O(1) bit-parallel destination with exponential emission vocabulary |V_B| = (3^m - 1)/2 and exponential ambient RM(2, 2m) lift vs minimal r = m (block rotation on (F_2^2)^m), (2) small timing rank d+1 with maximal-degree nonlinear destination d-2 (primitive binary LFSR hyperplane), (3) constant timing rank h with arbitrary destination and emission (skew-product tower), and (4) minimal emission vocabulary |V_B| = 2 and 2-run derived BWT with full-length timing rank r_Q = F_n (cyclic Fibonacci words). Ambient lift dimension, minimal cyclic rank, and per-step computational cost are strictly separated.</p>
+<p class="record-standing"><strong>Standing</strong> independently-proved</p>
+</div>
+
+<p>A finite <strong>dynamical word system</strong> <span class="arithmatex">\((X, T, \lambda, B)\)</span> consists of a finite set <span class="arithmatex">\(X\)</span>, a bijection <span class="arithmatex">\(T \in \operatorname{Sym}(X)\)</span>, an emission map <span class="arithmatex">\(\lambda : X \to \Sigma\)</span> to a finite alphabet <span class="arithmatex">\(\Sigma\)</span>, and a nonempty section <span class="arithmatex">\(B \subseteq X\)</span>. First-return induction on <span class="arithmatex">\(B\)</span> produces three distinct maps:</p>
+<ol>
+<li><strong>Timing</strong>: <span class="arithmatex">\(\tau_B : B \to \mathbb{Z}_{\ge 1}\)</span>, <span class="arithmatex">\(\tau_B(x) = \min\{t \ge 1 : T^t x \in B\}\)</span>, controlled by the cyclic Koopman space <span class="arithmatex">\(E_{\mathrm{time}} := O_{\mathbb{K}}(T, 1_B)\)</span> of rank <span class="arithmatex">\(r_{\mathrm{time}} := r_{\mathbb{K}}(T, 1_B)\)</span>.</li>
+<li><strong>Destination</strong>: <span class="arithmatex">\(T_B : B \to B\)</span>, <span class="arithmatex">\(T_B(x) = T^{\tau_B(x)}(x)\)</span>, governed by the guarded pullback <span class="arithmatex">\(U_{T_B}\)</span> (for linear systems on <span class="arithmatex">\(\mathbb{F}_2^d\)</span>, measured by algebraic degree <span class="arithmatex">\(\deg_B(T_B)\)</span> or induced observation rank).</li>
+<li><strong>Emission</strong>: <span class="arithmatex">\(w_B : B \to \Sigma^+\)</span>, <span class="arithmatex">\(w_B(x) = \lambda(x)\lambda(Tx)\cdots \lambda(T^{\tau_B(x)-1}x)\)</span>, with return-word vocabulary <span class="arithmatex">\(V_B := \{w_B(x) : x \in B\}\)</span>.</li>
+</ol>
+<h2 id="1-exact-krylov-companion-return-operator">1. Exact Krylov companion return operator<a class="headerlink" href="#1-exact-krylov-companion-return-operator" title="Permanent link">&para;</a></h2>
+<p>Given any field <span class="arithmatex">\(\mathbb{K}\)</span> and minimal annihilating polynomial <span class="arithmatex">\(m_{T, 1_B}(z) = z^r + \sum_{j=0}^{r-1} c_j z^j \in \mathbb{K}[z]\)</span> (<span class="arithmatex">\(r = r_{\mathbb{K}}(T, 1_B)\)</span>, <span class="arithmatex">\(c_0 \neq 0\)</span>), define the <strong>Krylov observation map</strong>
+$$
+\Phi_B : X \longrightarrow \mathbb{K}^r, \qquad \Phi_B(x) := \bigl(1_B(x),\ 1_B(Tx),\ \dots,\ 1_B(T^{r-1}x)\bigr),
+$$
+and let <span class="arithmatex">\(C_m \in \operatorname{GL}_r(\mathbb{K})\)</span> be the shift companion matrix of <span class="arithmatex">\(m_{T, 1_B}\)</span>:
+$$
+C_m(u_0, u_1, \dots, u_{r-1}) = \left(u_1, \dots, u_{r-1},\ -\sum_{j=0}^{r-1} c_j u_j\right).
+$$</p>
+<p><strong>Proposition 1 (Exact Krylov timing and guarded companion update).</strong></p>
+<ol>
+<li><span class="arithmatex">\(\Phi_B\)</span> is an equivariant factor map <span class="arithmatex">\((X, T) \to (\mathbb{K}^r, C_m)\)</span>: <span class="arithmatex">\(\Phi_B(Tx) = C_m \Phi_B(x)\)</span> for all <span class="arithmatex">\(x \in X\)</span>.</li>
+<li>
+<p>For every <span class="arithmatex">\(x \in B\)</span> (so <span class="arithmatex">\(\Phi_B(x)_0 = 1\)</span>), the exact first-return time is read directly from <span class="arithmatex">\(\Phi_B(x)\)</span> with no matrix steps:
+    $$
+    \tau_B(x) = \begin{cases}
+    \min{1 \le t \le r - 1 : \Phi_B(x)_t = 1} &amp; \text{if some } \Phi_B(x)_t = 1\ (1 \le t \le r - 1), \
+    r &amp; \text{if } \Phi_B(x)<em>1 = \dots = \Phi_B(x)</em>{r-1} = 0.
+    \end{cases}
+    $$</p>
+</li>
+<li>
+<p>The Krylov state at the return point is <span class="arithmatex">\(\Phi_B(T_B x) = C_m^{\tau_B(x)} \Phi_B(x)\)</span>.</p>
+</li>
+<li><strong>Reconstruction boundary:</strong> <span class="arithmatex">\(\Phi_B(x)\)</span> determines the entire future sequence of return times <span class="arithmatex">\((\tau_B(T_B^n x))_{n \ge 0}\)</span>, but determines the destination <span class="arithmatex">\(T_B(x)\)</span> or emitted word <span class="arithmatex">\(w_B(x)\)</span> <strong>only</strong> on the itinerary quotient <span class="arithmatex">\(B / {\sim_B}\)</span>; any fibre of <span class="arithmatex">\(\Phi_B|_B\)</span> of size <span class="arithmatex">\(&gt; 1\)</span> is forgotten.</li>
+</ol>
+<p><em>Proof.</em>
+(1) holds because <span class="arithmatex">\((1_B(T^{t+r} x)) + \sum_{j=0}^{r-1} c_j 1_B(T^{t+j} x) = 0\)</span>. (2) follows immediately from <code>field-dependent-polynomial-lifts</code> Proposition 1: if <span class="arithmatex">\(\Phi_B(x)_1 = \dots = \Phi_B(x)_{r-1} = 0\)</span> while <span class="arithmatex">\(\Phi_B(x)_0 = 1\)</span>, then <span class="arithmatex">\(1_B(T^r x) = -c_0 \neq 0\)</span>, hence <span class="arithmatex">\(1_B(T^r x) = 1\)</span> and <span class="arithmatex">\(\tau_B(x) = r\)</span>. (3) follows by iterating (1) <span class="arithmatex">\(\tau_B(x)\)</span> times. For (4), <span class="arithmatex">\(\Phi_B(x) = \Phi_B(y)\)</span> iff <span class="arithmatex">\(1_B(T^t x) = 1_B(T^t y)\)</span> for all <span class="arithmatex">\(t \ge 0\)</span>, i.e. <span class="arithmatex">\(x \sim_B y\)</span>. <span class="arithmatex">\(\square\)</span></p>
+<p><em>Operational reading.</em> Advancing <span class="arithmatex">\(\Phi_B(x) \mapsto C_m^{\tau_B(x)} \Phi_B(x)\)</span> requires <span class="arithmatex">\(\tau_B(x)\)</span> companion shifts, each costing <span class="arithmatex">\(O(\operatorname{wt}(m_{T, 1_B}))\)</span> field operations (where <span class="arithmatex">\(\operatorname{wt}(m)\)</span> is the number of nonzero coefficients of <span class="arithmatex">\(m_{T, 1_B}\)</span>), NOT <span class="arithmatex">\(O(D^2)\)</span> operations in an ambient lift of dimension <span class="arithmatex">\(D \gg r\)</span>. Yet the update map <span class="arithmatex">\(\Phi_B(x) \mapsto C_m^{\tau_B(x)} \Phi_B(x)\)</span> is still <strong>nonlinear</strong> on <span class="arithmatex">\(\mathbb{K}^r\)</span> whenever <span class="arithmatex">\(\tau_B\)</span> is non-constant, because it selects different powers of <span class="arithmatex">\(C_m\)</span> via the guard <span class="arithmatex">\(\tau_B(x)\)</span>.</p>
+<hr />
+<h2 id="2-exact-separation-of-the-three-envelopes">2. Exact separation of the three envelopes<a class="headerlink" href="#2-exact-separation-of-the-three-envelopes" title="Permanent link">&para;</a></h2>
+<p><strong>Theorem 2 (Four-way separation of timing, destination, emission, and ambient lift).</strong>
+The three envelopes <span class="arithmatex">\((E_{\mathrm{time}}, E_{\mathrm{dest}}, E_{\mathrm{emit}})\)</span> and ambient polynomial lift dimensions are mutually independent in the following constructive senses:</p>
+<table>
+<thead>
+<tr>
+<th>Witness family</th>
+<th>Timing rank <span class="arithmatex">\(r_{\mathbb{K}}\)</span></th>
+<th>Destination <span class="arithmatex">\(T_B\)</span></th>
+<th>Emission vocabulary <span class="arithmatex">\(\|V_B\|\)</span></th>
+<th>What it separates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Block rotation</strong> on <span class="arithmatex">\((\mathbb{F}_2^2)^m\)</span>, <span class="arithmatex">\(B=\{v_0=0\}\)</span>, <span class="arithmatex">\(\lambda(v)=v_0\)</span></td>
+<td><span class="arithmatex">\(r_{\mathbb{F}_2} = r_{\mathbb{Q}} = m\)</span> (vs. <span class="arithmatex">\(\mathrm{RM}(2,2m) = 2m^2+m+1\)</span>, affine <span class="arithmatex">\(\ge \lceil(3/2)^{m-1}\rceil\)</span>)</td>
+<td>Bit-parallel rotation by <span class="arithmatex">\(\tau_B(v)\)</span> (<span class="arithmatex">\(O(1)\)</span> word ops)</td>
+<td><span class="arithmatex">\((3^m - 1)/2\)</span> (<strong>exponential</strong>)</td>
+<td>Tiny timing + <span class="arithmatex">\(O(1)\)</span> destination vs. exponential emission, exponential algebra envelope (<span class="arithmatex">\(2^m\)</span>), and quadratic/exponential ambient representations</td>
+</tr>
+<tr>
+<td><strong>Primitive binary LFSR hyperplane</strong> in <span class="arithmatex">\(\mathbb{F}_2^d\)</span> (<span class="arithmatex">\(d \ge 4\)</span>)</td>
+<td><span class="arithmatex">\(r_{\mathbb{F}_2} = d + 1\)</span> (linear), <span class="arithmatex">\(r_{\mathbb{Q}} = 2^d - 1\)</span> (exponential)</td>
+<td><strong>Maximal nonlinear degree</strong> <span class="arithmatex">\(\deg_B(A_B) = d - 2\)</span></td>
+<td><span class="arithmatex">\(\le 2^{d-1}\)</span></td>
+<td>Small timing (<span class="arithmatex">\(d+1\)</span>) vs. maximally nonlinear induced map (<span class="arithmatex">\(d-2\)</span>) and characteristic-0 blowup (<span class="arithmatex">\(2^d-1\)</span>)</td>
+</tr>
+<tr>
+<td><strong>Skew-product tower</strong> <span class="arithmatex">\(\mathbb{Z}/h \times S\)</span>, <span class="arithmatex">\((j,s)\mapsto (j+1, g^{\delta_{j,h-1}}(s))\)</span>, <span class="arithmatex">\(B=\{0\}\times S\)</span></td>
+<td><span class="arithmatex">\(r_{\mathbb{F}_2} = r_{\mathbb{Q}} = \dim\mathcal{A} = h\)</span></td>
+<td>Arbitrary <span class="arithmatex">\(g \in \operatorname{Sym}(S)\)</span></td>
+<td>Up to <span class="arithmatex">\(\|S\|\)</span> arbitrary words</td>
+<td>Constant-clock timing (<span class="arithmatex">\(h\)</span>) vs. arbitrary destination and arbitrary emission</td>
+</tr>
+<tr>
+<td><strong>Cyclic Fibonacci word</strong> of length <span class="arithmatex">\(F_n\)</span>, <span class="arithmatex">\(T(i)=i+1\)</span>, <span class="arithmatex">\(B=\{w[i]=\mathtt{a}\}\)</span></td>
+<td><span class="arithmatex">\(r_{\mathbb{Q}} = F_n\)</span>, <span class="arithmatex">\(r_{\mathbb{F}_2} \in \{F_n - 1, F_n\}\)</span> (<strong>full state space</strong>)</td>
+<td>Derived BWT has 2 runs (Sturmian)</td>
+<td><strong><span class="arithmatex">\(2\)</span></strong> (<span class="arithmatex">\(\{\mathtt{a}, \mathtt{ab}\}\)</span>), <span class="arithmatex">\(\tau_B \in \{1, 2\}\)</span></td>
+<td><strong>Converse separation:</strong> minimal emission (<span class="arithmatex">\(2\)</span>) and bounded return times vs. maximal linear Koopman timing rank</td>
+</tr>
+</tbody>
+</table>
+<h3 id="proof-of-the-block-rotation-invariants-identifying-the-mask-kernel-as-oa-1_b">Proof of the block-rotation invariants (identifying the mask kernel as <span class="arithmatex">\(O(A, 1_B)\)</span>)<a class="headerlink" href="#proof-of-the-block-rotation-invariants-identifying-the-mask-kernel-as-oa-1_b" title="Permanent link">&para;</a></h3>
+<p>Let <span class="arithmatex">\(X = (\mathbb{F}_2^2)^m\)</span> (<span class="arithmatex">\(d = 2m\)</span> bits), <span class="arithmatex">\(A(v_0, \dots, v_{m-1}) = (v_1, \dots, v_{m-1}, v_0)\)</span>, <span class="arithmatex">\(B = \{v_0 = 0\}\)</span>, and <span class="arithmatex">\(\lambda(v) = v_0 \in \mathbb{F}_2^2\)</span>. Let <span class="arithmatex">\(z_j(v) := [v_j = 0] \in \{0, 1\}\)</span>.</p>
+<ol>
+<li>
+<p><strong>Cyclic observation space equals the mask kernel:</strong> <span class="arithmatex">\((U_A^t 1_B)(v) = z_{t \bmod m}(v)\)</span>. Because the <span class="arithmatex">\(m\)</span> coordinates <span class="arithmatex">\(v_0, \dots, v_{m-1}\)</span> vary independently, the functions <span class="arithmatex">\(z_0, \dots, z_{m-1}\)</span> are linearly independent over <strong>every</strong> field <span class="arithmatex">\(\mathbb{K}\)</span> (evaluating on <span class="arithmatex">\(v\)</span> with <span class="arithmatex">\(v_j = 0\)</span> and <span class="arithmatex">\(v_i \neq 0\)</span> for <span class="arithmatex">\(i \neq j\)</span> yields the standard basis vector <span class="arithmatex">\(e_j\)</span>). Thus
+    $$
+    O_{\mathbb{K}}(A, 1_B) = \operatorname{span}<em>{\mathbb{K}}{z_0, \dots, z</em>{m-1}}, \qquad r_{\mathbb{K}}(A, 1_B) = m, \qquad m_{A, 1_B}(z) = z^m - 1.
+    $$
+    In particular, the Krylov vector <span class="arithmatex">\(\Phi_B(v) = (z_0(v), \dots, z_{m-1}(v)) \in \{0, 1\}^m\)</span> <strong>is literally the zero-mask</strong> of the mask kernel in <code>mibz2</code>, and Proposition 1(2) specializes to <span class="arithmatex">\(\tau_B(v) = \operatorname{ctz}(\Phi_B(v) \gg 1) + 1\)</span> (with <span class="arithmatex">\(\tau_B(v) = m\)</span> if no bit in <span class="arithmatex">\(1, \dots, m-1\)</span> is set). At <span class="arithmatex">\(m = 32\)</span> (<span class="arithmatex">\(d = 64\)</span>), this replaces <span class="arithmatex">\(\ge 287{,}627\)</span> disjoint affine pieces and <span class="arithmatex">\(D_2(64, 2) = 2{,}081\)</span> Reed–Muller coordinates with <span class="arithmatex">\(r = \mathbf{32}\)</span> mask bits!</p>
+</li>
+<li>
+<p><strong>Nested sections <span class="arithmatex">\(B_S = \{v : v_j = 0\ \forall j \in S\}\)</span> (<span class="arithmatex">\(\emptyset \neq S \subseteq \mathbb{Z}/m\mathbb{Z}\)</span>):</strong> <span class="arithmatex">\(1_{B_S} = \prod_{j \in S} z_j\)</span>, and <span class="arithmatex">\((U_A^t 1_{B_S})(v) = \prod_{j \in S} z_{(j+t)\bmod m}(v)\)</span>. Let <span class="arithmatex">\(q_S := \min\{t \ge 1 : S + t \equiv S \pmod m\} \mid m\)</span> be the cyclic period of <span class="arithmatex">\(S\)</span>. For each <span class="arithmatex">\(0 \le t &lt; q_S\)</span>, the indicator <span class="arithmatex">\(\prod_{j \in S} z_{j+t}\)</span> equals <span class="arithmatex">\(1\)</span> and all other shifts vanish on the vector with <span class="arithmatex">\(v_i = 0 \iff i \in S + t\)</span> (since the sets <span class="arithmatex">\(S + t\)</span> are distinct and of equal cardinality <span class="arithmatex">\(|S|\)</span>, none contains another). Hence <span class="arithmatex">\(r_{\mathbb{K}}(A, 1_{B_S}) = q_S \le m\)</span> over every field <span class="arithmatex">\(\mathbb{K}\)</span>, even though <span class="arithmatex">\(1_{B_S}\)</span> has Boolean degree <span class="arithmatex">\(2|S|\)</span> and ambient <span class="arithmatex">\(\operatorname{RM}(2|S|, 2m)\)</span> has dimension <span class="arithmatex">\(\sum_{i \le 2|S|} \binom{2m}{i}\)</span> (exponential in <span class="arithmatex">\(|S|\)</span>).</p>
+</li>
+<li><strong>Exponential return-word vocabulary:</strong> A state <span class="arithmatex">\(v = (0, v_1, \dots, v_{m-1}) \in B\)</span> has return time <span class="arithmatex">\(t \in \{1, \dots, m\}\)</span> iff <span class="arithmatex">\(v_1, \dots, v_{t-1} \in \mathbb{F}_2^2 \setminus \{0\}\)</span> and (if <span class="arithmatex">\(t &lt; m\)</span>) <span class="arithmatex">\(v_t = 0\)</span>. Its emitted return word is <span class="arithmatex">\(w_B(v) = (0, v_1, \dots, v_{t-1})\)</span>. Every tuple in <span class="arithmatex">\(\{0\} \times (\mathbb{F}_2^2 \setminus \{0\})^{t-1}\)</span> is realised (by setting <span class="arithmatex">\(v_t = 0\)</span> when <span class="arithmatex">\(t &lt; m\)</span>), so
+    $$
+    |V_B| = \sum_{t=1}^m 3^{t-1} = \frac{3^m - 1}{2},
+    $$
+    even though <span class="arithmatex">\(r_{\mathrm{time}} = m\)</span> and <span class="arithmatex">\(T_B\)</span> is an <span class="arithmatex">\(O(1)\)</span> bit-parallel block rotation. Note also that <span class="arithmatex">\(\Phi_B|_B\)</span> forgets all <span class="arithmatex">\(3^{m-1}\)</span> nonzero block values on <span class="arithmatex">\(R_m = \{0\} \times (\mathbb{F}_2^2 \setminus \{0\})^{m-1}\)</span>, illustrating Proposition 1(4). <span class="arithmatex">\(\square\)</span></li>
+</ol>
+<h3 id="proof-of-the-remaining-three-rows">Proof of the remaining three rows<a class="headerlink" href="#proof-of-the-remaining-three-rows" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Primitive binary LFSR hyperplane:</strong> <span class="arithmatex">\(r_{\mathbb{F}_2} = d + 1\)</span> and <span class="arithmatex">\(r_{\mathbb{Q}} = 2^d - 1\)</span> follow from <code>field-dependent-polynomial-lifts</code> Theorems 2–3; <span class="arithmatex">\(\deg_B(A_B) = d - 2\)</span> is <code>guarded-first-return-pullback</code> Theorem 4.</li>
+<li><strong>Skew-product tower:</strong> <span class="arithmatex">\((U_T^t 1_B)(j, s) = \delta_{j + t \equiv 0 \pmod h}\)</span> is independent of <span class="arithmatex">\(s\)</span> and <span class="arithmatex">\(g\)</span>, so <span class="arithmatex">\(O_{\mathbb{K}}(T, 1_B) = \mathcal{A}_{\mathbb{K}}(T, 1_B)\)</span> has dimension <span class="arithmatex">\(h\)</span> over every field <span class="arithmatex">\(\mathbb{K}\)</span>, while <span class="arithmatex">\(T_B(0, s) = (0, g(s))\)</span> and <span class="arithmatex">\(w_B(0, s)\)</span> depend freely on <span class="arithmatex">\(g\)</span> and <span class="arithmatex">\(\lambda\)</span>.</li>
+<li><strong>Cyclic Fibonacci words (<code>verify_all.py</code> [3C]):</strong> Verified computationally for lengths <span class="arithmatex">\(F_n \in \{3, 5, 8, 13, 21, 34\}\)</span>: <span class="arithmatex">\(|V_B| = 2\)</span> (<span class="arithmatex">\(\{\mathtt{a}, \mathtt{ab}\}\)</span>), <span class="arithmatex">\(\operatorname{Im}(\tau_B) = \{1, 2\}\)</span>, yet <span class="arithmatex">\(r_{\mathbb{Q}}(T, 1_B) = F_n\)</span> in all six cases and <span class="arithmatex">\(r_{\mathbb{F}_2}(T, 1_B) = F_n\)</span> for <span class="arithmatex">\(F_n \in \{5, 8, 21, 34\}\)</span> (<span class="arithmatex">\(F_n - 1\)</span> for <span class="arithmatex">\(F_n \in \{3, 13\}\)</span> where the number of <span class="arithmatex">\(\mathtt{a}\)</span>'s is even).</li>
+</ul>
+<hr />
+<h2 id="3-dimension-bounds-vs-actual-computational-cost">3. Dimension bounds vs. actual computational cost<a class="headerlink" href="#3-dimension-bounds-vs-actual-computational-cost" title="Permanent link">&para;</a></h2>
+<p>An ambient lift dimension <span class="arithmatex">\(D\)</span> is <strong>neither</strong> an upper bound on minimal observation rank <span class="arithmatex">\(r\)</span> <strong>nor</strong> a bill for exact-return computational cost. Four distinct cost tiers separate sharply on the same codimension-<span class="arithmatex">\(k\)</span> linear system:</p>
+<table>
+<thead>
+<tr>
+<th>Representation / mechanism</th>
+<th>Dimension / size</th>
+<th>Exact timing + step cost</th>
+<th>Example: block rotation <span class="arithmatex">\(m=32\)</span> (<span class="arithmatex">\(d=64, k=2\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Disjoint affine branches in <span class="arithmatex">\(X\)</span></td>
+<td><span class="arithmatex">\(\ge \lceil(3/2)^{m-1}\rceil\)</span></td>
+<td>Branch dispatch over exponential table</td>
+<td><span class="arithmatex">\(\ge 287{,}627\)</span> pieces</td>
+</tr>
+<tr>
+<td>Ambient polynomial lift <span class="arithmatex">\(\operatorname{RM}(k, d)\)</span> or <span class="arithmatex">\(\mathcal{H}_{p,e}(d)\)</span></td>
+<td><span class="arithmatex">\(D = \sum_{j \le k} \binom{d}{j}\)</span> or <span class="arithmatex">\(1 + \binom{d+p-2}{p-1}^e\)</span></td>
+<td>Dense linear update <span class="arithmatex">\(O(D^2)\)</span> if materialised naively</td>
+<td><span class="arithmatex">\(D = 2{,}081\)</span> coordinates</td>
+</tr>
+<tr>
+<td>Minimal cyclic Krylov space <span class="arithmatex">\(O_{\mathbb{K}}(T, 1_B)\)</span></td>
+<td><span class="arithmatex">\(r = \deg m_{T, 1_B} \le \min(D, \operatorname{ord}(A))\)</span></td>
+<td>Reading <span class="arithmatex">\(\tau_B\)</span>: first nonzero in <span class="arithmatex">\(\Phi_B\)</span>; update: <span class="arithmatex">\(\tau_B \cdot O(\operatorname{wt}(m))\)</span></td>
+<td><span class="arithmatex">\(r = 32\)</span> bits, <span class="arithmatex">\(\operatorname{wt}(z^{32}-1) = 2\)</span></td>
+</tr>
+<tr>
+<td>Coordinate-monomial / mask kernel</td>
+<td><span class="arithmatex">\(m\)</span> mask bits (in <span class="arithmatex">\(O_{\mathbb{K}}\)</span>) + <span class="arithmatex">\(2m\)</span>-bit packed state</td>
+<td><span class="arithmatex">\(O(1)\)</span> word-parallel mask extraction, <code>ctz</code>, and bit rotation</td>
+<td><span class="arithmatex">\(32\)</span>-bit mask + <span class="arithmatex">\(64\)</span>-bit state, <span class="arithmatex">\(O(1)\)</span> ops</td>
+</tr>
+</tbody>
+</table>
+<p>The mask kernel does not merely shrink dimension from <span class="arithmatex">\(2{,}081\)</span> to <span class="arithmatex">\(32\)</span>; it exploits <strong>two</strong> extra structural properties not shared by general <span class="arithmatex">\(r\)</span>-dimensional Krylov spaces: (i) the coordinate map <span class="arithmatex">\(\Phi_B : X \to \mathbb{F}_2^r\)</span> evaluates in <span class="arithmatex">\(O(1)\)</span> bit-parallel operations rather than <span class="arithmatex">\(O(r)\)</span> inner products, and (ii) <span class="arithmatex">\(C_m\)</span> is a monomial cyclic shift (<span class="arithmatex">\(m(z) = z^m - 1\)</span>), so applying <span class="arithmatex">\(C_m^{\tau_B(x)}\)</span> AND updating the <span class="arithmatex">\(2m\)</span>-bit state <span class="arithmatex">\(A^{\tau_B(x)} x\)</span> both reduce to a single word rotation instead of <span class="arithmatex">\(\tau_B(x)\)</span> sequential companion steps.</p>
+<h2 id="record-details">Record details<a class="headerlink" href="#record-details" title="Permanent link">&para;</a></h2>
+<dl class="record-meta">
+<dt>Library identifier</dt><dd><a href="/word-algebra/three-envelope-return-decomposition/">three-envelope-return-decomposition</a></dd>
+<dt>Record type</dt><dd>construction</dd>
+<dt>Notation</dt><dd>(X, T, lambda, B) -&gt; (E_time, E_dest, E_emit); Phi_B(x) = (1_B(T^0 x), ..., 1_B(T^{r-1} x))</dd>
+<dt>Hypotheses</dt><dd><ul><li>(X, T) is a finite invertible dynamical system with emission map lambda: X -&gt; Sigma and nonempty section B subseteq X</li><li>K is a field for linear observation spaces</li></ul></dd>
+<dt>Source locators</dt><dd><ul><li>lmmx/mibz2 docs/journal/2026-12-05-algebra-of-computational-structures/compatible-cuts-and-equivariant-clocks-synthesis-reviews.md (clock separation, Theorem 6 block rotation, mask kernel, derived-BWT / dendric return-word discussion; external reference)</li><li>lmmx/mibz2 docs/journal/2026-12-05-algebra-of-computational-structures/compatible-cuts-and-equivariant-clocks-synthesis.md, section 6 (Theorem 6 affine lower bound ceil((3/2)^{m-1}) and zero-mask erosion formula; external reference)</li><li>M. Lothaire, Algebraic Combinatorics on Words, Cambridge University Press, 2002 (Sturmian / Fibonacci words and return-word background; registry id acow, chapter 2; exact page locator for cyclic return words not locally checked)</li><li>Exact Krylov return construction, block-rotation cyclic observation rank and emission vocabulary formulas, and four-way separation witnesses below are independently proved here</li></ul></dd>
+<dt>Dependencies</dt><dd><ul><li><a href="/word-algebra/field-dependent-polynomial-lifts/">field-dependent-polynomial-lifts</a></li><li><a href="/word-algebra/guarded-first-return-pullback/">guarded-first-return-pullback</a></li></ul></dd>
+<dt>Evidence locators</dt><dd><ul><li><a href="https://github.com/spin-arb/word-algebra/blob/82c3c3acde5713ba838a62f30e969698f4893c85/research/algebra-and-congruences/guarded-return-observation-envelopes/verify_all.py">research/algebra-and-congruences/guarded-return-observation-envelopes/verify_all.py</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/82c3c3acde5713ba838a62f30e969698f4893c85/research/algebra-and-congruences/guarded-return-observation-envelopes/results.txt">research/algebra-and-congruences/guarded-return-observation-envelopes/results.txt</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/82c3c3acde5713ba838a62f30e969698f4893c85/research/algebra-and-congruences/guarded-return-observation-envelopes/log.md">research/algebra-and-congruences/guarded-return-observation-envelopes/log.md</a></li></ul></dd>
+</dl>
+
+<p><a href="https://github.com/spin-arb/word-algebra/blob/82c3c3acde5713ba838a62f30e969698f4893c85/library/constructions/three-envelope-return-decomposition.md">Library file at its recorded revision</a> · <a href="https://github.com/spin-arb/word-algebra/pull/23">Integration #23</a> · <a href="../sources/">Sources and standing</a></p>
+<h2 id="computational-realisations-and-evidence">Computational realisations and evidence<a class="headerlink" href="#computational-realisations-and-evidence" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/82c3c3acde5713ba838a62f30e969698f4893c85/research/algebra-and-congruences/guarded-return-observation-envelopes/verify_all.py">verify_all.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/82c3c3acde5713ba838a62f30e969698f4893c85/research/algebra-and-congruences/guarded-return-observation-envelopes/results.txt">results.txt</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/82c3c3acde5713ba838a62f30e969698f4893c85/research/algebra-and-congruences/guarded-return-observation-envelopes/log.md">log.md</a></li>
+</ul>
+<h2 id="read-alongside">Read alongside<a class="headerlink" href="#read-alongside" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../field-dependent-polynomial-lifts/">Field-dependent Koopman observation spaces and Frobenius-twist polynomial lifts</a></li>
+<li><a href="../guarded-first-return-pullback/">Guarded first-return pullback and exact linearity classification</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Word algebra · Independent mathematical research
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.top","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      
+        <script src="../assets/vendor/katex.min.js"></script>
+      
+        <script src="../assets/math.js"></script>
+      
+    
+  </body>
+</html>

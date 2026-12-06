@@ -1,0 +1,2528 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research on words, periods, tableaux and the operations that connect them.">
+      
+      
+      
+        <link rel="canonical" href="https://spin-arb.github.io/word-algebra/free-hull/">
+      
+      
+      
+        <link rel="prev" href="../cyclic-return-morphism-graph/">
+      
+      
+        <link rel="next" href="../fibonacci-zero-automata-skew-binary-counterexample/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/mark.svg">
+      <meta name="generator" content="zensical-0.0.71">
+    
+    
+      
+        <title>The free hull, computed: flattening, hull factorisation and transport - Word algebra</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.68ef4dbf.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/vendor/katex.min.css">
+    
+      <link rel="stylesheet" href="../assets/site.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Word algebra" class="md-header__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Word algebra
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              The free hull, computed: flattening, hull factorisation and transport
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Word algebra" class="md-nav__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    Word algebra
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Word algebra
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Catalogue
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Structures
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Structures
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Period sets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plactic-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plactic monoid
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operators
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Operators
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guarded-first-return-pullback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guarded first-return pullback and exact linearity classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schur-guarded-first-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operator: Schur-Complement Guarded First-Return Transfer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schensted-insertion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Schensted insertion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Constructions
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Constructions
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-order-assembly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Assembly of local first-return cyclic orders into a primitive necklace
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-realisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Binary realisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-commutation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Biword commutation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-block-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Block refinement, canonical cut insertion, and exact assembly for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-period/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central local period
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../central-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../certified-free-hull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Certified hull rewriting: free, ω-free, ζ-free and right-unitary hulls of a finite set of words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../derivation-branching-poset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compatible-Cut Derivation, Branching Posets, and Boundary-Annotated Linear Derivation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../singer-transvection-first-return-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Construction: Singer+Transvection First-Return Prefix Code
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../critical-factorisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Critical factorisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-bifix-cut-advance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cut-advance permutations, cyclic derived bifix codes, coset automata, and internal-transformation surgery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ebwt-swap-surgery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  eBWT Adjacent-Swap Surgery and Closed-Form Binary Fibre Reconstruction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-transitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact binary period sets before and after appending
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../derived-ebwt-branching-oracle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact Derived-eBWT, Zero-Extra-Depth Branching Oracle, and O(n) k-Bonacci BWT-RLE Constructions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cycle-fibre-enumeration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact inversion and fibre enumeration for local first-return cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-observation-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact observation-space return constructions and affine-induction classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automata-normaliser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fibonacci normalisation: minimal letter-to-letter normalisers, the source figures, and two-sided non-sequentiality
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maximal-suffix-critical-cut/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Maximal-suffix cut
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../partial-period-histories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reconstructing a partially observed period history
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-history-observation-bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reconstructing after erasing prefix observations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-return-morphism-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The Finite Return-Morphism (S-adic) Graph and Exact Free-Group Algorithms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The free hull, computed: flattening, hull factorisation and transport
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The free hull, computed: flattening, hull factorisation and transport
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-sources-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What the sources state
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operation-1-the-certified-step-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Operation 1: the certified step (independently-proved)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operation-2-flattening-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Operation 2: flattening (independently-proved)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operation-3-the-hull-factorisation-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Operation 3: the hull factorisation (independently-proved)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operation-4-transport-along-morphisms-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Operation 4: transport along morphisms (independently-proved)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#corollary-the-hull-of-a-conjugacy-solution-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Corollary: the hull of a conjugacy solution (independently-proved)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boundaries-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Boundaries and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automata-skew-binary-counterexample/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The minimal-polynomial hypothesis cannot be dropped: skew binary (canonical system of beta = 2)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-envelope-return-decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three-envelope return decomposition, Krylov return operation, and dimension vs. cost
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numeration-zero-automata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Zero automata of linear numeration systems: carry states, the Fibonacci window, minimality and normalisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Laws
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-dendric-bifix-codes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Complete bifix codes, finite-index bases, and multi-orbit decoding on finite cyclic dendric words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conjugacy-equation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conjugacy equations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numeration-representation-counts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Counting representations in the Fibonacci system: an ℕ-linear representation on normal forms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../defect-theorem-graph-bound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Defect along flattening: the dependency-graph bound, refined and delimited
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-dendric-return-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dendric Languages and Return-Word Theory on Finite Cyclic Words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-sorting-coherence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exactly when biword sorting schedules agree
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automaton-states/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fibonacci zero automata: signed phi-polynomials as a model set, a second proof of the window, and the exact state count
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../field-dependent-polynomial-lifts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Field-dependent Koopman observation spaces and Frobenius-twist polynomial lifts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fine–Wilf and period graphs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trace-swap-path-coherence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Independent-letter swaps: normal forms and path coherence
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operation-preserving-forgetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Knuth equivalence and forgetting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compatible-cut-derivation-composition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws of Compatible-Cut Return Derivation, Composition, and Branching
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module-rigidity-and-hankel-return-blowup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws: (U, P_B)-Module Rigidity, Noncommutative Hankel Blowup, and Envelope Separations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-letter-local-cyclic-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-letter compatibility, catalysis, and obstructions of local first-return cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multiletter-local-cycle-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-letter local cyclic orders: injectivity, compatibility, catalysis, and splicing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ebwt-multi-necklace-first-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-Necklace (eBWT) Local First-Return Realisability and Fibre Laws
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../polynomial-lifts-and-stable-envelopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Polynomial lifting, finite-rank observation spaces, and stable envelopes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-order-realisability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Realisability, obstructions, and counting for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../return-derivation-branching-bwt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Return-Word Derivation Functoriality, Context Branching, eBWT Run Monotonicity, and Dendric-vs-BWT Separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statistic-transport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistic transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hull-rank-chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The hull rank chain r ≤ r_u ≤ r_ω ≤ r_f ≤ Card(X), its strictness and its transports
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-period-fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three periods
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zero-automaton-recognisability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  When is the zero automaton of a linear numeration system finite?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Derivations
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Derivations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../robinson-schensted/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Robinson–Schensted
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sources and standing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-sources-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What the sources state
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operation-1-the-certified-step-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Operation 1: the certified step (independently-proved)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operation-2-flattening-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Operation 2: flattening (independently-proved)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operation-3-the-hull-factorisation-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Operation 3: the hull factorisation (independently-proved)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operation-4-transport-along-morphisms-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Operation 4: transport along morphisms (independently-proved)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#corollary-the-hull-of-a-conjugacy-solution-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Corollary: the hull of a conjugacy solution (independently-proved)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boundaries-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Boundaries and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="the-free-hull-computed-flattening-hull-factorisation-and-transport">The free hull, computed: flattening, hull factorisation and transport<a class="headerlink" href="#the-free-hull-computed-flattening-hull-factorisation-and-transport" title="Permanent link">&para;</a></h1>
+<div class="record-statement">
+<p>Flattening (replace y&#x27; = yw by w whenever w Y* ∩ Y* ≠ ∅) terminates after at most Lg(X) − Card Alph(X) steps, whatever the choices, at the base Y of H(X); each step carries a finite relation as certificate. Every finite X ⊆ A⁺ factors uniquely (up to renaming B) as X = Y ∘_φ Z with Y a code and Z ⊆ B⁺ hull-full (H(Z) = B*). For every morphism θ, H(θX) = H(θ(H X)); for injective θ, H(θX) = θ(H X).</p>
+<p class="record-standing"><strong>Standing</strong> mixed: hull definition, stability criterion, defect theorem, First_Y(X) = Y and composition source-stated; flattening algorithm, certificates, step bound, hull factorisation with uniqueness, transport laws and conjugacy hull independently-proved and second-reader checked (<a href="https://github.com/spin-arb/word-algebra/blob/f8ca1d49e3ce1e3e9eaf526f9083e035cd5a41c3/research/equations-and-constraints/free-hull-second-reading/log.md">research/equations-and-constraints/free-hull-second-reading/log.md</a>); all corroborated by computational-evidence</p>
+</div>
+
+<h2 id="what-the-sources-state">What the sources state<a class="headerlink" href="#what-the-sources-state" title="Permanent link">&para;</a></h2>
+<p>Both volumes define H(X) as the intersection of all free submonoids containing X (cow p. 6;
+acow §6.2.1). That intersection is free because a submonoid P is free iff it is <em>stable</em>:
+p, q, pw, wq ∈ P imply w ∈ P (cow Prop 1.2.3). The defect theorem (cow Thm 1.2.5; acow Thm
+6.2.1) says Card Y ≤ Card X − 1 when X is not a code. Its proof shows that the first-factor map
+α: X → Y is onto and, when X is not a code, not injective (acow Prop 6.2.2: First_Y(X) = Y).
+acow Prop 6.2.11 writes <span class="arithmatex">\(X = Y\)</span> ∘ Z when X ⊆ Y* and Alph_Y(X) = Y. Neither volume, in the pages
+read, says how to compute H(X).</p>
+<h2 id="operation-1-the-certified-step-independently-proved">Operation 1: the certified step (independently-proved)<a class="headerlink" href="#operation-1-the-certified-step-independently-proved" title="Permanent link">&para;</a></h2>
+<p><strong>Lemma (step).</strong> Let Y ⊆ A⁺ be finite. Y is not a code iff there are y ≠ y' in Y with y' = yw
+(<span class="arithmatex">\(w \ne  1\)</span>) and q, r ∈ Y* with <span class="arithmatex">\(wq = r\)</span>. In that case w lies in every free submonoid containing Y.</p>
+<p><em>Proof.</em> A nontrivial relation over Y can be shortened until its first factors differ:
+y·r = y'·q with y ≠ y'. Both sides are the same word, so one first factor is a prefix of the
+other, say y' = yw with <span class="arithmatex">\(w \ne  1\)</span>. Cancelling y gives <span class="arithmatex">\(wq = r\)</span>. Conversely y·r = y'·q is a relation
+whose first factors differ, so it is nontrivial. If P is free and contains Y, then <span class="arithmatex">\(p = y\)</span>,
+pw = y', q and <span class="arithmatex">\(wq = r\)</span> lie in P. Stability gives w ∈ P. ∎</p>
+<p><em><em>Deciding wY</em> ∩ Y</em> ≠ ∅ with a witness.** Search the states "one side is ahead by the word d".
+Start with the left side wq ahead by w. The side that is behind appends some y ∈ Y. Either it
+stays behind (y is a proper prefix of d, new d = y⁻¹d) or it overtakes (d is a prefix of y, new
+d = d⁻¹y, sides swap). It ties when <span class="arithmatex">\(y = d\)</span>. Every d is a suffix of w or of a word of Y. The search
+is therefore finite, at most 2(|w| + Lg(Y)) states. Parent pointers return explicit q and r
+(<code>completion</code> in hull.py). This is the Sardinas–Patterson idea, run from one dangling suffix.</p>
+<h2 id="operation-2-flattening-independently-proved">Operation 2: flattening (independently-proved)<a class="headerlink" href="#operation-2-flattening-independently-proved" title="Permanent link">&para;</a></h2>
+<p>Start with <span class="arithmatex">\(Y_{0} = X\)</span>. While a step (y, y', w, q, r) exists, set Y_{k+1} = (Y_k ∖ {y'}) ∪ {w}. The
+set union merges w with an existing element when w ∈ Y_k.</p>
+<p><strong>Theorem.</strong> Flattening stops after at most Lg(X) − Card Alph(X) steps. The final Y is the base
+of H(X), whichever steps were chosen.</p>
+<p><em>Proof.</em> (i) <em>X ⊆ Y_k* for all k:</em> y' = y·w ∈ Y_{k+1}*, so Y_k ⊆ Y_{k+1}*. (ii) <em>Y_k ⊆ H(X):</em>
+by induction with the step lemma applied to P = H(X), which is free and contains Y_k.
+(iii) <em>Termination:</em> Lg drops by at least <span class="arithmatex">\(|y| \ge  1\)</span> per step. Alph(Y_k) = Alph(X): "⊆" because
+Y_k ⊆ H(X) by (ii) and H(X) ⊆ Alph(X)* (a free submonoid containing X), and "⊇" because
+X ⊆ Y_k* by (i). (Second-reader repair: the first version justified "⊆" by calling the words of
+Y_k factors of X "by (ii)", which (ii) does not give; the conclusion is unchanged.) Every Y_k
+has Lg ≥ Card Alph(X). (iv) At the end Y is a code, so Y* is free. It contains X by (i), so
+H(X) ⊆ Y*. By (ii), Y* ⊆ H(X). A free monoid has a unique base, so Y = base H(X). ∎</p>
+<p>The trace is a certificate. Each entry is a relation y·r = y'·q over the current set. A reader
+can replay it without trusting the search.</p>
+<p><em>Worked example</em> (cow Example 1.2.2 / acow Example 6.1.1, extended): X = {a, ab, ba, bb}.
+Step 1: (a, ab, <span class="arithmatex">\(w = b\)</span>; a·(ba) = (ab)·a), giving {a, b, ba, bb}. Step 2: (b, ba, <span class="arithmatex">\(w = a\)</span>), which
+merges, giving {a, b, bb}. Step 3: (b, bb, <span class="arithmatex">\(w = b\)</span>), which merges. Base {a, b}.</p>
+<h2 id="operation-3-the-hull-factorisation-independently-proved">Operation 3: the hull factorisation (independently-proved)<a class="headerlink" href="#operation-3-the-hull-factorisation-independently-proved" title="Permanent link">&para;</a></h2>
+<p>Call Z ⊆ B⁺ <em>hull-full</em> if H(Z) = B*.</p>
+<p><strong>Theorem.</strong> Let Y = base H(X), B an alphabet and φ: B → Y a bijection, extended to the
+(injective) coding morphism φ: B* → A*. Set Z = φ⁻¹(X). Then:</p>
+<ol>
+<li><span class="arithmatex">\(X = Y\)</span> ∘_φ Z, and Z is hull-full.</li>
+<li>
+<p><em>(Uniqueness)</em> If X = Y' ∘_{φ'} Z' with Y' a code and Z' ⊆ B'⁺ hull-full, then Y' = Y and
+    φ'⁻¹φ: B → B' is a renaming carrying Z onto Z'.</p>
+</li>
+<li>
+<p><em>(Converse)</em> For any code Y' and hull-full Z', base H(Y' ∘ Z') = Y'.</p>
+</li>
+<li>A hull-full code is an alphabet, <span class="arithmatex">\(Z = B\)</span>. Hence r(X) = Card X iff X is a code, and
+    r(X) = Card Alph(Z) for the hull factor Z.</li>
+</ol>
+<p><em>Proof.</em> Alph_Y(X) = Y by acow Prop 6.2.2, so acow Prop 6.2.11 gives <span class="arithmatex">\(X = Y\)</span> ∘_φ Z. By transport
+(Operation 4, injective case), φ(H(Z)) = H(φZ) = H(X) = Y* = φ(B*). Since φ is injective,
+H(Z) = B*. For (2) and (3), H(Y' ∘ Z') = φ'(H Z') = φ'(B'*) = Y'*, so the base is Y'. If also
+X = Y' ∘ Z', then Y'* = H(X) = Y* and Y' = Y. Then φ and φ' are coding morphisms of the same
+code, so φ'⁻¹φ maps letters to letters bijectively and Z' = φ'⁻¹(X) is the image of Z. For (4), a
+code Z is the base of Z* = H(Z) = B*, so <span class="arithmatex">\(Z = B\)</span>. The rank statements follow from the defect
+theorem and from r(X) = Card Y = Card B. ∎</p>
+<p>So every finite set is "a code applied to a hull-full set". The defect of X is visible
+letterwise in Z: Card Z − Card Alph(Z) = Card X − r(X). Inverse map: given (Y, φ, Z), X = φ(Z).
+Given X, <code>hull_factorisation</code> returns (Y, φ, Z) with B named by the shortlex order of Y.</p>
+<h2 id="operation-4-transport-along-morphisms-independently-proved">Operation 4: transport along morphisms (independently-proved)<a class="headerlink" href="#operation-4-transport-along-morphisms-independently-proved" title="Permanent link">&para;</a></h2>
+<p><strong>Theorem.</strong> Let θ: A* → C* be any morphism, possibly erasing. Then H(θX ∖ 1) = H(θ(H X) ∖ 1).
+If θ is injective, H(θX) = θ(H X), with base θ(Y).</p>
+<p><em>Proof.</em> "⊆" holds because X ⊆ H(X) and H is monotone. For "⊇", let P = H(θX). Then θ⁻¹(P) is a
+stable submonoid: if p, q, pw, wq ∈ θ⁻¹(P), then θp, θq, θp·θw and θw·θq lie in P, and stability
+of P gives θw ∈ P. So θ⁻¹(P) is free (cow Prop 1.2.3; this is cow Problem 1.2.4) and contains X.
+Hence it contains H(X), and θ(H X) ⊆ P. For injective θ, θ(Y*) = θ(Y)* is free with base θ(Y)
+and contains θX, so H(θX) ⊆ θ(H X). ∎</p>
+<p><em>Use.</em> To compute the hull of a morphic image it is enough to flatten θ(Y), which is no larger
+than θ(X).</p>
+<p><em>Counterexample outside the injective case.</em> X = {a, b} is its own hull. θ(a) = aa and
+θ(b) = aaa give θ(H X) = {aa, aaa}*, which is not free, while H(θX) = a*. An erasing instance
+found by random search: θ(a) = 1, θ(b) = aa with X = {ab, abb, baa}. There θ(Y) = {aa, aaaa} but
+H(θX) has base {aa}.</p>
+<h2 id="corollary-the-hull-of-a-conjugacy-solution-independently-proved">Corollary: the hull of a conjugacy solution (independently-proved)<a class="headerlink" href="#corollary-the-hull-of-a-conjugacy-solution-independently-proved" title="Permanent link">&para;</a></h2>
+<p>Write a solution of <span class="arithmatex">\(xz = zy\)</span> (<span class="arithmatex">\(x \ne  1\)</span>) canonically as <span class="arithmatex">\(x = uv\)</span>, <span class="arithmatex">\(y = vu\)</span>, z = (uv)ᵏu with <span class="arithmatex">\(v \ne  1\)</span>
+(library/laws/conjugacy-equation.md). Let X = {x, y, z} ∖ {1}.</p>
+<ul>
+<li>If <span class="arithmatex">\(uv \ne  vu\)</span>, then base H(X) = {u, v}.</li>
+<li>If <span class="arithmatex">\(uv = vu\)</span>, then u = tⁱ and v = tʲ for a primitive t, and base H(X) = {t^gcd(i,j)}, with
+    gcd(0, j) = j.</li>
+</ul>
+<p><em>Proof.</em> Suppose <span class="arithmatex">\(uv \ne  vu\)</span>. Then u, <span class="arithmatex">\(v \ne  1\)</span> and {u, v} is a code (cow Cor 1.2.6), so H(X) ⊆ {u,v}*.
+Conversely let P be free and contain X. With p = (uv)ᵏ ∈ P, <span class="arithmatex">\(w = u\)</span> and q = (vu)ᵏ ∈ P we
+have pw = (uv)ᵏu = z ∈ P and wq = u(vu)ᵏ = z ∈ P, so stability gives u ∈ P. Then
+<span class="arithmatex">\(p = u\)</span>, <span class="arithmatex">\(w = v\)</span>, <span class="arithmatex">\(q = u\)</span> give <span class="arithmatex">\(pw = uv\)</span> and <span class="arithmatex">\(wq = vu\)</span>, so v ∈ P.</p>
+<p>Suppose <span class="arithmatex">\(uv = vu\)</span>. Then every element of X is a power of t, with exponents i+j and k(i+j)+i. A free
+submonoid of t* is (tᵐ)*, because two powers of t commute. The smallest one containing X has
+m = gcd(i+j, k(i+j)+i) = gcd(i, j). ∎</p>
+<p>So the conjugacy equation has defect exactly one in the generic case, and its hull recovers the
+canonical pair (u, v) as a set. The frozen first expectation for the commuting case ("primitive
+root of x") was wrong. It is kept in the log, together with the witness <span class="arithmatex">\(u = v = aa\)</span>.</p>
+<h2 id="boundaries-and-evidence">Boundaries and evidence<a class="headerlink" href="#boundaries-and-evidence" title="Permanent link">&para;</a></h2>
+<p>X = ∅ has hull {1} with base ∅. A singleton is a code. H is a closure operator (extensive,
+monotone, idempotent) and H(X ∪ X') = H(H X ∪ H X'). check.py compares the flattening output with
+an independent brute force: among codes made of factors of X with at most Card X elements and
+containing X in their star, it takes the unique least one, and it decides codes by the classical
+Sardinas–Patterson set iteration. The two agree on all 5 526 sets in the exhaustive binary range
+and on 2 000 random sets over {a, b, c}. Certificates replay, the step bound holds, the hull
+factor is hull-full every time, and transport holds for 300 random morphisms. results.txt has
+the recorded run.</p>
+<h2 id="record-details">Record details<a class="headerlink" href="#record-details" title="Permanent link">&para;</a></h2>
+<dl class="record-meta">
+<dt>Library identifier</dt><dd><a href="/word-algebra/free-hull/">construction:free-hull-flattening</a></dd>
+<dt>Record type</dt><dd>construction</dd>
+<dt>Notation</dt><dd>A alphabet; A* free monoid, 1 empty word; X ⊆ A⁺ finite; H(X) the free hull (smallest free submonoid of A* containing X); base(M) minimal generating set; Lg(X) = Σ|x|; Alph(X) letters used; Y ∘_φ Z composition of codes (acow §6.2.4); r(X) = Card base H(X)</dd>
+<dt>Hypotheses</dt><dd>X finite, 1 ∉ X (for a morphic image the empty word is discarded)</dd>
+<dt>Source locators</dt><dd><ul><li>cow / cow-ch1-ms (sha256 8b0490eb…4cb076), manuscript pp. 5–7, §1.2: Prop 1.2.1, Example 1.2.2, Prop 1.2.3 (stability), Cor 1.2.4, free-hull definition, Theorem 1.2.5 (defect) and proof, Cor 1.2.6; p. 14 Problem 1.2.4; printed pages unknown</li><li>acow / acow-ms (gzip sha256 24d07369…abd8e), manuscript pp. 179–183, §6.2: Theorem 6.2.1, Prop 6.2.2, Prop 6.2.3, Example 6.1.1 (continued), Example 6.2.8, §6.2.4, Props 6.2.10–6.2.11; printed pages unknown</li></ul></dd>
+<dt>Dependencies</dt><dd><ul><li>cow Prop 1.2.3 (a submonoid is free iff stable)</li><li>acow Prop 6.2.2 (First_Y(X) = Y)</li><li>acow Prop 6.2.11 (X = Y ∘ Z when Alph_Y(X) = Y)</li><li>law:conjugacy-equation-canonical-parametrisation (<a href="/word-algebra/conjugacy-equation/">library/laws/conjugacy-equation.md</a>)</li><li>law:defect-graph-bound-refinement (<a href="/word-algebra/defect-theorem-graph-bound/">library/laws/defect-theorem-graph-bound.md</a>)</li></ul></dd>
+<dt>Evidence locators</dt><dd><ul><li><a href="https://github.com/spin-arb/word-algebra/blob/f0a8b98fc3ca1227923f44289d0ccd8cda8bf71a/research/equations-and-constraints/defect-theorem-free-hull/README.md">research/equations-and-constraints/defect-theorem-free-hull/README.md</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/f0a8b98fc3ca1227923f44289d0ccd8cda8bf71a/research/equations-and-constraints/defect-theorem-free-hull/hull.py">research/equations-and-constraints/defect-theorem-free-hull/hull.py</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/f0a8b98fc3ca1227923f44289d0ccd8cda8bf71a/research/equations-and-constraints/defect-theorem-free-hull/check.py">research/equations-and-constraints/defect-theorem-free-hull/check.py</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/f0a8b98fc3ca1227923f44289d0ccd8cda8bf71a/research/equations-and-constraints/defect-theorem-free-hull/results.txt">research/equations-and-constraints/defect-theorem-free-hull/results.txt</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/f8ca1d49e3ce1e3e9eaf526f9083e035cd5a41c3/research/equations-and-constraints/free-hull-second-reading/log.md">research/equations-and-constraints/free-hull-second-reading/log.md</a></li></ul></dd>
+</dl>
+
+<p><a href="https://github.com/spin-arb/word-algebra/blob/f8ca1d49e3ce1e3e9eaf526f9083e035cd5a41c3/library/constructions/free-hull.md">Library file at its recorded revision</a> · <a href="https://github.com/spin-arb/word-algebra/pull/28">Integration #28</a> · <a href="../sources/">Sources and standing</a></p>
+<h2 id="computational-realisations-and-evidence">Computational realisations and evidence<a class="headerlink" href="#computational-realisations-and-evidence" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/f8ca1d49e3ce1e3e9eaf526f9083e035cd5a41c3/research/equations-and-constraints/free-hull-second-reading/log.md">log.md</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/f0a8b98fc3ca1227923f44289d0ccd8cda8bf71a/research/equations-and-constraints/defect-theorem-free-hull/README.md">README.md</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/f0a8b98fc3ca1227923f44289d0ccd8cda8bf71a/research/equations-and-constraints/defect-theorem-free-hull/hull.py">hull.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/f0a8b98fc3ca1227923f44289d0ccd8cda8bf71a/research/equations-and-constraints/defect-theorem-free-hull/check.py">check.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/f0a8b98fc3ca1227923f44289d0ccd8cda8bf71a/research/equations-and-constraints/defect-theorem-free-hull/results.txt">results.txt</a></li>
+</ul>
+<h2 id="read-alongside">Read alongside<a class="headerlink" href="#read-alongside" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../conjugacy-equation/">Conjugacy equations</a></li>
+<li><a href="../defect-theorem-graph-bound/">Defect along flattening: the dependency-graph bound, refined and delimited</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Word algebra · Independent mathematical research
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.top","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      
+        <script src="../assets/vendor/katex.min.js"></script>
+      
+        <script src="../assets/math.js"></script>
+      
+    
+  </body>
+</html>

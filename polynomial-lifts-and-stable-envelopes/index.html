@@ -1,0 +1,2442 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research on words, periods, tableaux and the operations that connect them.">
+      
+      
+      
+        <link rel="canonical" href="https://spin-arb.github.io/word-algebra/polynomial-lifts-and-stable-envelopes/">
+      
+      
+      
+        <link rel="prev" href="../ebwt-multi-necklace-first-return/">
+      
+      
+        <link rel="next" href="../local-cyclic-order-realisability/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/mark.svg">
+      <meta name="generator" content="zensical-0.0.71">
+    
+    
+      
+        <title>Polynomial lifting, finite-rank observation spaces, and stable envelopes - Word algebra</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.68ef4dbf.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/vendor/katex.min.css">
+    
+      <link rel="stylesheet" href="../assets/site.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Word algebra" class="md-header__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Word algebra
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Polynomial lifting, finite-rank observation spaces, and stable envelopes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Word algebra" class="md-nav__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    Word algebra
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Word algebra
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Catalogue
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Structures
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Structures
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Period sets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plactic-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plactic monoid
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operators
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Operators
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guarded-first-return-pullback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guarded first-return pullback and exact linearity classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schur-guarded-first-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operator: Schur-Complement Guarded First-Return Transfer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schensted-insertion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Schensted insertion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Constructions
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Constructions
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-order-assembly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Assembly of local first-return cyclic orders into a primitive necklace
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-realisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Binary realisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-commutation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Biword commutation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-block-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Block refinement, canonical cut insertion, and exact assembly for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-period/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central local period
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../central-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../certified-free-hull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Certified hull rewriting: free, ω-free, ζ-free and right-unitary hulls of a finite set of words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../derivation-branching-poset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compatible-Cut Derivation, Branching Posets, and Boundary-Annotated Linear Derivation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../singer-transvection-first-return-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Construction: Singer+Transvection First-Return Prefix Code
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../critical-factorisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Critical factorisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-bifix-cut-advance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cut-advance permutations, cyclic derived bifix codes, coset automata, and internal-transformation surgery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ebwt-swap-surgery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  eBWT Adjacent-Swap Surgery and Closed-Form Binary Fibre Reconstruction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-transitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact binary period sets before and after appending
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../derived-ebwt-branching-oracle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact Derived-eBWT, Zero-Extra-Depth Branching Oracle, and O(n) k-Bonacci BWT-RLE Constructions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cycle-fibre-enumeration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact inversion and fibre enumeration for local first-return cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-observation-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact observation-space return constructions and affine-induction classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automata-normaliser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fibonacci normalisation: minimal letter-to-letter normalisers, the source figures, and two-sided non-sequentiality
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maximal-suffix-critical-cut/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Maximal-suffix cut
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../partial-period-histories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reconstructing a partially observed period history
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-history-observation-bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reconstructing after erasing prefix observations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-return-morphism-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The Finite Return-Morphism (S-adic) Graph and Exact Free-Group Algorithms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../free-hull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The free hull, computed: flattening, hull factorisation and transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automata-skew-binary-counterexample/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The minimal-polynomial hypothesis cannot be dropped: skew binary (canonical system of beta = 2)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-envelope-return-decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three-envelope return decomposition, Krylov return operation, and dimension vs. cost
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numeration-zero-automata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Zero automata of linear numeration systems: carry states, the Fibonacci window, minimality and normalisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Laws
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-dendric-bifix-codes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Complete bifix codes, finite-index bases, and multi-orbit decoding on finite cyclic dendric words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conjugacy-equation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conjugacy equations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numeration-representation-counts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Counting representations in the Fibonacci system: an ℕ-linear representation on normal forms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../defect-theorem-graph-bound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Defect along flattening: the dependency-graph bound, refined and delimited
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-dendric-return-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dendric Languages and Return-Word Theory on Finite Cyclic Words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-sorting-coherence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exactly when biword sorting schedules agree
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automaton-states/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fibonacci zero automata: signed phi-polynomials as a model set, a second proof of the window, and the exact state count
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../field-dependent-polynomial-lifts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Field-dependent Koopman observation spaces and Frobenius-twist polynomial lifts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fine–Wilf and period graphs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trace-swap-path-coherence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Independent-letter swaps: normal forms and path coherence
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operation-preserving-forgetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Knuth equivalence and forgetting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compatible-cut-derivation-composition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws of Compatible-Cut Return Derivation, Composition, and Branching
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module-rigidity-and-hankel-return-blowup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws: (U, P_B)-Module Rigidity, Noncommutative Hankel Blowup, and Envelope Separations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-letter-local-cyclic-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-letter compatibility, catalysis, and obstructions of local first-return cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multiletter-local-cycle-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-letter local cyclic orders: injectivity, compatibility, catalysis, and splicing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ebwt-multi-necklace-first-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-Necklace (eBWT) Local First-Return Realisability and Fibre Laws
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Polynomial lifting, finite-rank observation spaces, and stable envelopes
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Polynomial lifting, finite-rank observation spaces, and stable envelopes
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary-of-laws-and-standing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Summary of laws and standing
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#core-structural-takeaway-why-the-stable-envelope-splits-in-two" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Core structural takeaway: why the "stable envelope" splits in two
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boundary-and-empty-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Boundary and empty cases
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#second-reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Second reading
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-order-realisability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Realisability, obstructions, and counting for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../return-derivation-branching-bwt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Return-Word Derivation Functoriality, Context Branching, eBWT Run Monotonicity, and Dendric-vs-BWT Separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statistic-transport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistic transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hull-rank-chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The hull rank chain r ≤ r_u ≤ r_ω ≤ r_f ≤ Card(X), its strictness and its transports
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-period-fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three periods
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zero-automaton-recognisability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  When is the zero automaton of a linear numeration system finite?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Derivations
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Derivations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../robinson-schensted/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Robinson–Schensted
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sources and standing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary-of-laws-and-standing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Summary of laws and standing
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#core-structural-takeaway-why-the-stable-envelope-splits-in-two" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Core structural takeaway: why the "stable envelope" splits in two
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boundary-and-empty-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Boundary and empty cases
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#second-reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Second reading
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="polynomial-lifting-finite-rank-observation-spaces-and-stable-envelopes">Polynomial lifting, finite-rank observation spaces, and stable envelopes<a class="headerlink" href="#polynomial-lifting-finite-rank-observation-spaces-and-stable-envelopes" title="Permanent link">&para;</a></h1>
+<div class="record-statement">
+<p>For finite invertible dynamical systems (X, T) with section B, the minimal cyclic linear observation space O_lin(T, B) of dimension L = deg mu_{T^*, 1_B} bounds every return time tau_B(x) &lt;= L and hitting time &lt;= L - 1. On F_2^d with affine T(x)=Ax+c and codimension-k affine section B, gr P(F_2^d) = Lambda^* V^* yields Key&#x27;s bound L &lt;= D_RM(d, k) (and D_RM - 1 when T is linear and 0 not in B), forcing polynomial O(d^k) return gaps against nonlinear (span-d NFSR) gaps g*(d) with L_d + 1 &lt;= g*(d) &lt;= F_{d+2} + d - 1, i.e. Theta(phi^d). Five invariants max_x LC &lt; dim O_lin &lt; deg mu_{RM(k,d)} &lt; D_RM &lt; dim O_alg separate strictly on an explicit infinite family P_d (+) J_2(1), while block rotations, unipotent Jordan blocks, and subfield F_{2^k}-hyperplanes collapse dim O_lin far below Key&#x27;s bound. Under first-return induction T_B^*, linear observation spaces fail to close under guarded selection; finite-dim T^*-invariant subalgebras containing 1_B correspond by Stone duality to section-reflecting factors, with minimal guarded-stable algebra dim O_alg(T, B) = |iota_B(X)| blowing up to 2^d on primitive hyperplanes. Every invertible companion matrix in GL_d(F_2) (d &gt;= 3) hits maximal bijection degree deg(T_B) = d - 2 in one hyperplane induction, and every primitive LFSR jumps from ambient O_lin &lt;= d(d+1)/2 to induced 2^{d-2} + 1 &lt;= dim O_lin(T_{B_1}, B&#x27;) &lt;= 2^{d-1} - 1. Hyperplane induction T_{B_c} on F_2^d is affine iff m = d_obs(A, l) &lt;= 3 and exact kernel/cocycle conditions hold. Conditioned linear jump/emission dissolves the exponential affine-branch obstruction while separating ambient lift dimension from actual state and evaluation cost.</p>
+<p class="record-standing"><strong>Standing</strong> independently-proved; checked by a second reader (claude, <a href="https://github.com/spin-arb/word-algebra/blob/2cbfee4fd24f08094aae9051c7c273c20940b1bc/research/transformations-and-realisations/polynomial-lifts-second-reading/log.md">research/transformations-and-realisations/polynomial-lifts-second-reading/log.md</a>, reviewed record sha256 dee8650a…f1470) for L1-L8 with corrections folded in: L1 NFSR contrast repaired by a second-reader proof (not itself second-read); L3(3) codim-2 law needs d &gt;= 3 and is strict only for e &lt; d (k &gt;= 2 for F_{2^k}-hyperplanes); L6 sharper bound 2^{d-1}-(d-2) is computational evidence (d &lt;= 13), not a consequence of Blackburn 1999; L8 depends on a source-stated external Theorem 6</p>
+</div>
+
+<h2 id="summary-of-laws-and-standing">Summary of laws and standing<a class="headerlink" href="#summary-of-laws-and-standing" title="Permanent link">&para;</a></h2>
+<p>Complete self-contained proofs (<strong>P1–P8</strong>) live in <a href="https://github.com/spin-arb/word-algebra/blob/2d0c7931931b46479f9a9d53371af2c6a37ef17a/research/transformations-and-realisations/polynomial-lifts-and-stable-envelopes/README.md">the investigation log</a>, and all frozen computational checks (<strong>V1–V10</strong>) live in <code>verify_all.py</code> / <code>results.txt</code>. A second reader re-read P1–P8 and reran V1–V10 (see <a href="#second-reading">Second reading</a> below and the <a href="https://github.com/spin-arb/word-algebra/blob/2cbfee4fd24f08094aae9051c7c273c20940b1bc/research/transformations-and-realisations/polynomial-lifts-second-reading/log.md">review log</a>); the corrections are folded into the table and marked.</p>
+<table>
+<thead>
+<tr>
+<th>Law</th>
+<th>Statement</th>
+<th>Standing</th>
+<th>Argument / Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>L1. Graded exterior action &amp; sharp recurrence return/hitting bounds</strong></td>
+<td>For any finite invertible <span class="arithmatex">\((X, T)\)</span>, field <span class="arithmatex">\(\mathbb{F}\)</span>, and <span class="arithmatex">\(B = \{f \neq 0\}\)</span> with <span class="arithmatex">\(L = \dim \mathcal{O}_{\mathrm{lin}}(T, f)\)</span>, every <span class="arithmatex">\(x \in B\)</span> returns in <span class="arithmatex">\(\tau_B(x) \le \deg \mu_x \le L\)</span>, and <span class="arithmatex">\(\mathrm{orb}_T(x) \cap B = \emptyset \iff \Phi_L(x) = (f(T^t x))_{0 \le t &lt; L} = 0\)</span> (hitting time <span class="arithmatex">\(\le L - 1\)</span>). On <span class="arithmatex">\(\mathbb{F}_2^d\)</span> with <span class="arithmatex">\(T(x) = Ax + c\)</span>, <span class="arithmatex">\(\operatorname{gr} \mathcal{P}(\mathbb{F}_2^d) \cong \bigwedge^\bullet V^*\)</span> with graded action <span class="arithmatex">\(\bigwedge^j A^*\)</span>, yielding Key's bound <span class="arithmatex">\(L \le D_{\mathrm{RM}}(d, k) = \sum_{i=0}^k \binom{d}{i}\)</span> (and <span class="arithmatex">\(L \le D_{\mathrm{RM}} - 1\)</span> when <span class="arithmatex">\(c = 0, 0 \notin B\)</span>), forcing <span class="arithmatex">\(O(d^k)\)</span> linear return gaps against span-<span class="arithmatex">\(d\)</span> NFSR gaps <span class="arithmatex">\(g^*(d)\)</span> with <span class="arithmatex">\(L_d + 1 \le g^*(d) \le F_{d+2} + d - 1\)</span> (Lucas/Fibonacci; so <span class="arithmatex">\(\Theta(\varphi^d)\)</span>) <em>[second reading: the original support for <span class="arithmatex">\(\Omega(\varphi^d)\)</span> was finite (V10); bounds proved by the second reader]</em>. Over <span class="arithmatex">\(\mathbb{F}_q\)</span>, <span class="arithmatex">\(\operatorname{gr} \mathcal{P}(\mathbb{F}_q^d) \cong \mathrm{Sym}^\bullet(V^*)/(v^q)\)</span> and <span class="arithmatex">\(\deg(1_B) = (q-1)k\)</span>.</td>
+<td>source-stated (Key's bound) + independently-proved and second-read (return/hitting bounds, exterior grading, affine-shift drop) + independently-proved by the second reader, not second-read (NFSR bounds)</td>
+<td>P1; V1, V10; review log L1, R3.</td>
+</tr>
+<tr>
+<td><strong>L2. Five-level observation hierarchy &amp; infinite separation</strong></td>
+<td>$\max_x \mathrm{LC}(1_B(A^t x)) \le \dim \mathcal{O}<em>{\mathrm{lin}}(A, B) \le \deg \mu</em>{A^*</td>
+<td><em>{\mathrm{RM}(k, d)}} \le D</em>{\mathrm{RM}}(d, k)$ (with <span class="arithmatex">\(\dim \mathcal{O}_{\mathrm{lin}} \le \mathrm{ord}(A)\)</span> and <span class="arithmatex">\(\dim \mathcal{O}_{\mathrm{lin}} \le \dim \mathcal{O}_{\mathrm{alg}}\)</span>). For every <span class="arithmatex">\(d \ge 3\)</span>, <span class="arithmatex">\(A_d = P_d \oplus J_2(1)\)</span> on <span class="arithmatex">\(\mathbb{F}_2^{d+2}\)</span> (<span class="arithmatex">\(P_d\)</span> primitive) with <span class="arithmatex">\(B = \{y_0 = 0, x_0 + y_1 = 0\}\)</span> achieves strict separation <span class="arithmatex">\(2d &lt; 2d + 1 &lt; 2 + 2d + \binom{d}{2} &lt; D_{\mathrm{RM}}(d+2, 2) &lt; 3 \cdot 2^d - 1\)</span> (<span class="arithmatex">\(6 &lt; 7 &lt; 11 &lt; 16 &lt; 23\)</span> at <span class="arithmatex">\(d = 3\)</span>).</td>
+<td>independently-proved; second-read (proof-text slip in P2 corrected, conclusion unchanged)</td>
+</tr>
+<tr>
+<td><strong>L3. Three exact collapses inside Key's bound</strong> <em>(strict except at <span class="arithmatex">\(e = d\)</span> and <span class="arithmatex">\(k = 1\)</span>; second reading)</em></td>
+<td>(1) <em>Block rotation</em> on <span class="arithmatex">\((\mathbb{F}_2^b)^m\)</span> with <span class="arithmatex">\(B_S = \{v_j = 0 : j \in S\}\)</span>: <span class="arithmatex">\(\dim \mathcal{O}_{\mathrm{lin}}(A, B_S) = p(S) \mid m\)</span> (cyclic period of <span class="arithmatex">\(S\)</span> in <span class="arithmatex">\(\mathbb{Z}/m\)</span>), independent of <span class="arithmatex">\(b\)</span> and <span class="arithmatex">\(\|S\|\)</span> (at <span class="arithmatex">\(m=32, b=2\)</span>: <span class="arithmatex">\(32\)</span> vs <span class="arithmatex">\(2{,}081\)</span> for <span class="arithmatex">\(\|S\|=1\)</span> and <span class="arithmatex">\(32\)</span> vs <span class="arithmatex">\(83{,}278{,}001\)</span> for <span class="arithmatex">\(\|S\|=3\)</span>). (2) <em>Unipotent Jordan block</em> <span class="arithmatex">\(J_d(1)\)</span> (<span class="arithmatex">\(d \ge 2\)</span>): $\mu_{J_d(1)^*</td>
+<td>_{\mathrm{RM}(k, d)}} = (X+1)^d$ (<span class="arithmatex">\(k = 1\)</span>) and <span class="arithmatex">\((X+1)^{2^{\lceil \log_2 d \rceil}}\)</span> (<span class="arithmatex">\(2 \le k \le d\)</span>). (3) <em>Primitive <span class="arithmatex">\(\mathbb{F}_{2^d}\)</span> subfield collapse</em>: for codim-2 <span class="arithmatex">\(B_{ab} = \{\mathrm{Tr}(\gamma_1 x)=a, \mathrm{Tr}(\gamma_2 x)=b\}\)</span> with <span class="arithmatex">\(d \ge 3\)</span> <em>[second reading: fails at <span class="arithmatex">\(d = 2\)</span>, where <span class="arithmatex">\(B_{00} = \{0\}\)</span> has <span class="arithmatex">\(\dim \mathcal{O}_{\mathrm{lin}} = 1\)</span>]</em> and <span class="arithmatex">\(e = [\mathbb{F}_2(\gamma_2/\gamma_1) : \mathbb{F}_2] \ge 2\)</span>, <span class="arithmatex">\(\dim \mathcal{O}_{\mathrm{lin}}(A, B_{00}) = 1 + d^2/4\)</span> (<span class="arithmatex">\(e = 2\)</span>) or <span class="arithmatex">\(1 + d + d^2(e-1)/(2e)\)</span> (<span class="arithmatex">\(e \ge 3\)</span>), while affine cosets <span class="arithmatex">\((a, b) \neq (0, 0)\)</span> have <span class="arithmatex">\(d + d^2(e-1)/(2e)\)</span> (jumping by <span class="arithmatex">\(+ (d-1)\)</span> at <span class="arithmatex">\(e = 2\)</span>); for an <span class="arithmatex">\(\mathbb{F}_{2^k}\)</span>-hyperplane (<span class="arithmatex">\(k \mid d, 1 \le k &lt; d\)</span>), <span class="arithmatex">\(\dim \mathcal{O}_{\mathrm{lin}}(A, B) = 1 + (d/k)^k\)</span>, bounding every gap of the Singer hyperplane <span class="arithmatex">\(\mathbb{P}^{d/k - 2}(\mathbb{F}_{2^k}) \subset \mathbb{P}^{d/k - 1}(\mathbb{F}_{2^k})\)</span> by <span class="arithmatex">\(1 + (d/k)^k\)</span>.</td>
+<td>independently-proved; second-read with corrections (hypothesis <span class="arithmatex">\(d \ge 3\)</span> for the codim-2 law; equality with <span class="arithmatex">\(D_{\mathrm{RM}}\)</span> at <span class="arithmatex">\(e = d\)</span>; <span class="arithmatex">\(k = 1\)</span> hyperplane equals Key's bound)</td>
+</tr>
+<tr>
+<td><strong>L4. Algebraic duality of guarded selection</strong></td>
+<td>Under <span class="arithmatex">\(T_B^* f = \sum_{t=1}^R g_t (T^*)^t f\)</span>, finite-dimensional <span class="arithmatex">\(T^*\)</span>-invariant unital subalgebras <span class="arithmatex">\(\mathcal{A} \subseteq \mathbb{F}^X\)</span> containing <span class="arithmatex">\(1_B\)</span> correspond bijectively (finite Stone duality) to finite section-reflecting dynamical factors <span class="arithmatex">\(\pi : (X, T) \twoheadrightarrow (\Pi, \overline{T})\)</span>; every such $\mathcal{A}</td>
+<td><em>B$ is <span class="arithmatex">\(T_B^*\)</span>-invariant (<span class="arithmatex">\(T_B^*\)</span> acts by algebra automorphisms). The minimal guarded-stable algebra <span class="arithmatex">\(\mathcal{O}_{\mathrm{alg}}(T, B) = \mathbb{F}[(T^*)^t 1_B : t \ge 0]\)</span> has $\dim \mathcal{O}</em>{\mathrm{alg}}(T, B) =</td>
+<td>\iota_B(X)</td>
+</tr>
+<tr>
+<td><strong>L5. Universal maximal algebraic-degree blowup</strong></td>
+<td>For every <span class="arithmatex">\(d \ge 3\)</span> and every invertible companion matrix <span class="arithmatex">\(C_f \in \mathrm{GL}_d(\mathbb{F}_2)\)</span> (<span class="arithmatex">\(f(0) = 1\)</span>), both hyperplane inductions <span class="arithmatex">\(T_{B_0}\)</span> and <span class="arithmatex">\(T_{B_1}\)</span> achieve maximal bijection degree <span class="arithmatex">\(\deg(T_{B_0}) = \deg(T_{B_1}) = d - 2\)</span>, witnessed by <span class="arithmatex">\([x_1 \cdots x_{d-3} x_{d-1}] y_1 = 1\)</span>. Hence for arbitrary <span class="arithmatex">\(A \in \mathrm{GL}_d(\mathbb{F}_2)\)</span> and hyperplane <span class="arithmatex">\(B_c = \{\ell = c\}\)</span>, <span class="arithmatex">\(\deg(T_{B_c}) \ge \max(1, d_{\mathrm{obs}}(A, \ell) - 2)\)</span> (<span class="arithmatex">\(d \ge 2\)</span>). The cyclic shift <span class="arithmatex">\(X^d + 1\)</span> separates maximal degree <span class="arithmatex">\(d - 2\)</span> from linear orbit period <span class="arithmatex">\(\le d - 1\)</span>.</td>
+<td>independently-proved; second-read</td>
+<td>P5; V5; R5.</td>
+</tr>
+<tr>
+<td><strong>L6. Exponential linear-complexity blowup under single hyperplane induction</strong></td>
+<td>For every <span class="arithmatex">\(d \ge 3\)</span> and primitive <span class="arithmatex">\(A = C_f \in \mathrm{GL}_d(\mathbb{F}_2)\)</span>, with <span class="arithmatex">\(B_1 = \{x_0 = 1\}\)</span> and nested <span class="arithmatex">\(B' = \{x_0 = 1, x_1 = 1\} \subset B_1\)</span>, ambient <span class="arithmatex">\(\dim \mathcal{O}_{\mathrm{lin}}(A, B') \le d(d+1)/2\)</span>, while the unique <span class="arithmatex">\(d\)</span>-ones run forces least period <span class="arithmatex">\(2^{d-1}\)</span> for <span class="arithmatex">\(n \mapsto 1_{B'}(T_{B_1}^n x)\)</span> and hence <span class="arithmatex">\(2^{d-2} + 1 \le \dim \mathcal{O}_{\mathrm{lin}}(T_{B_1}, B') \le 2^{d-1} - 1\)</span> (exponential; self-shrinking mechanism of Meier–Staffelbach 1994 / Blackburn 1999).</td>
+<td>independently-proved and second-read (bounds <span class="arithmatex">\(2^{d-2}+1 \le \cdot \le 2^{d-1}-1\)</span>) + computational-evidence (<span class="arithmatex">\(\le 2^{d-1}-(d-2)\)</span>, attained, all primitive <span class="arithmatex">\(f\)</span>, <span class="arithmatex">\(d \le 13\)</span>). <em>Second-reader objection:</em> the sequence is a generalized (shift-one), not ordinary, self-shrinking sequence, so Blackburn 1999 does not apply as claimed in P6</td>
+<td>P6; V6; R2.</td>
+</tr>
+<tr>
+<td><strong>L7. Exact classification of affine hyperplane inductions on <span class="arithmatex">\(\mathbb{F}_2^d\)</span></strong></td>
+<td>For any <span class="arithmatex">\(A \in \mathrm{GL}_d(\mathbb{F}_2)\)</span> and hyperplane <span class="arithmatex">\(B_c = \{\ell = c\}\)</span> with <span class="arithmatex">\(m = d_{\mathrm{obs}}(A, \ell)\)</span>, <span class="arithmatex">\(\mu = \mu_{A^*, \ell}\)</span>, and <span class="arithmatex">\(K = W^\perp\)</span>, <span class="arithmatex">\(T_{B_c}\)</span> is affine iff: (<span class="arithmatex">\(m = 1\)</span>); or (<span class="arithmatex">\(m = 2\)</span> and $A^{\Delta t}</td>
+<td>_K = \mathrm{id}_K$, with <span class="arithmatex">\(\Delta t = 2\)</span> iff <span class="arithmatex">\((\mu, c) = (X^2+X+1, 0)\)</span> and <span class="arithmatex">\(\Delta t = 1\)</span> otherwise); or (<span class="arithmatex">\(m = 3\)</span>, $A</td>
+<td>_K = \mathrm{id}_K$, and when <span class="arithmatex">\(c = 0, \mu(1) = 0\)</span>, the unvisited-orbit cocycle vanishes: <span class="arithmatex">\((1,1,1) \in \pi(\ker(A - I))\)</span>). Never affine for <span class="arithmatex">\(m \ge 4\)</span>.</td>
+</tr>
+<tr>
+<td><strong>L8. Constant-on-orbits stability &amp; dimension-vs-cost separation</strong></td>
+<td>If <span class="arithmatex">\(\tau_B\)</span> is constant on each <span class="arithmatex">\(T_B\)</span>-orbit (values in <span class="arithmatex">\(S\)</span>), guards <span class="arithmatex">\(g_r = 1_{\{\tau_B = r\}}\)</span> are central idempotents and $\bigoplus_{r \in S} g_r (\mathcal{V}</td>
+<td>_{B_r})$ is <span class="arithmatex">\(T_B^*\)</span>-invariant of dim <span class="arithmatex">\(\le \|S\| \dim \mathcal{V}\)</span>. Conditioning linear destination <span class="arithmatex">\(A^\tau x\)</span> and linear word emission <span class="arithmatex">\(W_\tau(x)\)</span> on <span class="arithmatex">\(\tau \in \{1, \dots, R\}\)</span> (<span class="arithmatex">\(R \le L\)</span>) dissolves Theorem 6's <span class="arithmatex">\(\lceil (3/2)^{m-1} \rceil\)</span> affine-branch obstruction for all linear maps, while separating ambient lift dimension <span class="arithmatex">\(D_{\mathrm{RM}}\)</span> and rank <span class="arithmatex">\(L\)</span> from actual state bits <span class="arithmatex">\(d\)</span>, mask-kernel parallelism, and emission vocabulary.</td>
+<td>independently-proved; item 1 second-read; Theorem 6 bound source-stated (external pin, not re-read)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="core-structural-takeaway-why-the-stable-envelope-splits-in-two">Core structural takeaway: why the "stable envelope" splits in two<a class="headerlink" href="#core-structural-takeaway-why-the-stable-envelope-splits-in-two" title="Permanent link">&para;</a></h2>
+<p>The naive conjecture that the smallest <span class="arithmatex">\(T^*\)</span>-invariant envelope containing <span class="arithmatex">\(1_B\)</span> is preserved by first-return induction <span class="arithmatex">\(T_B^*\)</span> conflates two genuinely different algebraic closures:</p>
+<ol>
+<li><strong>Linear closure <span class="arithmatex">\(\mathcal{O}_{\mathrm{lin}}(T, B) = \mathrm{span}\{(T^*)^t 1_B\}\)</span>:</strong> stays small (<span class="arithmatex">\(L \le D_{\mathrm{RM}}(d, k)\)</span>, and far smaller under order, unipotent, or subfield structure), controls <strong>membership, hitting, and return times</strong> (<span class="arithmatex">\(\tau_B \le L\)</span>), and supports <strong>nested sections in the ambient clock</strong> (<span class="arithmatex">\(B' \subset B \implies \mathcal{O}_{\mathrm{lin}}(T, B') \subseteq \mathrm{RM}(k + k', d)\)</span>). It is <strong>not</strong> closed under pointwise products, so guarded selection <span class="arithmatex">\(T_B^* f = \sum_t g_t (T^*)^t f\)</span> breaks it catastrophically (degree jumps to <span class="arithmatex">\(d - 2\)</span> in one hyperplane step by L5; linear complexity jumps from <span class="arithmatex">\(O(d^2)\)</span> to <span class="arithmatex">\(\ge 2^{d-2} + 1\)</span> by L6).</li>
+<li><strong>Algebra closure <span class="arithmatex">\(\mathcal{O}_{\mathrm{alg}}(T, B) = \mathbb{F}[(T^*)^t 1_B]\)</span>:</strong> is <strong>always</strong> closed under <span class="arithmatex">\(T_B^*\)</span> (L4), because it contains all guards <span class="arithmatex">\(g_t\)</span>. Its dimension is the exact number of distinct <span class="arithmatex">\(B\)</span>-itineraries <span class="arithmatex">\(|\iota_B(X)|\)</span> (finite Stone duality with section-reflecting factors). Thus <span class="arithmatex">\(\mathcal{O}_{\mathrm{alg}}\)</span> stays small <strong>only</strong> when the system factors through a small section-reflecting quotient; on faithful linear systems it explodes to <span class="arithmatex">\(2^d\)</span> (<span class="arithmatex">\(2^{d-1}\)</span> on <span class="arithmatex">\(B\)</span>).</li>
+</ol>
+<p>Between the two extremes, <span class="arithmatex">\(T_B\)</span> remains low-degree / finite-rank precisely under strong structural rigidity: constant-on-orbits return clocks (L8), or for hyperplane inductions on <span class="arithmatex">\(\mathbb{F}_2^d\)</span>, low observable quotient dimension <span class="arithmatex">\(m \le 3\)</span> together with exact kernel/cocycle triviality (L7).</p>
+<h2 id="boundary-and-empty-cases">Boundary and empty cases<a class="headerlink" href="#boundary-and-empty-cases" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong><span class="arithmatex">\(B = \emptyset\)</span>:</strong> <span class="arithmatex">\(1_B = 0\)</span>, <span class="arithmatex">\(\mathcal{O}_{\mathrm{lin}} = \{0\}\)</span> (<span class="arithmatex">\(L = 0\)</span>), <span class="arithmatex">\(\mathcal{O}_{\mathrm{alg}} = \mathbb{F}\)</span> (dim <span class="arithmatex">\(1\)</span>).</li>
+<li><strong><span class="arithmatex">\(B = X\)</span>:</strong> <span class="arithmatex">\(1_B = 1\)</span>, <span class="arithmatex">\(L = 1\)</span>, <span class="arithmatex">\(\mu = X - 1\)</span>, <span class="arithmatex">\(\tau_B \equiv 1\)</span>, <span class="arithmatex">\(T_B = T\)</span>.</li>
+<li><strong><span class="arithmatex">\(k = d\)</span> (singleton <span class="arithmatex">\(B = \{p\}\)</span>):</strong> for <span class="arithmatex">\(p = 0\)</span> and linear <span class="arithmatex">\(A\)</span>, <span class="arithmatex">\(A(0) = 0\)</span> so <span class="arithmatex">\(1_{\{0\}}\)</span> is <span class="arithmatex">\(A^*\)</span>-invariant (<span class="arithmatex">\(L = 1\)</span>, NOT <span class="arithmatex">\(2^d\)</span>); for <span class="arithmatex">\(p \neq 0\)</span> on a primitive orbit of length <span class="arithmatex">\(2^d - 1\)</span>, <span class="arithmatex">\(1_{\{p\}}\)</span> has weight <span class="arithmatex">\(1\)</span> on the orbit, so <span class="arithmatex">\(\dim \mathcal{O}_{\mathrm{lin}}(A, \{p\}) = 2^d - 1 = D_{\mathrm{RM}}(d, d) - 1\)</span>.</li>
+<li><strong><span class="arithmatex">\(d \le 3\)</span> hyperplane induction:</strong> <span class="arithmatex">\(B_c \cong \mathbb{F}_2^{d-1}\)</span> has <span class="arithmatex">\(d - 1 \le 2\)</span>, and every bijection on <span class="arithmatex">\(\mathbb{F}_2^1\)</span> or <span class="arithmatex">\(\mathbb{F}_2^2\)</span> is affine; thus <span class="arithmatex">\(d = 4\)</span> is the exact minimal dimension where hyperplane induction becomes nonlinear (<span class="arithmatex">\(\deg = 2\)</span>).</li>
+<li><strong>Subfield codimension <span class="arithmatex">\(k = d\)</span>:</strong> <span class="arithmatex">\(B = \{0\}\)</span> has <span class="arithmatex">\(\dim \mathcal{O}_{\mathrm{lin}} = 1\)</span>, whereas <span class="arithmatex">\(1 + (d/d)^d = 2\)</span> overcounts because <span class="arithmatex">\(1\)</span> and <span class="arithmatex">\(x^{2^d - 1}\)</span> merge in the <span class="arithmatex">\(1\)</span>-eigenspace; L3(3) explicitly requires <span class="arithmatex">\(1 \le k &lt; d\)</span>.</li>
+</ul>
+<h2 id="second-reading">Second reading<a class="headerlink" href="#second-reading" title="Permanent link">&para;</a></h2>
+<p>A second reader (not an author) re-read P1–P8 against the hypotheses of L1–L8, reran V1–V10 unchanged (all counts reproduce) and ran independent checks R1–R7 that share no code with the original (<a href="https://github.com/spin-arb/word-algebra/blob/2cbfee4fd24f08094aae9051c7c273c20940b1bc/research/transformations-and-realisations/polynomial-lifts-second-reading/log.md">log</a>, <a href="https://github.com/spin-arb/word-algebra/blob/2cbfee4fd24f08094aae9051c7c273c20940b1bc/research/transformations-and-realisations/polynomial-lifts-second-reading/independent_checks.txt">checks</a>). Objections and repairs are kept here; the original proofs are unchanged in the investigation log.</p>
+<ul>
+<li><strong>L1, NFSR contrast — objection and repair.</strong> The original stated proof was a finite search (V10, <span class="arithmatex">\(d = 7..10\)</span>). The second reader proves <span class="arithmatex">\(L_d + 1 \le g^*(d) \le F_{d+2} + d - 1\)</span>. Upper bound: a gap cycle is a cyclic word with one <span class="arithmatex">\(00\)</span> and distinct <span class="arithmatex">\(d\)</span>-windows, at most <span class="arithmatex">\(F_{d+2}\)</span> of them <span class="arithmatex">\(00\)</span>-free. Lower bound: the subgraph of the order-<span class="arithmatex">\((d-1)\)</span> golden-mean Rauzy graph without the edges <span class="arithmatex">\(0\cdots0\)</span> is balanced and connected, so it has an Euler circuit of length <span class="arithmatex">\(L_d\)</span>. Inserting one <span class="arithmatex">\(0\)</span> in that circuit's word gives one visit with distinct windows, and every simple de Bruijn cycle extends to a nonsingular FSR. Exhaustive search gives <span class="arithmatex">\(g^* = 7, 11, 16, 24, 36, 55\)</span> for <span class="arithmatex">\(d = 3..8\)</span>; V10's values at <span class="arithmatex">\(d = 7, 8\)</span> are optimal. <em>Standing: independently-proved by the second reader, not second-read.</em></li>
+<li><strong>L2.</strong> P2's identity <span class="arithmatex">\(\sum s_{2m}X^{2m} = (\sum s_m X^m)^2\)</span> is false over <span class="arithmatex">\(\mathbb{F}_2\)</span>. The minimal polynomial <span class="arithmatex">\(f_d(X)^2\)</span> of the interleaved sequence is nevertheless correct, because zero-interleaving forces double roots.</li>
+<li><strong>L3(3) — counterexample.</strong> At <span class="arithmatex">\(d = 2\)</span> (<span class="arithmatex">\(e = 2\)</span>), <span class="arithmatex">\(B_{00} = \{0\}\)</span> has <span class="arithmatex">\(\dim\mathcal{O}_{\mathrm{lin}} = 1 \ne 2\)</span>, so the law needs <span class="arithmatex">\(d \ge 3\)</span>. At <span class="arithmatex">\(e = d\)</span> the formula gives exactly <span class="arithmatex">\(D_{\mathrm{RM}}(d,2)\)</span> for <span class="arithmatex">\(B_{00}\)</span> and <span class="arithmatex">\(D_{\mathrm{RM}} - 1\)</span> for the cosets, so there is no collapse; an <span class="arithmatex">\(\mathbb{F}_2\)</span>-hyperplane (<span class="arithmatex">\(k = 1\)</span>) also meets Key's bound.</li>
+<li><strong>L6 — attribution objection.</strong> The induced sequence <span class="arithmatex">\(u\)</span> is not a self-shrinking sequence in general: it never matches one for <span class="arithmatex">\(d = 4, 6, 7, 8\)</span>. It is a generalized (shift-one) self-shrinking sequence. For that family the bound <span class="arithmatex">\(2^{d-1} - (d-2)\)</span> is stated by Zhang–Wu–Feng–Bao (ICICS 2004, Theorem 1) with the proof omitted; the second reader did not read that paper in full. Here the bound is computational evidence: it holds and is attained for every primitive <span class="arithmatex">\(f\)</span> with <span class="arithmatex">\(d \le 13\)</span>.</li>
+<li><strong>L4, L5, L7, L8.</strong> The proofs are accepted. Two clarifications: "minimal guarded-stable algebra" means minimal among algebras containing the guards, and the general L5 bound needs <span class="arithmatex">\(d \ge 2\)</span>. L8's <span class="arithmatex">\(\lceil(3/2)^{m-1}\rceil\)</span> obstruction is an external, source-stated theorem.</li>
+</ul>
+<h2 id="record-details">Record details<a class="headerlink" href="#record-details" title="Permanent link">&para;</a></h2>
+<dl class="record-meta">
+<dt>Library identifier</dt><dd><a href="/word-algebra/polynomial-lifts-and-stable-envelopes/">polynomial-lifts-and-stable-envelopes</a></dd>
+<dt>Record type</dt><dd>law</dd>
+<dt>Notation</dt><dd>O_lin(T, B) = span{(T^*)^t 1_B}, L = dim O_lin(T, B) = deg mu_{T^*, 1_B}, O_alg(T, B) = F[(T^*)^t 1_B], iota_B (itinerary map), RM(k, d), D_RM(d, k) = sum_{i&lt;=k} C(d, i), tau_B, T_B, T_B^*, d_obs(A, l) = dim span{(A^*)^t l}, K = W^perp</dd>
+<dt>Hypotheses</dt><dd><ul><li>(X, T) finite set with bijection T; section B nonempty</li><li>For linear/affine specialisation: X = F_2^d, T(x) = A x + c with A in GL_d(F_2), B = {l_1 = ... = l_k = 0} codimension-k affine subspace</li><li>For general finite field remark: X = F_q^d</li></ul></dd>
+<dt>Source locators</dt><dd><ul><li>lmmx/mibz2@e200bdcdd89e8db1b36cd63b4fc9e057143acb9b (compatible-cuts-and-equivariant-clocks-synthesis-reviews.md: polynomial-lift proposal and guarded-selection stable-envelope obstruction)</li><li>lmmx/mibz2@8ada2f4dc89223be98aacb0b05ab420f84d4d685 (compatible-cuts-and-equivariant-clocks-synthesis.md: Theorem 6 block rotation, erosion mask kernel, clock-tower separation)</li><li>E. L. Key (1976), IEEE Trans. Inform. Theory 22(6), 732-736 (nonlinear filter bound; bibliographic citation)</li><li>N. Zierler &amp; W. H. Mills (1973), J. Algebra 27, 147-157; R. A. Rueppel (1986), Analysis and Design of Stream Ciphers, Springer (bibliographic citations)</li><li>D. Coppersmith, H. Krawczyk &amp; Y. Mansour (1994), CRYPTO &#x27;93, LNCS 773, 22-39; W. Meier &amp; O. Staffelbach (1994), EUROCRYPT &#x27;94, LNCS 950, 205-214; S. R. Blackburn (1999), IEEE Trans. Inform. Theory 45(6), 2073-2077 (bibliographic citations)</li></ul></dd>
+<dt>Dependencies</dt><dd><ul><li><a href="/word-algebra/cyclic-observation-return/">library/constructions/cyclic-observation-return.md</a></li></ul></dd>
+<dt>review</dt><dd><a href="https://github.com/spin-arb/word-algebra/blob/2cbfee4fd24f08094aae9051c7c273c20940b1bc/research/transformations-and-realisations/polynomial-lifts-second-reading/log.md">research/transformations-and-realisations/polynomial-lifts-second-reading/log.md</a></dd>
+<dt>Evidence locators</dt><dd><ul><li><a href="https://github.com/spin-arb/word-algebra/blob/2d0c7931931b46479f9a9d53371af2c6a37ef17a/research/transformations-and-realisations/polynomial-lifts-and-stable-envelopes/README.md">research/transformations-and-realisations/polynomial-lifts-and-stable-envelopes/README.md</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/2d0c7931931b46479f9a9d53371af2c6a37ef17a/research/transformations-and-realisations/polynomial-lifts-and-stable-envelopes/obs_envelopes.py">research/transformations-and-realisations/polynomial-lifts-and-stable-envelopes/obs_envelopes.py</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/2d0c7931931b46479f9a9d53371af2c6a37ef17a/research/transformations-and-realisations/polynomial-lifts-and-stable-envelopes/verify_all.py">research/transformations-and-realisations/polynomial-lifts-and-stable-envelopes/verify_all.py</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/2d0c7931931b46479f9a9d53371af2c6a37ef17a/research/transformations-and-realisations/polynomial-lifts-and-stable-envelopes/results.txt">research/transformations-and-realisations/polynomial-lifts-and-stable-envelopes/results.txt</a></li></ul></dd>
+</dl>
+
+<p><a href="https://github.com/spin-arb/word-algebra/blob/2cbfee4fd24f08094aae9051c7c273c20940b1bc/library/laws/polynomial-lifts-and-stable-envelopes.md">Library file at its recorded revision</a> · <a href="https://github.com/spin-arb/word-algebra/pull/26">Integration #26</a> · <a href="../sources/">Sources and standing</a></p>
+<h2 id="computational-realisations-and-evidence">Computational realisations and evidence<a class="headerlink" href="#computational-realisations-and-evidence" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/2d0c7931931b46479f9a9d53371af2c6a37ef17a/research/transformations-and-realisations/polynomial-lifts-and-stable-envelopes/README.md">README.md</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/2cbfee4fd24f08094aae9051c7c273c20940b1bc/research/transformations-and-realisations/polynomial-lifts-second-reading/log.md">log.md</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/2cbfee4fd24f08094aae9051c7c273c20940b1bc/research/transformations-and-realisations/polynomial-lifts-second-reading/independent_checks.txt">independent_checks.txt</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/2d0c7931931b46479f9a9d53371af2c6a37ef17a/research/transformations-and-realisations/polynomial-lifts-and-stable-envelopes/obs_envelopes.py">obs_envelopes.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/2d0c7931931b46479f9a9d53371af2c6a37ef17a/research/transformations-and-realisations/polynomial-lifts-and-stable-envelopes/verify_all.py">verify_all.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/2d0c7931931b46479f9a9d53371af2c6a37ef17a/research/transformations-and-realisations/polynomial-lifts-and-stable-envelopes/results.txt">results.txt</a></li>
+</ul>
+<h2 id="read-alongside">Read alongside<a class="headerlink" href="#read-alongside" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../cyclic-observation-return/">Exact observation-space return constructions and affine-induction classification</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Word algebra · Independent mathematical research
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.top","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      
+        <script src="../assets/vendor/katex.min.js"></script>
+      
+        <script src="../assets/math.js"></script>
+      
+    
+  </body>
+</html>

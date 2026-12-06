@@ -1,0 +1,2448 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research on words, periods, tableaux and the operations that connect them.">
+      
+      
+      
+        <link rel="canonical" href="https://spin-arb.github.io/word-algebra/cyclic-return-morphism-graph/">
+      
+      
+      
+        <link rel="prev" href="../period-history-observation-bases/">
+      
+      
+        <link rel="next" href="../free-hull/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/mark.svg">
+      <meta name="generator" content="zensical-0.0.71">
+    
+    
+      
+        <title>The Finite Return-Morphism (S-adic) Graph and Exact Free-Group Algorithms - Word algebra</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.68ef4dbf.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/vendor/katex.min.css">
+    
+      <link rel="stylesheet" href="../assets/site.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Word algebra" class="md-header__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Word algebra
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              The Finite Return-Morphism (S-adic) Graph and Exact Free-Group Algorithms
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Word algebra" class="md-nav__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    Word algebra
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Word algebra
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Catalogue
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Structures
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Structures
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Period sets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plactic-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plactic monoid
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operators
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Operators
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guarded-first-return-pullback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guarded first-return pullback and exact linearity classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schur-guarded-first-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operator: Schur-Complement Guarded First-Return Transfer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schensted-insertion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Schensted insertion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Constructions
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Constructions
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-order-assembly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Assembly of local first-return cyclic orders into a primitive necklace
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-realisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Binary realisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-commutation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Biword commutation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-block-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Block refinement, canonical cut insertion, and exact assembly for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-period/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central local period
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../central-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../certified-free-hull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Certified hull rewriting: free, ω-free, ζ-free and right-unitary hulls of a finite set of words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../derivation-branching-poset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compatible-Cut Derivation, Branching Posets, and Boundary-Annotated Linear Derivation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../singer-transvection-first-return-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Construction: Singer+Transvection First-Return Prefix Code
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../critical-factorisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Critical factorisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-bifix-cut-advance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cut-advance permutations, cyclic derived bifix codes, coset automata, and internal-transformation surgery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ebwt-swap-surgery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  eBWT Adjacent-Swap Surgery and Closed-Form Binary Fibre Reconstruction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-transitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact binary period sets before and after appending
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../derived-ebwt-branching-oracle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact Derived-eBWT, Zero-Extra-Depth Branching Oracle, and O(n) k-Bonacci BWT-RLE Constructions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cycle-fibre-enumeration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact inversion and fibre enumeration for local first-return cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-observation-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact observation-space return constructions and affine-induction classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automata-normaliser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fibonacci normalisation: minimal letter-to-letter normalisers, the source figures, and two-sided non-sequentiality
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maximal-suffix-critical-cut/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Maximal-suffix cut
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../partial-period-histories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reconstructing a partially observed period history
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-history-observation-bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reconstructing after erasing prefix observations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The Finite Return-Morphism (S-adic) Graph and Exact Free-Group Algorithms
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The Finite Return-Morphism (S-adic) Graph and Exact Free-Group Algorithms
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-construction-of-the-finite-return-morphism-s-adic-dag-mathcald_1u" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Construction of the Finite Return-Morphism (S-adic) DAG <span class="arithmatex">\(\mathcal{D}_1([u])\)</span>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Construction of the Finite Return-Morphism (S-adic) DAG \(\mathcal{D}_1([u])\)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#structural-properties-of-mathcald_1u-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Structural Properties of <span class="arithmatex">\(\mathcal{D}_1([u])\)</span> (Independently Proved)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-structural-comparison-rauzy-graph-tower-vs-return-morphism-dag" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Structural Comparison: Rauzy Graph Tower vs. Return-Morphism DAG
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-exact-reference-algorithms-cyclic_dendricpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Exact Reference Algorithms (<code>cyclic_dendric.py</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../free-hull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The free hull, computed: flattening, hull factorisation and transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automata-skew-binary-counterexample/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The minimal-polynomial hypothesis cannot be dropped: skew binary (canonical system of beta = 2)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-envelope-return-decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three-envelope return decomposition, Krylov return operation, and dimension vs. cost
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numeration-zero-automata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Zero automata of linear numeration systems: carry states, the Fibonacci window, minimality and normalisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Laws
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-dendric-bifix-codes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Complete bifix codes, finite-index bases, and multi-orbit decoding on finite cyclic dendric words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conjugacy-equation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conjugacy equations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numeration-representation-counts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Counting representations in the Fibonacci system: an ℕ-linear representation on normal forms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../defect-theorem-graph-bound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Defect along flattening: the dependency-graph bound, refined and delimited
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-dendric-return-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dendric Languages and Return-Word Theory on Finite Cyclic Words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-sorting-coherence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exactly when biword sorting schedules agree
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automaton-states/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fibonacci zero automata: signed phi-polynomials as a model set, a second proof of the window, and the exact state count
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../field-dependent-polynomial-lifts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Field-dependent Koopman observation spaces and Frobenius-twist polynomial lifts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fine–Wilf and period graphs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trace-swap-path-coherence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Independent-letter swaps: normal forms and path coherence
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operation-preserving-forgetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Knuth equivalence and forgetting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compatible-cut-derivation-composition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws of Compatible-Cut Return Derivation, Composition, and Branching
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module-rigidity-and-hankel-return-blowup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws: (U, P_B)-Module Rigidity, Noncommutative Hankel Blowup, and Envelope Separations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-letter-local-cyclic-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-letter compatibility, catalysis, and obstructions of local first-return cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multiletter-local-cycle-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-letter local cyclic orders: injectivity, compatibility, catalysis, and splicing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ebwt-multi-necklace-first-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-Necklace (eBWT) Local First-Return Realisability and Fibre Laws
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../polynomial-lifts-and-stable-envelopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Polynomial lifting, finite-rank observation spaces, and stable envelopes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-order-realisability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Realisability, obstructions, and counting for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../return-derivation-branching-bwt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Return-Word Derivation Functoriality, Context Branching, eBWT Run Monotonicity, and Dendric-vs-BWT Separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statistic-transport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistic transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hull-rank-chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The hull rank chain r ≤ r_u ≤ r_ω ≤ r_f ≤ Card(X), its strictness and its transports
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-period-fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three periods
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zero-automaton-recognisability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  When is the zero automaton of a linear numeration system finite?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Derivations
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Derivations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../robinson-schensted/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Robinson–Schensted
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sources and standing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-construction-of-the-finite-return-morphism-s-adic-dag-mathcald_1u" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Construction of the Finite Return-Morphism (S-adic) DAG <span class="arithmatex">\(\mathcal{D}_1([u])\)</span>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Construction of the Finite Return-Morphism (S-adic) DAG \(\mathcal{D}_1([u])\)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#structural-properties-of-mathcald_1u-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Structural Properties of <span class="arithmatex">\(\mathcal{D}_1([u])\)</span> (Independently Proved)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-structural-comparison-rauzy-graph-tower-vs-return-morphism-dag" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Structural Comparison: Rauzy Graph Tower vs. Return-Morphism DAG
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-exact-reference-algorithms-cyclic_dendricpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Exact Reference Algorithms (<code>cyclic_dendric.py</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="the-finite-return-morphism-s-adic-graph-and-exact-free-group-algorithms">The Finite Return-Morphism (S-adic) Graph and Exact Free-Group Algorithms<a class="headerlink" href="#the-finite-return-morphism-s-adic-graph-and-exact-free-group-algorithms" title="Permanent link">&para;</a></h1>
+<div class="record-statement">
+<p>For any primitive finite cyclic word [u] over A (|A|=d&gt;=2), iterated letter derivation defines a finite rooted DAG D_1([u]) (nodes = canonical unlabeled primitive necklaces; edges labeled by return morphisms theta_a with strictly decreasing length |D_a([v])| = |v|_a &lt; |v| and unique sink [0]). Every root-to-sink path composes to an exact S-adic factorization [u] = [theta_1 o ... o theta_k(0)]. While the Rauzy graph tower G_0 &lt;- ... &lt;- G_K tracks local factor splitting (with Betti number beta_1(G_n) = s(n)+1), D_1([u]) tracks global first-return contraction with alphabet-preserving vs alphabet-dropping edges governed by the Return-Deficiency Formula. For acyclic cyclic words, every node of D_1([u]) is acyclic and every edge morphism theta_a embeds F_{|R(a)|} as a free factor of F_{|Alph(v)|}; for binary Christoffel words of Parikh vector (p, q) (p &gt; q), D_1([u]) is an exact Euclidean skip-chain where majority derivation applies (p, q) -&gt; (p-q, q) and minority derivation jumps directly to (q, p mod q). Reference implementations provide exact extension-graph analysis, Stallings folding, Whitehead free-factor testing, positive tame basis search, H_k(w) tower verification, and D_1([u]) construction.</p>
+<p class="record-standing"><strong>Standing</strong> independently-proved (constructions, termination, path factorization, Euclidean skip-chain, and exact correspondence with Rauzy / H_k(w) towers; unchecked by a second reader); source-stated (Stallings folding, Whitehead/Silva-Weil free-factor reduction, Durand S-adic derivation)</p>
+</div>
+
+<h2 id="1-construction-of-the-finite-return-morphism-s-adic-dag-mathcald_1u">1. Construction of the Finite Return-Morphism (S-adic) DAG <span class="arithmatex">\(\mathcal{D}_1([u])\)</span><a class="headerlink" href="#1-construction-of-the-finite-return-morphism-s-adic-dag-mathcald_1u" title="Permanent link">&para;</a></h2>
+<p>Let <span class="arithmatex">\([u]\)</span> be a primitive cyclic word of length <span class="arithmatex">\(N\)</span> over <span class="arithmatex">\(A\)</span> (<span class="arithmatex">\(|A| = d \ge 2\)</span>). Identify cyclic words up to cyclic rotation and alphabet bijection via their canonical unlabeled representative <span class="arithmatex">\(\operatorname{canon}([v])\)</span> (lexicographically least word over <span class="arithmatex">\(\{0, \dots, |\operatorname{Alph}(v)|-1\}\)</span> obtained by rotating <span class="arithmatex">\(v\)</span> and relabelling letters in order of first appearance).</p>
+<ul>
+<li><strong>Vertices of <span class="arithmatex">\(\mathcal{D}_1([u])\)</span>:</strong> The finite set of canonical unlabeled primitive cyclic words reachable from <span class="arithmatex">\(\operatorname{canon}([u])\)</span> under iterated letter derivation <span class="arithmatex">\([v] \mapsto D_a([v])\)</span> (<span class="arithmatex">\(a \in \operatorname{Alph}(v)\)</span>, <span class="arithmatex">\(|v| &gt; 1\)</span>).</li>
+<li>
+<p><strong>Directed edges of <span class="arithmatex">\(\mathcal{D}_1([u])\)</span>:</strong> For each non-sink vertex <span class="arithmatex">\([v]\)</span> (<span class="arithmatex">\(|v| \ge 2\)</span>) and each letter <span class="arithmatex">\(a \in \operatorname{Alph}(v)\)</span>, add a directed edge
+    $<span class="arithmatex">\([v] \xrightarrow{\;(a,\; \theta_a)\;} \operatorname{canon}(D_a([v])),\)</span>$
+    annotated with the return morphism <span class="arithmatex">\(\theta_a : B^* \to \operatorname{Alph}(v)^*\)</span> (<span class="arithmatex">\(|B| = |R_{[v]}(a)|\)</span>), the alphabet drop <span class="arithmatex">\(\Delta d = |\operatorname{Alph}(v)| - |R_{[v]}(a)| \ge 0\)</span>, and the free-group classification of <span class="arithmatex">\(R_{[v]}(a) \subset F_{\operatorname{Alph}(v)}\)</span>.</p>
+</li>
+<li>
+<p><strong>Full bispecial derivation DAG <span class="arithmatex">\(\mathcal{D}([u])\)</span>:</strong> By <a href="../cyclic-dendric-return-words/">L2(b)</a>, every repeated factor <span class="arithmatex">\(w\)</span> has <span class="arithmatex">\(D_w([u]) \cong D_{B(w)}([u])\)</span> for its unique minimal bispecial extension <span class="arithmatex">\(B(w)\)</span>, while every hapax yields the length-1 sink <span class="arithmatex">\([0]\)</span>. Thus the full set of nontrivial derived words reachable from <span class="arithmatex">\([u]\)</span> is generated by bispecial cuts (and by <a href="../cyclic-dendric-return-words/">L2(c)</a>, every composed path <span class="arithmatex">\(D_{z}(D_w([u]))\)</span> equals a single cut <span class="arithmatex">\(D_{\theta_w(z)w}([u])\)</span> with strictly composed morphism <span class="arithmatex">\(\theta_w \circ \theta_z\)</span>).</p>
+</li>
+</ul>
+<h3 id="structural-properties-of-mathcald_1u-independently-proved">Structural Properties of <span class="arithmatex">\(\mathcal{D}_1([u])\)</span> (Independently Proved)<a class="headerlink" href="#structural-properties-of-mathcald_1u-independently-proved" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Strict termination &amp; unique sink:</strong> For any non-unary primitive cyclic word <span class="arithmatex">\([v]\)</span> (<span class="arithmatex">\(|\operatorname{Alph}(v)| \ge 2\)</span>) and any <span class="arithmatex">\(a \in \operatorname{Alph}(v)\)</span>, <span class="arithmatex">\(|D_a([v])| = |v|_a \le |v| - 1 &lt; |v|\)</span>. Hence <span class="arithmatex">\(\mathcal{D}_1([u])\)</span> is a finite acyclic directed graph (DAG) whose unique sink is the length-1 unary word <span class="arithmatex">\([0]\)</span>.</li>
+<li>
+<p><strong>Exact finite S-adic path factorization:</strong> For every path <span class="arithmatex">\([u] = [v_0] \xrightarrow{\theta_1} [v_1] \xrightarrow{\theta_2} \dots \xrightarrow{\theta_k} [0]\)</span> in the labeled derivation DAG,
+    $<span class="arithmatex">\([u] = \big[(\theta_1 \circ \theta_2 \circ \dots \circ \theta_k)(0)\big].\)</span>$
+    <em>(Proof: induction on <span class="arithmatex">\(k\)</span> using <span class="arithmatex">\([\theta_j(v_j)] = [v_{j-1}]\)</span> at every step.)</em></p>
+</li>
+<li>
+<p><strong>Acyclic invariance &amp; free-factor morphisms:</strong> If <span class="arithmatex">\([u]\)</span> is acyclic, then by <a href="../cyclic-dendric-return-words/">L3</a> <strong>every node</strong> of <span class="arithmatex">\(\mathcal{D}_1([u])\)</span> is acyclic, and by <a href="../cyclic-dendric-return-words/">L4</a> <strong>every edge</strong> <span class="arithmatex">\(\theta_a\)</span> maps <span class="arithmatex">\(F_{|R(a)|}\)</span> injectively onto a <strong>free factor</strong> of <span class="arithmatex">\(F_{|\operatorname{Alph}(v)|}\)</span> (and onto <span class="arithmatex">\(F_{|\operatorname{Alph}(v)|}\)</span> as an automorphism whenever <span class="arithmatex">\(\Delta d = 0\)</span>).</p>
+</li>
+<li>
+<p><strong>Binary Christoffel Euclidean skip-chain law:</strong> Let <span class="arithmatex">\([u]\)</span> be a binary Christoffel conjugate with Parikh vector <span class="arithmatex">\((p, q)\)</span> (<span class="arithmatex">\(p &gt; q \ge 1\)</span>, <span class="arithmatex">\(\gcd(p,q) = 1\)</span>), majority letter <span class="arithmatex">\(a\)</span> (count <span class="arithmatex">\(p\)</span>), minority letter <span class="arithmatex">\(b\)</span> (count <span class="arithmatex">\(q\)</span>), and <span class="arithmatex">\(p = m q + r\)</span> (<span class="arithmatex">\(m = \lfloor p/q \rfloor \ge 1\)</span>, <span class="arithmatex">\(0 \le r &lt; q\)</span>).</p>
+<ul>
+<li><strong>Majority edge <span class="arithmatex">\(D_a([u])\)</span>:</strong> Because <span class="arithmatex">\(bb \notin L([u])\)</span>, <span class="arithmatex">\(R_{[u]}(a) = \{a, ab\}\)</span> (positive tame automorphism <span class="arithmatex">\(\theta_a : 0 \mapsto a, 1 \mapsto ab\)</span>). Each <span class="arithmatex">\(b\)</span> pairs with its preceding <span class="arithmatex">\(a\)</span>, so <span class="arithmatex">\(D_a([u])\)</span> is the Christoffel conjugate of Parikh vector <span class="arithmatex">\((p - q, q)\)</span> (one <strong>subtractive</strong> Euclidean step; <span class="arithmatex">\(\Delta d = 0\)</span> if <span class="arithmatex">\(p - q \ge 1\)</span>, else sink <span class="arithmatex">\([0]\)</span> when <span class="arithmatex">\(p = q = 1\)</span>).</li>
+<li><strong>Minority edge <span class="arithmatex">\(D_b([u])\)</span>:</strong> Because a Christoffel word of slope <span class="arithmatex">\(q/(p+q)\)</span> is balanced, consecutive occurrences of <span class="arithmatex">\(b\)</span> are separated by <span class="arithmatex">\(a^m\)</span> or <span class="arithmatex">\(a^{m+1}\)</span> (with <span class="arithmatex">\(r\)</span> gaps of length <span class="arithmatex">\(m+1\)</span> and <span class="arithmatex">\(q - r\)</span> gaps of length <span class="arithmatex">\(m\)</span>). Thus for <span class="arithmatex">\(q \ge 2\)</span> (<span class="arithmatex">\(r \ge 1\)</span>), <span class="arithmatex">\(R_{[u]}(b) = \{b a^m, b a^{m+1}\}\)</span> (positive tame automorphism of <span class="arithmatex">\(F_2\)</span>), and <span class="arithmatex">\(D_b([u])\)</span> is the Christoffel conjugate of Parikh vector <span class="arithmatex">\((q - r, r)\)</span> — jumping directly across <span class="arithmatex">\(m\)</span> majority steps in one <strong>remainder</strong> Euclidean step! For <span class="arithmatex">\(q = 1\)</span>, <span class="arithmatex">\(b\)</span> is a hapax and <span class="arithmatex">\(D_b([u]) = [0]\)</span> (<span class="arithmatex">\(\Delta d = 1\)</span>).</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="2-structural-comparison-rauzy-graph-tower-vs-return-morphism-dag">2. Structural Comparison: Rauzy Graph Tower vs. Return-Morphism DAG<a class="headerlink" href="#2-structural-comparison-rauzy-graph-tower-vs-return-morphism-dag" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Rauzy graph tower <span class="arithmatex">\(G_0([u]) \leftarrow G_1([u]) \leftarrow \dots \leftarrow G_{K}([u])\)</span></th>
+<th>Return-morphism (S-adic) DAG <span class="arithmatex">\(\mathcal{D}_1([u])\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Direction &amp; dynamics</strong></td>
+<td>Local refinement (increasing factor length <span class="arithmatex">\(n = 0 \dots K_{[u]}\)</span>, terminating at the simple <span class="arithmatex">\(N\)</span>-cycle <span class="arithmatex">\(G_K \cong C_N\)</span>)</td>
+<td>Global contraction (decreasing word length <span class="arithmatex">\(\|v\| \le N\)</span>, terminating at the 1-letter sink <span class="arithmatex">\([0]\)</span>)</td>
+</tr>
+<tr>
+<td><strong>Topological invariant</strong></td>
+<td>First Betti number <span class="arithmatex">\(\beta_1(G_n([u])) = s_{[u]}(n) + 1\)</span>, decreasing from <span class="arithmatex">\(d\)</span> to <span class="arithmatex">\(1\)</span> at weak bispecials (for acyclic <span class="arithmatex">\([u]\)</span>)</td>
+<td>Alphabet size $</td>
+</tr>
+<tr>
+<td><strong>Bridge mechanism</strong></td>
+<td>For any <span class="arithmatex">\(w \in L_n([u])\)</span>, the <strong><span class="arithmatex">\(w\)</span>-truncated Rauzy tower</strong> <span class="arithmatex">\(H_M(w) \to \dots \to H_n(w) = G_n([u])\)</span> interpolates between the return bouquet <span class="arithmatex">\(B(R^{\mathrm{right}}(w))\)</span> ($\beta_1 =</td>
+<td>R(w)</td>
+</tr>
+<tr>
+<td><strong>Algebraic action</strong></td>
+<td>For acyclic <span class="arithmatex">\([u]\)</span>, <span class="arithmatex">\(G_k \to G_{k-1}\)</span> folds trees (<span class="arithmatex">\(\Delta\beta_1 = 0\)</span>) then identifies <span class="arithmatex">\(c(\mathcal{E}(v))\)</span> copies of each weak bispecial <span class="arithmatex">\(v\)</span>, embedding <span class="arithmatex">\(\pi_1(G_k)\)</span> as a free factor of <span class="arithmatex">\(\pi_1(G_{k-1})\)</span></td>
+<td>For acyclic <span class="arithmatex">\([u]\)</span>, every edge <span class="arithmatex">\(\theta_a\)</span> embeds $F_{</td>
+</tr>
+<tr>
+<td><strong>Finite-word phenomenon</strong></td>
+<td>Saturation at <span class="arithmatex">\(K_{[u]} \le N - 1\)</span> forces <span class="arithmatex">\(\sum (c(w) - 1) - \sum \beta_1(w) = d - 1\)</span></td>
+<td>For <span class="arithmatex">\(d \ge 3\)</span>, even an acyclic word can have <span class="arithmatex">\(\Delta d \ge 1\)</span> on <em>every</em> outgoing letter edge (e.g. <code>000112</code>: <span class="arithmatex">\(3 \to 2, 2, 1\)</span>)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-exact-reference-algorithms-cyclic_dendricpy">3. Exact Reference Algorithms (<code>cyclic_dendric.py</code>)<a class="headerlink" href="#3-exact-reference-algorithms-cyclic_dendricpy" title="Permanent link">&para;</a></h2>
+<p>All operations below are implemented and verified in <a href="https://github.com/spin-arb/word-algebra/blob/443947ab87813fc9175984b5bc78e5373622529e/research/word-structures/cyclic-dendric-return-words/cyclic_dendric.py">cyclic_dendric.py</a> and tested in <code>V1</code>–<code>V8</code> of <a href="https://github.com/spin-arb/word-algebra/blob/443947ab87813fc9175984b5bc78e5373622529e/research/word-structures/cyclic-dendric-return-words/verify_all.py">verify_all.py</a>:</p>
+<ol>
+<li><strong>Extension-graph &amp; Cassaigne audit (<code>analyze_all_factors</code>):</strong> Enumerates all cyclic factors up to <span class="arithmatex">\(K_{[u]} \le N - 1\)</span>, computes <span class="arithmatex">\((l, r, e, m, c, \beta_1)\)</span> per factor via BFS on <span class="arithmatex">\(E^-(w) \sqcup E^+(w)\)</span>, and checks acyclicity (<span class="arithmatex">\(\forall w, \beta_1 = 0\)</span>), <span class="arithmatex">\(\pi\)</span>-clustering (BWT run count <span class="arithmatex">\(\le d\)</span> over all <span class="arithmatex">\(d!\)</span> letter orders), and ordered alsinicity (non-crossing bipartite embedding over all <span class="arithmatex">\((d!)^2\)</span> order pairs).</li>
+<li><strong>Cyclic return coding &amp; bispecial reduction (<code>return_words_and_derived</code>, <code>minimal_bispecial_extension</code>):</strong> Cuts <span class="arithmatex">\([u]\)</span> at <span class="arithmatex">\(\operatorname{Occ}_{[u]}(w)\)</span> to produce <span class="arithmatex">\((R_{[u]}(w), D_w([u]))\)</span> in <span class="arithmatex">\(O(N |w|)\)</span> time; for <span class="arithmatex">\(\nu(w) \ge 2\)</span>, extends uniquely to <span class="arithmatex">\(B(w) = p w s\)</span>.</li>
+<li><strong>Stallings folding (<code>stallings_fold</code>):</strong> Builds the bouquet of signed words in <span class="arithmatex">\(F_d\)</span>, iteratively folds deterministic conflicts (same vertex, same signed edge label), and prunes degree-1 hairs. Outputs exact rank <span class="arithmatex">\(\operatorname{rk}(H) = |E| - |V| + 1\)</span>, freeness (<span class="arithmatex">\(|W| = \operatorname{rk}(H)\)</span>), full-group basis (<span class="arithmatex">\(|W| = d, |V| = 1, |E| = d\)</span>), and finite index (<span class="arithmatex">\(|V|\)</span> when <span class="arithmatex">\(2d\)</span>-regular, else <span class="arithmatex">\(\infty\)</span>).</li>
+<li><strong>Free-factor decision (<code>is_free_factor_subgroup</code>):</strong> Prunes the Stallings graph to its unbased core <span class="arithmatex">\(\Gamma^{\mathrm{core}}(H)\)</span> and applies greedy Type II Whitehead automorphisms <span class="arithmatex">\((x, Z)\)</span> of <span class="arithmatex">\(F_d\)</span> to strictly reduce <span class="arithmatex">\(|E(\Gamma^{\mathrm{core}})|\)</span>. By Gersten (1984) / Stallings (1999) / Silva–Weil (2008), <span class="arithmatex">\(H\)</span> is a free factor of <span class="arithmatex">\(F_d\)</span> iff reduction reaches <span class="arithmatex">\(|E(\Gamma^{\mathrm{core}})| = \operatorname{rk}(H)\)</span> (single vertex).</li>
+<li><strong>Positive tame basis search (<code>is_positive_tame_basis</code>):</strong> Exact memoized DFS reducing a <span class="arithmatex">\(d\)</span>-tuple of positive words by inverse positive elementary Nielsen cancellations (<span class="arithmatex">\(w_i \mapsto w_j^{-1} w_i\)</span> or <span class="arithmatex">\(w_i w_j^{-1}\)</span>) down to total length <span class="arithmatex">\(d\)</span>.</li>
+<li><strong>Truncated Rauzy tower &amp; deficiency audit (<code>build_truncated_rauzy_Hk</code>, <code>return_deficiency_breakdown</code>):</strong> Explicitly constructs <span class="arithmatex">\(H_k(w)\)</span> for <span class="arithmatex">\(M \ge k \ge |w|\)</span>, certifies out-determinism, Case-1 singleton fibres, Betti conservation <span class="arithmatex">\(H_k \to \widetilde{H}_{k-1}\)</span>, and edge-bijectivity of <span class="arithmatex">\(q_k\)</span>, and outputs the exact prefix-drop and excursion-split decomposition of <span class="arithmatex">\(d - |R_{[u]}(w)|\)</span>.</li>
+<li><strong>S-adic DAG builder (<code>letter_derivation_dag</code>):</strong> BFS over canonical unlabeled necklaces under letter derivation <span class="arithmatex">\(D_a\)</span>, tagging every edge with its return morphism, alphabet drop, and 5-level free-group classification.</li>
+</ol>
+<h2 id="record-details">Record details<a class="headerlink" href="#record-details" title="Permanent link">&para;</a></h2>
+<dl class="record-meta">
+<dt>Library identifier</dt><dd><a href="/word-algebra/cyclic-return-morphism-graph/">cyclic-return-morphism-graph</a></dd>
+<dt>Record type</dt><dd>construction</dd>
+<dt>Notation</dt><dd>D_1([u]) (letter-derivation S-adic DAG), D([u]) (full bispecial derivation DAG), G_n([u]) (order-n Rauzy graph), H_k(w) (w-truncated Rauzy graph), theta_w : B^* -&gt; A^* (return morphism), Gamma(R) (folded Stallings core graph)</dd>
+<dt>Hypotheses</dt><dd><ul><li>A finite alphabet of size d &gt;= 2</li><li>u in A^+ primitive of length N &gt;= d with Alph(u) = A</li><li>Canonical unlabeled necklace representatives identify cyclic words up to rotation and alphabet bijection</li></ul></dd>
+<dt>Source locators</dt><dd><ul><li>Durand (1998), Discrete Math. 179, 89-101 (derived sequences and S-adic return morphisms; bibliographic)</li><li>Gheeraert &amp; Leroy (2021), arXiv:2102.10092; (2022/2025), arXiv:2206.00333 (S-adic characterization of minimal dendric shifts via return morphisms and Rauzy graphs)</li><li>Stallings (1983), Invent. Math. 71, 551-565; Kapovich &amp; Myasnikov (2002), J. Algebra 248, 608-668 (Stallings foldings, rank, finite index)</li><li>Whitehead (1936), Ann. of Math. 37, 782-800; Gersten (1984), Bull. AMS 10, 281-284; Stallings (1999); Silva &amp; Weil (2008), Groups Geom. Dyn. 2, 297-317 (Whitehead edge-reduction algorithm for free factors)</li><li>Provenance: lmmx/mibz2 docs/journal/2026-12-05-algebra-of-computational-structures/ (compatible-cuts reviews; derivation-composition-and-branching.md)</li></ul></dd>
+<dt>Dependencies</dt><dd><ul><li><a href="/word-algebra/cyclic-dendric-return-words/">library/laws/cyclic-dendric-return-words.md</a></li><li><a href="/word-algebra/central-words/">library/constructions/central-words.md</a></li></ul></dd>
+<dt>Evidence locators</dt><dd><ul><li><a href="https://github.com/spin-arb/word-algebra/blob/443947ab87813fc9175984b5bc78e5373622529e/research/word-structures/cyclic-dendric-return-words/LOG.md">research/word-structures/cyclic-dendric-return-words/LOG.md</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/443947ab87813fc9175984b5bc78e5373622529e/research/word-structures/cyclic-dendric-return-words/cyclic_dendric.py">research/word-structures/cyclic-dendric-return-words/cyclic_dendric.py</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/443947ab87813fc9175984b5bc78e5373622529e/research/word-structures/cyclic-dendric-return-words/verify_all.py">research/word-structures/cyclic-dendric-return-words/verify_all.py</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/443947ab87813fc9175984b5bc78e5373622529e/research/word-structures/cyclic-dendric-return-words/results.txt">research/word-structures/cyclic-dendric-return-words/results.txt</a></li></ul></dd>
+</dl>
+
+<p><a href="https://github.com/spin-arb/word-algebra/blob/443947ab87813fc9175984b5bc78e5373622529e/library/constructions/cyclic-return-morphism-graph.md">Library file at its recorded revision</a> · <a href="https://github.com/spin-arb/word-algebra/pull/31">Integration #31</a> · <a href="../sources/">Sources and standing</a></p>
+<h2 id="computational-realisations-and-evidence">Computational realisations and evidence<a class="headerlink" href="#computational-realisations-and-evidence" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/443947ab87813fc9175984b5bc78e5373622529e/research/word-structures/cyclic-dendric-return-words/cyclic_dendric.py">cyclic_dendric.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/443947ab87813fc9175984b5bc78e5373622529e/research/word-structures/cyclic-dendric-return-words/verify_all.py">verify_all.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/443947ab87813fc9175984b5bc78e5373622529e/research/word-structures/cyclic-dendric-return-words/LOG.md">LOG.md</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/443947ab87813fc9175984b5bc78e5373622529e/research/word-structures/cyclic-dendric-return-words/results.txt">results.txt</a></li>
+</ul>
+<h2 id="read-alongside">Read alongside<a class="headerlink" href="#read-alongside" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../cyclic-dendric-return-words/">Dendric Languages and Return-Word Theory on Finite Cyclic Words</a></li>
+<li><a href="../central-words/">Central words</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Word algebra · Independent mathematical research
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.top","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      
+        <script src="../assets/vendor/katex.min.js"></script>
+      
+        <script src="../assets/math.js"></script>
+      
+    
+  </body>
+</html>

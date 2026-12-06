@@ -1,0 +1,2775 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research on words, periods, tableaux and the operations that connect them.">
+      
+      
+      
+        <link rel="canonical" href="https://spin-arb.github.io/word-algebra/return-derivation-branching-bwt/">
+      
+      
+      
+        <link rel="prev" href="../local-cyclic-order-realisability/">
+      
+      
+        <link rel="next" href="../statistic-transport/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/mark.svg">
+      <meta name="generator" content="zensical-0.0.71">
+    
+    
+      
+        <title>Return-Word Derivation Functoriality, Context Branching, eBWT Run Monotonicity, and Dendric-vs-BWT Separation - Word algebra</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.68ef4dbf.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/vendor/katex.min.css">
+    
+      <link rel="stylesheet" href="../assets/site.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Word algebra" class="md-header__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Word algebra
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Return-Word Derivation Functoriality, Context Branching, eBWT Run Monotonicity, and Dendric-vs-BWT Separation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Word algebra" class="md-nav__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    Word algebra
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Word algebra
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Catalogue
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Structures
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Structures
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Period sets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plactic-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plactic monoid
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operators
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Operators
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guarded-first-return-pullback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guarded first-return pullback and exact linearity classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schur-guarded-first-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operator: Schur-Complement Guarded First-Return Transfer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schensted-insertion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Schensted insertion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Constructions
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Constructions
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-order-assembly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Assembly of local first-return cyclic orders into a primitive necklace
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-realisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Binary realisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-commutation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Biword commutation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-block-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Block refinement, canonical cut insertion, and exact assembly for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-period/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central local period
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../central-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../certified-free-hull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Certified hull rewriting: free, ω-free, ζ-free and right-unitary hulls of a finite set of words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../derivation-branching-poset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compatible-Cut Derivation, Branching Posets, and Boundary-Annotated Linear Derivation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../singer-transvection-first-return-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Construction: Singer+Transvection First-Return Prefix Code
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../critical-factorisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Critical factorisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-bifix-cut-advance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cut-advance permutations, cyclic derived bifix codes, coset automata, and internal-transformation surgery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ebwt-swap-surgery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  eBWT Adjacent-Swap Surgery and Closed-Form Binary Fibre Reconstruction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-transitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact binary period sets before and after appending
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../derived-ebwt-branching-oracle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact Derived-eBWT, Zero-Extra-Depth Branching Oracle, and O(n) k-Bonacci BWT-RLE Constructions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cycle-fibre-enumeration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact inversion and fibre enumeration for local first-return cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-observation-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact observation-space return constructions and affine-induction classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automata-normaliser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fibonacci normalisation: minimal letter-to-letter normalisers, the source figures, and two-sided non-sequentiality
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maximal-suffix-critical-cut/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Maximal-suffix cut
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../partial-period-histories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reconstructing a partially observed period history
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-history-observation-bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reconstructing after erasing prefix observations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-return-morphism-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The Finite Return-Morphism (S-adic) Graph and Exact Free-Group Algorithms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../free-hull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The free hull, computed: flattening, hull factorisation and transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automata-skew-binary-counterexample/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The minimal-polynomial hypothesis cannot be dropped: skew binary (canonical system of beta = 2)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-envelope-return-decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three-envelope return decomposition, Krylov return operation, and dimension vs. cost
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numeration-zero-automata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Zero automata of linear numeration systems: carry states, the Fibonacci window, minimality and normalisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Laws
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-dendric-bifix-codes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Complete bifix codes, finite-index bases, and multi-orbit decoding on finite cyclic dendric words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conjugacy-equation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conjugacy equations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numeration-representation-counts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Counting representations in the Fibonacci system: an ℕ-linear representation on normal forms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../defect-theorem-graph-bound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Defect along flattening: the dependency-graph bound, refined and delimited
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-dendric-return-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dendric Languages and Return-Word Theory on Finite Cyclic Words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-sorting-coherence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exactly when biword sorting schedules agree
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automaton-states/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fibonacci zero automata: signed phi-polynomials as a model set, a second proof of the window, and the exact state count
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../field-dependent-polynomial-lifts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Field-dependent Koopman observation spaces and Frobenius-twist polynomial lifts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fine–Wilf and period graphs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trace-swap-path-coherence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Independent-letter swaps: normal forms and path coherence
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operation-preserving-forgetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Knuth equivalence and forgetting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compatible-cut-derivation-composition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws of Compatible-Cut Return Derivation, Composition, and Branching
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module-rigidity-and-hankel-return-blowup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws: (U, P_B)-Module Rigidity, Noncommutative Hankel Blowup, and Envelope Separations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-letter-local-cyclic-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-letter compatibility, catalysis, and obstructions of local first-return cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multiletter-local-cycle-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-letter local cyclic orders: injectivity, compatibility, catalysis, and splicing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ebwt-multi-necklace-first-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-Necklace (eBWT) Local First-Return Realisability and Fibre Laws
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../polynomial-lifts-and-stable-envelopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Polynomial lifting, finite-rank observation spaces, and stable envelopes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-order-realisability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Realisability, obstructions, and counting for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Return-Word Derivation Functoriality, Context Branching, eBWT Run Monotonicity, and Dendric-vs-BWT Separation
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Return-Word Derivation Functoriality, Context Branching, eBWT Run Monotonicity, and Dendric-vs-BWT Separation
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#setup-and-conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Setup and conventions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary-of-laws-and-standing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Summary of laws and standing
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#l1-complete-return-prefix-code-ebwt-order-isomorphism-primitivity-transport-and-composition-functoriality" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        L1. Complete-return prefix code, eBWT order isomorphism, primitivity transport, and composition functoriality
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#l2-right-extension-branching-decomposition-and-zero-extra-depth-order-theorem" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        L2. Right-extension branching decomposition and Zero-Extra-Depth Order Theorem
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#l3-universal-ebwt-run-count-monotonicity-return-alphabet-bound-and-clustering-closure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        L3. Universal eBWT run-count monotonicity, return-alphabet bound, and clustering closure
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#l4-dendric-branching-width-dichotomy-and-exact-k-bonacci-nested-bwt-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        L4. Dendric branching-width dichotomy and exact <span class="arithmatex">\(k\)</span>-bonacci nested BWT identity
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="L4. Dendric branching-width dichotomy and exact \(k\)-bonacci nested BWT identity">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#part-a-sum-of-widths-identity-and-arnouxrauzy-vs-iet-branching-dichotomy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Part A: Sum-of-widths identity and Arnoux–Rauzy vs IET branching dichotomy
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#part-b-exact-k-bonacci-nested-bwt-identity-and-closed-form-run-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Part B: Exact <span class="arithmatex">\(k\)</span>-bonacci nested BWT identity and closed-form run count
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-evidence-and-open-threads" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational evidence and open threads
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statistic-transport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistic transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hull-rank-chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The hull rank chain r ≤ r_u ≤ r_ω ≤ r_f ≤ Card(X), its strictness and its transports
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-period-fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three periods
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zero-automaton-recognisability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  When is the zero automaton of a linear numeration system finite?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Derivations
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Derivations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../robinson-schensted/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Robinson–Schensted
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sources and standing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#setup-and-conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Setup and conventions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary-of-laws-and-standing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Summary of laws and standing
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#l1-complete-return-prefix-code-ebwt-order-isomorphism-primitivity-transport-and-composition-functoriality" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        L1. Complete-return prefix code, eBWT order isomorphism, primitivity transport, and composition functoriality
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#l2-right-extension-branching-decomposition-and-zero-extra-depth-order-theorem" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        L2. Right-extension branching decomposition and Zero-Extra-Depth Order Theorem
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#l3-universal-ebwt-run-count-monotonicity-return-alphabet-bound-and-clustering-closure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        L3. Universal eBWT run-count monotonicity, return-alphabet bound, and clustering closure
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#l4-dendric-branching-width-dichotomy-and-exact-k-bonacci-nested-bwt-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        L4. Dendric branching-width dichotomy and exact <span class="arithmatex">\(k\)</span>-bonacci nested BWT identity
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="L4. Dendric branching-width dichotomy and exact \(k\)-bonacci nested BWT identity">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#part-a-sum-of-widths-identity-and-arnouxrauzy-vs-iet-branching-dichotomy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Part A: Sum-of-widths identity and Arnoux–Rauzy vs IET branching dichotomy
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#part-b-exact-k-bonacci-nested-bwt-identity-and-closed-form-run-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Part B: Exact <span class="arithmatex">\(k\)</span>-bonacci nested BWT identity and closed-form run count
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-evidence-and-open-threads" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational evidence and open threads
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="return-word-derivation-functoriality-context-branching-ebwt-run-monotonicity-and-dendric-vs-bwt-separation">Return-Word Derivation Functoriality, Context Branching, eBWT Run Monotonicity, and Dendric-vs-BWT Separation<a class="headerlink" href="#return-word-derivation-functoriality-context-branching-ebwt-run-monotonicity-and-dendric-vs-bwt-separation" title="Permanent link">&para;</a></h1>
+<div class="record-statement">
+<p>For finite primitive cyclic words and multi-necklace eBWT systems: (L1) complete return words {rw : r in R_M(w)} always form a prefix code, inducing an exact omega-order isomorphism between rotations of D_w(M) and w-rotations of M, preserving primitivity/powers (D_w(U^m) = D_w(U)^m), and satisfying strict composition functoriality D_v(D_w(M)) = D_{eta_w(v)w}(M); (L2) every right extension x starting with w factors uniquely as x = eta_w(v) x&#x27; (x&#x27; having no second w), cutting out the contiguous context union {v c : c in I_w(x&#x27;) cap Ext^+_{D_w}(v)}, and reading eta_w to exact depth |x&#x27;| - |w| past w suffices to determine both U and the exact complete-return order &lt;_x of D_x(M) via representative padding s v c^* (zero extra spelling bytes); (L3) backward-LF run-boundary injection proves universal run-count monotonicity r(eBWT(M)|_w) &lt;= r(eBWT(D_w(M))) &lt;= r(eBWT(M)) - b_fb(M) (for w != eps), the universal return-alphabet bound |R_M(w)| &lt;= r(eBWT(M)), and universal closure of BWT-clustering under derivation (r(eBWT(D_w(M))) = |R_M(w)| whenever r(eBWT(M)) = |alph(M)|), while perfect clustering fails to survive non-palindromic derivation minimally at n=9 (d=3) and n=10 (d=4); (L4) sum-of-widths sum_{b in E^+(w)} |I_w(wb)| = |R_T(w)| separates Arnoux-Rauzy full d-right-special factors (width 1) from binary-splitting d-IET factors (width &gt;= ceil(d/2) &gt;= 2 for d&gt;=3), and k-fold derivation on k-bonacci standard words proves the exact nested BWT identity BWT(sigma_k^n(0)) = (prod_{j=1}^{k-1} j^{a_j(n)}) BWT(sigma_k^{n-k}(0)) (prod_{j=k-2}^0 j^{b_j(n)}) and exact run-count formula r(BWT(sigma_k^n(0))) = 2(k-1)q + 1 + min(j, k-2) for k&gt;=3, n=kq+j&gt;=k (Theta(log |sigma_k^n(0)|) growth against constant return rank k).</p>
+<p class="record-standing"><strong>Standing</strong> independently-proved</p>
+</div>
+
+<h2 id="setup-and-conventions">Setup and conventions<a class="headerlink" href="#setup-and-conventions" title="Permanent link">&para;</a></h2>
+<p>Let <span class="arithmatex">\((A, &lt;)\)</span> be a finite totally ordered alphabet of size <span class="arithmatex">\(d \ge 1\)</span>. For a nonempty finite word <span class="arithmatex">\(T \in A^n\)</span> (<span class="arithmatex">\(n \ge 1\)</span>) viewed cyclically as the necklace <span class="arithmatex">\([T]\)</span>, write <span class="arithmatex">\(\mathrm{rot}(T, i) := T[i:]T[:i]\)</span> for the rotation starting at position <span class="arithmatex">\(i \in \{0, \dots, n-1\}\)</span>, and <span class="arithmatex">\(\mathrm{rot}(T, i)^\omega \in A^{\mathbb{N}}\)</span> for its infinite periodic extension.</p>
+<ul>
+<li><strong>Cyclic occurrences (all lengths):</strong> A finite word <span class="arithmatex">\(w \in A^*\)</span> occurs cyclically in <span class="arithmatex">\(T\)</span> at position <span class="arithmatex">\(i \in \{0, \dots, n-1\}\)</span> if <span class="arithmatex">\(w\)</span> is a prefix of <span class="arithmatex">\(\mathrm{rot}(T, i)^\omega\)</span>. This convention handles <span class="arithmatex">\(w = \varepsilon\)</span> (all <span class="arithmatex">\(n\)</span> positions), self-overlapping <span class="arithmatex">\(w\)</span>, and <span class="arithmatex">\(|w| \ge n\)</span> uniformly. Let <span class="arithmatex">\(O_T(w) = (i_0 &lt; i_1 &lt; \dots &lt; i_{k-1})\)</span> be the sorted occurrence positions of <span class="arithmatex">\(w\)</span> in <span class="arithmatex">\(T\)</span>, and <span class="arithmatex">\(\mathcal{L}(T^\omega) := \{w \in A^* : O_T(w) \neq \emptyset\}\)</span>.</li>
+<li><strong>Cyclic return words and derived word:</strong> If <span class="arithmatex">\(k = |O_T(w)| \ge 1\)</span>, the <span class="arithmatex">\(j\)</span>-th cyclic return word (<span class="arithmatex">\(0 \le j &lt; k\)</span>) is the prefix of <span class="arithmatex">\(\mathrm{rot}(T, i_j)^\omega\)</span> of length <span class="arithmatex">\(\ell_j := (i_{(j+1) \bmod k} - i_j) \bmod n\)</span> when <span class="arithmatex">\(k \ge 2\)</span>, or <span class="arithmatex">\(\ell_0 := n\)</span> when <span class="arithmatex">\(k = 1\)</span>. Its <strong>complete return word</strong> is <span class="arithmatex">\(r_j w\)</span>, which begins and ends with <span class="arithmatex">\(w\)</span> and has no internal occurrence of <span class="arithmatex">\(w\)</span> (equivalently, its occurrences of <span class="arithmatex">\(w\)</span> are precisely at positions <span class="arithmatex">\(0\)</span> and <span class="arithmatex">\(|r_j|\)</span>).</li>
+<li>
+<p><strong>Multi-necklace derivation and eBWT:</strong> Let <span class="arithmatex">\(\mathcal{M} = \{[T_1], \dots, [T_c]\}\)</span> be a finite multiset of primitive cyclic words of total length <span class="arithmatex">\(N = \sum_{a=1}^c |T_a|\)</span>. Its extended Burrows–Wheeler transform <span class="arithmatex">\(\mathrm{eBWT}(\mathcal{M}) \in A^N\)</span> (Mantaci–Restivo–Rosone–Sciortino 2007) sorts all <span class="arithmatex">\(N\)</span> rotations <span class="arithmatex">\((a, i)\)</span> by the exact <span class="arithmatex">\(\omega\)</span>-order <span class="arithmatex">\(\mathrm{rot}(T_a, i)^\omega &lt;_\omega \mathrm{rot}(T_b, j)^\omega\)</span> (decided within the Fine–Wilf prefix length <span class="arithmatex">\(|T_a| + |T_b| - \gcd(|T_a|, |T_b|)\)</span>; ties from duplicate necklaces broken stably by input index), records the first column <span class="arithmatex">\(F\)</span> and last column <span class="arithmatex">\(L\)</span>, and defines the backward bijection <span class="arithmatex">\(\mathrm{LF}_{\mathcal{M}} : [N] \to [N]\)</span> mapping each row <span class="arithmatex">\(r\)</span> to the row of its single-step cyclic predecessor. For <span class="arithmatex">\(w \in \mathcal{L}(\mathcal{M}) := \bigcup_{a=1}^c \mathcal{L}(T_a^\omega)\)</span>, let <span class="arithmatex">\(\mathcal{R}_{\mathcal{M}}(w)\)</span> be the union of cyclic return words to <span class="arithmatex">\(w\)</span> across all necklaces <span class="arithmatex">\(T_a\)</span> with <span class="arithmatex">\(O_{T_a}(w) \neq \emptyset\)</span>. Order the abstract return alphabet <span class="arithmatex">\(B_w\)</span> bijectively with <span class="arithmatex">\(\mathcal{R}_{\mathcal{M}}(w)\)</span> via <span class="arithmatex">\(\eta_w : B_w \xrightarrow{\sim} \mathcal{R}_{\mathcal{M}}(w)\)</span> by the <strong>complete-return lexicographic order</strong>:
+    $<span class="arithmatex">\(a &lt;_w b \iff \eta_w(a) w &lt;_{\mathrm{lex}} \eta_w(b) w.\)</span>$
+    Replacing each <span class="arithmatex">\(w\)</span>-supporting necklace <span class="arithmatex">\([T_a]\)</span> by its cyclic sequence of return symbols over <span class="arithmatex">\(B_w\)</span> yields the <strong>derived multiset</strong> <span class="arithmatex">\(D_w(\mathcal{M})\)</span> (necklaces not containing <span class="arithmatex">\(w\)</span> are forgotten).</p>
+</li>
+<li>
+<p><strong>Run counts and clustering:</strong> For <span class="arithmatex">\(L \in A^N\)</span> (<span class="arithmatex">\(N \ge 1\)</span>), let <span class="arithmatex">\(r(L) := 1 + |\{i \in [0, N-2] : L[i] \neq L[i+1]\}|\)</span> be the number of maximal equal-letter runs in <span class="arithmatex">\(L\)</span>, and let
+    $<span class="arithmatex">\(b_{\mathrm{fb}}(\mathcal{M}) := |\{i \in [0, N-2] : F[i] \neq F[i+1] \text{ and } L[i] \neq L[i+1]\}|\)</span>$
+    count the run boundaries of <span class="arithmatex">\(L\)</span> coinciding with first-letter block boundaries. A multiset <span class="arithmatex">\(\mathcal{M}\)</span> is <strong>clustering</strong> if <span class="arithmatex">\(r(\mathrm{eBWT}(\mathcal{M})) = |\mathrm{alph}(\mathcal{M})|\)</span> (each occurring letter forms a single contiguous run in <span class="arithmatex">\(L\)</span>), and <strong>perfectly clustering</strong> if <span class="arithmatex">\(L\)</span> is monotonically decreasing in <span class="arithmatex">\((A, &lt;)\)</span> (so <span class="arithmatex">\(L = a_{d-1}^{n_{d-1}} \cdots a_0^{n_0}\)</span> when all letters occur).</p>
+</li>
+</ul>
+<hr />
+<h2 id="summary-of-laws-and-standing">Summary of laws and standing<a class="headerlink" href="#summary-of-laws-and-standing" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Law</th>
+<th>Statement</th>
+<th>Standing</th>
+<th>Proof / Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>L1</strong></td>
+<td>Complete-return prefix code, strict <span class="arithmatex">\(\omega\)</span>-order isomorphism <span class="arithmatex">\(D_w(\mathcal{M}) \hookrightarrow \mathcal{M}\)</span>, primitivity/power transport <span class="arithmatex">\(D_w(U^m) = D_w(U)^m\)</span>, and strict composition <span class="arithmatex">\(D_v(D_w(\mathcal{M})) = D_{\eta_w(v)w}(\mathcal{M})\)</span></td>
+<td>independently-proved</td>
+<td>Proofs below; verified exhaustively on 25,304 single pairs (binary <span class="arithmatex">\(n \le 10\)</span>, ternary <span class="arithmatex">\(n \le 6\)</span>, <span class="arithmatex">\(\|w\| \le n+2\)</span>), 10,763 single composition triples (binary <span class="arithmatex">\(n \le 8\)</span>), and 2,500 multi-necklace systems (<code>verify_all.py</code>).</td>
+</tr>
+<tr>
+<td><strong>L2</strong></td>
+<td>Right-extension unique decomposition <span class="arithmatex">\(x = \eta_w(v)x'\)</span>, contiguous context-union formula <span class="arithmatex">\(\{vc : c \in I_w(x') \cap \mathrm{Ext}^+_{D_w}(v)\}\)</span>, and <strong>Zero-Extra-Depth Order Theorem</strong> (<span class="arithmatex">\(\eta_w(s_1)x &lt; \eta_w(s_2)x \iff s_1 v c^* &lt; s_2 v c^*\)</span>)</td>
+<td>independently-proved</td>
+<td>Proofs below; verified on 6,000 random single/multi-necklace cases (607 where plain lex on <span class="arithmatex">\(s\)</span> fails) and 3,000 strictly truncated oracle checks (<code>verify_all.py</code>).</td>
+</tr>
+<tr>
+<td><strong>L3</strong></td>
+<td>Universal eBWT run-count monotonicity $r(\mathrm{eBWT}(\mathcal{M})</td>
+<td><em>w) \le r(\mathrm{eBWT}(D_w(\mathcal{M}))) \le r(\mathrm{eBWT}(\mathcal{M})) - b</em>{\mathrm{fb}}(\mathcal{M})$ (<span class="arithmatex">\(w \neq \varepsilon\)</span>), universal return-alphabet bound $</td>
+<td>\mathcal{R}_{\mathcal{M}}(w)</td>
+</tr>
+<tr>
+<td><strong>L4</strong></td>
+<td>Sum-of-widths identity $\sum_{b \in E^+(w)}</td>
+<td>I_w(wb)</td>
+<td>=</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="l1-complete-return-prefix-code-ebwt-order-isomorphism-primitivity-transport-and-composition-functoriality">L1. Complete-return prefix code, eBWT order isomorphism, primitivity transport, and composition functoriality<a class="headerlink" href="#l1-complete-return-prefix-code-ebwt-order-isomorphism-primitivity-transport-and-composition-functoriality" title="Permanent link">&para;</a></h2>
+<p><strong>Theorem L1.</strong> Let <span class="arithmatex">\(\mathcal{M} = \{[T_1], \dots, [T_c]\}\)</span> be a finite multiset of nonempty cyclic words over <span class="arithmatex">\((A, &lt;)\)</span> and let <span class="arithmatex">\(w \in \mathcal{L}(\mathcal{M})\)</span>.</p>
+<ol>
+<li><em>(Complete-return prefix code.)</em> The set <span class="arithmatex">\(\mathcal{C}_{\mathcal{M}}(w) := \{r w : r \in \mathcal{R}_{\mathcal{M}}(w)\} \subseteq A^+\)</span> is a prefix code (no distinct element is a prefix of another).</li>
+<li>
+<p><em>(Strict <span class="arithmatex">\(\omega\)</span>-order isomorphism.)</em> Extending <span class="arithmatex">\(\eta_w : B_w^* \to A^*\)</span> to infinite words, for any two cyclic rotations <span class="arithmatex">\(\rho_1, \rho_2\)</span> of necklaces in <span class="arithmatex">\(D_w(\mathcal{M})\)</span>:
+    $<span class="arithmatex">\(\rho_1^\omega &lt;_\omega \rho_2^\omega \iff \eta_w(\rho_1)^\omega &lt;_\omega \eta_w(\rho_2)^\omega, \qquad \rho_1^\omega = \rho_2^\omega \iff \eta_w(\rho_1)^\omega = \eta_w(\rho_2)^\omega.\)</span>$
+    Consequently, <span class="arithmatex">\(\eta_w\)</span> maps the eBWT row order of <span class="arithmatex">\(D_w(\mathcal{M})\)</span> order-isomorphically onto the <span class="arithmatex">\(w\)</span>-row block <span class="arithmatex">\(W \subseteq [N]\)</span> of <span class="arithmatex">\(\mathrm{eBWT}(\mathcal{M})\)</span>, and transports the induced backward first-return map <span class="arithmatex">\(\mathrm{LF}_{\mathcal{M}}|_W\)</span> identically to <span class="arithmatex">\(\mathrm{LF}_{D_w(\mathcal{M})}\)</span>.</p>
+</li>
+<li>
+<p><em>(Primitivity and power transport.)</em> For any nonempty cyclic word <span class="arithmatex">\(T = U^m\)</span> with <span class="arithmatex">\(U\)</span> primitive and <span class="arithmatex">\(m \ge 1\)</span>, and any <span class="arithmatex">\(w \in \mathcal{L}(U^\omega)\)</span> (including <span class="arithmatex">\(|w| &gt; |U|\)</span>), <span class="arithmatex">\(D_w(U)\)</span> is primitive and <span class="arithmatex">\(D_w(U^m) = D_w(U)^m\)</span> with the same spelling morphism <span class="arithmatex">\(\eta_w\)</span>. In particular, <span class="arithmatex">\(T\)</span> is primitive if and only if <span class="arithmatex">\(D_w(T)\)</span> is primitive.</p>
+</li>
+<li><em>(Strict composition functoriality.)</em> For any <span class="arithmatex">\(v \in \mathcal{L}(D_w(\mathcal{M}))\)</span>, setting <span class="arithmatex">\(u := \eta_w(v) w \in \mathcal{L}(\mathcal{M})\)</span>, we have exact equality of ordered derived multisets and spelling morphisms:
+    $<span class="arithmatex">\(D_v(D_w(\mathcal{M})) = D_{\eta_w(v) w}(\mathcal{M}), \qquad \eta_{\eta_w(v)w} = \eta_w \circ \eta_v.\)</span>$</li>
+</ol>
+<p><strong>Proof.</strong></p>
+<ol>
+<li>Suppose <span class="arithmatex">\(r_1, r_2 \in \mathcal{R}_{\mathcal{M}}(w)\)</span> with <span class="arithmatex">\(r_1 \neq r_2\)</span> and <span class="arithmatex">\(r_1 w\)</span> a prefix of <span class="arithmatex">\(r_2 w\)</span>. Then <span class="arithmatex">\(|r_1| &lt; |r_2|\)</span>, so <span class="arithmatex">\(r_1 w\)</span> occurs as a proper prefix of <span class="arithmatex">\(r_2 w\)</span> of length <span class="arithmatex">\(|r_1| + |w| &lt; |r_2| + |w|\)</span>. Hence <span class="arithmatex">\(w\)</span> occurs inside <span class="arithmatex">\(r_2 w\)</span> at position <span class="arithmatex">\(|r_1| \in (0, |r_2|)\)</span>, contradicting that <span class="arithmatex">\(r_2\)</span> is a first-return word to <span class="arithmatex">\(w\)</span> (whether <span class="arithmatex">\(w = \varepsilon\)</span>, where <span class="arithmatex">\(|r_1| = |r_2| = 1\)</span> makes <span class="arithmatex">\(|r_1| &lt; |r_2|\)</span> impossible, or <span class="arithmatex">\(w \neq \varepsilon\)</span>, where an occurrence of <span class="arithmatex">\(w\)</span> in <span class="arithmatex">\(\mathrm{rot}(T_a, i_j)^\omega\)</span> strictly between <span class="arithmatex">\(i_j\)</span> and <span class="arithmatex">\(i_j + |r_2|\)</span> contradicts the minimality of <span class="arithmatex">\(|r_2|\)</span>).</li>
+<li>Let <span class="arithmatex">\(\rho_1^\omega = c_0 c_1 c_2 \cdots\)</span> and <span class="arithmatex">\(\rho_2^\omega = d_0 d_1 d_2 \cdots\)</span> over <span class="arithmatex">\(B_w\)</span>. If <span class="arithmatex">\(\rho_1^\omega = \rho_2^\omega\)</span>, trivially <span class="arithmatex">\(\eta_w(\rho_1)^\omega = \eta_w(\rho_2)^\omega\)</span>. Otherwise let <span class="arithmatex">\(t \ge 0\)</span> be the first index with <span class="arithmatex">\(c_t \neq d_t\)</span>, and assume <span class="arithmatex">\(c_t &lt;_w d_t\)</span>. After cancelling the common prefix <span class="arithmatex">\(\eta_w(c_0 \cdots c_{t-1})\)</span>, we compare <span class="arithmatex">\(\eta_w(c_t) \eta_w(c_{t+1} \cdots)\)</span> against <span class="arithmatex">\(\eta_w(d_t) \eta_w(d_{t+1} \cdots)\)</span>. Every return word <span class="arithmatex">\(\eta_w(e)\)</span> starts with <span class="arithmatex">\(w\)</span> (as a prefix of <span class="arithmatex">\(\eta_w(e) w\)</span>, or when <span class="arithmatex">\(|w| &gt; |\eta_w(e)|\)</span>, <span class="arithmatex">\(w\)</span> is still a prefix of <span class="arithmatex">\(\eta_w(c_{t+1} c_{t+2} \cdots)\)</span> because position <span class="arithmatex">\(t+1\)</span> corresponds to an occurrence of <span class="arithmatex">\(w\)</span> in the periodic extension of its necklace!). Hence <span class="arithmatex">\(\eta_w(c_t) w\)</span> is a prefix of <span class="arithmatex">\(\eta_w(c_t c_{t+1} \cdots)\)</span> and <span class="arithmatex">\(\eta_w(d_t) w\)</span> is a prefix of <span class="arithmatex">\(\eta_w(d_t d_{t+1} \cdots)\)</span>. By (1), neither <span class="arithmatex">\(\eta_w(c_t) w\)</span> nor <span class="arithmatex">\(\eta_w(d_t) w\)</span> is a prefix of the other, so they differ at a letter strictly before <span class="arithmatex">\(\min(|\eta_w(c_t) w|, |\eta_w(d_t) w|)\)</span>. Since <span class="arithmatex">\(c_t &lt;_w d_t\)</span> means <span class="arithmatex">\(\eta_w(c_t) w &lt;_{\mathrm{lex}} \eta_w(d_t) w\)</span>, this forces <span class="arithmatex">\(\eta_w(\rho_1)^\omega &lt;_\omega \eta_w(\rho_2)^\omega\)</span>. The converse follows by trichotomy.</li>
+<li>If <span class="arithmatex">\(U\)</span> is primitive and <span class="arithmatex">\(D_w(U) = V^q\)</span> (<span class="arithmatex">\(q \ge 1\)</span>), then applying <span class="arithmatex">\(\eta_w\)</span> cyclically yields <span class="arithmatex">\([U] = [\eta_w(D_w(U))] = [\eta_w(V)^q]\)</span>, forcing <span class="arithmatex">\(q = 1\)</span>; thus <span class="arithmatex">\(D_w(U)\)</span> is primitive. For <span class="arithmatex">\(T = U^m\)</span> (<span class="arithmatex">\(|U| = n_0\)</span>), <span class="arithmatex">\(\mathrm{rot}(U^m, i)^\omega = \mathrm{rot}(U, i \bmod n_0)^\omega\)</span> for every <span class="arithmatex">\(i \in [0, m n_0)\)</span>, so <span class="arithmatex">\(O_{U^m}(w) = \{i + t n_0 : i \in O_U(w), \, 0 \le t &lt; m\}\)</span>. Consecutive gaps in <span class="arithmatex">\(O_{U^m}(w)\)</span> repeat those of <span class="arithmatex">\(O_U(w)\)</span> <span class="arithmatex">\(m\)</span> times with identical return words, giving <span class="arithmatex">\(\eta_w\)</span> unchanged and <span class="arithmatex">\(D_w(U^m) = D_w(U)^m\)</span>.</li>
+<li>
+<p>First, we claim that for any <span class="arithmatex">\(w\)</span>-supporting necklace <span class="arithmatex">\([T_a]\)</span> with <span class="arithmatex">\(O_{T_a}(w) = (i_0 &lt; \dots &lt; i_{k-1})\)</span>, position <span class="arithmatex">\(j \in [0, k)\)</span> is a cyclic occurrence of <span class="arithmatex">\(v\)</span> in <span class="arithmatex">\(D_w(T_a)\)</span> if and only if position <span class="arithmatex">\(i_j\)</span> is a cyclic occurrence of <span class="arithmatex">\(u = \eta_w(v) w\)</span> in <span class="arithmatex">\(T_a\)</span> (and since <span class="arithmatex">\(u\)</span> starts with <span class="arithmatex">\(w\)</span>, every occurrence of <span class="arithmatex">\(u\)</span> in any <span class="arithmatex">\(T_a\)</span> must be one of the <span class="arithmatex">\(i_j\)</span>).</p>
+<ul>
+<li>(<span class="arithmatex">\(\Rightarrow\)</span>) If <span class="arithmatex">\(v\)</span> is a prefix of <span class="arithmatex">\(\mathrm{rot}(D_w(T_a), j)^\omega = v z\)</span>, then <span class="arithmatex">\(\eta_w(z)\)</span> starts with <span class="arithmatex">\(w\)</span> (as <span class="arithmatex">\(z\)</span> starts at an occurrence of <span class="arithmatex">\(w\)</span> in <span class="arithmatex">\(T_a\)</span>), so <span class="arithmatex">\(\eta_w(v) w\)</span> is a prefix of <span class="arithmatex">\(\eta_w(\mathrm{rot}(D_w(T_a), j)^\omega) = \mathrm{rot}(T_a, i_j)^\omega\)</span>.</li>
+<li>(<span class="arithmatex">\(\Leftarrow\)</span>) Suppose <span class="arithmatex">\(\eta_w(v) w\)</span> is a prefix of <span class="arithmatex">\(\mathrm{rot}(T_a, i_j)^\omega = \eta_w(c_0 c_1 \cdots)\)</span> where <span class="arithmatex">\(c_0 c_1 \cdots = \mathrm{rot}(D_w(T_a), j)^\omega\)</span>, and write <span class="arithmatex">\(v = v_0 \cdots v_{q-1}\)</span> (if <span class="arithmatex">\(q = 0\)</span>, <span class="arithmatex">\(v = \varepsilon\)</span> occurs trivially at every <span class="arithmatex">\(j\)</span>). Induct on <span class="arithmatex">\(r = 0, \dots, q-1\)</span>: after cancelling <span class="arithmatex">\(\eta_w(v_0 \cdots v_{r-1})\)</span>, <span class="arithmatex">\(\eta_w(v_r \cdots v_{q-1}) w\)</span> is a prefix of <span class="arithmatex">\(\eta_w(c_r c_{r+1} \cdots)\)</span>. Both begin with <span class="arithmatex">\(\eta_w(v_r) w\)</span> and <span class="arithmatex">\(\eta_w(c_r) w\)</span> respectively; by (1), these cannot be proper prefixes of each other, forcing <span class="arithmatex">\(\eta_w(v_r) w = \eta_w(c_r) w\)</span> and thus <span class="arithmatex">\(c_r = v_r\)</span>.
+Thus <span class="arithmatex">\(O_{T_a}(u) = \{i_j : j \in O_{D_w(T_a)}(v)\}\)</span>, so the active necklaces match, and each return word <span class="arithmatex">\(s \in \mathcal{R}_{D_w(\mathcal{M})}(v)\)</span> spells the exact return word <span class="arithmatex">\(\eta_w(s) \in \mathcal{R}_{\mathcal{M}}(u)\)</span> (yielding <span class="arithmatex">\(\eta_u = \eta_w \circ \eta_v\)</span>). Finally, for <span class="arithmatex">\(s_1 \neq s_2\)</span> in <span class="arithmatex">\(\mathcal{R}_{D_w(\mathcal{M})}(v)\)</span>, their complete return words <span class="arithmatex">\(s_1 v\)</span> and <span class="arithmatex">\(s_2 v\)</span> are incomparable by (1) applied to <span class="arithmatex">\(D_w(\mathcal{M})\)</span>; at their first differing index <span class="arithmatex">\(t\)</span>, both entries are followed by <span class="arithmatex">\(w\)</span> in <span class="arithmatex">\(\eta_w(s_i) u = \eta_w(s_i v) w\)</span>, so by (1) on <span class="arithmatex">\(\mathcal{M}\)</span>, <span class="arithmatex">\(s_1 v &lt;_{B_w} s_2 v \iff \eta_w(s_1) u &lt;_{\mathrm{lex}} \eta_w(s_2) u\)</span>. Hence the return-alphabet orders coincide identically. <span class="arithmatex">\(\square\)</span></li>
+</ul>
+</li>
+</ol>
+<p><em>Boundary cases:</em> <span class="arithmatex">\(w = \varepsilon\)</span> gives <span class="arithmatex">\(\mathcal{C}_{\mathcal{M}}(\varepsilon) = \mathrm{alph}(\mathcal{M})\)</span> (a length-1 prefix code), <span class="arithmatex">\(D_\varepsilon(\mathcal{M}) = \mathcal{M}\)</span> up to order-preserving renaming, and <span class="arithmatex">\(\eta_\varepsilon = \mathrm{id}\)</span>. For <span class="arithmatex">\(|w| &gt; |T|\)</span> with <span class="arithmatex">\(T\)</span> primitive, <span class="arithmatex">\(|O_T(w)| \le 1\)</span>, so <span class="arithmatex">\(D_w(T)\)</span> is a single-letter necklace of length <span class="arithmatex">\(1\)</span> (primitive), and <span class="arithmatex">\(D_w(T^m) = a^m = D_w(T)^m\)</span>.</p>
+<hr />
+<h2 id="l2-right-extension-branching-decomposition-and-zero-extra-depth-order-theorem">L2. Right-extension branching decomposition and Zero-Extra-Depth Order Theorem<a class="headerlink" href="#l2-right-extension-branching-decomposition-and-zero-extra-depth-order-theorem" title="Permanent link">&para;</a></h2>
+<p>Let <span class="arithmatex">\(w \in \mathcal{L}(\mathcal{M})\)</span> and let <span class="arithmatex">\(x \in \mathcal{L}(\mathcal{M})\)</span> be any proper right extension of <span class="arithmatex">\(w\)</span> (so <span class="arithmatex">\(w\)</span> is a proper prefix of <span class="arithmatex">\(x\)</span>).</p>
+<p><strong>Theorem L2.</strong></p>
+<ol>
+<li>
+<p><em>(Unique branching decomposition.)</em> Splitting <span class="arithmatex">\(x\)</span> at all occurrences of <span class="arithmatex">\(w\)</span> inside <span class="arithmatex">\(x\)</span> yields a unique factorisation
+    $<span class="arithmatex">\(x = \eta_w(v) x'\)</span>$
+    with <span class="arithmatex">\(v \in B_w^*\)</span> and <span class="arithmatex">\(x' \in A^*\)</span> starting with <span class="arithmatex">\(w\)</span> and containing no other occurrence of <span class="arithmatex">\(w\)</span> (when <span class="arithmatex">\(w = \varepsilon\)</span>, <span class="arithmatex">\(v = x\)</span> and <span class="arithmatex">\(x' = \varepsilon\)</span>).</p>
+</li>
+<li>
+<p><em>(Exact contiguous context union.)</em> Define the <strong>branching interval</strong>
+    $<span class="arithmatex">\(I_w(x') := \{c \in B_w : x' \text{ is a prefix of } \eta_w(c) w\}.\)</span>$
+    Then <span class="arithmatex">\(I_w(x')\)</span> is a nonempty contiguous interval <span class="arithmatex">\([c_{\min}, c_{\max}]\)</span> in <span class="arithmatex">\((B_w, &lt;_w)\)</span>. For every <span class="arithmatex">\(w\)</span>-supporting necklace <span class="arithmatex">\([T_a]\)</span> with <span class="arithmatex">\(O_{T_a}(w) = (i_0 &lt; \dots &lt; i_{k-1})\)</span>, position <span class="arithmatex">\(i_j\)</span> is an occurrence of <span class="arithmatex">\(x\)</span> in <span class="arithmatex">\(T_a\)</span> if and only if:</p>
+<ul>
+<li><em>(aligned case <span class="arithmatex">\(x' = w\)</span>):</em> <span class="arithmatex">\(v\)</span> is a prefix of <span class="arithmatex">\(\mathrm{rot}(D_w(T_a), j)^\omega\)</span> (a single context <span class="arithmatex">\(v\)</span>, since <span class="arithmatex">\(I_w(w) = B_w\)</span>);</li>
+<li><em>(interior-cut case <span class="arithmatex">\(x' \neq w\)</span>):</em> <span class="arithmatex">\(v c\)</span> is a prefix of <span class="arithmatex">\(\mathrm{rot}(D_w(T_a), j)^\omega\)</span> for some <span class="arithmatex">\(c \in I_w(x')\)</span>, and every <span class="arithmatex">\(c \in I_w(x')\)</span> has <span class="arithmatex">\(|x'| &lt; |\eta_w(c) w|\)</span> (<span class="arithmatex">\(x'\)</span> is a strict prefix).
+Hence the <span class="arithmatex">\(x\)</span>-rows <span class="arithmatex">\(U\)</span> inside <span class="arithmatex">\(\mathrm{eBWT}(D_w(\mathcal{M}))\)</span> are the exact contiguous union of derived contexts <span class="arithmatex">\(\{v c : c \in I_w(x') \cap \mathrm{Ext}^+_{D_w(\mathcal{M})}(v)\}\)</span> (or the single context <span class="arithmatex">\(v\)</span> when <span class="arithmatex">\(x' = w\)</span>).</li>
+</ul>
+</li>
+<li>
+<p><em>(Zero-Extra-Depth Order Theorem.)</em> Let <span class="arithmatex">\(\mathcal{R}_{D_w(\mathcal{M})}(U) \subseteq B_w^+\)</span> be the set of cyclic return words to <span class="arithmatex">\(U\)</span> in <span class="arithmatex">\(D_w(\mathcal{M})\)</span> (so <span class="arithmatex">\(\eta_w\)</span> maps <span class="arithmatex">\(\mathcal{R}_{D_w(\mathcal{M})}(U)\)</span> bijectively onto <span class="arithmatex">\(\mathcal{R}_{\mathcal{M}}(x)\)</span>).</p>
+<ul>
+<li>If <span class="arithmatex">\(x' = w\)</span>, then <span class="arithmatex">\(\{s v : s \in \mathcal{R}_{D_w(\mathcal{M})}(U)\}\)</span> is a prefix code in <span class="arithmatex">\(B_w^*\)</span> and <span class="arithmatex">\(\eta_w(s_1) x &lt;_{\mathrm{lex}} \eta_w(s_2) x \iff s_1 v &lt;_{B_w} s_2 v\)</span>.</li>
+<li>If <span class="arithmatex">\(x' \neq w\)</span>, then for <strong>every</strong> representative <span class="arithmatex">\(c^* \in I_w(x')\)</span>, the padded set <span class="arithmatex">\(\{s v c^* : s \in \mathcal{R}_{D_w(\mathcal{M})}(U)\}\)</span> is a prefix code in <span class="arithmatex">\(B_w^*\)</span>, and for all <span class="arithmatex">\(s_1, s_2 \in \mathcal{R}_{D_w(\mathcal{M})}(U)\)</span>,
+ $<span class="arithmatex">\(\eta_w(s_1) x &lt;_{\mathrm{lex}} \eta_w(s_2) x \iff s_1 v c^* &lt;_{B_w} s_2 v c^*.\)</span>$
+   In particular, reading <span class="arithmatex">\(\eta_w(c) w\)</span> to exact depth <span class="arithmatex">\(|x'|\)</span> (i.e. <span class="arithmatex">\(|x'| - |w|\)</span> letters past <span class="arithmatex">\(w\)</span>) determines <strong>both</strong> the exact row block <span class="arithmatex">\(U\)</span> and the exact complete-return alphabet order <span class="arithmatex">\(&lt;_x\)</span> of <span class="arithmatex">\(D_x(\mathcal{M})\)</span>, with zero further bytes of <span class="arithmatex">\(\eta_w\)</span> needed.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Proof.</strong></p>
+<ol>
+<li>For <span class="arithmatex">\(w = \varepsilon\)</span>, every letter is a return word, giving <span class="arithmatex">\(v = x\)</span> and <span class="arithmatex">\(x' = \varepsilon\)</span> uniquely. For <span class="arithmatex">\(w \neq \varepsilon\)</span>, let <span class="arithmatex">\(0 = p_0 &lt; p_1 &lt; \dots &lt; p_q\)</span> be all indices <span class="arithmatex">\(p \le |x| - |w|\)</span> with <span class="arithmatex">\(x[p : p+|w|] = w\)</span>. Each segment <span class="arithmatex">\(x[p_r : p_{r+1}]\)</span> (<span class="arithmatex">\(0 \le r &lt; q\)</span>) occurs in <span class="arithmatex">\(\mathcal{M}\)</span> between consecutive occurrences of <span class="arithmatex">\(w\)</span> and is therefore a unique return word <span class="arithmatex">\(\eta_w(v_r)\)</span> (<span class="arithmatex">\(v_r \in B_w\)</span>). Setting <span class="arithmatex">\(v := v_0 \cdots v_{q-1}\)</span> and <span class="arithmatex">\(x' := x[p_q :]\)</span> gives <span class="arithmatex">\(x = \eta_w(v) x'\)</span> with <span class="arithmatex">\(x'\)</span> starting with <span class="arithmatex">\(w\)</span> and having no occurrence of <span class="arithmatex">\(w\)</span> after index <span class="arithmatex">\(0\)</span>. Uniqueness follows from the uniqueness of <span class="arithmatex">\(p_0, \dots, p_q\)</span>.</li>
+<li>Because <span class="arithmatex">\(B_w\)</span> is sorted lexicographically by <span class="arithmatex">\(\eta_w(c) w\)</span>, the set of symbols <span class="arithmatex">\(c \in B_w\)</span> whose string <span class="arithmatex">\(\eta_w(c) w\)</span> starts with the fixed prefix <span class="arithmatex">\(x'\)</span> is a contiguous interval <span class="arithmatex">\([c_{\min}, c_{\max}] \subseteq B_w\)</span>. For any occurrence of <span class="arithmatex">\(x\)</span> at <span class="arithmatex">\(i_j\)</span>, <span class="arithmatex">\(\mathrm{rot}(T_a, i_j)^\omega = \eta_w(c_0 c_1 \cdots)\)</span> starts with <span class="arithmatex">\(\eta_w(v) x'\)</span>. Since <span class="arithmatex">\(x'\)</span> starts with <span class="arithmatex">\(w\)</span>, <span class="arithmatex">\(\eta_w(v) w\)</span> is a prefix of <span class="arithmatex">\(\mathrm{rot}(T_a, i_j)^\omega\)</span>, so by the proof of L1(4), <span class="arithmatex">\(c_0 \cdots c_{q-1} = v\)</span>. Cancelling <span class="arithmatex">\(\eta_w(v)\)</span> shows <span class="arithmatex">\(x'\)</span> is a prefix of <span class="arithmatex">\(\eta_w(c_q c_{q+1} \cdots)\)</span>, which starts with <span class="arithmatex">\(\eta_w(c_q) w\)</span>. If <span class="arithmatex">\(x' \neq w\)</span>, we must have <span class="arithmatex">\(|x'| &lt; |\eta_w(c_q) w|\)</span>: otherwise <span class="arithmatex">\(\eta_w(c_q) w\)</span> would be a prefix of <span class="arithmatex">\(x'\)</span>, placing a second occurrence of <span class="arithmatex">\(w\)</span> in <span class="arithmatex">\(x'\)</span> at index <span class="arithmatex">\(|\eta_w(c_q)| &gt; 0\)</span>, a contradiction. Hence <span class="arithmatex">\(x'\)</span> is a strict prefix of <span class="arithmatex">\(\eta_w(c_q) w\)</span>, i.e. <span class="arithmatex">\(c_q \in I_w(x')\)</span>. Conversely, if <span class="arithmatex">\(c_0 \cdots c_{q-1} = v\)</span> and <span class="arithmatex">\(c_q \in I_w(x')\)</span>, then <span class="arithmatex">\(\eta_w(v) \eta_w(c_q) w\)</span> starts with <span class="arithmatex">\(\eta_w(v) x' = x\)</span>, so <span class="arithmatex">\(i_j\)</span> is an occurrence of <span class="arithmatex">\(x\)</span>. Because <span class="arithmatex">\(x \in \mathcal{L}(\mathcal{M})\)</span>, at least one such <span class="arithmatex">\(c_q\)</span> exists, so <span class="arithmatex">\(I_w(x') \neq \emptyset\)</span>.</li>
+<li>
+<p>The case <span class="arithmatex">\(x' = w\)</span> is L1(4). Assume <span class="arithmatex">\(x' \neq w\)</span> and fix any <span class="arithmatex">\(c^* \in I_w(x')\)</span>.</p>
+<ul>
+<li><em>Prefix-code property:</em> Suppose <span class="arithmatex">\(s_1 \neq s_2\)</span> in <span class="arithmatex">\(\mathcal{R}_{D_w(\mathcal{M})}(U)\)</span> have <span class="arithmatex">\(s_1 v c^*\)</span> a prefix of <span class="arithmatex">\(s_2 v c^*\)</span>. Then <span class="arithmatex">\(|s_1| &lt; |s_2|\)</span>, so <span class="arithmatex">\(|s_1| + |v| \le |s_2| + |v| - 1\)</span>. Consider an actual cyclic occurrence of <span class="arithmatex">\(s_2\)</span> in some <span class="arithmatex">\(D_w(T_a)\)</span> starting at <span class="arithmatex">\(j_0 \in U\)</span>. Since <span class="arithmatex">\(j_0 + |s_2| \pmod{|D_w(T_a)|} \in U\)</span>, the periodic extension <span class="arithmatex">\(\mathrm{rot}(D_w(T_a), j_0)^\omega\)</span> begins with <span class="arithmatex">\(s_2 v\)</span> (agreeing with <span class="arithmatex">\(s_2 v c^*\)</span> on all indices <span class="arithmatex">\(0, \dots, |s_2| + |v| - 1\)</span>). Because all indices <span class="arithmatex">\(|s_1|, \dots, |s_1| + |v|\)</span> are strictly less than <span class="arithmatex">\(|s_2| + |v|\)</span>, the word <span class="arithmatex">\(\mathrm{rot}(D_w(T_a), j_0 + |s_1|)^\omega\)</span> begins with <span class="arithmatex">\(v c^*\)</span>. Since <span class="arithmatex">\(c^* \in I_w(x')\)</span>, part (2) implies <span class="arithmatex">\(j_0 + |s_1| \pmod{|D_w(T_a)|} \in U\)</span>, contradicting that <span class="arithmatex">\(s_2\)</span> is a first return to <span class="arithmatex">\(U\)</span> (<span class="arithmatex">\(0 &lt; |s_1| &lt; |s_2|\)</span>).</li>
+<li><em>Order equivalence:</em> Let <span class="arithmatex">\(t \le \min(|s_1| + |v|, |s_2| + |v|)\)</span> be the first index where <span class="arithmatex">\(s_1 v c^*\)</span> and <span class="arithmatex">\(s_2 v c^*\)</span> differ.</li>
+<li>If <span class="arithmatex">\(t &lt; \min(|s_1| + |v|, |s_2| + |v|)\)</span>, then <span class="arithmatex">\(a := (s_1 v)[t]\)</span> and <span class="arithmatex">\(b := (s_2 v)[t]\)</span> are distinct letters of <span class="arithmatex">\(B_w\)</span> both followed by <span class="arithmatex">\(w\)</span> inside <span class="arithmatex">\(\eta_w(s_i) x = \eta_w(s_i v) x'\)</span>. By L1(1), <span class="arithmatex">\(\eta_w(a) w\)</span> and <span class="arithmatex">\(\eta_w(b) w\)</span> differ before their ends in the same order as <span class="arithmatex">\(a &lt;_w b\)</span>, deciding <span class="arithmatex">\(\eta_w(s_1) x\)</span> vs <span class="arithmatex">\(\eta_w(s_2) x\)</span>.</li>
+<li>If <span class="arithmatex">\(t = |s_1| + |v| &lt; |s_2| + |v|\)</span> (symmetric if <span class="arithmatex">\(|s_2| &lt; |s_1|\)</span>), then <span class="arithmatex">\(s_1 v\)</span> is a proper prefix of <span class="arithmatex">\(s_2 v\)</span>, <span class="arithmatex">\((s_1 v c^*)[t] = c^* \in I_w(x')\)</span>, and <span class="arithmatex">\(c := (s_2 v)[t] \in B_w\)</span>. As above, since <span class="arithmatex">\(t = |s_1| + |v| \le |s_2| + |v| - 1\)</span>, in an occurrence of <span class="arithmatex">\(s_2\)</span> at <span class="arithmatex">\(j_0 \in U\)</span> the symbols at <span class="arithmatex">\([|s_1|, |s_1| + |v|]\)</span> are actually <span class="arithmatex">\(v c\)</span>. Because <span class="arithmatex">\(j_0 + |s_1| \notin U\)</span>, part (2) forces <span class="arithmatex">\(c \notin I_w(x')\)</span>. Cancelling <span class="arithmatex">\(\eta_w(s_1 v)\)</span> from <span class="arithmatex">\(\eta_w(s_1 v) x'\)</span> and <span class="arithmatex">\(\eta_w(s_2 v) x'\)</span> compares <span class="arithmatex">\(x'\)</span> against a word starting with <span class="arithmatex">\(\eta_w(c) w\)</span>. Neither <span class="arithmatex">\(x'\)</span> nor <span class="arithmatex">\(\eta_w(c) w\)</span> can be a prefix of the other (<span class="arithmatex">\(x'\)</span> is not a prefix of <span class="arithmatex">\(\eta_w(c) w\)</span> since <span class="arithmatex">\(c \notin I_w(x')\)</span>; <span class="arithmatex">\(\eta_w(c) w\)</span> is not a prefix of <span class="arithmatex">\(x'\)</span> since <span class="arithmatex">\(\eta_w(c) w\)</span> contains two occurrences of <span class="arithmatex">\(w\)</span> while <span class="arithmatex">\(x'\)</span> has only one). Thus <span class="arithmatex">\(x'\)</span> and <span class="arithmatex">\(\eta_w(c) w\)</span> differ strictly before <span class="arithmatex">\(\min(|x'|, |\eta_w(c) w|)\)</span>. Because <span class="arithmatex">\(x'\)</span> is a prefix of <span class="arithmatex">\(\eta_w(c^*) w\)</span>, this mismatch compares <span class="arithmatex">\(\eta_w(c^*) w\)</span> and <span class="arithmatex">\(\eta_w(c) w\)</span> identically: <span class="arithmatex">\(x' &lt;_{\mathrm{lex}} \eta_w(c) w \iff \eta_w(c^*) w &lt;_{\mathrm{lex}} \eta_w(c) w \iff c^* &lt;_w c\)</span>. <span class="arithmatex">\(\square\)</span></li>
+</ul>
+</li>
+</ol>
+<p><em>Contrast with naive derived order:</em> Plain lexicographic order on <span class="arithmatex">\(s \in \mathcal{R}_{D_w(\mathcal{M})}(U)\)</span> frequently fails when <span class="arithmatex">\(U\)</span> is a union of contexts (607 of 6,000 test cases in <code>verify_all.py</code>) because <span class="arithmatex">\(\mathcal{R}_{D_w(\mathcal{M})}(U)\)</span> need not be a prefix code in <span class="arithmatex">\(B_w^*\)</span>; padding by <span class="arithmatex">\(v c^*\)</span> restores the prefix-code property and exact order without reading any additional bytes of <span class="arithmatex">\(\eta_w\)</span>.</p>
+<hr />
+<h2 id="l3-universal-ebwt-run-count-monotonicity-return-alphabet-bound-and-clustering-closure">L3. Universal eBWT run-count monotonicity, return-alphabet bound, and clustering closure<a class="headerlink" href="#l3-universal-ebwt-run-count-monotonicity-return-alphabet-bound-and-clustering-closure" title="Permanent link">&para;</a></h2>
+<p><strong>Theorem L3.</strong> Let <span class="arithmatex">\(\mathcal{M}\)</span> be any finite multiset of primitive cyclic words over <span class="arithmatex">\((A, &lt;)\)</span> and let <span class="arithmatex">\(w \in \mathcal{L}(\mathcal{M})\)</span>.</p>
+<ol>
+<li>
+<p><em>(Universal eBWT run-count monotonicity and first-letter-boundary deficit.)</em> Let <span class="arithmatex">\(\mathrm{eBWT}(\mathcal{M})|_w\)</span> be the contiguous <span class="arithmatex">\(w\)</span>-block of <span class="arithmatex">\(L = \mathrm{eBWT}(\mathcal{M})\)</span>. Then:
+    $<span class="arithmatex">\(r(\mathrm{eBWT}(\mathcal{M})|_w) \;\le\; r(\mathrm{eBWT}(D_w(\mathcal{M}))) \;\le\; r(\mathrm{eBWT}(\mathcal{M})).\)</span>$
+    Moreover, if <span class="arithmatex">\(w \neq \varepsilon\)</span>, then
+    $<span class="arithmatex">\(r(\mathrm{eBWT}(D_w(\mathcal{M}))) \;\le\; r(\mathrm{eBWT}(\mathcal{M})) - b_{\mathrm{fb}}(\mathcal{M}),\)</span>$
+    where <span class="arithmatex">\(b_{\mathrm{fb}}(\mathcal{M})\)</span> is the number of run boundaries of <span class="arithmatex">\(L\)</span> coinciding with first-letter block boundaries (<span class="arithmatex">\(F[x] \neq F[x+1]\)</span> and <span class="arithmatex">\(L[x] \neq L[x+1]\)</span>).</p>
+</li>
+<li>
+<p><em>(Universal return-alphabet bound.)</em> For every <span class="arithmatex">\(w \in \mathcal{L}(\mathcal{M})\)</span>,
+    $<span class="arithmatex">\(|\mathcal{R}_{\mathcal{M}}(w)| \;\le\; r(\mathrm{eBWT}(D_w(\mathcal{M}))) \;\le\; r(\mathrm{eBWT}(\mathcal{M}))\)</span>$
+    (and <span class="arithmatex">\(\le r(\mathrm{eBWT}(\mathcal{M})) - b_{\mathrm{fb}}(\mathcal{M})\)</span> when <span class="arithmatex">\(w \neq \varepsilon\)</span>).</p>
+</li>
+<li>
+<p><em>(Universal closure of BWT-clustering under derivation.)</em> If <span class="arithmatex">\(\mathcal{M}\)</span> is clustering (<span class="arithmatex">\(r(\mathrm{eBWT}(\mathcal{M})) = |\mathrm{alph}(\mathcal{M})|\)</span>), then for <strong>every</strong> <span class="arithmatex">\(w \in \mathcal{L}(\mathcal{M})\)</span>, the derived multiset <span class="arithmatex">\(D_w(\mathcal{M})\)</span> over <span class="arithmatex">\((B_w, &lt;_w)\)</span> is again clustering:
+    $<span class="arithmatex">\(r(\mathrm{eBWT}(D_w(\mathcal{M}))) = |\mathcal{R}_{\mathcal{M}}(w)| \le |\mathrm{alph}(\mathcal{M})|.\)</span>$
+    In particular, for <span class="arithmatex">\(d = 2\)</span>, every derived word <span class="arithmatex">\(D_w(T)\)</span> of a Christoffel word <span class="arithmatex">\(T\)</span> is again a Christoffel word (or a length-<span class="arithmatex">\(1\)</span> unary word when <span class="arithmatex">\(k_w = 1\)</span>).</p>
+</li>
+<li>
+<p><em>(Obstruction to perfect-clustering closure for <span class="arithmatex">\(d \ge 3\)</span>.)</em> Unlike general clustering, <strong>perfect clustering</strong> (<span class="arithmatex">\(L\)</span> monotonically decreasing) is NOT preserved by arbitrary factor derivation for <span class="arithmatex">\(d \ge 3\)</span>. Over <span class="arithmatex">\(d = 3\)</span>, the minimal length at which a perfectly clustering primitive word <span class="arithmatex">\(T\)</span> admits a non-perfectly-clustering derived word <span class="arithmatex">\(D_w(T)\)</span> is <span class="arithmatex">\(n = 9\)</span>, attained by exactly <span class="arithmatex">\(4\)</span> pairs <span class="arithmatex">\((T, w)\)</span> (two dual words and their two non-palindromic factors of length <span class="arithmatex">\(2\)</span>):</p>
+<ul>
+<li><span class="arithmatex">\(T = 010110102\)</span> (<span class="arithmatex">\(L_T = 2^1 1^4 0^4\)</span>), <span class="arithmatex">\(w = 10\)</span> (or <span class="arithmatex">\(w = 01\)</span>) <span class="arithmatex">\(\implies D_{10}(T) = 102\)</span>, <span class="arithmatex">\(L_D = 120\)</span> (clustering for permutation <span class="arithmatex">\((1,2,0)\)</span>, not monotonically decreasing);</li>
+<li><span class="arithmatex">\(T = 021211212\)</span> (<span class="arithmatex">\(L_T = 2^4 1^4 0^1\)</span>), <span class="arithmatex">\(w = 12\)</span> (or <span class="arithmatex">\(w = 21\)</span>) <span class="arithmatex">\(\implies D_{12}(T) = 120\)</span>, <span class="arithmatex">\(L_D = 201\)</span>.
+Over <span class="arithmatex">\(d = 4\)</span>, the minimal length is <span class="arithmatex">\(n = 10\)</span>.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Proof.</strong>
+Let <span class="arithmatex">\(N\)</span> be the total length of <span class="arithmatex">\(\mathcal{M}\)</span>, <span class="arithmatex">\(L = \mathrm{eBWT}(\mathcal{M})\)</span>, <span class="arithmatex">\(\mathrm{LF} = \mathrm{LF}_{\mathcal{M}} : [N] \to [N]\)</span>, and <span class="arithmatex">\(W = [lo_w, hi_w] \subseteq [N]\)</span> the contiguous <span class="arithmatex">\(w\)</span>-block. By L1(2), the <span class="arithmatex">\(k_w\)</span> rows of <span class="arithmatex">\(\mathrm{eBWT}(D_w(\mathcal{M}))\)</span> correspond order-isomorphically to <span class="arithmatex">\(W\)</span>, with the entry at row <span class="arithmatex">\(i \in W\)</span> being the return word <span class="arithmatex">\(r(i)\)</span> preceding row <span class="arithmatex">\(i\)</span>: writing <span class="arithmatex">\(t(i) := \min\{t \ge 1 : \mathrm{LF}^t(i) \in W\}\)</span>, we have <span class="arithmatex">\(r(i) = L[\mathrm{LF}^{t(i)-1}(i)] \cdots L[\mathrm{LF}(i)] L[i]\)</span>.</p>
+<ol>
+<li>
+<p><em>Lower bound:</em> The last-letter projection <span class="arithmatex">\(\lambda : B_w \to A\)</span>, <span class="arithmatex">\(\lambda(c) := \eta_w(c)[-1]\)</span>, maps the letter <span class="arithmatex">\(r(i)\)</span> of <span class="arithmatex">\(\mathrm{eBWT}(D_w(\mathcal{M}))\)</span> to <span class="arithmatex">\(L[i] = (\mathrm{eBWT}(\mathcal{M})|_w)[i - lo_w]\)</span>. Applying any letter-to-letter map can only merge adjacent runs, never split them; hence <span class="arithmatex">\(r(\mathrm{eBWT}(\mathcal{M})|_w) \le r(\mathrm{eBWT}(D_w(\mathcal{M})))\)</span>.</p>
+<p><em>Upper bound (Backward-LF Run-Boundary Injection):</em> Note first the <strong>adjacent-LF property</strong>: if <span class="arithmatex">\(x, x+1 \in [N]\)</span> satisfy <span class="arithmatex">\(L[x] = L[x+1] = a\)</span>, then <span class="arithmatex">\(\mathrm{LF}(x+1) = \mathrm{LF}(x) + 1\)</span> (since <span class="arithmatex">\(\mathrm{LF}\)</span> maps the <span class="arithmatex">\(a\)</span>-positions of <span class="arithmatex">\(L\)</span> in strictly increasing order onto the contiguous first-letter block <span class="arithmatex">\(B_a\)</span>, and no <span class="arithmatex">\(a\)</span>-position lies strictly between <span class="arithmatex">\(x\)</span> and <span class="arithmatex">\(x+1\)</span>; for duplicate necklaces, stable tie-breaking preserves adjacency).</p>
+<p>Now take any run boundary <span class="arithmatex">\(i \in [lo_w, hi_w - 1]\)</span> of <span class="arithmatex">\(\mathrm{eBWT}(D_w(\mathcal{M}))\)</span>, so <span class="arithmatex">\(r(i) \neq r(i+1)\)</span>. Set <span class="arithmatex">\(x_s := \mathrm{LF}^s(i)\)</span>, <span class="arithmatex">\(y_s := \mathrm{LF}^s(i+1)\)</span>, and <span class="arithmatex">\(T_{\min} := \min(t(i), t(i+1)) \ge 1\)</span>.</p>
+<ul>
+<li><em>Existence of a mismatch before <span class="arithmatex">\(T_{\min}\)</span>:</em> Suppose for contradiction that <span class="arithmatex">\(L[x_s] = L[y_s]\)</span> for all <span class="arithmatex">\(0 \le s \le T_{\min} - 1\)</span>. Induction using the adjacent-LF property gives <span class="arithmatex">\(y_s = x_s + 1\)</span> for all <span class="arithmatex">\(0 \le s \le T_{\min}\)</span>. Letting <span class="arithmatex">\(u := L[x_{T_{\min}-1}] \cdots L[x_0]\)</span> (length <span class="arithmatex">\(T_{\min}\)</span>), the infinite periodic rotations at <span class="arithmatex">\(x_{T_{\min}}\)</span> and <span class="arithmatex">\(y_{T_{\min}}\)</span> equal <span class="arithmatex">\(u \cdot (\text{rotation at } i)\)</span> and <span class="arithmatex">\(u \cdot (\text{rotation at } i+1)\)</span> respectively. Since <span class="arithmatex">\(i, i+1 \in W\)</span>, both rotations at <span class="arithmatex">\(x_{T_{\min}}\)</span> and <span class="arithmatex">\(y_{T_{\min}}\)</span> begin with <span class="arithmatex">\(u w\)</span>, which has length <span class="arithmatex">\(T_{\min} + |w| &gt; |w|\)</span>. By definition of <span class="arithmatex">\(T_{\min}\)</span>, at least one of <span class="arithmatex">\(x_{T_{\min}}, y_{T_{\min}}\)</span> belongs to <span class="arithmatex">\(W\)</span> and hence begins with <span class="arithmatex">\(w\)</span>; therefore the prefix of <span class="arithmatex">\(u w\)</span> of length <span class="arithmatex">\(|w|\)</span> is <span class="arithmatex">\(w\)</span>, so <strong>both</strong> <span class="arithmatex">\(x_{T_{\min}}\)</span> and <span class="arithmatex">\(y_{T_{\min}}\)</span> begin with <span class="arithmatex">\(w\)</span> and lie in <span class="arithmatex">\(W\)</span>. Thus <span class="arithmatex">\(t(i) = T_{\min} = t(i+1)\)</span> and <span class="arithmatex">\(r(i) = u = r(i+1)\)</span>, a contradiction.</li>
+<li>
+<p><em>Injectivity:</em> Let <span class="arithmatex">\(s^*(i) := \min\{s \ge 0 : L[x_s] \neq L[y_s]\} \in [0, T_{\min} - 1]\)</span>. Then <span class="arithmatex">\(y_{s^*(i)} = x_{s^*(i)} + 1\)</span>, so <span class="arithmatex">\(\Psi(i) := x_{s^*(i)} = \mathrm{LF}^{s^*(i)}(i)\)</span> is a run boundary of <span class="arithmatex">\(L\)</span>. If <span class="arithmatex">\(\Psi(i) = \Psi(i')\)</span> with <span class="arithmatex">\(s = s^*(i) \le s^*(i') = s'\)</span>, then bijectivity of <span class="arithmatex">\(\mathrm{LF}\)</span> gives <span class="arithmatex">\(i = \mathrm{LF}^{s' - s}(i')\)</span>. Since <span class="arithmatex">\(0 \le s' - s \le s' &lt; t(i')\)</span> and <span class="arithmatex">\(i \in W\)</span>, minimality of <span class="arithmatex">\(t(i')\)</span> forces <span class="arithmatex">\(s' - s = 0\)</span>, hence <span class="arithmatex">\(i = i'\)</span>.
+Thus <span class="arithmatex">\(\Psi\)</span> injects the <span class="arithmatex">\(r(\mathrm{eBWT}(D_w(\mathcal{M}))) - 1\)</span> run boundaries of <span class="arithmatex">\(\mathrm{eBWT}(D_w(\mathcal{M}))\)</span> into the <span class="arithmatex">\(r(L) - 1\)</span> run boundaries of <span class="arithmatex">\(L\)</span>, giving <span class="arithmatex">\(r(\mathrm{eBWT}(D_w(\mathcal{M}))) \le r(L)\)</span>.</p>
+</li>
+<li>
+<p><em>First-letter-boundary deficit (<span class="arithmatex">\(w \neq \varepsilon\)</span>):</em> For any <span class="arithmatex">\(i\)</span> with <span class="arithmatex">\(\Psi(i) = x\)</span>, if <span class="arithmatex">\(s^*(i) = 0\)</span> then <span class="arithmatex">\(x, x+1 \in W\)</span> both begin with <span class="arithmatex">\(w[0]\)</span>, so <span class="arithmatex">\(F[x] = F[x+1]\)</span>; if <span class="arithmatex">\(s^*(i) \ge 1\)</span> then <span class="arithmatex">\((x, x+1) = (\mathrm{LF}(z), \mathrm{LF}(z+1))\)</span> with <span class="arithmatex">\(L[z] = L[z+1]\)</span>, so again <span class="arithmatex">\(F[x] = L[z] = L[z+1] = F[x+1]\)</span>. Thus <span class="arithmatex">\(\mathrm{Im}(\Psi)\)</span> is disjoint from the <span class="arithmatex">\(b_{\mathrm{fb}}(\mathcal{M})\)</span> run boundaries where <span class="arithmatex">\(F[x] \neq F[x+1]\)</span>, yielding <span class="arithmatex">\(r(\mathrm{eBWT}(D_w(\mathcal{M}))) - 1 \le (r(L) - 1) - b_{\mathrm{fb}}(\mathcal{M})\)</span>.</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Every symbol of <span class="arithmatex">\(B_w\)</span> appears in <span class="arithmatex">\(\mathrm{eBWT}(D_w(\mathcal{M}))\)</span>, so <span class="arithmatex">\(|\mathcal{R}_{\mathcal{M}}(w)| = |B_w| \le r(\mathrm{eBWT}(D_w(\mathcal{M})))\)</span>; combine with (1).</p>
+</li>
+<li>
+<p>Suppose <span class="arithmatex">\(\mathcal{M}\)</span> is clustering: every letter <span class="arithmatex">\(a \in \mathrm{alph}(\mathcal{M})\)</span> forms a single contiguous run in <span class="arithmatex">\(L\)</span>. Suppose for contradiction that <span class="arithmatex">\(D_w(\mathcal{M})\)</span> is not clustering. Then some return word <span class="arithmatex">\(u \in B_w\)</span> appears in two non-adjacent runs of <span class="arithmatex">\(\mathrm{eBWT}(D_w(\mathcal{M}))\)</span>, i.e. there exist rows <span class="arithmatex">\(i &lt; j &lt; k\)</span> in <span class="arithmatex">\(W\)</span> with <span class="arithmatex">\(r(i) = r(k) = u\)</span> and <span class="arithmatex">\(r(j) = v \neq u\)</span>. Let <span class="arithmatex">\(t_u := |u|\)</span> and <span class="arithmatex">\(t_v := |v|\)</span>. We claim by induction on <span class="arithmatex">\(s \in [0, \min(t_u, t_v)]\)</span> that
+    $<span class="arithmatex">\(\mathrm{LF}^s(i) &lt; \mathrm{LF}^s(j) &lt; \mathrm{LF}^s(k)\)</span>$
+    and <span class="arithmatex">\(L[\mathrm{LF}^m(i)] = L[\mathrm{LF}^m(j)] = L[\mathrm{LF}^m(k)]\)</span> for all <span class="arithmatex">\(0 \le m &lt; s\)</span>. The base <span class="arithmatex">\(s = 0\)</span> is <span class="arithmatex">\(i &lt; j &lt; k\)</span>. Given <span class="arithmatex">\(x := \mathrm{LF}^s(i) &lt; y := \mathrm{LF}^s(j) &lt; z := \mathrm{LF}^s(k)\)</span> with <span class="arithmatex">\(s &lt; \min(t_u, t_v)\)</span>, we have <span class="arithmatex">\(L[x] = L[z] = u[t_u - 1 - s]\)</span> because <span class="arithmatex">\(r(i) = r(k) = u\)</span>. Because <span class="arithmatex">\(L\)</span> is clustering, every row in <span class="arithmatex">\([x, z]\)</span> has the same letter <span class="arithmatex">\(u[t_u - 1 - s]\)</span> in <span class="arithmatex">\(L\)</span>; in particular <span class="arithmatex">\(L[y] = u[t_u - 1 - s]\)</span>, and <span class="arithmatex">\(\mathrm{LF}\)</span> maps <span class="arithmatex">\([x, z]\)</span> order-preservingly (by a pure translation) onto <span class="arithmatex">\([\mathrm{LF}(x), \mathrm{LF}(z)]\)</span>, maintaining <span class="arithmatex">\(\mathrm{LF}(x) &lt; \mathrm{LF}(y) &lt; \mathrm{LF}(z)\)</span>.</p>
+<p>At <span class="arithmatex">\(s = \min(t_u, t_v)\)</span>, all three rows <span class="arithmatex">\(\mathrm{LF}^s(i) &lt; \mathrm{LF}^s(j) &lt; \mathrm{LF}^s(k)\)</span> have the same prefix <span class="arithmatex">\(p w\)</span> of length <span class="arithmatex">\(s + |w| &gt; |w|\)</span> (where <span class="arithmatex">\(p = u[t_u - s :]\)</span>).</p>
+<ul>
+<li>If <span class="arithmatex">\(t_u \le t_v\)</span> (<span class="arithmatex">\(s = t_u\)</span>), then <span class="arithmatex">\(\mathrm{LF}^{t_u}(i), \mathrm{LF}^{t_u}(k) \in W\)</span>; because <span class="arithmatex">\(W\)</span> is a contiguous interval, <span class="arithmatex">\(\mathrm{LF}^{t_u}(j) \in W\)</span>, forcing <span class="arithmatex">\(t_v = t_u\)</span> and <span class="arithmatex">\(v = p = u\)</span>, contradiction.</li>
+<li>If <span class="arithmatex">\(t_v &lt; t_u\)</span> (<span class="arithmatex">\(s = t_v\)</span>), then <span class="arithmatex">\(\mathrm{LF}^{t_v}(j) \in W\)</span> begins with <span class="arithmatex">\(w\)</span>; since <span class="arithmatex">\(|p w| &gt; |w|\)</span>, the length-<span class="arithmatex">\(|w|\)</span> prefix of <span class="arithmatex">\(p w\)</span> is <span class="arithmatex">\(w\)</span>, so <span class="arithmatex">\(\mathrm{LF}^{t_v}(i) \in W\)</span>, contradicting <span class="arithmatex">\(t_v &lt; t_u = t(i)\)</span>.</li>
+</ul>
+<p>Hence <span class="arithmatex">\(D_w(\mathcal{M})\)</span> is clustering. For <span class="arithmatex">\(d = 2\)</span> and a primitive Christoffel word <span class="arithmatex">\(T\)</span>, <span class="arithmatex">\(D_w(T)\)</span> is primitive (L1(3)) and clustering over <span class="arithmatex">\(|B_w| \le 2\)</span> letters; the only clustering BWT of a primitive binary word is <span class="arithmatex">\(1^q 0^p\)</span> (since <span class="arithmatex">\(0^p 1^q\)</span> has <span class="arithmatex">\(p+q\)</span> fixed points), so by Mantaci–Restivo–Sciortino (2003) <span class="arithmatex">\(D_w(T)\)</span> is again Christoffel (or unary of length <span class="arithmatex">\(1\)</span>).</p>
+</li>
+<li>
+<p>Verified directly for the witnesses above (e.g. <span class="arithmatex">\(T = 010110102\)</span> has <span class="arithmatex">\(L_T = 211110000\)</span>, and for <span class="arithmatex">\(w = 10\)</span> the return words are <span class="arithmatex">\(\eta(0) = 10, \eta(1) = 101, \eta(2) = 1020\)</span> with <span class="arithmatex">\(T = 10|101|1020\)</span> cyclically, giving <span class="arithmatex">\(D_{10}(T) = 012 \sim 102\)</span> and <span class="arithmatex">\(\mathrm{BWT}(102) = 120\)</span>); minimality of <span class="arithmatex">\(n = 9\)</span> (<span class="arithmatex">\(d = 3\)</span>) and <span class="arithmatex">\(n = 10\)</span> (<span class="arithmatex">\(d = 4\)</span>) is established by exhaustive enumeration of all clustering words of smaller lengths in <code>verify_all.py</code> (computational evidence). This finite-word obstruction mirrors Ferenczi–Zamboni (2025, arXiv:2507.17370) for infinite symmetric IETs, where preservation of the symmetric order requires palindromicity of the shortest bispecial extension. <span class="arithmatex">\(\square\)</span></p>
+</li>
+</ol>
+<hr />
+<h2 id="l4-dendric-branching-width-dichotomy-and-exact-k-bonacci-nested-bwt-identity">L4. Dendric branching-width dichotomy and exact <span class="arithmatex">\(k\)</span>-bonacci nested BWT identity<a class="headerlink" href="#l4-dendric-branching-width-dichotomy-and-exact-k-bonacci-nested-bwt-identity" title="Permanent link">&para;</a></h2>
+<h3 id="part-a-sum-of-widths-identity-and-arnouxrauzy-vs-iet-branching-dichotomy">Part A: Sum-of-widths identity and Arnoux–Rauzy vs IET branching dichotomy<a class="headerlink" href="#part-a-sum-of-widths-identity-and-arnouxrauzy-vs-iet-branching-dichotomy" title="Permanent link">&para;</a></h3>
+<p><strong>Proposition L4a.</strong> Let <span class="arithmatex">\(T\)</span> be a nonempty cyclic word over <span class="arithmatex">\(A\)</span> and let <span class="arithmatex">\(w \in \mathcal{L}(T^\omega) \setminus \{\varepsilon\}\)</span>, with right-extension set <span class="arithmatex">\(E^+_T(w) := \{b \in A : wb \in \mathcal{L}(T^\omega)\}\)</span>. For each <span class="arithmatex">\(b \in E^+_T(w)\)</span>, let <span class="arithmatex">\(I_w(wb) := \{c \in B_w : wb \text{ is a prefix of } \eta_w(c) w\}\)</span>. Then:</p>
+<ol>
+<li>
+<p><em>(Sum-of-widths identity.)</em> The sets <span class="arithmatex">\(\{I_w(wb) : b \in E^+_T(w)\}\)</span> partition <span class="arithmatex">\(B_w\)</span>, so
+    $<span class="arithmatex">\(\sum_{b \in E^+_T(w)} |I_w(wb)| = |\mathcal{R}_T(w)|.\)</span>$
+    <em>(Boundary note: when <span class="arithmatex">\(w = b^m\)</span> and <span class="arithmatex">\(\eta_w(c) = b\)</span>, we have <span class="arithmatex">\(\eta_w(c) w = b^{m+1} = wb\)</span>, an exact prefix match rather than a strict prefix; the non-strict definition of <span class="arithmatex">\(I_w(wb)\)</span> covers both cases uniformly.)</em></p>
+</li>
+<li>
+<p><em>(Arnoux–Rauzy vs binary-splitting IET dichotomy.)</em> Whenever <span class="arithmatex">\(|\mathcal{R}_T(w)| = d\)</span> (as for every pre-saturation factor of a <span class="arithmatex">\(d\)</span>-letter dendric cyclic word):</p>
+<ul>
+<li>Every single-letter right extension <span class="arithmatex">\(wb\)</span> (<span class="arithmatex">\(b \in E^+_T(w)\)</span>) has branching width <span class="arithmatex">\(|I_w(wb)| = 1\)</span> (a single derived letter in <span class="arithmatex">\(D_w(T)\)</span>) <strong>if and only if</strong> <span class="arithmatex">\(|E^+_T(w)| = d\)</span> (full <span class="arithmatex">\(d\)</span>-right-special, the Arnoux–Rauzy bispecial regime).</li>
+<li>If <span class="arithmatex">\(|E^+_T(w)| = 2\)</span> (ordinary binary splitting, as at every right-special factor of a regular <span class="arithmatex">\(d\)</span>-IET for <span class="arithmatex">\(d \ge 3\)</span>), then <span class="arithmatex">\(\max_{b \in E^+_T(w)} |I_w(wb)| \ge \lceil d / 2 \rceil \ge 2\)</span> (multi-context branching is forced).</li>
+</ul>
+</li>
+</ol>
+<p><strong>Proof.</strong></p>
+<ol>
+<li>For every <span class="arithmatex">\(c \in B_w\)</span>, <span class="arithmatex">\(|\eta_w(c)| \ge 1\)</span>, so <span class="arithmatex">\(|\eta_w(c) w| \ge |w| + 1\)</span> and <span class="arithmatex">\(\eta_w(c) w\)</span> begins with <span class="arithmatex">\(w b_c\)</span> for a unique letter <span class="arithmatex">\(b_c \in A\)</span>; since <span class="arithmatex">\(\eta_w(c) w \in \mathcal{L}(T^\omega)\)</span>, we have <span class="arithmatex">\(b_c \in E^+_T(w)\)</span>, and conversely every <span class="arithmatex">\(b \in E^+_T(w)\)</span> occurs immediately after some <span class="arithmatex">\(w\)</span>-occurrence and thus equals <span class="arithmatex">\(b_c\)</span> for at least one <span class="arithmatex">\(c \in B_w\)</span>. Hence <span class="arithmatex">\(\{I_w(wb) : b \in E^+_T(w)\}\)</span> is a partition of <span class="arithmatex">\(B_w\)</span> into <span class="arithmatex">\(|E^+_T(w)|\)</span> nonempty parts.</li>
+<li>Immediate from <span class="arithmatex">\(\sum_{b \in E^+_T(w)} |I_w(wb)| = d\)</span> with each summand <span class="arithmatex">\(\ge 1\)</span>: all summands equal <span class="arithmatex">\(1\)</span> iff there are <span class="arithmatex">\(d\)</span> summands; if there are <span class="arithmatex">\(2\)</span> summands summing to <span class="arithmatex">\(d\)</span>, their maximum is at least <span class="arithmatex">\(\lceil d/2 \rceil\)</span>. <span class="arithmatex">\(\square\)</span></li>
+</ol>
+<h3 id="part-b-exact-k-bonacci-nested-bwt-identity-and-closed-form-run-count">Part B: Exact <span class="arithmatex">\(k\)</span>-bonacci nested BWT identity and closed-form run count<a class="headerlink" href="#part-b-exact-k-bonacci-nested-bwt-identity-and-closed-form-run-count" title="Permanent link">&para;</a></h3>
+<p>For <span class="arithmatex">\(k \ge 2\)</span>, let <span class="arithmatex">\(\sigma_k : \{0, \dots, k-1\}^* \to \{0, \dots, k-1\}^*\)</span> be the <span class="arithmatex">\(k\)</span>-bonacci morphism
+$<span class="arithmatex">\(\sigma_k(c) := 0(c+1) \quad (0 \le c \le k-2), \qquad \sigma_k(k-1) := 0,\)</span>$
+and let <span class="arithmatex">\(t_n := \sigma_k^n(0)\)</span> for <span class="arithmatex">\(n \ge 0\)</span> (so <span class="arithmatex">\(k = 2\)</span> gives Fibonacci words, <span class="arithmatex">\(k = 3\)</span> Tribonacci, <span class="arithmatex">\(k = 4\)</span> Quadribonacci). Define the <span class="arithmatex">\(k\)</span>-bonacci length sequence <span class="arithmatex">\(T_m^{(k)} := |t_m|\)</span> (<span class="arithmatex">\(T_m^{(k)} = 2^m\)</span> for <span class="arithmatex">\(0 \le m \le k-1\)</span>, <span class="arithmatex">\(T_m^{(k)} = \sum_{i=1}^k T_{m-i}^{(k)}\)</span> for <span class="arithmatex">\(m \ge k\)</span>) and the zero-count sequence <span class="arithmatex">\(C_r^{(k)} := |t_r|_0\)</span> (<span class="arithmatex">\(C_r^{(k)} = 0\)</span> for <span class="arithmatex">\(r &lt; 0\)</span>, <span class="arithmatex">\(C_0^{(k)} = 1\)</span>, <span class="arithmatex">\(C_r^{(k)} = T_{r-1}^{(k)}\)</span> for <span class="arithmatex">\(r \ge 1\)</span>). Note that <span class="arithmatex">\(|t_m|_c = C_{m-c}^{(k)}\)</span> for all <span class="arithmatex">\(m \ge 0\)</span> and <span class="arithmatex">\(0 \le c \le k-1\)</span> (since <span class="arithmatex">\(\sigma_k\)</span> creates each letter <span class="arithmatex">\(c \ge 1\)</span> exclusively from <span class="arithmatex">\(c-1\)</span>, and creates <span class="arithmatex">\(0\)</span> once per letter of <span class="arithmatex">\(t_{m-1}\)</span>). Let <span class="arithmatex">\(w_k := t_{k-1} t_{k-2} \cdots t_1 t_0\)</span> (a palindrome of length <span class="arithmatex">\(2^k - 1\)</span>).</p>
+<p><strong>Theorem L4b.</strong> For every <span class="arithmatex">\(k \ge 2\)</span> and every <span class="arithmatex">\(n \ge 0\)</span>:</p>
+<ol>
+<li>
+<p><em>(Base cases <span class="arithmatex">\(0 \le n \le k - 1\)</span>, perfectly clustering.)</em>
+    $<span class="arithmatex">\(\mathrm{BWT}(t_0) = 0^1, \qquad \mathrm{BWT}(t_n) = n^1 (n-1)^1 (n-2)^2 \cdots 1^{2^{n-2}} 0^{2^{n-1}} \quad (1 \le n \le k-1),\)</span>$
+    with <span class="arithmatex">\(r(\mathrm{BWT}(t_n)) = n + 1\)</span>.</p>
+</li>
+<li>
+<p><em>(Exact <span class="arithmatex">\(k\)</span>-step nested BWT shell for <span class="arithmatex">\(n \ge k\)</span>.)</em> The <span class="arithmatex">\(w_k\)</span>-block of <span class="arithmatex">\(\mathrm{BWT}(t_n)\)</span> equals <span class="arithmatex">\(\mathrm{BWT}(t_{n-k})\)</span> letter-for-letter, and
+    $<span class="arithmatex">\(\mathrm{BWT}(t_n) \;=\; \left(\prod_{j=1}^{k-1} j^{\,a_j(n)}\right) \cdot \mathrm{BWT}(t_{n-k}) \cdot \left(\prod_{j=k-2}^{0} j^{\,b_j(n)}\right),\)</span>$
+    where all <span class="arithmatex">\(2(k-1)\)</span> shell exponents are strictly positive and given explicitly by
+    $<span class="arithmatex">\(a_j(n) = \sum_{c=k-j}^{k-1} C_{n-j-c}^{(k)} \ge 1 \quad (1 \le j \le k-1), \qquad b_j(n) = \sum_{c=1}^{k-1-j} C_{n-j-c}^{(k)} \ge 1 \quad (0 \le j \le k-2).\)</span>$</p>
+</li>
+<li>
+<p><em>(Exact closed-form BWT run count.)</em></p>
+<ul>
+<li>For <span class="arithmatex">\(k = 2\)</span> (Fibonacci): <span class="arithmatex">\(r(\mathrm{BWT}(t_0)) = 1\)</span> and <span class="arithmatex">\(r(\mathrm{BWT}(t_n)) = 2\)</span> for all <span class="arithmatex">\(n \ge 1\)</span>.</li>
+<li>For <span class="arithmatex">\(k \ge 3\)</span>: writing <span class="arithmatex">\(n = k q + j\)</span> with <span class="arithmatex">\(q = \lfloor n / k \rfloor \ge 0\)</span> and <span class="arithmatex">\(0 \le j \le k - 1\)</span>,
+ $<span class="arithmatex">\(r(\mathrm{BWT}(t_n)) = \begin{cases} n + 1 &amp; \text{if } q = 0 \; (0 \le n \le k - 1), \\ 2(k-1) q + 1 + \min(j, k - 2) &amp; \text{if } q \ge 1 \; (n \ge k). \end{cases}\)</span>$
+   In particular, for every <span class="arithmatex">\(k \ge 3\)</span>, <span class="arithmatex">\(r(\mathrm{BWT}(t_n)) = \frac{2(k-1)}{k \log_2 \alpha_k} \log_2 |t_n| + O(1) = \Theta(\log |t_n|)\)</span> (where <span class="arithmatex">\(\alpha_k \in (1, 2)\)</span> is the unique real root <span class="arithmatex">\(&gt; 1\)</span> of <span class="arithmatex">\(x^k = x^{k-1} + \dots + 1\)</span>), while the return-word alphabet size <span class="arithmatex">\(|\mathcal{R}_{t_n}(w_m)|\)</span> remains constant <span class="arithmatex">\(= k\)</span> at every pre-saturation palindromic prefix <span class="arithmatex">\(w_m\)</span> with branching width <span class="arithmatex">\(1\)</span>.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Proof.</strong>
+First, for any <span class="arithmatex">\(m \ge 1\)</span>, every occurrence of <span class="arithmatex">\(0\)</span> in <span class="arithmatex">\(t_m = \sigma_k(t_{m-1})\)</span> starts a block <span class="arithmatex">\(\sigma_k(c)\)</span> (<span class="arithmatex">\(c \in \{0, \dots, k-1\}\)</span>), and no letter <span class="arithmatex">\(c \ge 1\)</span> ever occurs except as the second letter of <span class="arithmatex">\(\sigma_k(c-1) = 0 c\)</span>. Hence:</p>
+<ul>
+<li>Every non-<span class="arithmatex">\(0\)</span> position in <span class="arithmatex">\(t_m\)</span> is immediately preceded by <span class="arithmatex">\(0\)</span> (contributing <span class="arithmatex">\(L = 0\)</span> in <span class="arithmatex">\(\mathrm{BWT}(t_m)\)</span>).</li>
+<li>The cyclic return words to <span class="arithmatex">\(0\)</span> in <span class="arithmatex">\(t_m\)</span> are precisely <span class="arithmatex">\(\{\sigma_k(c) : c \in \mathrm{alph}(t_{m-1})\}\)</span>, where <span class="arithmatex">\(\sigma_k(k-1) = 0\)</span> and <span class="arithmatex">\(\sigma_k(c) = 0(c+1)\)</span> (<span class="arithmatex">\(0 \le c \le k-2\)</span>).</li>
+<li>
+<p>Let <span class="arithmatex">\(\prec_j\)</span> (<span class="arithmatex">\(j \in \{0, \dots, k\}\)</span>) be the <span class="arithmatex">\(j\)</span>-th cyclic shift of the standard order <span class="arithmatex">\(0 &lt; 1 &lt; \dots &lt; k-1\)</span>:
+    $<span class="arithmatex">\((k - j) \prec_j (k - j + 1) \prec_j \dots \prec_j (k - 1) \prec_j 0 \prec_j 1 \prec_j \dots \prec_j (k - 1 - j)\)</span>$
+    (with <span class="arithmatex">\(\prec_0 = \prec_k\)</span> being the standard order). Comparing complete return words <span class="arithmatex">\(\sigma_k(c) \cdot 0\)</span> under <span class="arithmatex">\(\prec_j\)</span> compares their second letters <span class="arithmatex">\((c + 1) \bmod k\)</span> under <span class="arithmatex">\(\prec_j\)</span>; therefore <span class="arithmatex">\(c_1 \prec_{j+1} c_2 \iff (c_1 + 1) \bmod k \prec_j (c_2 + 1) \bmod k\)</span>, so the induced return-alphabet order on <span class="arithmatex">\(D_0(t_m, \prec_j)\)</span> is precisely the restriction of <span class="arithmatex">\(\prec_{j+1}\)</span> to <span class="arithmatex">\(\mathrm{alph}(t_{m-1})\)</span>!</p>
+</li>
+<li>
+<p>Moreover, the last letter of <span class="arithmatex">\(\sigma_k(c)\)</span> is <span class="arithmatex">\((c + 1) \bmod k\)</span>, so composing the last-letter map <span class="arithmatex">\(j\)</span> times sends <span class="arithmatex">\(c \in \mathrm{alph}(t_{n-j})\)</span> to <span class="arithmatex">\((c + j) \bmod k \in \mathrm{alph}(t_n)\)</span>.</p>
+</li>
+</ul>
+<ol>
+<li><em>Base cases (<span class="arithmatex">\(0 \le n \le k - 1\)</span>):</em> <span class="arithmatex">\(\mathrm{BWT}(t_0) = 0^1\)</span> is immediate. For <span class="arithmatex">\(1 \le n \le k - 1\)</span>, <span class="arithmatex">\(\mathrm{alph}(t_{n-1}) = \{0, \dots, n-1\}\)</span> does not contain <span class="arithmatex">\(k-1\)</span>. Thus all non-<span class="arithmatex">\(0\)</span> rows of <span class="arithmatex">\(t_n\)</span> sit after the <span class="arithmatex">\(0\)</span>-block and carry <span class="arithmatex">\(L = 0\)</span>, forming the suffix <span class="arithmatex">\(0^{|t_n| - |t_n|_0} = 0^{2^{n-1}}\)</span>. Inside the <span class="arithmatex">\(0\)</span>-block, <span class="arithmatex">\(\prec_1\)</span> restricts to the unchanged standard order <span class="arithmatex">\(0 &lt; 1 &lt; \dots &lt; n-1\)</span> on <span class="arithmatex">\(\mathrm{alph}(t_{n-1})\)</span>, while the last-letter map shifts each letter <span class="arithmatex">\(c \mapsto c + 1\)</span>. By L1(2) and induction on <span class="arithmatex">\(n\)</span>, <span class="arithmatex">\(\mathrm{BWT}(t_n) = \mathrm{shift}_{+1}(\mathrm{BWT}(t_{n-1})) \cdot 0^{2^{n-1}} = n^1 (n-1)^1 \cdots 1^{2^{n-2}} 0^{2^{n-1}}\)</span>.</li>
+<li>
+<p><em>Nested shell (<span class="arithmatex">\(n \ge k\)</span>):</em> Iteratively peel the non-<span class="arithmatex">\(0\)</span> rows of <span class="arithmatex">\((t_{n-j}, \prec_j)\)</span> for <span class="arithmatex">\(j = 0, 1, \dots, k - 1\)</span> (since <span class="arithmatex">\(n - j \ge k - j \ge 1\)</span>, every non-<span class="arithmatex">\(0\)</span> letter of <span class="arithmatex">\(t_{n-j}\)</span> is preceded by <span class="arithmatex">\(0\)</span>, whose image under the <span class="arithmatex">\(j\)</span>-fold last-letter map <span class="arithmatex">\(c \mapsto (c + j) \bmod k\)</span> is the single letter <span class="arithmatex">\(j\)</span>!).</p>
+<ul>
+<li>At step <span class="arithmatex">\(j = 0\)</span>: all non-<span class="arithmatex">\(0\)</span> letters <span class="arithmatex">\(\{1, \dots, k-1\}\)</span> lie after <span class="arithmatex">\(0\)</span> in <span class="arithmatex">\(\prec_0\)</span>, peeling <span class="arithmatex">\(0^{b_0(n)}\)</span> on the right with <span class="arithmatex">\(b_0(n) = \sum_{c=1}^{k-1} |t_n|_c = \sum_{c=1}^{k-1} C_{n-c}^{(k)}\)</span>.</li>
+<li>At step <span class="arithmatex">\(1 \le j \le k - 2\)</span>: the non-<span class="arithmatex">\(0\)</span> letters <span class="arithmatex">\(\{k-j, \dots, k-1\}\)</span> lie before <span class="arithmatex">\(0\)</span> in <span class="arithmatex">\(\prec_j\)</span> and peel <span class="arithmatex">\(j^{a_j(n)}\)</span> on the left, while <span class="arithmatex">\(\{1, \dots, k-1-j\}\)</span> lie after <span class="arithmatex">\(0\)</span> in <span class="arithmatex">\(\prec_j\)</span> and peel <span class="arithmatex">\(j^{b_j(n)}\)</span> on the right, with <span class="arithmatex">\(a_j(n) = \sum_{c=k-j}^{k-1} C_{n-j-c}^{(k)}\)</span> and <span class="arithmatex">\(b_j(n) = \sum_{c=1}^{k-1-j} C_{n-j-c}^{(k)}\)</span>.</li>
+<li>At step <span class="arithmatex">\(j = k - 1\)</span>: all non-<span class="arithmatex">\(0\)</span> letters <span class="arithmatex">\(\{1, \dots, k-1\}\)</span> lie before <span class="arithmatex">\(0\)</span> in <span class="arithmatex">\(\prec_{k-1}\)</span>, peeling <span class="arithmatex">\((k-1)^{a_{k-1}(n)}\)</span> on the left.</li>
+<li>Positivity: for <span class="arithmatex">\(1 \le j \le k-1\)</span>, the <span class="arithmatex">\(c = k-j\)</span> summand of <span class="arithmatex">\(a_j(n)\)</span> is <span class="arithmatex">\(C_{n-k}^{(k)} \ge 1\)</span>; for <span class="arithmatex">\(0 \le j \le k-2\)</span>, the <span class="arithmatex">\(c = 1\)</span> summand of <span class="arithmatex">\(b_j(n)\)</span> is <span class="arithmatex">\(C_{n-j-1}^{(k)} \ge C_1^{(k)} = 1\)</span>.</li>
+<li>After step <span class="arithmatex">\(j = k - 1\)</span>, by L1(4) the remaining center block is the <span class="arithmatex">\(u\)</span>-block of <span class="arithmatex">\(\mathrm{BWT}(t_n)\)</span> for <span class="arithmatex">\(u = \sigma_k^{k-1}(0) \cdots \sigma_k(0) 0 = w_k\)</span>, representing <span class="arithmatex">\(D_{w_k}(t_n) = (t_{n-k}, \prec_k)\)</span> with last-letter map <span class="arithmatex">\(c \mapsto (c + k) \bmod k = c\)</span>. Because <span class="arithmatex">\(\prec_k = \prec_0\)</span> and the last-letter map is the identity, L1(2) identifies this center block letter-for-letter with <span class="arithmatex">\(\mathrm{BWT}(t_{n-k})\)</span>.</li>
+</ul>
+</li>
+<li>
+<p><em>Closed-form run count:</em> The prefix <span class="arithmatex">\(\prod_{j=1}^{k-1} j^{a_j(n)}\)</span> has <span class="arithmatex">\(k-1\)</span> runs ending in <span class="arithmatex">\(k-1\)</span>, and the suffix <span class="arithmatex">\(\prod_{j=k-2}^0 j^{b_j(n)}\)</span> has <span class="arithmatex">\(k-1\)</span> runs starting with <span class="arithmatex">\(k-2\)</span>.</p>
+<ul>
+<li>For <span class="arithmatex">\(k = 2\)</span>: <span class="arithmatex">\(\mathrm{BWT}(t_n) = 1^{a_1(n)} \cdot \mathrm{BWT}(t_{n-2}) \cdot 0^{b_0(n)}\)</span>. For <span class="arithmatex">\(n = 2\)</span>, <span class="arithmatex">\(\mathrm{BWT}(t_0) = 0^1\)</span> merges right giving <span class="arithmatex">\(r = 2\)</span>; for <span class="arithmatex">\(n \ge 3\)</span>, <span class="arithmatex">\(\mathrm{BWT}(t_{n-2})\)</span> starts with <span class="arithmatex">\(1\)</span> (merges left) and ends with <span class="arithmatex">\(0\)</span> (merges right), so <span class="arithmatex">\(r(\mathrm{BWT}(t_n)) = r(\mathrm{BWT}(t_{n-2})) = 2\)</span>.</li>
+<li>For <span class="arithmatex">\(k \ge 3\)</span>: the left shell ends in <span class="arithmatex">\(k-1 \ge 2\)</span> and the right shell starts with <span class="arithmatex">\(k-2 \ge 1\)</span>. By (1) and (2), <span class="arithmatex">\(\mathrm{BWT}(t_m)\)</span> ALWAYS ends with <span class="arithmatex">\(0 \neq k-2\)</span> for all <span class="arithmatex">\(m \ge 0\)</span>, so the right boundary NEVER merges! At the left boundary, <span class="arithmatex">\(\mathrm{BWT}(t_m)\)</span> starts with <span class="arithmatex">\(m\)</span> for <span class="arithmatex">\(0 \le m \le k-1\)</span> and with <span class="arithmatex">\(1\)</span> for all <span class="arithmatex">\(m \ge k\)</span>. Thus the left boundary merges (subtracting <span class="arithmatex">\(1\)</span> run) <strong>if and only if</strong> <span class="arithmatex">\(n - k = k - 1\)</span>, i.e. <span class="arithmatex">\(n = 2k - 1\)</span>!</li>
+<li>For <span class="arithmatex">\(q = 1\)</span>, <span class="arithmatex">\(0 \le j \le k - 2\)</span> (<span class="arithmatex">\(k \le n \le 2k - 2\)</span>): <span class="arithmatex">\(0\)</span> merges, so <span class="arithmatex">\(r(t_n) = (k-1) + (j+1) + (k-1) = 2(k-1) + 1 + j\)</span>.</li>
+<li>For <span class="arithmatex">\(q = 1\)</span>, <span class="arithmatex">\(j = k - 1\)</span> (<span class="arithmatex">\(n = 2k - 1\)</span>): <span class="arithmatex">\(1\)</span> left merge, so <span class="arithmatex">\(r(t_{2k-1}) = (k-1) + k + (k-1) - 1 = 2(k-1) + 1 + (k-2)\)</span>.</li>
+<li>For <span class="arithmatex">\(q \ge 2\)</span> (<span class="arithmatex">\(n \ge 2k\)</span>): <span class="arithmatex">\(0\)</span> merges, so <span class="arithmatex">\(r(t_n) = r(t_{n-k}) + 2(k-1)\)</span>, yielding <span class="arithmatex">\(2(k-1)q + 1 + \min(j, k-2)\)</span> by induction on <span class="arithmatex">\(q\)</span>. <span class="arithmatex">\(\square\)</span></li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="computational-evidence-and-open-threads">Computational evidence and open threads<a class="headerlink" href="#computational-evidence-and-open-threads" title="Permanent link">&para;</a></h2>
+<p>All proofs above are independently written here and have not yet been independently second-reader checked. Finite verification (<code>verify_all.py</code>, recorded verbatim in <code>verification-output.txt</code>) passes with zero failures across:</p>
+<ul>
+<li><strong>L1:</strong> 25,304 exhaustive single-necklace <code>(T, w)</code> pairs (binary <span class="arithmatex">\(n \le 10\)</span>, ternary <span class="arithmatex">\(n \le 6\)</span>, <span class="arithmatex">\(|w| \le n+2\)</span>), 10,763 exhaustive composition triples (binary <span class="arithmatex">\(n \le 8\)</span>), and 2,500 random multi-necklace eBWT systems (500 with duplicate necklaces).</li>
+<li><strong>L2:</strong> 6,000 random single/multi-necklace right-extension cases (675 multi-context unions; 607 where plain lex on <span class="arithmatex">\(s\)</span> fails; 0 failures of representative-padded order <span class="arithmatex">\(s v c^*\)</span>) and 3,000 strictly truncated prefix-oracle checks (<code>zero_extra_depth_branch</code>).</li>
+<li><strong>L3:</strong> 132,936 exhaustive binary (<span class="arithmatex">\(n \le 12\)</span>) and ternary (<span class="arithmatex">\(n \le 8\)</span>) pairs; all 1,042 ternary clustering words (<span class="arithmatex">\(n \le 16\)</span>, 54,562 derivations) and all 3,154 quaternary clustering words (<span class="arithmatex">\(n \le 12\)</span>, 266,268 derivations); 3,000 multi-necklace eBWT systems.</li>
+<li><strong>L4:</strong> 15,861 exhaustive sum-of-widths pairs; exact materialised BWT word, shell exponents <span class="arithmatex">\(a_j, b_j\)</span>, and closed-form run count for all <span class="arithmatex">\(k\)</span>-bonacci standard words <span class="arithmatex">\(k \in \{2, 3, 4, 5, 6\}\)</span> (69 words up to length 5,768), plus <span class="arithmatex">\(O(n)\)</span> RLE generation of Tribonacci <span class="arithmatex">\(t_{100}\)</span> (<span class="arithmatex">\(|t_{100}| \approx 3.32 \times 10^{26}\)</span>, <span class="arithmatex">\(r = 134\)</span>).</li>
+</ul>
+<p><strong>Open threads:</strong></p>
+<ol>
+<li>Exact characterisation of when <span class="arithmatex">\(r(\mathrm{BWT}(D_w(T))) = r(\mathrm{BWT}(T)) - b_{\mathrm{fb}}(T)\)</span> is tight vs strictly slack for general non-clustering words.</li>
+<li>Extension of the nested BWT shell method (L4b) to arbitrary directive sequences of Arnoux–Rauzy / episturmian standard words (determining when the cyclic alphabet permutation returns to <span class="arithmatex">\(\prec_0\)</span> and predicting the exact run-count increment per return cycle).</li>
+<li>Necessary and sufficient finite-word condition (analogous to Ferenczi–Zamboni 2025's palindromic bispecial criterion for infinite symmetric IETs) for a factor <span class="arithmatex">\(w\)</span> of a finite perfectly clustering word <span class="arithmatex">\(T\)</span> to preserve perfect clustering under <span class="arithmatex">\(D_w(T)\)</span>.</li>
+</ol>
+<h2 id="record-details">Record details<a class="headerlink" href="#record-details" title="Permanent link">&para;</a></h2>
+<dl class="record-meta">
+<dt>Library identifier</dt><dd><a href="/word-algebra/return-derivation-branching-bwt/">return-derivation-branching-bwt</a></dd>
+<dt>Record type</dt><dd>law</dd>
+<dt>Notation</dt><dd>A = {a_0 &lt; ... &lt; a_{d-1}} finite ordered alphabet; M = {[T_1],...,[T_c]} finite multiset of primitive cyclic words; R_M(w) cyclic return words to w; B_w ordered return alphabet (r_1 &lt;_w r_2 iff r_1 w &lt;_{lex} r_2 w); eta_w : B_w^* -&gt; A^* return-spelling morphism; D_w(M) derived multiset over B_w; eBWT(M) extended Burrows-Wheeler transform; r(L) number of maximal equal-letter runs in L; b_fb(M) number of eBWT run boundaries at first-letter block boundaries; I_w(x&#x27;) = {c in B_w : x&#x27; prefix of eta_w(c) w}; sigma_k k-bonacci morphism</dd>
+<dt>Hypotheses</dt><dd><ul><li>A finite totally ordered alphabet of size d &gt;= 1</li><li>M finite multiset of nonempty cyclic words (primitive unless explicitly stating power transport)</li><li>w in L(M) cyclic factor (including w = eps, self-overlapping w, and |w| &gt; |T|)</li><li>k &gt;= 2 and n &gt;= 0 for k-bonacci standard words sigma_k^n(0)</li></ul></dd>
+<dt>Source locators</dt><dd><ul><li>acow; acow-ms; ch. 2, sec. 2.2 (central and standard Sturmian words; printed-edition locators unknown)</li><li>S. Mantaci, A. Restivo, and M. Sciortino, Burrows-Wheeler transform and Sturmian words, Inform. Process. Lett. 86 (2003), 241-246</li><li>S. Mantaci, A. Restivo, G. Rosone, and M. Sciortino, An extension of the Burrows-Wheeler Transform, Theor. Comput. Sci. 387(3) (2007), 298-312</li><li>L. Balkova, E. Pelantova, and W. Steiner, Sequences with constant number of return words, Monatsh. Math. 155 (2008), 251-263</li><li>J. Simpson and S. J. Puglisi, Words with simple Burrows-Wheeler transforms, Electron. J. Combin. 15(1) (2008), #R83</li><li>S. Ferenczi and L. Q. Zamboni, Clustering words and interval exchanges, J. Combin. Theory Ser. A 120(7) (2013), 1625-1635</li><li>V. Berthe, C. De Felice, F. Dolce, J. Leroy, D. Perrin, C. Reutenauer, and G. Rindone, Acyclic, connected and tree sets, Monatsh. Math. 176 (2015), 521-550</li><li>S. Ferenczi and L. Q. Zamboni, Clustering and Arnoux-Rauzy words, arXiv:2305.18986 (2023)</li><li>F. Gheeraert, H. Goulet-Ouellet, J. Leroy, and P. Stas, Algebraic characterization of dendricity, Electron. J. Combin. 32(1) (2025), #P1.51</li><li>S. Ferenczi and L. Q. Zamboni, Clustering, order conditions, and languages of interval exchanges, arXiv:2507.17370 (2025)</li><li>F. Dolce and C. B. Hughes, Extended branching Rauzy induction, arXiv:2511.22588 (2025)</li></ul></dd>
+<dt>Dependencies</dt><dd><ul><li><a href="/word-algebra/ebwt-multi-necklace-first-return/">library/laws/ebwt-multi-necklace-first-return.md</a></li><li><a href="/word-algebra/central-words/">library/constructions/central-words.md</a></li><li><a href="/word-algebra/derived-ebwt-branching-oracle/">library/constructions/derived-ebwt-branching-oracle.md</a></li></ul></dd>
+<dt>Evidence locators</dt><dd><ul><li><a href="https://github.com/spin-arb/word-algebra/blob/ab862cbe4de610e774dba483b64dbeca607b37f1/research/transformations-and-realisations/return-derivation-branching-bwt/log.md">research/transformations-and-realisations/return-derivation-branching-bwt/log.md</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/ab862cbe4de610e774dba483b64dbeca607b37f1/research/transformations-and-realisations/return-derivation-branching-bwt/return_derivation.py">research/transformations-and-realisations/return-derivation-branching-bwt/return_derivation.py</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/ab862cbe4de610e774dba483b64dbeca607b37f1/research/transformations-and-realisations/return-derivation-branching-bwt/verify_all.py">research/transformations-and-realisations/return-derivation-branching-bwt/verify_all.py</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/ab862cbe4de610e774dba483b64dbeca607b37f1/research/transformations-and-realisations/return-derivation-branching-bwt/verification-output.txt">research/transformations-and-realisations/return-derivation-branching-bwt/verification-output.txt</a></li></ul></dd>
+</dl>
+
+<p><a href="https://github.com/spin-arb/word-algebra/blob/ab862cbe4de610e774dba483b64dbeca607b37f1/library/laws/return-derivation-branching-bwt.md">Library file at its recorded revision</a> · <a href="https://github.com/spin-arb/word-algebra/pull/27">Integration #27</a> · <a href="../sources/">Sources and standing</a></p>
+<h2 id="computational-realisations-and-evidence">Computational realisations and evidence<a class="headerlink" href="#computational-realisations-and-evidence" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/ab862cbe4de610e774dba483b64dbeca607b37f1/research/transformations-and-realisations/return-derivation-branching-bwt/log.md">log.md</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/ab862cbe4de610e774dba483b64dbeca607b37f1/research/transformations-and-realisations/return-derivation-branching-bwt/return_derivation.py">return_derivation.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/ab862cbe4de610e774dba483b64dbeca607b37f1/research/transformations-and-realisations/return-derivation-branching-bwt/verify_all.py">verify_all.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/ab862cbe4de610e774dba483b64dbeca607b37f1/research/transformations-and-realisations/return-derivation-branching-bwt/verification-output.txt">verification-output.txt</a></li>
+</ul>
+<h2 id="read-alongside">Read alongside<a class="headerlink" href="#read-alongside" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../ebwt-multi-necklace-first-return/">Multi-Necklace (eBWT) Local First-Return Realisability and Fibre Laws</a></li>
+<li><a href="../central-words/">Central words</a></li>
+<li><a href="../derived-ebwt-branching-oracle/">Exact Derived-eBWT, Zero-Extra-Depth Branching Oracle, and O(n) k-Bonacci BWT-RLE Constructions</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Word algebra · Independent mathematical research
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.top","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      
+        <script src="../assets/vendor/katex.min.js"></script>
+      
+        <script src="../assets/math.js"></script>
+      
+    
+  </body>
+</html>

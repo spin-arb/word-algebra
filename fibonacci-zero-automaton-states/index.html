@@ -1,0 +1,2606 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research on words, periods, tableaux and the operations that connect them.">
+      
+      
+      
+        <link rel="canonical" href="https://spin-arb.github.io/word-algebra/fibonacci-zero-automaton-states/">
+      
+      
+      
+        <link rel="prev" href="../biword-sorting-coherence/">
+      
+      
+        <link rel="next" href="../field-dependent-polynomial-lifts/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/mark.svg">
+      <meta name="generator" content="zensical-0.0.71">
+    
+    
+      
+        <title>Fibonacci zero automata: signed phi-polynomials as a model set, a second proof of the window, and the exact state count - Word algebra</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.68ef4dbf.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/vendor/katex.min.css">
+    
+      <link rel="stylesheet" href="../assets/site.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Word algebra" class="md-header__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Word algebra
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Fibonacci zero automata: signed phi-polynomials as a model set, a second proof of the window, and the exact state count
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Word algebra" class="md-nav__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    Word algebra
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Word algebra
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Catalogue
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Structures
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Structures
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Period sets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plactic-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plactic monoid
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operators
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Operators
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guarded-first-return-pullback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guarded first-return pullback and exact linearity classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schur-guarded-first-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operator: Schur-Complement Guarded First-Return Transfer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schensted-insertion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Schensted insertion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Constructions
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Constructions
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-order-assembly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Assembly of local first-return cyclic orders into a primitive necklace
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-realisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Binary realisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-commutation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Biword commutation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-block-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Block refinement, canonical cut insertion, and exact assembly for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-period/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central local period
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../central-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../certified-free-hull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Certified hull rewriting: free, ω-free, ζ-free and right-unitary hulls of a finite set of words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../derivation-branching-poset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compatible-Cut Derivation, Branching Posets, and Boundary-Annotated Linear Derivation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../singer-transvection-first-return-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Construction: Singer+Transvection First-Return Prefix Code
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../critical-factorisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Critical factorisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-bifix-cut-advance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cut-advance permutations, cyclic derived bifix codes, coset automata, and internal-transformation surgery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ebwt-swap-surgery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  eBWT Adjacent-Swap Surgery and Closed-Form Binary Fibre Reconstruction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-transitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact binary period sets before and after appending
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../derived-ebwt-branching-oracle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact Derived-eBWT, Zero-Extra-Depth Branching Oracle, and O(n) k-Bonacci BWT-RLE Constructions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cycle-fibre-enumeration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact inversion and fibre enumeration for local first-return cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-observation-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact observation-space return constructions and affine-induction classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automata-normaliser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fibonacci normalisation: minimal letter-to-letter normalisers, the source figures, and two-sided non-sequentiality
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maximal-suffix-critical-cut/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Maximal-suffix cut
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../partial-period-histories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reconstructing a partially observed period history
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-history-observation-bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reconstructing after erasing prefix observations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-return-morphism-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The Finite Return-Morphism (S-adic) Graph and Exact Free-Group Algorithms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../free-hull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The free hull, computed: flattening, hull factorisation and transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automata-skew-binary-counterexample/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The minimal-polynomial hypothesis cannot be dropped: skew binary (canonical system of beta = 2)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-envelope-return-decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three-envelope return decomposition, Krylov return operation, and dimension vs. cost
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numeration-zero-automata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Zero automata of linear numeration systems: carry states, the Fibonacci window, minimality and normalisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Laws
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-dendric-bifix-codes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Complete bifix codes, finite-index bases, and multi-orbit decoding on finite cyclic dendric words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conjugacy-equation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conjugacy equations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numeration-representation-counts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Counting representations in the Fibonacci system: an ℕ-linear representation on normal forms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../defect-theorem-graph-bound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Defect along flattening: the dependency-graph bound, refined and delimited
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-dendric-return-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dendric Languages and Return-Word Theory on Finite Cyclic Words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-sorting-coherence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exactly when biword sorting schedules agree
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fibonacci zero automata: signed phi-polynomials as a model set, a second proof of the window, and the exact state count
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fibonacci zero automata: signed phi-polynomials as a model set, a second proof of the window, and the exact state count
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#relation-to-the-integrated-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Relation to the integrated record
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#setting" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Setting
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#construction-independently-proved-it-is-the-carry-automaton-of-32-lemma-0-for-m-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Construction (independently-proved; it is the carry automaton of #32, Lemma 0, for m = 2)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#theorem-1-reachable-states-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem 1 (reachable states) — independently-proved
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#theorem-2-co-reachable-states-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem 2 (co-reachable states) — independently-proved
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#theorem-3-trim-states-and-minimality-independently-proved-same-statement-as-32-theorems-1-2-different-proof" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem 3 (trim states and minimality) — independently-proved; same statement as #32 Theorems 1-2, different proof
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#theorem-4-exact-count-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem 4 (exact count) — independently-proved
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consequences-and-relations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Consequences and relations
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boundary-and-empty-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Boundary and empty cases
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../field-dependent-polynomial-lifts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Field-dependent Koopman observation spaces and Frobenius-twist polynomial lifts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fine–Wilf and period graphs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trace-swap-path-coherence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Independent-letter swaps: normal forms and path coherence
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operation-preserving-forgetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Knuth equivalence and forgetting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compatible-cut-derivation-composition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws of Compatible-Cut Return Derivation, Composition, and Branching
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module-rigidity-and-hankel-return-blowup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws: (U, P_B)-Module Rigidity, Noncommutative Hankel Blowup, and Envelope Separations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-letter-local-cyclic-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-letter compatibility, catalysis, and obstructions of local first-return cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multiletter-local-cycle-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-letter local cyclic orders: injectivity, compatibility, catalysis, and splicing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ebwt-multi-necklace-first-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-Necklace (eBWT) Local First-Return Realisability and Fibre Laws
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../polynomial-lifts-and-stable-envelopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Polynomial lifting, finite-rank observation spaces, and stable envelopes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-order-realisability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Realisability, obstructions, and counting for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../return-derivation-branching-bwt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Return-Word Derivation Functoriality, Context Branching, eBWT Run Monotonicity, and Dendric-vs-BWT Separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statistic-transport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistic transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hull-rank-chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The hull rank chain r ≤ r_u ≤ r_ω ≤ r_f ≤ Card(X), its strictness and its transports
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-period-fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three periods
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zero-automaton-recognisability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  When is the zero automaton of a linear numeration system finite?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Derivations
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Derivations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../robinson-schensted/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Robinson–Schensted
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sources and standing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#relation-to-the-integrated-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Relation to the integrated record
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#setting" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Setting
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#construction-independently-proved-it-is-the-carry-automaton-of-32-lemma-0-for-m-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Construction (independently-proved; it is the carry automaton of #32, Lemma 0, for m = 2)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#theorem-1-reachable-states-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem 1 (reachable states) — independently-proved
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#theorem-2-co-reachable-states-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem 2 (co-reachable states) — independently-proved
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#theorem-3-trim-states-and-minimality-independently-proved-same-statement-as-32-theorems-1-2-different-proof" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem 3 (trim states and minimality) — independently-proved; same statement as #32 Theorems 1-2, different proof
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#theorem-4-exact-count-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem 4 (exact count) — independently-proved
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consequences-and-relations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Consequences and relations
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boundary-and-empty-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Boundary and empty cases
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="fibonacci-zero-automata-signed-phi-polynomials-as-a-model-set-a-second-proof-of-the-window-and-the-exact-state-count">Fibonacci zero automata: signed phi-polynomials as a model set, a second proof of the window, and the exact state count<a class="headerlink" href="#fibonacci-zero-automata-signed-phi-polynomials-as-a-model-set-a-second-proof-of-the-window-and-the-exact-state-count" title="Permanent link">&para;</a></h1>
+<div class="record-statement">
+<p>P_c = {eta in Z[phi] : |eta*| &lt; c phi^2}; hence a second, induction-on-c proof that the trim states of Z(F,c) are the window |phi x - y| &lt; c, |y - phi&#x27; x| &lt; c phi^3 (with exact boundary), agreeing with PR #32; and N(c) = |window| has an exact Beatty-floor formula, N(c) = (4 phi^3/sqrt5) c^2 + E(c), E(c) in (-8,4) for c &lt;= 1200.</p>
+<p class="record-standing"><strong>Standing</strong> independently-proved (Theorem 1 model-set identity, Theorem 2 sharp co-reachability, Theorem 4 exact count; Theorems 1-3 re-derive construction:linear-numeration-zero-automaton by a different route); computational-evidence (checks); conjecture (asymptotic error)</p>
+</div>
+
+<h2 id="relation-to-the-integrated-record">Relation to the integrated record<a class="headerlink" href="#relation-to-the-integrated-record" title="Permanent link">&para;</a></h2>
+<p><a href="../numeration-zero-automata/">construction:linear-numeration-zero-automaton</a> (merged in
+PR #32 while this investigation ran in parallel) already states and proves the window theorem, minimality
+and the O(d) asymptotic, by two greedy walks onto d-independent finite sets. This record was derived
+independently of it and adds:</p>
+<ul>
+<li>
+<p><strong>Theorem 1</strong>: the identity "finite signed phi-polynomials = one-sided model set", proved by induction on
+    c through density of conjugates. It is stronger than accessibility of the window: it describes <em>all</em>
+    reachable states, including the non-co-reachable ones.</p>
+</li>
+<li>
+<p><strong>Theorem 2</strong>: co-reachability as an exact equivalence with the boundary points ±(2c,3c) identified,
+    via a completeness lemma for signed-digit values.</p>
+</li>
+<li>
+<p><strong>Theorem 4</strong>: an exact finite formula for the count, where #32 claims no closed form.</p>
+</li>
+<li>An edge-for-edge match of the <span class="arithmatex">\(c = 1\)</span> automaton with ACW Figure 7.3, which #32 records as unknown.</li>
+</ul>
+<p>As a second reading of #32's Theorems 1-3 (reached by a different argument and different code): the state
+sets, minimality and counts agree; this code's counts agree with #32's for every c &lt;= 30 and extend
+to c &lt;= 80 by a direct exact count and to c &lt;= 1200 by the formula.</p>
+<h2 id="setting">Setting<a class="headerlink" href="#setting" title="Permanent link">&para;</a></h2>
+<p>Words are read most significant digit first. The Fibonacci system is the one of ACW Example 7.3.2
+(source-stated: normal representation of 15 is 100010, so u_0 = 1, u_1 = 2). ACW Proposition 7.3.11
+(source-stated) proves that Z(U,c) is recognisable whenever the characteristic polynomial of U is the
+minimal polynomial of a Pisot number, by showing that the right congruence
+f ~ g iff U(f0^n) = U(g0^n) for 0 &lt;= n &lt; m has finite index on prefixes of Z(U,c). It gives no state set,
+size or minimality statement; Figure 7.3 (manuscript p. 226) draws the automaton for <span class="arithmatex">\(c = 1\)</span> with five states.</p>
+<p>Write <span class="arithmatex">\(S_n = u_0 + ... + u_{n-1}\)</span>. Then <span class="arithmatex">\(S_n = u_{n+1} - 2\)</span> (induction: S_0 = 0 = u_1 - 2 and
+S_{n+1} = u_{n+1} - 2 + u_n = u_{n+2} - 2).</p>
+<h2 id="construction-independently-proved-it-is-the-carry-automaton-of-32-lemma-0-for-m-2">Construction (independently-proved; it is the carry automaton of #32, Lemma 0, for m = 2)<a class="headerlink" href="#construction-independently-proved-it-is-the-carry-automaton-of-32-lemma-0-for-m-2" title="Permanent link">&para;</a></h2>
+<p>For a word f over the integers put <span class="arithmatex">\(s_n(f) = U(f 0^n)\)</span>. Since every index is non-negative,
+<span class="arithmatex">\(u_{j+n+2} = u_{j+n+1} + u_{j+n}\)</span> gives <span class="arithmatex">\(s_{n+2} = s_{n+1} + s_n\)</span> for all n &gt;= 0, so the sequence is
+determined by <code>sigma(f) = (U(f), U(f0)) = (x, y)</code>. For a further word h, <span class="arithmatex">\(U(fh) = s_{|h|}(f) + U(h)\)</span>.
+Hence</p>
+<p><code>sigma(empty) = (0,0),    sigma(fa) = (y + a, x + y + 2a),    f in Z(F,c)  iff  x = 0,</code></p>
+<p>which is a deterministic automaton on Z^2 recognising Z(F,c). Put <code>xi = y - phi' x</code> and its Galois
+conjugate <code>xi* = y - phi x</code> (both in Z[phi] since x,y are integers). Then</p>
+<p><code>s_n = (xi phi^n - xi* phi'^n) / sqrt5,     xi  -&gt; phi xi + phi^2 a,     xi* -&gt; phi' xi* + phi'^2 a.</code></p>
+<p>(Check at <span class="arithmatex">\(n = 0\)</span>, 1 directly; the transition formula follows from phi <span class="arithmatex">\(xi = x\)</span> + phi y and
+2 - phi' = phi^2.) After a word a_1 ... a_n from (0,0): <code>xi = phi^2 (a_1 phi^{n-1} + ... + a_n)</code>.</p>
+<h2 id="theorem-1-reachable-states-independently-proved">Theorem 1 (reachable states) — independently-proved<a class="headerlink" href="#theorem-1-reachable-states-independently-proved" title="Permanent link">&para;</a></h2>
+<p>(x,y) is reachable from (0,0) by a word over {-c..c} iff <code>|phi x - y| &lt; c</code>, i.e. <span class="arithmatex">\(|xi*| &lt; c\)</span>.</p>
+<p><em>Only if.</em> <code>xi* = sum_j a_j phi'^{n-j+2}</code>, so <code>|xi*| &lt;= c sum_{k&gt;=2} |phi'|^k</code>, a strict inequality for a
+finite word with c &gt;= 1; the full series is <code>c phi'^2/(1 - |phi'|) = c</code>, because <code>|phi'| = 1/phi</code> and
+<code>1 - 1/phi = 1/phi^2</code>.</p>
+<p><em>If.</em> Since phi is a unit of Z[phi], reachable states correspond to <code>eta = xi/phi^2</code> in
+<code>P_c = { b_0 + b_1 phi + ... + b_{n-1} phi^{n-1} : |b_k| &lt;= c }</code>, and <span class="arithmatex">\(|xi*| &lt; c\)</span> iff <code>|eta*| &lt; c phi^2</code>
+(as <code>phi'^2 = 1/phi^2</code>). Let <code>M_c = { eta in Z[phi] : |eta*| &lt; c phi^2 }</code>. We show <span class="arithmatex">\(M_c \subseteq  P_c\)</span>.</p>
+<p>(a) <span class="arithmatex">\(c = 1\)</span>. Let eta in M_1 with |eta| &gt; phi. Choose <span class="arithmatex">\(b = 0\)</span> if |eta<em>| &lt; phi, otherwise b = sign(eta</em>)
+(then |eta<em>| in [phi, phi+1) and |eta</em> - b| &lt; phi). Put <code>eta_1 = (eta - b)/phi</code> in Z[phi]. Then
+<code>|eta_1*| = phi |eta* - b| &lt; phi^2</code>, so eta_1 in M_1, and <code>|eta_1| &lt;= (|eta| + 1)/phi &lt; |eta|</code>
+because |eta| &gt; phi = 1/(phi - 1). The set of points of M_1 with real embedding at most |eta| is finite
+(Z[phi] is a lattice in its Minkowski embedding), so after finitely many steps we reach
+<code>K_1 = { eta in M_1 : |eta| &lt;= phi }</code>. Writing eta = p + q phi, <code>|q| sqrt5 = |eta - eta*| &lt; phi + phi^2</code>
+forces |q| &lt;= 1, and direct inspection gives <code>K_1 = {0, ±1, ±phi, ±(phi - 1)}</code>, each in P_1
+(digit words 1, 10 and 1(-1) read with b_0 last). As <code>eta = b + phi eta_1</code>, digits prepend, so M_1 ⊆ P_1.</p>
+<p>(b) c &gt;= 2. Given eta in M_c, the open intervals <code>(eta* - (c-1)phi^2, eta* + (c-1)phi^2)</code> and
+<code>(-phi^2, phi^2)</code> intersect because |eta<em>| &lt; c phi^2. The conjugates of Z[phi] form Z[phi'], which is
+dense in R, so some g in Z[phi] has g</em> in the intersection: g in M_1 and eta - g in M_{c-1}. By
+induction both are in P_1 and P_{c-1}; padding with high zero digits and adding digitwise gives
+eta in P_c. Conversely P_c ⊆ M_c by the bound in "only if". So <span class="arithmatex">\(P_c = M_c\)</span>.</p>
+<h2 id="theorem-2-co-reachable-states-independently-proved">Theorem 2 (co-reachable states) — independently-proved<a class="headerlink" href="#theorem-2-co-reachable-states-independently-proved" title="Permanent link">&para;</a></h2>
+<p>A state is co-reachable (some extension has value 0) iff <code>|y - phi' x| &lt; c phi^3</code>, i.e. <code>|xi| &lt; c phi^3</code>.</p>
+<p><em>Completeness lemma.</em> For n &gt;= 0 the values of words of length n over {-c..c} are exactly the integers in
+<span class="arithmatex">\([-c S_n, c S_n]\)</span>. For digits {0..d}, d &gt;= 1, the values are all of [0, d S_n] by induction, since the new
+weight satisfies <span class="arithmatex">\(u_n &lt;= S_n + 1\)</span> (u_0 = 1 = S_0 + 1 and u_n &lt;= u_{n+1} - 1 = S_n + 1 for n &gt;= 1); the
+signed case is the shift by c in every digit with d = 2c.</p>
+<p>Hence (x,y) is co-reachable iff <span class="arithmatex">\(|s_n| &lt;= c S_n\)</span> for some n. If it holds for n_0 it holds for every
+n &gt;= n_0 (a completion h of length n_0 gives completions h 0^k, and <span class="arithmatex">\(|U(h0^k)| &lt;= c S_{n_0+k}\)</span>).
+Now <code>c S_n - |s_n| &gt;= (phi^n (c phi^3 - |xi|) - c|phi'|^{n+3} - |xi*| |phi'|^n)/sqrt5 - 2c</code>, using
+<code>u_{n+1} = (phi^{n+3} - phi'^{n+3})/sqrt5</code>. If <code>|xi| &lt; c phi^3</code> this tends to +infinity, so the state is
+co-reachable. If <code>|xi| &gt; c phi^3</code> it tends to -infinity, so the inequality fails for all large n and
+therefore (by monotonicity) for all n. If <code>|xi| = c phi^3 = c(2 + sqrt5)</code> then (x,y) = ±(2c, 3c), for
+which <code>s_n = ±c u_{n+1}</code> and <span class="arithmatex">\(|s_n| = c S_n + 2c &gt; c S_n\)</span> for every n: not co-reachable.</p>
+<h2 id="theorem-3-trim-states-and-minimality-independently-proved-same-statement-as-32-theorems-1-2-different-proof">Theorem 3 (trim states and minimality) — independently-proved; same statement as #32 Theorems 1-2, different proof<a class="headerlink" href="#theorem-3-trim-states-and-minimality-independently-proved-same-statement-as-32-theorems-1-2-different-proof" title="Permanent link">&para;</a></h2>
+<p>The trim part of the automaton has state set</p>
+<p><code>W_c = { (x,y) in Z^2 : |phi x - y| &lt; c  and  |y - phi' x| &lt; c phi^3 },</code></p>
+<p>and <code>W_c ∪ {sink}</code> is the minimal complete DFA of Z(F,c); its Nerode index is <code>N(c) + 1</code>, N(c) = |W_c|.
+Accepting states are (0,y) with |y| &lt;= c - 1.</p>
+<p><em>Proof.</em> W_c is reachable ∩ co-reachable by Theorems 1 and 2. Let sigma ≠ tau in W_c with sequences
+(s_n), (t_n). The difference d_n = s_n - t_n satisfies the Fibonacci recurrence and (d_0,d_1) ≠ (0,0), so
+it never vanishes at two consecutive indices. Let h_0 complete sigma, |h_0| = n_0. Every h_0 0^k completes
+sigma, and completes tau iff d_{n_0+k} = 0; for <span class="arithmatex">\(k = 0\)</span> or <span class="arithmatex">\(k = 1\)</span> it does not, so sigma and tau are
+Nerode-inequivalent. Each trim state differs from the sink, which has no completion. The sink class is
+non-empty for every c &gt;= 1: by Theorem 1 reachable states have unbounded |xi| (reading the digit c
+repeatedly from (0,0) gives xi = c(phi^2 + ... + phi^{n+1}), which exceeds c phi^3 once n &gt;= 3), and such
+states are not co-reachable by Theorem 2.</p>
+<p><em>Source agreement (observed).</em> For <span class="arithmatex">\(c = 1\)</span>, W_1 = {(0,0), (1,2), (1,1), (-1,-2), (-1,-1)} with edges
+(0,0)-1-&gt;(1,2)-(-1)-&gt;(1,1)-0-&gt;(1,2), (1,1)-(-1)-&gt;(0,0), (0,0)-0-&gt;(0,0) and the negatives; this is the
+five-state automaton of ACW Figure 7.3 (manuscript p. 226), edge for edge, with (0,0) initial and final.</p>
+<h2 id="theorem-4-exact-count-independently-proved">Theorem 4 (exact count) — independently-proved<a class="headerlink" href="#theorem-4-exact-count-independently-proved" title="Permanent link">&para;</a></h2>
+<p>Let <code>X1 = floor(c + c/sqrt5)</code> (= floor(2c phi/sqrt5)), <code>X2 = floor(c + 3c/sqrt5)</code> (= floor(2c phi^2/sqrt5)),
+and for X1 &lt; x &lt;= X2 let</p>
+<p><code>g(x) = 2c + x + floor((2c - x) phi) - floor(x phi) - [x = 2c].</code></p>
+<p>Then <code>N(c) = (2c - 1) + 4c X1 + 2 sum_{x = X1+1}^{X2} g(x)</code>.</p>
+<p><em>Proof.</em> Count by rows x; (x,y) -&gt; (-x,-y) preserves W_c. Row <span class="arithmatex">\(x = 0\)</span>: y in (-c, c), 2c - 1 points.
+Row x &gt; 0: y lies in <code>(phi x - c, phi x + c) ∩ (phi' x - c phi^3, phi' x + c phi^3)</code>. The lower end is
+<code>phi x - c</code> (the difference of the lower ends is <code>sqrt5 x + c(phi^3 - 1) &gt; 0</code>). The upper end is
+<code>phi x + c</code> iff <code>sqrt5 x &lt;= c(phi^3 - 1) = 2c phi</code>, i.e. x &lt;= X1 (2c phi/sqrt5 is irrational); then the row
+is an open interval of length 2c with irrational ends: 2c points. For x &gt; X1 the row is
+<code>(phi x - c, (x + c) + (2c - x) phi)</code> (as phi' = 1 - phi and phi^<span class="arithmatex">\(3 = 2\)</span> phi + 1); it is non-empty iff
+<code>sqrt5 x &lt; c(phi^3 + 1) = 2c phi^2</code>, i.e. x &lt;= X2. With irrational ends the number of integers is
+<code>floor(right) - floor(left) = g(x)</code>; at x = 2c the right end is the integer 3c, excluded, hence the
+correction term.</p>
+<p>Values (exact, checked against the direct exact lattice count for c &lt;= 80): N(1..12) =
+5, 29, 65, 121, 189, 269, 369, 481, 613, 757, 917, 1089. The minimal complete DFA of Z(F,2) therefore
+has 30 states.</p>
+<p><em>Asymptotics.</em> The area of W_c in the (x,y)-plane is <code>(2c)(2c phi^3)/sqrt5</code>, so
+<code>N(c) = (4 phi^3/sqrt5) c^2 + E(c)</code> with <code>4 phi^3/sqrt5 = 7.5777...</code>. Computational evidence:
+-8 &lt; E(c) &lt; 4 for 1 &lt;= c &lt;= 1200, and N(c) - 2N(c-1) + N(c-2) ∈ {12, 16, 20} for 3 &lt;= c &lt;= 1200.
+<strong>Conjecture:</strong> E(c) = O(log c) (expected from the bounded-type discrepancy of floor sums with slope
+phi, which the formula of Theorem 4 reduces to; not proved here).</p>
+<h2 id="consequences-and-relations">Consequences and relations<a class="headerlink" href="#consequences-and-relations" title="Permanent link">&para;</a></h2>
+<ul>
+<li>
+<p>With #32, an exact form of ACW Proposition 7.3.11 for the Fibonacci system: the abstract right
+    congruence there has exactly N(c) + 1 classes on all words (N(c) on prefixes of Z(F,c)), and N(c) is now
+    given by a finite formula.</p>
+</li>
+<li>
+<p>The trim state set is a two-dimensional cut-and-project (model) set: the lattice Z[phi] in its
+    Minkowski embedding, cut by the box |xi| &lt; c phi^3, |xi<em>| &lt; c. Reachability alone is the
+    one-sided model set |xi</em>| &lt; c (Theorem 1), co-reachability alone the strip |xi| &lt; c phi^3
+    (Theorem 2): the two halves of the window come from the contracting and expanding embeddings
+    respectively.</p>
+</li>
+<li>
+<p>Feeds the normaliser and fibre series in
+    <a href="../fibonacci-zero-automata-normaliser/">fibonacci-zero-automata/normaliser.md</a>,
+    and is contrasted with a canonical system where the conclusion fails in
+    <a href="../fibonacci-zero-automata-skew-binary-counterexample/">skew-binary-counterexample.md</a>.</p>
+</li>
+</ul>
+<h2 id="boundary-and-empty-cases">Boundary and empty cases<a class="headerlink" href="#boundary-and-empty-cases" title="Permanent link">&para;</a></h2>
+<p>The theorems are stated for c &gt;= 1. For <span class="arithmatex">\(c = 0\)</span>, Z(F,0) = 0* and the automaton has the single state (0,0)
+(the strict window inequalities would wrongly give the empty set). The empty word is in Z(F,c) and its
+state (0,0) is initial and accepting. Leading zeros are allowed and change nothing (0 from (0,0) is a loop).
+Z(F,c) is not closed under appending 0: an accepting state (0,y) with <span class="arithmatex">\(y \ne  0\)</span> (for c &gt;= 2) goes to (y, y),
+which is not accepting; for instance (-1) 2 (-1) has value -3 + 4 - <span class="arithmatex">\(1 = 0\)</span> and state (0,-1), while
+(-1) 2 (-1) 0 has value -1 (<span class="arithmatex">\(c = 2\)</span>; checked).</p>
+<h2 id="record-details">Record details<a class="headerlink" href="#record-details" title="Permanent link">&para;</a></h2>
+<dl class="record-meta">
+<dt>Library identifier</dt><dd><a href="/word-algebra/fibonacci-zero-automaton-states/">fibonacci-zero-automaton-states</a></dd>
+<dt>Record type</dt><dd>law</dd>
+<dt>Notation</dt><dd>u_0=1, u_1=2, u_{n+2}=u_{n+1}+u_n; U(d_k...d_0)=sum d_i u_i; Z(F,c) = words over {-c..c} of value 0; phi=(1+sqrt5)/2, phi&#x27;=(1-sqrt5)/2; P_c = finite sums sum b_k phi^k with |b_k|&lt;=c</dd>
+<dt>Hypotheses</dt><dd>c &gt;= 1 an integer; Fibonacci numeration of ACW Example 7.3.2</dd>
+<dt>Source locators</dt><dd><ul><li>acow / acow-ms, manuscript pp. 219-226, section 7.3: Example 7.3.2, Lemma 7.3.3, Theorem 7.3.9, Propositions 7.3.10 and 7.3.11, Figure 7.3 (p. 226)</li></ul></dd>
+<dt>Dependencies</dt><dd><ul><li><a href="/word-algebra/numeration-zero-automata/">library/constructions/numeration-zero-automata.md</a> (construction:linear-numeration-zero-automaton: carry automaton, window Theorem 1, minimality Theorem 2, size Theorem 3)</li><li>library/constructions/fibonacci-zero-automata/README.md</li></ul></dd>
+<dt>Evidence locators</dt><dd><ul><li><a href="https://github.com/spin-arb/word-algebra/blob/6fa0abba38c9cb462ff886a312c09222e641dbb0/research/equations-and-constraints/fibonacci-zero-automata/fibzero.py">research/equations-and-constraints/fibonacci-zero-automata/fibzero.py</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/6fa0abba38c9cb462ff886a312c09222e641dbb0/research/equations-and-constraints/fibonacci-zero-automata/run-full.txt">research/equations-and-constraints/fibonacci-zero-automata/run-full.txt</a></li></ul></dd>
+</dl>
+
+<p><a href="https://github.com/spin-arb/word-algebra/blob/6fa0abba38c9cb462ff886a312c09222e641dbb0/library/laws/fibonacci-zero-automaton-states.md">Library file at its recorded revision</a> · <a href="https://github.com/spin-arb/word-algebra/pull/33">Integration #33</a> · <a href="../sources/">Sources and standing</a></p>
+<h2 id="computational-realisations-and-evidence">Computational realisations and evidence<a class="headerlink" href="#computational-realisations-and-evidence" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/6fa0abba38c9cb462ff886a312c09222e641dbb0/research/equations-and-constraints/fibonacci-zero-automata/fibzero.py">fibzero.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/6fa0abba38c9cb462ff886a312c09222e641dbb0/research/equations-and-constraints/fibonacci-zero-automata/run-full.txt">run-full.txt</a></li>
+</ul>
+<h2 id="read-alongside">Read alongside<a class="headerlink" href="#read-alongside" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../numeration-zero-automata/">Zero automata of linear numeration systems: carry states, the Fibonacci window, minimality and normalisation</a></li>
+<li><a href="../fibonacci-zero-automata-normaliser/">Fibonacci normalisation: minimal letter-to-letter normalisers, the source figures, and two-sided non-sequentiality</a></li>
+<li><a href="../fibonacci-zero-automata-skew-binary-counterexample/">The minimal-polynomial hypothesis cannot be dropped: skew binary (canonical system of beta = 2)</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Word algebra · Independent mathematical research
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.top","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      
+        <script src="../assets/vendor/katex.min.js"></script>
+      
+        <script src="../assets/math.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2513 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research on words, periods, tableaux and the operations that connect them.">
+      
+      
+      
+        <link rel="canonical" href="https://spin-arb.github.io/word-algebra/cyclic-bifix-cut-advance/">
+      
+      
+      
+        <link rel="prev" href="../critical-factorisation/">
+      
+      
+        <link rel="next" href="../ebwt-swap-surgery/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/mark.svg">
+      <meta name="generator" content="zensical-0.0.71">
+    
+    
+      
+        <title>Cut-advance permutations, cyclic derived bifix codes, coset automata, and internal-transformation surgery - Word algebra</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.68ef4dbf.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/vendor/katex.min.css">
+    
+      <link rel="stylesheet" href="../assets/site.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Word algebra" class="md-header__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Word algebra
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cut-advance permutations, cyclic derived bifix codes, coset automata, and internal-transformation surgery
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Word algebra" class="md-nav__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    Word algebra
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Word algebra
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Catalogue
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Structures
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Structures
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Period sets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plactic-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plactic monoid
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operators
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Operators
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guarded-first-return-pullback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guarded first-return pullback and exact linearity classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schur-guarded-first-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operator: Schur-Complement Guarded First-Return Transfer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schensted-insertion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Schensted insertion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Constructions
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Constructions
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-order-assembly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Assembly of local first-return cyclic orders into a primitive necklace
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-realisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Binary realisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-commutation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Biword commutation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-block-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Block refinement, canonical cut insertion, and exact assembly for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-period/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central local period
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../central-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../certified-free-hull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Certified hull rewriting: free, ω-free, ζ-free and right-unitary hulls of a finite set of words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../derivation-branching-poset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compatible-Cut Derivation, Branching Posets, and Boundary-Annotated Linear Derivation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../singer-transvection-first-return-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Construction: Singer+Transvection First-Return Prefix Code
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../critical-factorisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Critical factorisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cut-advance permutations, cyclic derived bifix codes, coset automata, and internal-transformation surgery
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cut-advance permutations, cyclic derived bifix codes, coset automata, and internal-transformation surgery
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#notation-and-ambient-conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Notation and ambient conventions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c1-cut-advance-bijection-tildephi_z-cyclic-degree-k-and-multi-orbit-bifix-decoding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        C1. Cut-advance bijection <span class="arithmatex">\(\tilde{\phi}_Z\)</span>, cyclic degree <span class="arithmatex">\(k\)</span>, and multi-orbit bifix decoding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c2-cyclic-derived-bifix-code-partialz-and-canonical-suffix-code-partition-of-pz" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        C2. Cyclic derived bifix code <span class="arithmatex">\(\partial(Z)\)</span> and canonical suffix-code partition of <span class="arithmatex">\(P(Z)\)</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c3-bipartite-incidence-graph-gz-and-quotient-coset-automaton-cz" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        C3. Bipartite incidence graph <span class="arithmatex">\(G(Z)\)</span> and quotient coset automaton <span class="arithmatex">\(C(Z)\)</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c4-generalized-internal-transformation-surgery-t_xz" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        C4. Generalized internal-transformation surgery <span class="arithmatex">\(T_x(Z)\)</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c5-exact-enumeration-of-w-complete-bifix-codes-and-stallings-folding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        C5. Exact enumeration of <span class="arithmatex">\([w]\)</span>-complete bifix codes and Stallings folding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ebwt-swap-surgery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  eBWT Adjacent-Swap Surgery and Closed-Form Binary Fibre Reconstruction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-transitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact binary period sets before and after appending
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../derived-ebwt-branching-oracle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact Derived-eBWT, Zero-Extra-Depth Branching Oracle, and O(n) k-Bonacci BWT-RLE Constructions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cycle-fibre-enumeration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact inversion and fibre enumeration for local first-return cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-observation-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact observation-space return constructions and affine-induction classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automata-normaliser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fibonacci normalisation: minimal letter-to-letter normalisers, the source figures, and two-sided non-sequentiality
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maximal-suffix-critical-cut/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Maximal-suffix cut
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../partial-period-histories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reconstructing a partially observed period history
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-history-observation-bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reconstructing after erasing prefix observations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-return-morphism-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The Finite Return-Morphism (S-adic) Graph and Exact Free-Group Algorithms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../free-hull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The free hull, computed: flattening, hull factorisation and transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automata-skew-binary-counterexample/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The minimal-polynomial hypothesis cannot be dropped: skew binary (canonical system of beta = 2)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-envelope-return-decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three-envelope return decomposition, Krylov return operation, and dimension vs. cost
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numeration-zero-automata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Zero automata of linear numeration systems: carry states, the Fibonacci window, minimality and normalisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Laws
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-dendric-bifix-codes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Complete bifix codes, finite-index bases, and multi-orbit decoding on finite cyclic dendric words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conjugacy-equation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conjugacy equations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numeration-representation-counts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Counting representations in the Fibonacci system: an ℕ-linear representation on normal forms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../defect-theorem-graph-bound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Defect along flattening: the dependency-graph bound, refined and delimited
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-dendric-return-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dendric Languages and Return-Word Theory on Finite Cyclic Words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-sorting-coherence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exactly when biword sorting schedules agree
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automaton-states/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fibonacci zero automata: signed phi-polynomials as a model set, a second proof of the window, and the exact state count
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../field-dependent-polynomial-lifts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Field-dependent Koopman observation spaces and Frobenius-twist polynomial lifts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fine–Wilf and period graphs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trace-swap-path-coherence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Independent-letter swaps: normal forms and path coherence
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operation-preserving-forgetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Knuth equivalence and forgetting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compatible-cut-derivation-composition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws of Compatible-Cut Return Derivation, Composition, and Branching
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module-rigidity-and-hankel-return-blowup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws: (U, P_B)-Module Rigidity, Noncommutative Hankel Blowup, and Envelope Separations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-letter-local-cyclic-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-letter compatibility, catalysis, and obstructions of local first-return cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multiletter-local-cycle-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-letter local cyclic orders: injectivity, compatibility, catalysis, and splicing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ebwt-multi-necklace-first-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-Necklace (eBWT) Local First-Return Realisability and Fibre Laws
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../polynomial-lifts-and-stable-envelopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Polynomial lifting, finite-rank observation spaces, and stable envelopes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-order-realisability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Realisability, obstructions, and counting for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../return-derivation-branching-bwt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Return-Word Derivation Functoriality, Context Branching, eBWT Run Monotonicity, and Dendric-vs-BWT Separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statistic-transport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistic transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hull-rank-chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The hull rank chain r ≤ r_u ≤ r_ω ≤ r_f ≤ Card(X), its strictness and its transports
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-period-fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three periods
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zero-automaton-recognisability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  When is the zero automaton of a linear numeration system finite?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Derivations
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Derivations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../robinson-schensted/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Robinson–Schensted
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sources and standing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#notation-and-ambient-conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Notation and ambient conventions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c1-cut-advance-bijection-tildephi_z-cyclic-degree-k-and-multi-orbit-bifix-decoding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        C1. Cut-advance bijection <span class="arithmatex">\(\tilde{\phi}_Z\)</span>, cyclic degree <span class="arithmatex">\(k\)</span>, and multi-orbit bifix decoding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c2-cyclic-derived-bifix-code-partialz-and-canonical-suffix-code-partition-of-pz" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        C2. Cyclic derived bifix code <span class="arithmatex">\(\partial(Z)\)</span> and canonical suffix-code partition of <span class="arithmatex">\(P(Z)\)</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c3-bipartite-incidence-graph-gz-and-quotient-coset-automaton-cz" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        C3. Bipartite incidence graph <span class="arithmatex">\(G(Z)\)</span> and quotient coset automaton <span class="arithmatex">\(C(Z)\)</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c4-generalized-internal-transformation-surgery-t_xz" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        C4. Generalized internal-transformation surgery <span class="arithmatex">\(T_x(Z)\)</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c5-exact-enumeration-of-w-complete-bifix-codes-and-stallings-folding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        C5. Exact enumeration of <span class="arithmatex">\([w]\)</span>-complete bifix codes and Stallings folding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="cut-advance-permutations-cyclic-derived-bifix-codes-coset-automata-and-internal-transformation-surgery">Cut-advance permutations, cyclic derived bifix codes, coset automata, and internal-transformation surgery<a class="headerlink" href="#cut-advance-permutations-cyclic-derived-bifix-codes-coset-automata-and-internal-transformation-surgery" title="Permanent link">&para;</a></h1>
+<div class="record-statement">
+<p>Constructs five interlocked exact operations on finite bifix codes Z in the cyclic factor language L([w]) of a finite cyclic word [w] of length N: (C1) the N-periodic cut-advance bijection tilde_phi_Z(i) = i + |z^+(i)|, its projection phi_Z in Sym(Z/NZ), constant-straddle degree k = d_[w](Z) = (1/N) sum |z^+(i)|, and multi-orbit decoder {[w]_O : O in Orb(phi_Z)}; (C2) the cyclic derived-code operator partial(Z) of degree k-1 given equivalently algebraically by max_{pref,suff}(K(Z) U (P(Z) cap S(Z))) and geometrically by tilde_phi_{partial(Z)}(i) = min(tilde_phi_Z(i), max{tilde_phi_Z(r) : r &lt; i &lt; tilde_phi_Z(r)}), together with the canonical partition P(Z) = bigsqcup_{t=1}^k Y_t into k [w]-complete suffix codes; (C3) the bipartite incidence graph G(Z) and quotient coset automaton C(Z) (which coincides with Stallings&#x27; folded graph St(Z) whenever every u in I(Z) has acyclic extension graph); (C4) generalized BPR internal-transformation surgery T_x(Z) (including the unary self-overlapping run-bridging case) with its exact universal-cover transposition action; and (C5) exact backtracking enumeration of all [w]-complete bifix codes up to length L and exact Stallings folding.</p>
+<p class="record-standing"><strong>Standing</strong> independently-proved (all constructions, equivalences, and exact correctness arguments proved here; unchecked by a second reader); classical foundations in Berstel-Perrin-Reutenauer (2009) and Berthé-De Felice-Dolce-Leroy-Perrin-Reutenauer-Rindone (2015) cited bibliographically</p>
+</div>
+
+<h2 id="notation-and-ambient-conventions">Notation and ambient conventions<a class="headerlink" href="#notation-and-ambient-conventions" title="Permanent link">&para;</a></h2>
+<p>Let <span class="arithmatex">\(A\)</span> be a finite alphabet of cardinality <span class="arithmatex">\(d = |A| \ge 2\)</span>, and let <span class="arithmatex">\([w]\)</span> be a finite cyclic word represented by <span class="arithmatex">\(w = w_0 w_1 \cdots w_{N-1} \in A^N\)</span> with <span class="arithmatex">\(\mathrm{Alph}(w) = A\)</span>. Its bi-infinite periodic lift is <span class="arithmatex">\(w^\infty : \mathbb{Z} \to A\)</span>, <span class="arithmatex">\(w^\infty(i) = w_{i \bmod N}\)</span>, and its cyclic factor language is <span class="arithmatex">\(L([w]) = \{ w^\infty[i : i + n] : i \in \mathbb{Z},\, n \ge 0 \}\)</span> (note that <span class="arithmatex">\(L([w])\)</span> includes factors of length <span class="arithmatex">\(\ge N\)</span>, whereas <span class="arithmatex">\(L_{&lt; N}([w])\)</span> denotes factors of length strictly below <span class="arithmatex">\(N\)</span>).</p>
+<p>For any <span class="arithmatex">\(u \in L([w])\)</span>, define the left extensions <span class="arithmatex">\(L_{[w]}(u) = \{a \in A : au \in L([w])\}\)</span>, right extensions <span class="arithmatex">\(R_{[w]}(u) = \{b \in A : ub \in L([w])\}\)</span>, bilateral extensions <span class="arithmatex">\(B_{[w]}(u) = \{(a, b) \in A^2 : aub \in L([w])\}\)</span>, bipartite extension graph <span class="arithmatex">\(E_{[w]}(u)\)</span> on <span class="arithmatex">\(L_{[w]}(u) \sqcup R_{[w]}(u)\)</span> with edge set <span class="arithmatex">\(B_{[w]}(u)\)</span>, right-branching weight <span class="arithmatex">\(r(u) = |R_{[w]}(u)| - 1\)</span>, and Cassaigne multiplicity <span class="arithmatex">\(m_{[w]}(u) = |B_{[w]}(u)| - |L_{[w]}(u)| - |R_{[w]}(u)| + 1\)</span>.</p>
+<p>For a finite bifix code <span class="arithmatex">\(Z \subset L([w]) \setminus \{\varepsilon\}\)</span> (both prefix-free and suffix-free), let:</p>
+<ul>
+<li><span class="arithmatex">\(P(Z)\)</span> be the set of proper prefixes of <span class="arithmatex">\(Z\)</span> (including <span class="arithmatex">\(\varepsilon\)</span>);</li>
+<li><span class="arithmatex">\(S(Z)\)</span> be the set of proper suffixes of <span class="arithmatex">\(Z\)</span> (including <span class="arithmatex">\(\varepsilon\)</span>);</li>
+<li><span class="arithmatex">\(I(Z) = \{ u \in A^* : \exists x, y \in A^+,\, x u y \in Z \}\)</span> be the set of strict internal factors of <span class="arithmatex">\(Z\)</span> (note <span class="arithmatex">\(\varepsilon \in I(Z)\)</span> whenever <span class="arithmatex">\(\max_{z \in Z}|z| \ge 2\)</span>);</li>
+<li><span class="arithmatex">\(K(Z) = Z \cap I(Z)\)</span> be the strict internal kernel of <span class="arithmatex">\(Z\)</span>;</li>
+<li><span class="arithmatex">\(H_{[w]}(Z) = L([w]) \setminus (L([w]) Z L([w]))\)</span> be the set of <span class="arithmatex">\(Z\)</span>-factor-free words in <span class="arithmatex">\(L([w])\)</span>.</li>
+</ul>
+<hr />
+<h2 id="c1-cut-advance-bijection-tildephi_z-cyclic-degree-k-and-multi-orbit-bifix-decoding">C1. Cut-advance bijection <span class="arithmatex">\(\tilde{\phi}_Z\)</span>, cyclic degree <span class="arithmatex">\(k\)</span>, and multi-orbit bifix decoding<a class="headerlink" href="#c1-cut-advance-bijection-tildephi_z-cyclic-degree-k-and-multi-orbit-bifix-decoding" title="Permanent link">&para;</a></h2>
+<p><strong>Domain.</strong> A finite <span class="arithmatex">\([w]\)</span>-complete bifix code <span class="arithmatex">\(Z \subset L([w]) \setminus \{\varepsilon\}\)</span> (by Law L1 in <a href="../cyclic-dendric-bifix-codes/">cyclic-dendric-bifix-codes.md</a>, prefix-completeness on <span class="arithmatex">\([w]\)</span>, suffix-completeness on <span class="arithmatex">\([w]\)</span>, and <span class="arithmatex">\(L([w])\)</span>-maximality are equivalent).</p>
+<p><strong>Forward construction.</strong></p>
+<ol>
+<li>For each position <span class="arithmatex">\(i \in \mathbb{Z}/N\mathbb{Z}\)</span>, let <span class="arithmatex">\(z^+(i) \in Z\)</span> be the unique codeword occurring as a prefix of the right ray <span class="arithmatex">\(w^\infty[i : \infty)\)</span>, and <span class="arithmatex">\(z^-(i) \in Z\)</span> the unique codeword occurring as a suffix of <span class="arithmatex">\(w^\infty(-\infty : i]\)</span>.</li>
+<li>
+<p>Define the <strong><span class="arithmatex">\(N\)</span>-periodic cut-advance lift</strong> <span class="arithmatex">\(\tilde{\phi}_Z : \mathbb{Z} \to \mathbb{Z}\)</span> and its projection <span class="arithmatex">\(\phi_Z \in \mathrm{Sym}(\mathbb{Z}/N\mathbb{Z})\)</span> by
+    $<span class="arithmatex">\(\tilde{\phi}_Z(i) = i + |z^+(i \bmod N)|, \qquad \phi_Z(i \bmod N) = \tilde{\phi}_Z(i) \bmod N.\)</span>$
+    Injectivity of <span class="arithmatex">\(\tilde{\phi}_Z\)</span> follows immediately from suffix-freeness of <span class="arithmatex">\(Z\)</span> (even when <span class="arithmatex">\(\max_{z \in Z}|z| \ge N\)</span>): if <span class="arithmatex">\(i_1 &lt; i_2\)</span> had <span class="arithmatex">\(\tilde{\phi}_Z(i_1) = \tilde{\phi}_Z(i_2)\)</span>, then <span class="arithmatex">\(z^+(i_2)\)</span> would be a proper suffix of <span class="arithmatex">\(z^+(i_1)\)</span>. Since <span class="arithmatex">\(\tilde{\phi}_Z(i + N) = \tilde{\phi}_Z(i) + N\)</span>, <span class="arithmatex">\(\phi_Z\)</span> is injective on finite <span class="arithmatex">\(\mathbb{Z}/N\mathbb{Z}\)</span>, hence a bijection, and <span class="arithmatex">\(\tilde{\phi}_Z\)</span> is a bijection of <span class="arithmatex">\(\mathbb{Z}\)</span>.</p>
+</li>
+<li>
+<p>The <strong>cyclic parse degree</strong> is the exact integer
+    $<span class="arithmatex">\(k = d_{[w]}(Z) = \frac{1}{N} \sum_{i=0}^{N-1} |z^+(i)| = c_Z(j) := \#\{ i \in \mathbb{Z} : i \le j &lt; \tilde{\phi}_Z(i) \} \quad (\text{constant in } j \in \mathbb{Z}).\)</span>$</p>
+</li>
+<li>
+<p>Decompose <span class="arithmatex">\(\phi_Z\)</span> into disjoint cycles (orbits) <span class="arithmatex">\(O = (i_0, i_1, \dots, i_{m-1}) \in \mathrm{Orb}(\phi_Z)\)</span>. Fix a bijection <span class="arithmatex">\(f_Z : B_Z \xrightarrow{\sim} Z\)</span> (coding morphism <span class="arithmatex">\(f_Z : B_Z^* \to A^*\)</span>). Each orbit <span class="arithmatex">\(O\)</span> carries:</p>
+<ul>
+<li>a <strong>winding number</strong> <span class="arithmatex">\(w(O) = \frac{1}{N} \sum_{t=0}^{m-1} |z^+(i_t)| \in \mathbb{Z}_{\ge 1}\)</span>, with <span class="arithmatex">\(\sum_{O \in \mathrm{Orb}(\phi_Z)} w(O) = k\)</span>;</li>
+<li>a <strong>decoded cyclic word</strong> <span class="arithmatex">\([w]_O = [f_Z^{-1}(z^+(i_0)) \cdots f_Z^{-1}(z^+(i_{m-1}))]\)</span> of length <span class="arithmatex">\(|O|\)</span> over <span class="arithmatex">\(B_Z\)</span>, satisfying <span class="arithmatex">\(f_Z([w]_O) = [w]^{w(O)}\)</span> as cyclic words;</li>
+<li>the <strong>multi-orbit decoded union language</strong> <span class="arithmatex">\(L_{\mathrm{dec}}([w], Z) = \bigcup_{O \in \mathrm{Orb}(\phi_Z)} L([w]_O)\)</span>.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Inverse / reconstruction on the image.</strong> Applying the coding morphism <span class="arithmatex">\(f_Z\)</span> to any single orbit <span class="arithmatex">\([w]_O\)</span> recovers <span class="arithmatex">\([w]^{w(O)}\)</span>, and taking its primitive root recovers the primitive root of <span class="arithmatex">\([w]\)</span> (together with <span class="arithmatex">\(N = \sum_{O} |O|\)</span> recovering the exact power <span class="arithmatex">\(r = N / N_{\mathrm{prim}}\)</span>). Moreover, because every position <span class="arithmatex">\(i \in \mathbb{Z}/N\mathbb{Z}\)</span> belongs to a unique orbit <span class="arithmatex">\(O \in \mathrm{Orb}(\phi_Z)\)</span>, the union language satisfies the exact inverse-image identity <span class="arithmatex">\(L_{\mathrm{dec}}([w], Z) = f_Z^{-1}(L([w]))\)</span> (Law L7).</p>
+<p><strong>Boundary cases.</strong></p>
+<ul>
+<li><span class="arithmatex">\(k = 1\)</span>: forces <span class="arithmatex">\(|z^+(i)| = 1\)</span> for all <span class="arithmatex">\(i\)</span>, so <span class="arithmatex">\(Z = A\)</span>, <span class="arithmatex">\(\phi_A(i) = i + 1 \pmod N\)</span>, 1 orbit of winding <span class="arithmatex">\(1\)</span>, <span class="arithmatex">\([w]_O = [w]\)</span>.</li>
+<li>Uniform code <span class="arithmatex">\(Z = L_k([w])\)</span>: <span class="arithmatex">\(\phi_{L_k}(i) = i + k \pmod N\)</span>, with <span class="arithmatex">\(\gcd(N, k)\)</span> orbits each of length <span class="arithmatex">\(N / \gcd(N, k)\)</span> and winding <span class="arithmatex">\(k / \gcd(N, k)\)</span>.</li>
+<li>Non-primitive power <span class="arithmatex">\([v^r]\)</span>: <span class="arithmatex">\(\phi_Z\)</span> lifts identically from <span class="arithmatex">\([v]\)</span>, multiplying every orbit length or orbit count while keeping <span class="arithmatex">\(d_{[v^r]}(Z) = d_{[v]}(Z)\)</span> and <span class="arithmatex">\(L_{\mathrm{dec}}([v^r], Z) = L_{\mathrm{dec}}([v], Z)\)</span>.</li>
+<li>Codewords of length <span class="arithmatex">\(\ge N\)</span>: handled seamlessly on the universal cover <span class="arithmatex">\(\mathbb{Z}\)</span> without wraparound ambiguity.</li>
+</ul>
+<p><strong>Reference implementation:</strong> <code>analyze_bifix_on_cyclic_word</code> in <a href="https://github.com/spin-arb/word-algebra/blob/603093ba65b94efc6afcc662e0167718c28ad369/research/factorisation-and-periodicity/cyclic-dendric-bifix-codes/bifix_cyclic.py">bifix_cyclic.py</a>; complexity <span class="arithmatex">\(O(N \cdot \max_{z \in Z}|z|)\)</span> time.</p>
+<hr />
+<h2 id="c2-cyclic-derived-bifix-code-partialz-and-canonical-suffix-code-partition-of-pz">C2. Cyclic derived bifix code <span class="arithmatex">\(\partial(Z)\)</span> and canonical suffix-code partition of <span class="arithmatex">\(P(Z)\)</span><a class="headerlink" href="#c2-cyclic-derived-bifix-code-partialz-and-canonical-suffix-code-partition-of-pz" title="Permanent link">&para;</a></h2>
+<p><strong>Domain.</strong> Any <span class="arithmatex">\([w]\)</span>-complete bifix code <span class="arithmatex">\(Z \subset L([w]) \setminus \{\varepsilon\}\)</span> of cyclic degree <span class="arithmatex">\(k \ge 2\)</span>.</p>
+<p><strong>Two equivalent constructions (proved identical in Law L2):</strong></p>
+<ol>
+<li>
+<p><strong>Algebraic construction (<code>derived_bifix_code_algebraic</code>):</strong> Set <span class="arithmatex">\(W(Z) := \big(K(Z) \cup (P(Z) \cap S(Z))\big) \setminus \{\varepsilon\}\)</span> and retain all elements maximal under both prefix and suffix orders:
+    $<span class="arithmatex">\(\partial(Z) := \{ u \in W(Z) : \nexists v \in W(Z) \setminus \{u\} \text{ with } u \text{ a prefix or suffix of } v \}.\)</span>$</p>
+</li>
+<li>
+<p><strong>Geometric universal-cover construction (<code>derived_bifix_code_geometric</code>):</strong> For each <span class="arithmatex">\(i \in \mathbb{Z}\)</span>, set
+    $<span class="arithmatex">\(\tilde{\phi}_{\partial(Z)}(i) := \min\!\Big(\tilde{\phi}_Z(i),\; \max\{\tilde{\phi}_Z(r) : r &lt; i &lt; \tilde{\phi}_Z(r)\}\Big),\)</span>$
+    and read <span class="arithmatex">\(\partial(Z) = \{ w^\infty[i : \tilde{\phi}_{\partial(Z)}(i)] : i \in \mathbb{Z}/N\mathbb{Z} \}\)</span>.</p>
+</li>
+</ol>
+<p><strong>Canonical suffix-code and prefix-code partitions.</strong> Iterating <span class="arithmatex">\(\partial\)</span> produces the descending chain <span class="arithmatex">\(Z = Z_k \to Z_{k-1} \to \dots \to Z_1 = A\)</span> with nested proper prefixes <span class="arithmatex">\(P(Z_k) \supseteq P(Z_{k-1}) \supseteq \dots \supseteq P(Z_1) = \{\varepsilon\}\)</span> and strict internal factors <span class="arithmatex">\(I(Z_k) \supseteq I(Z_{k-1}) \supseteq \dots \supseteq I(Z_1) = \emptyset\)</span>. Setting <span class="arithmatex">\(P(Z_0) := \emptyset\)</span>, the differences
+$<span class="arithmatex">\(Y_t := P(Z_{k+1-t}) \setminus P(Z_{k-t}) \qquad (1 \le t \le k)\)</span>$
+form an exact disjoint partition <span class="arithmatex">\(P(Z) = \bigsqcup_{t=1}^k Y_t\)</span> into <span class="arithmatex">\(k\)</span> <span class="arithmatex">\([w]\)</span>-complete suffix codes, where the proper suffixes of <span class="arithmatex">\(Y_1\)</span> coincide with <span class="arithmatex">\(I(Z)\)</span>. Symmetrically, <span class="arithmatex">\(S(Z) = \bigsqcup_{t=1}^k X_t\)</span> partitions <span class="arithmatex">\(S(Z)\)</span> into <span class="arithmatex">\(k\)</span> <span class="arithmatex">\([w]\)</span>-complete prefix codes with proper prefixes of <span class="arithmatex">\(X_1\)</span> equal to <span class="arithmatex">\(I(Z)\)</span>.</p>
+<p><strong>Complexity.</strong> The geometric formula computes <span class="arithmatex">\(\partial(Z)\)</span> in <span class="arithmatex">\(O(N \cdot \max_{z \in Z}|z|)\)</span> time without enumerating <span class="arithmatex">\(P(Z) \cap S(Z)\)</span>.</p>
+<hr />
+<h2 id="c3-bipartite-incidence-graph-gz-and-quotient-coset-automaton-cz">C3. Bipartite incidence graph <span class="arithmatex">\(G(Z)\)</span> and quotient coset automaton <span class="arithmatex">\(C(Z)\)</span><a class="headerlink" href="#c3-bipartite-incidence-graph-gz-and-quotient-coset-automaton-cz" title="Permanent link">&para;</a></h2>
+<p><strong>Domain.</strong> Any finite bifix code <span class="arithmatex">\(Z \subset A^+\)</span> (completeness not required).</p>
+<p><strong>Construction (<code>incidence_graph_and_coset_automaton</code>).</strong></p>
+<ol>
+<li><strong>Incidence graph <span class="arithmatex">\(G(Z)\)</span>:</strong> Bipartite graph with vertex set <span class="arithmatex">\((P(Z) \setminus \{\varepsilon\}) \sqcup (S(Z) \setminus \{\varepsilon\})\)</span> and one edge <span class="arithmatex">\((p, s)\)</span> for each non-trivial split <span class="arithmatex">\(p s \in Z\)</span> (<span class="arithmatex">\(p, s \in A^+\)</span>). Thus <span class="arithmatex">\(|V(G(Z))| = |P(Z)| + |S(Z)| - 2\)</span> and <span class="arithmatex">\(|E(G(Z))| = \sum_{z \in Z}(|z| - 1)\)</span>.</li>
+<li><strong>Coset equivalence <span class="arithmatex">\(\gamma_Z\)</span>:</strong> On <span class="arithmatex">\(P(Z)\)</span>, set <span class="arithmatex">\([\varepsilon] := \{\varepsilon\}\)</span> and identify <span class="arithmatex">\(p_1 \equiv_{\gamma_Z} p_2\)</span> whenever <span class="arithmatex">\(p_1, p_2 \in P(Z) \setminus \{\varepsilon\}\)</span> lie in the same connected component of <span class="arithmatex">\(G(Z)\)</span>. Every edge <span class="arithmatex">\((p, s)\)</span> satisfies <span class="arithmatex">\(H p s = H \implies H p = H s^{-1}\)</span> in <span class="arithmatex">\(F_A\)</span> (for <span class="arithmatex">\(H = \langle Z \rangle\)</span>), so <span class="arithmatex">\(p_1 \equiv_{\gamma_Z} p_2 \implies H p_1 = H p_2\)</span>.</li>
+<li><strong>Coset automaton <span class="arithmatex">\(C(Z)\)</span>:</strong> Directed <span class="arithmatex">\(A\)</span>-labeled graph on vertex set <span class="arithmatex">\(\{0 = [\varepsilon]\} \cup \mathrm{Comp}(G(Z))\)</span> (size <span class="arithmatex">\(1 + \#\mathrm{Comp}(G(Z))\)</span>), obtained by quotienting the prefix trie <span class="arithmatex">\(\mathcal{T}_P(Z)\)</span>: for each <span class="arithmatex">\(p \in P(Z)\)</span> and <span class="arithmatex">\(a \in A\)</span> with <span class="arithmatex">\(pa \in P(Z) \cup Z\)</span>, add edge <span class="arithmatex">\([p] \xrightarrow{a} [pa]\)</span> if <span class="arithmatex">\(pa \in P(Z)\)</span> and <span class="arithmatex">\([p] \xrightarrow{a} 0\)</span> if <span class="arithmatex">\(pa \in Z\)</span>.</li>
+</ol>
+<p><strong>Relation to Stallings folding.</strong> Every identification in <span class="arithmatex">\(\gamma_Z\)</span> is forced by Stallings folding of the flower automaton <span class="arithmatex">\(\mathcal{F}(Z)\)</span>, so <span class="arithmatex">\(\mathrm{St}(Z)\)</span> is always a quotient of <span class="arithmatex">\(C(Z)\)</span>. Whenever <span class="arithmatex">\(C(Z)\)</span> is reversible (deterministic and co-deterministic) — in particular whenever every <span class="arithmatex">\(u \in I(Z)\)</span> has an acyclic extension graph <span class="arithmatex">\(E_{[w]}(u)\)</span> (Law L4) — no further folds are possible and <span class="arithmatex">\(C(Z) = \mathrm{St}(Z)\)</span> identically.</p>
+<hr />
+<h2 id="c4-generalized-internal-transformation-surgery-t_xz">C4. Generalized internal-transformation surgery <span class="arithmatex">\(T_x(Z)\)</span><a class="headerlink" href="#c4-generalized-internal-transformation-surgery-t_xz" title="Permanent link">&para;</a></h2>
+<p><strong>Domain.</strong> A <span class="arithmatex">\([w]\)</span>-complete bifix code <span class="arithmatex">\(Z \subset L([w]) \setminus \{\varepsilon\}\)</span> of cyclic degree <span class="arithmatex">\(k\)</span> and a non-empty <span class="arithmatex">\(Z\)</span>-factor-free word <span class="arithmatex">\(x \in H_{[w]}(Z) \setminus \{\varepsilon\}\)</span> with <span class="arithmatex">\(w^\infty\)</span> not covered by overlapping <span class="arithmatex">\(x\)</span>-chains (in particular <span class="arithmatex">\(w \notin c^*\)</span> when <span class="arithmatex">\(x = c^r\)</span>).</p>
+<p><strong>Two layers of construction:</strong></p>
+<ol>
+<li>
+<p><strong>Factor-maximal expansion (<code>factor_maximal_internal_expand</code>),</strong> when <span class="arithmatex">\(L_{[w]}(x)x \cup xR_{[w]}(x) \subseteq Z\)</span>:</p>
+<ul>
+<li>
+<p><em>Non-unary or non-self-overlapping case</em> (<span class="arithmatex">\(x \neq c^r\)</span> or <span class="arithmatex">\(c^{r+1} \notin L([w])\)</span>):
+ $<span class="arithmatex">\(T_x(Z) = \big(Z \setminus (L_{[w]}(x)x \cup xR_{[w]}(x))\big) \cup \{x\} \cup \{axb : (a, b) \in B_{[w]}(x)\}.\)</span>$</p>
+</li>
+<li>
+<p><em>Unary self-overlapping case</em> (<span class="arithmatex">\(x = c^r\)</span> with <span class="arithmatex">\(c^{r+1} \in L([w])\)</span> and <span class="arithmatex">\(w \notin c^*\)</span>):
+ $<span class="arithmatex">\(T_x(Z) = \big(Z \setminus (L_{[w]}(x)x \cup xR_{[w]}(x))\big) \cup \{c^r\} \cup \{a c^m b \in L([w]) : a, b \in A \setminus \{c\},\, m \ge r\}.\)</span>$
+   In both cases, the universal-cover cut-advance lift transforms by the exact left-to-right adjacent-transposition product
+   $<span class="arithmatex">\(\tilde{\phi}_{T_x(Z)} = \tilde{\phi}_Z \circ \prod_{i \in \mathrm{Occ}_{w^\infty}(x)}^{\nearrow} (i - 1,\; i),\)</span>$
+   preserving the cyclic degree <span class="arithmatex">\(k\)</span>, flipping the permutation parity by <span class="arithmatex">\((-1)^{|\mathrm{Occ}_{[w]}(x)|}\)</span>, and shifting cardinality by <span class="arithmatex">\(m_{[w]}(x)\)</span> (non-unary) or <span class="arithmatex">\(\sum_{m=r}^{m_{\max}(c)} m_{[w]}(c^m)\)</span> (unary) (Law L9).</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Full BPR cut-bridging expansion (<code>full_bpr_internal_expand</code>),</strong> for arbitrary <span class="arithmatex">\(x \in H_{[w]}(Z) \setminus \{\varepsilon\}\)</span>:</p>
+<ul>
+<li>At every occurrence <span class="arithmatex">\(i \in \mathrm{Occ}_{[w]}(x)\)</span>, set the new length to <span class="arithmatex">\(|x|\)</span> (placing <span class="arithmatex">\(x\)</span> in <span class="arithmatex">\(T_x(Z)\)</span>).</li>
+<li>At every <span class="arithmatex">\(j \notin \mathrm{Occ}_{[w]}(x)\)</span>, start at <span class="arithmatex">\(e = j + |z^+(j)|\)</span>, and while <span class="arithmatex">\((e - |x|) \bmod N \in \mathrm{Occ}_{[w]}(x)\)</span>, follow the overlapping chain <span class="arithmatex">\(e \leftarrow (e - |x|) + |z^+((e - |x|) \bmod N)|\)</span>, setting the new length at <span class="arithmatex">\(j\)</span> to <span class="arithmatex">\(e - j\)</span>.
+When the chain terminates at every <span class="arithmatex">\(j\)</span>, the resulting codeword set <span class="arithmatex">\(T_x(Z)\)</span> is a <span class="arithmatex">\([w]\)</span>-complete bifix code of the same cyclic degree <span class="arithmatex">\(k\)</span> with strictly larger quadratic potential <span class="arithmatex">\(\sum_{i=0}^{N-1} |z^+(i)|^2\)</span>.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="c5-exact-enumeration-of-w-complete-bifix-codes-and-stallings-folding">C5. Exact enumeration of <span class="arithmatex">\([w]\)</span>-complete bifix codes and Stallings folding<a class="headerlink" href="#c5-exact-enumeration-of-w-complete-bifix-codes-and-stallings-folding" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Exact enumerator (<code>enumerate_complete_bifix_codes</code>):</strong> Assigns codeword lengths <span class="arithmatex">\(\ell_i \in \{1, \dots, L\}\)</span> sequentially across <span class="arithmatex">\(i \in \{0, \dots, N-1\}\)</span> with three exact invariants enforced at every branch: (i) prefix- and suffix-freeness of the chosen codeword set, (ii) prefix-forced propagation (all occurrences of a chosen word <span class="arithmatex">\(z\)</span> simultaneously receive length <span class="arithmatex">\(|z|\)</span>), and (iii) endpoint bijectivity (<span class="arithmatex">\((i + \ell_i) \bmod N\)</span> pairwise distinct) plus degree-sum pruning <span class="arithmatex">\(\sum \ell_i \le k_{\max} N\)</span>. Finds every <span class="arithmatex">\([w]\)</span>-complete bifix code in <span class="arithmatex">\(L_{\le L}([w])\)</span> of degree <span class="arithmatex">\(\le k_{\max}\)</span> without duplicates or heuristics.</li>
+<li><strong>Exact Stallings folding (<code>stallings_fold</code>):</strong> Builds the flower automaton <span class="arithmatex">\(\mathcal{F}(Z)\)</span> over <span class="arithmatex">\(A\)</span>, iteratively folds conflicting outgoing and incoming edges of equal label via union-find (preserving base vertex <span class="arithmatex">\(0\)</span>), and returns <span class="arithmatex">\((|V|, |E|, \mathrm{rk} = |E| - |V| + 1, \text{is\_free\_basis} \iff |Z| = \mathrm{rk}, \text{is\_finite\_index} \iff \text{all } v \text{ have } \mathrm{outdeg} = \mathrm{indeg} = d, \text{index} = |V| \text{ or } \infty)\)</span>.</li>
+</ul>
+<p><strong>Worked example.</strong> On the Fibonacci Christoffel word <span class="arithmatex">\([w] = [00100101]\)</span> (<span class="arithmatex">\(N = 8, d = 2, M_{\max} = 5\)</span>):</p>
+<ul>
+<li>Uniform degree-2 code <span class="arithmatex">\(Z_0 = L_2([w]) = \{00, 01, 10\}\)</span>: <span class="arithmatex">\(\phi_{Z_0}(i) = i + 2 \pmod 8\)</span>, 2 orbits <span class="arithmatex">\((0,2,4,6)\)</span> and <span class="arithmatex">\((1,3,5,7)\)</span> of winding <span class="arithmatex">\([1, 1]\)</span>; <span class="arithmatex">\(\mathrm{St}(Z_0)\)</span> has 2 vertices (even-length index-2 subgroup of <span class="arithmatex">\(F_2\)</span>).</li>
+<li>Expanding at <span class="arithmatex">\(x = 1\)</span> (<span class="arithmatex">\(|\mathrm{Occ}(1)| = 3\)</span>, odd) gives <span class="arithmatex">\(Z_1 = \{00, 010, 1\}\)</span>: <span class="arithmatex">\(\phi_{Z_1} = \phi_{Z_0} \circ (1,2)(4,5)(6,7)\)</span> is a single 8-cycle of winding <span class="arithmatex">\([2]\)</span> decoding <span class="arithmatex">\([w]^2\)</span> into the single 3-letter cyclic word <span class="arithmatex">\([0, 2, 1, 2, 1, 0, 2, 1]\)</span> (dendricity horizon <span class="arithmatex">\(M_{\mathrm{dec}} = 1\)</span>); <span class="arithmatex">\(\mathrm{St}(Z_1)\)</span> has 2 vertices (even-<span class="arithmatex">\(0\)</span>-count index-2 subgroup of <span class="arithmatex">\(F_2\)</span>).</li>
+<li>Expanding at unary <span class="arithmatex">\(x = 0\)</span> (<span class="arithmatex">\(|\mathrm{Occ}(0)| = 5\)</span>, odd) bridges <span class="arithmatex">\(0\)</span>-runs into <span class="arithmatex">\(Z_2 = \{0, 1001, 101\}\)</span>: single 8-cycle of winding <span class="arithmatex">\([2]\)</span>, <span class="arithmatex">\(|Z_2| = 3\)</span>, free basis of the even-<span class="arithmatex">\(1\)</span>-count index-2 subgroup of <span class="arithmatex">\(F_2\)</span>.</li>
+</ul>
+<h2 id="record-details">Record details<a class="headerlink" href="#record-details" title="Permanent link">&para;</a></h2>
+<dl class="record-meta">
+<dt>Library identifier</dt><dd><a href="/word-algebra/cyclic-bifix-cut-advance/">cyclic-bifix-cut-advance</a></dd>
+<dt>Record type</dt><dd>construction</dd>
+<dt>Notation</dt><dd>[w] (cyclic word of length N over A, |A|=d&gt;=2), L([w]) = L(w^inf), Z (bifix code in L([w])\{eps}), z^+(i), z^-(i), tilde_phi_Z (N-periodic bijection on Z), phi_Z in Sym(Z/NZ), Orb(phi_Z), w(O) (orbit winding number), [w]_O (decoded orbit word), L_dec([w],Z) = U_O L([w]_O), partial(Z) (derived bifix code), I(Z) (strict internal factors), K(Z) = Z cap I(Z), int_Z(u) = k-1-|u|+e_Z(u), G(Z) (incidence graph), C(Z) (coset automaton), St(Z) (Stallings folded graph), T_x(Z) (internal transformation)</dd>
+<dt>Hypotheses</dt><dd><ul><li>Finite alphabet A with d = |A| &gt;= 2</li><li>Finite non-empty cyclic word [w] of length N with Alph(w) = A (primitivity NOT required unless stated)</li><li>Finite bifix code Z subset L([w]) \ {eps} (prefix-free and suffix-free)</li></ul></dd>
+<dt>Source locators</dt><dd><ul><li>Berstel, Perrin &amp; Reutenauer (2009), Codes and Automata, Cambridge Univ. Press (Ch. 6: bifix codes, parse degree, derived codes, internal transformations; printed page/theorem locators not directly verified)</li><li>Berthé, De Felice, Dolce, Leroy, Perrin, Reutenauer &amp; Rindone (2015), Acyclic, connected and tree sets, Monatsh. Math. 176, 521-550 (arXiv:1308.4260); The finite index basis property, J. Pure Appl. Algebra 219, 2521-2537 (arXiv:1305.0127); Maximal bifix decoding, Discrete Math. 338, 725-742</li><li>Stallings (1983), Topology of finite graphs, Invent. Math. 71, 551-565</li><li>cow / cow-ch1-ms (codes and conjugacy); acow / acow-ms ch. 2 (Sturmian and central words, via <a href="/word-algebra/central-words/">library/constructions/central-words.md</a>)</li></ul></dd>
+<dt>Dependencies</dt><dd><ul><li><a href="/word-algebra/cyclic-dendric-bifix-codes/">library/laws/cyclic-dendric-bifix-codes.md</a></li><li><a href="/word-algebra/central-words/">library/constructions/central-words.md</a></li></ul></dd>
+<dt>Evidence locators</dt><dd><ul><li><a href="https://github.com/spin-arb/word-algebra/blob/603093ba65b94efc6afcc662e0167718c28ad369/research/factorisation-and-periodicity/cyclic-dendric-bifix-codes/log.md">research/factorisation-and-periodicity/cyclic-dendric-bifix-codes/log.md</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/603093ba65b94efc6afcc662e0167718c28ad369/research/factorisation-and-periodicity/cyclic-dendric-bifix-codes/bifix_cyclic.py">research/factorisation-and-periodicity/cyclic-dendric-bifix-codes/bifix_cyclic.py</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/603093ba65b94efc6afcc662e0167718c28ad369/research/factorisation-and-periodicity/cyclic-dendric-bifix-codes/verify_all.py">research/factorisation-and-periodicity/cyclic-dendric-bifix-codes/verify_all.py</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/603093ba65b94efc6afcc662e0167718c28ad369/research/factorisation-and-periodicity/cyclic-dendric-bifix-codes/verification-output.txt">research/factorisation-and-periodicity/cyclic-dendric-bifix-codes/verification-output.txt</a></li></ul></dd>
+</dl>
+
+<p><a href="https://github.com/spin-arb/word-algebra/blob/603093ba65b94efc6afcc662e0167718c28ad369/library/constructions/cyclic-bifix-cut-advance.md">Library file at its recorded revision</a> · <a href="https://github.com/spin-arb/word-algebra/pull/37">Integration #37</a> · <a href="../sources/">Sources and standing</a></p>
+<h2 id="computational-realisations-and-evidence">Computational realisations and evidence<a class="headerlink" href="#computational-realisations-and-evidence" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/603093ba65b94efc6afcc662e0167718c28ad369/research/factorisation-and-periodicity/cyclic-dendric-bifix-codes/bifix_cyclic.py">bifix_cyclic.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/603093ba65b94efc6afcc662e0167718c28ad369/research/factorisation-and-periodicity/cyclic-dendric-bifix-codes/log.md">log.md</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/603093ba65b94efc6afcc662e0167718c28ad369/research/factorisation-and-periodicity/cyclic-dendric-bifix-codes/verify_all.py">verify_all.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/603093ba65b94efc6afcc662e0167718c28ad369/research/factorisation-and-periodicity/cyclic-dendric-bifix-codes/verification-output.txt">verification-output.txt</a></li>
+</ul>
+<h2 id="read-alongside">Read alongside<a class="headerlink" href="#read-alongside" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../cyclic-dendric-bifix-codes/">Complete bifix codes, finite-index bases, and multi-orbit decoding on finite cyclic dendric words</a></li>
+<li><a href="../central-words/">Central words</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Word algebra · Independent mathematical research
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.top","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      
+        <script src="../assets/vendor/katex.min.js"></script>
+      
+        <script src="../assets/math.js"></script>
+      
+    
+  </body>
+</html>

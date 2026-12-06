@@ -1,0 +1,2635 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research on words, periods, tableaux and the operations that connect them.">
+      
+      
+      
+        <link rel="canonical" href="https://spin-arb.github.io/word-algebra/zero-automaton-recognisability/">
+      
+      
+      
+        <link rel="prev" href="../three-period-fine-wilf/">
+      
+      
+        <link rel="next" href="../robinson-schensted/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/mark.svg">
+      <meta name="generator" content="zensical-0.0.71">
+    
+    
+      
+        <title>When is the zero automaton of a linear numeration system finite? - Word algebra</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.68ef4dbf.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/vendor/katex.min.css">
+    
+      <link rel="stylesheet" href="../assets/site.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Word algebra" class="md-header__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Word algebra
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              When is the zero automaton of a linear numeration system finite?
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Word algebra" class="md-nav__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    Word algebra
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Word algebra
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Catalogue
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Structures
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Structures
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Period sets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plactic-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plactic monoid
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operators
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Operators
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guarded-first-return-pullback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guarded first-return pullback and exact linearity classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schur-guarded-first-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operator: Schur-Complement Guarded First-Return Transfer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schensted-insertion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Schensted insertion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Constructions
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Constructions
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-order-assembly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Assembly of local first-return cyclic orders into a primitive necklace
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-realisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Binary realisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-commutation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Biword commutation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-block-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Block refinement, canonical cut insertion, and exact assembly for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-period/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central local period
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../central-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../certified-free-hull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Certified hull rewriting: free, ω-free, ζ-free and right-unitary hulls of a finite set of words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../derivation-branching-poset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compatible-Cut Derivation, Branching Posets, and Boundary-Annotated Linear Derivation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../singer-transvection-first-return-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Construction: Singer+Transvection First-Return Prefix Code
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../critical-factorisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Critical factorisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-bifix-cut-advance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cut-advance permutations, cyclic derived bifix codes, coset automata, and internal-transformation surgery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ebwt-swap-surgery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  eBWT Adjacent-Swap Surgery and Closed-Form Binary Fibre Reconstruction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-transitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact binary period sets before and after appending
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../derived-ebwt-branching-oracle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact Derived-eBWT, Zero-Extra-Depth Branching Oracle, and O(n) k-Bonacci BWT-RLE Constructions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cycle-fibre-enumeration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact inversion and fibre enumeration for local first-return cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-observation-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact observation-space return constructions and affine-induction classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automata-normaliser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fibonacci normalisation: minimal letter-to-letter normalisers, the source figures, and two-sided non-sequentiality
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maximal-suffix-critical-cut/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Maximal-suffix cut
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../partial-period-histories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reconstructing a partially observed period history
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-history-observation-bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reconstructing after erasing prefix observations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-return-morphism-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The Finite Return-Morphism (S-adic) Graph and Exact Free-Group Algorithms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../free-hull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The free hull, computed: flattening, hull factorisation and transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automata-skew-binary-counterexample/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The minimal-polynomial hypothesis cannot be dropped: skew binary (canonical system of beta = 2)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-envelope-return-decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three-envelope return decomposition, Krylov return operation, and dimension vs. cost
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numeration-zero-automata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Zero automata of linear numeration systems: carry states, the Fibonacci window, minimality and normalisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Laws
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-dendric-bifix-codes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Complete bifix codes, finite-index bases, and multi-orbit decoding on finite cyclic dendric words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conjugacy-equation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conjugacy equations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numeration-representation-counts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Counting representations in the Fibonacci system: an ℕ-linear representation on normal forms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../defect-theorem-graph-bound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Defect along flattening: the dependency-graph bound, refined and delimited
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-dendric-return-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dendric Languages and Return-Word Theory on Finite Cyclic Words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-sorting-coherence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exactly when biword sorting schedules agree
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automaton-states/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fibonacci zero automata: signed phi-polynomials as a model set, a second proof of the window, and the exact state count
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../field-dependent-polynomial-lifts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Field-dependent Koopman observation spaces and Frobenius-twist polynomial lifts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fine–Wilf and period graphs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trace-swap-path-coherence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Independent-letter swaps: normal forms and path coherence
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operation-preserving-forgetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Knuth equivalence and forgetting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compatible-cut-derivation-composition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws of Compatible-Cut Return Derivation, Composition, and Branching
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module-rigidity-and-hankel-return-blowup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws: (U, P_B)-Module Rigidity, Noncommutative Hankel Blowup, and Envelope Separations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-letter-local-cyclic-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-letter compatibility, catalysis, and obstructions of local first-return cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multiletter-local-cycle-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-letter local cyclic orders: injectivity, compatibility, catalysis, and splicing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ebwt-multi-necklace-first-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-Necklace (eBWT) Local First-Return Realisability and Fibre Laws
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../polynomial-lifts-and-stable-envelopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Polynomial lifting, finite-rank observation spaces, and stable envelopes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-order-realisability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Realisability, obstructions, and counting for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../return-derivation-branching-bwt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Return-Word Derivation Functoriality, Context Branching, eBWT Run Monotonicity, and Dendric-vs-BWT Separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statistic-transport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistic transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hull-rank-chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The hull rank chain r ≤ r_u ≤ r_ω ≤ r_f ≤ Card(X), its strictness and its transports
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-period-fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three periods
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  When is the zero automaton of a linear numeration system finite?
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  When is the zero automaton of a linear numeration system finite?
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-source-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What the source states
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#relation-to-existing-library-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Relation to existing library records
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-identity-drives-everything" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One identity drives everything
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#i-cyclotomic-factors-kill-recognisability-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        (i) Cyclotomic factors kill recognisability (independently-proved)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ii-non-cyclotomic-extra-factors-kill-recognisability-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        (ii) Non-cyclotomic extra factors kill recognisability (independently-proved)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iii-the-positive-side-source-stated-extended" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        (iii) The positive side (source-stated, extended)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#canonical-systems-which-factors-survive-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Canonical systems: which factors survive (independently-proved)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Examples
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boundaries-and-what-remains-open" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Boundaries and what remains open
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Derivations
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Derivations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../robinson-schensted/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Robinson–Schensted
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sources and standing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-source-states" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What the source states
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#relation-to-existing-library-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Relation to existing library records
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-identity-drives-everything" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One identity drives everything
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#i-cyclotomic-factors-kill-recognisability-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        (i) Cyclotomic factors kill recognisability (independently-proved)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ii-non-cyclotomic-extra-factors-kill-recognisability-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        (ii) Non-cyclotomic extra factors kill recognisability (independently-proved)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iii-the-positive-side-source-stated-extended" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        (iii) The positive side (source-stated, extended)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#canonical-systems-which-factors-survive-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Canonical systems: which factors survive (independently-proved)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Examples
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boundaries-and-what-remains-open" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Boundaries and what remains open
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="when-is-the-zero-automaton-of-a-linear-numeration-system-finite">When is the zero automaton of a linear numeration system finite?<a class="headerlink" href="#when-is-the-zero-automaton-of-a-linear-numeration-system-finite" title="Permanent link">&para;</a></h1>
+<div class="record-statement">
+<p>(i) If P_U has a cyclotomic factor, Z(U,γ) is not recognisable for every γ ≥ max(K, ‖P_U/Φ_k‖_∞). (ii) If P_U has a simple root β &gt; 1 strictly dominating all its other roots in modulus, and an irreducible factor R ∉ {X, M_β}, then Z(U,γ) is not recognisable for every γ ≥ max(K, ‖P_U/R‖_∞). (iii) If P_U = X^e M_β with β Pisot, Z(U,γ) is recognisable for every γ. Hence, for β simple, strictly dominant and Pisot, Z(U,γ) is recognisable for all γ iff P_U = X^e M_β. For a canonical system U_β with eventually periodic d*_β(1) = s_1…s_N (s_{N+1}…s_{N+p})^ω, P_U = B / gcd(B, [p]_X), where B is the extended beta polynomial.</p>
+<p class="record-standing"><strong>Standing</strong> mixed: (iii) source-stated for P_U = M_β (acow Thm 7.3.9) with an independently-proved X^e extension; (i), (ii), the corollaries and the canonical-system closed form independently-proved (no second reader yet); all corroborated by computational-evidence</p>
+</div>
+
+<h2 id="what-the-source-states">What the source states<a class="headerlink" href="#what-the-source-states" title="Permanent link">&para;</a></h2>
+<p>Lothaire, <em>Algebraic Combinatorics on Words</em>, ch. 7, §7.3.3 (manuscript <code>acow-ms</code>, pp. 222–225;
+standing <strong>source-stated</strong>). Let U = U_β be the canonical numeration system of a Pisot number β
+and suppose U obeys a linear recurrence whose characteristic polynomial <strong>is the minimal
+polynomial</strong> of β. Then normalisation on any alphabet of non-negative integers is computed by a
+finite transducer (Theorem 7.3.9). The core is Proposition 7.3.11, which shows that Z(U,γ) is
+recognisable. On prefixes f of zero words it bounds the values π_U(f0^n), n &lt; m, using
+u_n = Σ λ_i α_i^n and |α_i| &lt; 1 for the conjugates. The text adds, without proof, that the result
+extends to non-canonical U with the same characteristic polynomial (p. 225). The Notes (p. 235)
+attribute a negative result for minimal polynomials of non-Pisot Perron numbers to
+Frougny–Solomyak 1996. That paper was not read here, and its content beyond the one-line summary is
+<strong>unknown</strong>.</p>
+<p>The source does not say what happens when the recurrence polynomial of U has extra factors.
+This happens even for canonical systems: for the smallest Pisot number, d_β(1) = 10001, and the
+recurrence polynomial is X⁵ − X⁴ − 1 = (X³ − X − 1)(X² − X + 1).</p>
+<h2 id="relation-to-existing-library-records">Relation to existing library records<a class="headerlink" href="#relation-to-existing-library-records" title="Permanent link">&para;</a></h2>
+<p><a href="../numeration-zero-automata/">numeration-zero-automata</a>
+(<code>construction:linear-numeration-zero-automaton</code>, merged in #32) gives the carry automaton for any
+linear U, the exact Fibonacci window, minimality and the normaliser. It refutes the hypothesis on
+two examples: u_n = n + 1, with P_U = (X − 1)², and u_n = 2F_n − 1, with P_U = (X − 1)(X² − X − 1).
+In both, the digit sum separates classes. Both are instances of (i) with the factor Φ_1 = X − 1.
+For u_n = n + 1, z = P_U/Φ_1 = X − 1 is the word 1 1̄, and π_U(z^j 0^n) = j. This record
+supplies the general mechanism. It covers every root of unity, not only 1, where no digit-sum
+invariant is available: for Φ_6 the separating invariant is the 6-periodic functional c. It also
+covers non-cyclotomic extra factors, and gives the converse (iii). Together these yield the
+dichotomy and the classification of canonical systems.</p>
+<h2 id="one-identity-drives-everything">One identity drives everything<a class="headerlink" href="#one-identity-drives-everything" title="Permanent link">&para;</a></h2>
+<p>For a digit word z = z_k…z_0, write z(X) = Σ z_i X^i. Then</p>
+<p>π_U(z 0^n) = Σ_i z_i u_{i+n} = (z(E)u)_n.        (★)</p>
+<p>Appending zeros multiplies z(X) by X, and concatenation acts as
+z(X)·w(X) ↦ z(X)X^{|w|} + w(X). The module Q[X]·u is isomorphic to Q[X]/(P_U), because the
+annihilator of u is (P_U). Hence (z(E)u) has minimal polynomial P_U / gcd(P_U, z).
+For z = P_U/R with R an irreducible factor of P_U, the sequence c(n) = π_U(z0^n) is <strong>non-zero
+and annihilated exactly by R</strong>.</p>
+<h2 id="i-cyclotomic-factors-kill-recognisability-independently-proved">(i) Cyclotomic factors kill recognisability (independently-proved)<a class="headerlink" href="#i-cyclotomic-factors-kill-recognisability-independently-proved" title="Permanent link">&para;</a></h2>
+<p>Let Φ_k | P_U. Take z(X) = X^s P_U(X)/Φ_k(X) with s chosen so that <span class="arithmatex">\(|z| \equiv  0\)</span> (mod k), and assume
+γ ≥ ‖P_U/Φ_k‖_∞ so that z is a word over {−γ,…,γ}. Then c(n) = π_U(z0^n) is non-zero and
+k-periodic, because Φ_k | X^k − 1. By (★) and <span class="arithmatex">\(|z| \equiv  0\)</span> mod k,</p>
+<div class="arithmatex">\[
+\pi _U(z^j 0^n) = \sum _{i&lt;j} c(n + i|z|) = j\cdot c(n).
+\]</div>
+<p>Fix n₀ with c(n₀) ≠ 0. For each j, let h_j be the greedy representation of |j c(n₀)|, negated
+if j c(n₀) &gt; 0 and padded with leading zeros to a length ≡ n₀ (mod k). Its digits lie in
+{−K,…,K} ⊆ {−γ,…,γ}. Then z^j h_j ∈ Z, while π_U(z^{j′} h_j) = (j′ − j)c(n₀) ≠ 0 for
+j′ ≠ j. The prefixes z^j therefore have pairwise distinct residuals, so Z(U,γ) is not
+recognisable. ∎ No dominance or Pisot hypothesis is used.</p>
+<h2 id="ii-non-cyclotomic-extra-factors-kill-recognisability-independently-proved">(ii) Non-cyclotomic extra factors kill recognisability (independently-proved)<a class="headerlink" href="#ii-non-cyclotomic-extra-factors-kill-recognisability-independently-proved" title="Permanent link">&para;</a></h2>
+<p>Assume β is a simple root of P_U whose modulus strictly exceeds that of every other root. Then
+u_n ~ λβ^n with λ &gt; 0. Let R ∉ {X, M_β} be an irreducible factor of P_U; case (i) already covers
+cyclotomic R. Put z = P_U/R and c(n) = π_U(z0^n). The roots of R are simple and have modulus
+&lt; β, so |c(n)| ≤ C r^n for some r &lt; β, which is o(u_n). The sequence c is not eventually
+periodic: otherwise R | X^N(X^p − 1), which forces <span class="arithmatex">\(R = X\)</span> or R cyclotomic. For t &lt; t′ there are
+therefore arbitrarily large L with c(t+L) ≠ c(t′+L). Choose one with |c(t+L)| &lt; u_L, and let h
+be the negated greedy representation of c(t+L), padded to length L. Then z0^t h ∈ Z and
+π_U(z0^{t′}h) = c(t′+L) − c(t+L) ≠ 0. The prefixes z0^t, <span class="arithmatex">\(t \ge  0\)</span>, have pairwise distinct
+residuals. ∎</p>
+<h2 id="iii-the-positive-side-source-stated-extended">(iii) The positive side (source-stated, extended)<a class="headerlink" href="#iii-the-positive-side-source-stated-extended" title="Permanent link">&para;</a></h2>
+<p>If P_U = M_β with β Pisot, Proposition 7.3.11 gives recognisability for every γ. Its argument uses
+only that U obeys the recurrence of M_β, not that U is canonical. A factor X^e changes nothing
+essential: the closed form u_n = Σ λ_i α_i^n then holds for <span class="arithmatex">\(n \ge  e\)</span>. The finitely many
+exceptional terms add at most γ·Σ_{j&lt;e}|u_j − Σλ_iα_i^j| to the bound of Claim 1, and Claims 2–3
+go through unchanged. (Independently-proved extension; routine.)</p>
+<p><strong>Corollary (dichotomy).</strong> Let β be a simple, strictly dominant root of P_U, and let β be Pisot.
+Then Z(U,γ) is recognisable for every γ iff P_U = X^e M_β. Every other monic integer factor Q of
+P_U/(X^e M_β) has either a cyclotomic factor or a root of modulus &gt; 1 (Kronecker), and
+(i) or (ii) applies.</p>
+<p><strong>Corollary (normalisation).</strong> When Z(U,γ) is not recognisable:</p>
+<ul>
+<li>
+<p>Normalisation on the signed alphabet {−γ,…,γ} is not computed by any finite transducer. With the
+    normal representation of 0 equal to ε, Z(U,γ) is the preimage of {ε}, and preimages of rational
+    sets under rational relations are rational.</p>
+</li>
+<li>
+<p>Normalisation on {0,…,γ} is not computed by any letter-to-letter finite transducer working on
+    inputs padded with leading zeros. Such a transducer has a synchronous graph G. Then G∘G⁻¹ is
+    synchronous, and Z(U,γ) is its image under the letter-to-letter map (a,b) ↦ a − b.</p>
+</li>
+</ul>
+<p>Whether every finite transducer computing normalisation can be synchronised here would need a
+bounded-length-difference synchronisation theorem from outside the pinned source: <strong>unknown</strong>
+in this record.</p>
+<h2 id="canonical-systems-which-factors-survive-independently-proved">Canonical systems: which factors survive (independently-proved)<a class="headerlink" href="#canonical-systems-which-factors-survive-independently-proved" title="Permanent link">&para;</a></h2>
+<p>Let d*<em>β(1) = s_1…s_N (s</em>{N+1}…s_{N+p})^ω be the quasi-greedy expansion of 1. The recurrence of
+Theorem 7.3.8 reads (1 − D(X))U(X) = 1/(1 − X) with D(X) = Σ s_i X^i. Clearing the period gives</p>
+<div class="arithmatex">\[
+U(X) = [p]_X / Q(X),   Q(X) = (1 - X^p)(1 - \sum _{i\le N} s_i X^i) - X^N \sum _{i=1}^{p} s_{N+i} X^i.
+\]</div>
+<p>Q(0) = 1, so the reciprocal B of Q is the extended beta polynomial of Problem 7.3.1. Since
+deg [p]_X &lt; deg Q, no X-factor appears, and</p>
+<div class="arithmatex">\[
+**P_{U_\beta } = B / \operatorname{gcd}(B, [p]_X).**
+\]</div>
+<p>For a finite d_β(1) = t_1…t_m one has <span class="arithmatex">\(p = m\)</span> and B = X^m − Σ t_i X^{m−i}. A cyclotomic factor
+Φ_k (k &gt; 1) of B keeps its multiplicity when k ∤ p and loses exactly one copy when k | p
+([p]_X is squarefree). Φ_1 = X − 1 is never cancelled, since [p]_X(1) = <span class="arithmatex">\(p \ne  0\)</span>.</p>
+<h2 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>system</th>
+<th>P_U</th>
+<th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fibonacci, Tribonacci</td>
+<td>M_β</td>
+<td>recognisable; minimal trim Z sizes γ=1,2,3: 5, 29, 65 (as in #32) and 7, 91, 337 (γ=3 new here)</td>
+</tr>
+<tr>
+<td>U_β, d_β(1) = 1101 (β ≈ 1.75488)</td>
+<td>B = M_β·Φ_2, but Φ_2 ∣ [4]_X, so P_U = M_β</td>
+<td>recognisable although the source's literal hypothesis fails; sizes 13 (γ=1), 153 (γ=2)</td>
+</tr>
+<tr>
+<td>U_β, d_β(1) = 10001 (smallest Pisot, β ≈ 1.32472)</td>
+<td>(X³ − X − 1)Φ_6, Φ_6 ∤ [5]_X</td>
+<td><strong>not recognisable already for γ = 1</strong>; z = 1 0 1̄ 1̄ 0 0, c = (−1,−1,0,1,1,0) periodic</td>
+</tr>
+<tr>
+<td>u_n = F_{n+1} − 1 = 1,2,4,7,12,…</td>
+<td>(X² − X − 1)(X − 1)</td>
+<td>not recognisable for γ = 1; z = 1 1̄ 1̄ gives π(z^j 0^n) = j (same mechanism as #32's 2F_n − 1)</td>
+</tr>
+<tr>
+<td>u_n = G_n + 2^{⌊n/2⌋} = 1,2,3,4,7,9,16,…</td>
+<td>(X² − X − 1)(X² − 2)</td>
+<td>not recognisable for γ = 1 by (ii); z = 1 1̄ 1̄</td>
+</tr>
+</tbody>
+</table>
+<p>Census (<code>census.tsv</code>) of all 17,342 admissible d*_β(1) with digits ≤ 3 and |pre| + |per| ≤ 7.
+Berlekamp–Massey over Q agrees with the closed form on all of them. Among the 4,637 Pisot cases:</p>
+<ul>
+<li>
+<p>4,377 have P_U = M_β, so Z is recognisable for every γ; in 294 of these the source's literal
+    hypothesis fails and cancellation by [p]_X rescues it;</p>
+</li>
+<li>
+<p>257 have a surviving cyclotomic factor;</p>
+</li>
+<li>3 have a surviving non-cyclotomic factor, X³ + X² − 1, e.g. d*_β(1) = 22(20101)^ω.</li>
+</ul>
+<p>In the last two groups Z is not recognisable for large γ.</p>
+<h2 id="boundaries-and-what-remains-open">Boundaries and what remains open<a class="headerlink" href="#boundaries-and-what-remains-open" title="Permanent link">&para;</a></h2>
+<ul>
+<li>
+<p>Trim = minimal. When P_U = M_β is Pisot, every instance computed here had pairwise
+    inequivalent trim carry vectors (Tribonacci γ = 1, 2, 3; d_β(1) = 1101 with γ = 1, 2, 3; 597
+    states at γ = 3). Under the extra factor X − 1 they are not: 1,533 trim vectors collapse to 1,013
+    classes. #32 proves minimality for Fibonacci. The general case is a <strong>conjecture</strong>: the
+    difference of two carry sequences is a non-zero M_β-sequence dominated by its β-term, so it
+    vanishes only finitely often, but the missing step is #32's open ingredient, infinitely many
+    accepted lengths from every useful state.</p>
+</li>
+<li>
+<p>The thresholds γ₀ above are sufficient, not proved sharp. When γ₀ = 1 (three examples above)
+    the result covers every non-trivial alphabet.</p>
+</li>
+<li>
+<p>Not settled here (<strong>unknown</strong>): P_U = X^e M_β with β not Pisot, and roots of equal maximal
+    modulus. The source attributes a negative result in the first case to Frougny–Solomyak 1996,
+    which was not read here.</p>
+</li>
+<li>
+<p>Relation of (i)–(ii) to the literature cited in the Notes: <strong>unknown</strong> (not read). These are
+    independent proofs, not reconstructions of those papers.</p>
+</li>
+</ul>
+<h2 id="record-details">Record details<a class="headerlink" href="#record-details" title="Permanent link">&para;</a></h2>
+<dl class="record-meta">
+<dt>Library identifier</dt><dd><a href="/word-algebra/zero-automaton-recognisability/">law:zero-automaton-recognisability-minimal-polynomial</a></dd>
+<dt>Record type</dt><dd>law</dd>
+<dt>Notation</dt><dd>U = (u_n) strictly increasing integers, u_0 = 1, sup u_{n+1}/u_n &lt; ∞; K the largest digit of a greedy U-representation; π_U(d_k…d_0) = Σ d_i u_i; Z(U,γ) = {f ∈ {−γ,…,γ}* : π_U(f) = 0}; E the shift (Eu)_n = u_{n+1}; P_U ∈ Z[X] the minimal (monic) polynomial annihilating U under E; M_β the minimal polynomial of β; Φ_k the k-th cyclotomic polynomial; [p]_X = 1 + X + … + X^{p−1}</dd>
+<dt>Hypotheses</dt><dd>U linear recurrent; integer digits; recognisable = accepted by a finite automaton (equivalently finitely many residuals)</dd>
+<dt>Source locators</dt><dd><ul><li>acow / acow-ms, manuscript pp. 222–225, ch. 7 §7.3.3, Theorem 7.3.9, Propositions 7.3.10–7.3.11, Corollary 7.3.12; printed pages unknown</li><li>acow / acow-ms, manuscript pp. 221–222, Theorem 7.3.8 (canonical systems U_β)</li><li>acow / acow-ms, manuscript p. 212, Corollary 7.2.10 (Parry condition)</li><li>acow / acow-ms, manuscript p. 233, Problem 7.3.1 (extended beta polynomials; Hollander 1998)</li><li>acow / acow-ms, manuscript p. 235, Notes (Frougny 1992, Frougny–Solomyak 1996, Bruyère–Hansel 1997 cited; not read here)</li></ul></dd>
+<dt>Dependencies</dt><dd><ul><li>construction:linear-numeration-zero-automaton (<a href="/word-algebra/numeration-zero-automata/">library/constructions/numeration-zero-automata.md</a>: carry automaton, Fibonacci window, minimality, normaliser)</li><li>Myhill–Nerode: a language is recognisable iff it has finitely many residuals</li><li>Kronecker: a monic integer polynomial with all roots of modulus ≤ 1 and non-zero constant term is a product of cyclotomic polynomials</li></ul></dd>
+<dt>Evidence locators</dt><dd><ul><li><a href="https://github.com/spin-arb/word-algebra/blob/1fa2ea180a4da53c2a39e9d6f13e57ca1a018e3f/research/transformations-and-realisations/linear-numeration-zero-automata/log.md">research/transformations-and-realisations/linear-numeration-zero-automata/log.md</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/1fa2ea180a4da53c2a39e9d6f13e57ca1a018e3f/research/transformations-and-realisations/linear-numeration-zero-automata/verify.py">research/transformations-and-realisations/linear-numeration-zero-automata/verify.py</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/1fa2ea180a4da53c2a39e9d6f13e57ca1a018e3f/research/transformations-and-realisations/linear-numeration-zero-automata/results.txt">research/transformations-and-realisations/linear-numeration-zero-automata/results.txt</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/1fa2ea180a4da53c2a39e9d6f13e57ca1a018e3f/research/transformations-and-realisations/linear-numeration-zero-automata/census.py">research/transformations-and-realisations/linear-numeration-zero-automata/census.py</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/1fa2ea180a4da53c2a39e9d6f13e57ca1a018e3f/research/transformations-and-realisations/linear-numeration-zero-automata/census.tsv">research/transformations-and-realisations/linear-numeration-zero-automata/census.tsv</a></li></ul></dd>
+</dl>
+
+<p><a href="https://github.com/spin-arb/word-algebra/blob/1fa2ea180a4da53c2a39e9d6f13e57ca1a018e3f/library/laws/zero-automaton-recognisability.md">Library file at its recorded revision</a> · <a href="https://github.com/spin-arb/word-algebra/pull/34">Integration #34</a> · <a href="../sources/">Sources and standing</a></p>
+<h2 id="computational-realisations-and-evidence">Computational realisations and evidence<a class="headerlink" href="#computational-realisations-and-evidence" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/1fa2ea180a4da53c2a39e9d6f13e57ca1a018e3f/research/transformations-and-realisations/linear-numeration-zero-automata/log.md">log.md</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/1fa2ea180a4da53c2a39e9d6f13e57ca1a018e3f/research/transformations-and-realisations/linear-numeration-zero-automata/verify.py">verify.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/1fa2ea180a4da53c2a39e9d6f13e57ca1a018e3f/research/transformations-and-realisations/linear-numeration-zero-automata/results.txt">results.txt</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/1fa2ea180a4da53c2a39e9d6f13e57ca1a018e3f/research/transformations-and-realisations/linear-numeration-zero-automata/census.py">census.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/1fa2ea180a4da53c2a39e9d6f13e57ca1a018e3f/research/transformations-and-realisations/linear-numeration-zero-automata/census.tsv">census.tsv</a></li>
+</ul>
+<h2 id="read-alongside">Read alongside<a class="headerlink" href="#read-alongside" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../numeration-zero-automata/">Zero automata of linear numeration systems: carry states, the Fibonacci window, minimality and normalisation</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Word algebra · Independent mathematical research
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.top","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      
+        <script src="../assets/vendor/katex.min.js"></script>
+      
+        <script src="../assets/math.js"></script>
+      
+    
+  </body>
+</html>

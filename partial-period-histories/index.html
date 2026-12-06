@@ -1,0 +1,2611 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research on words, periods, tableaux and the operations that connect them.">
+      
+      
+      
+        <link rel="canonical" href="https://spin-arb.github.io/word-algebra/partial-period-histories/">
+      
+      
+      
+        <link rel="prev" href="../maximal-suffix-critical-cut/">
+      
+      
+        <link rel="next" href="../period-history-observation-bases/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/mark.svg">
+      <meta name="generator" content="zensical-0.0.71">
+    
+    
+      
+        <title>Reconstructing a partially observed period history - Word algebra</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.68ef4dbf.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/vendor/katex.min.css">
+    
+      <link rel="stylesheet" href="../assets/site.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Word algebra" class="md-header__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Word algebra
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Reconstructing a partially observed period history
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Word algebra" class="md-nav__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    Word algebra
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Word algebra
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Catalogue
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Structures
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Structures
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Period sets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plactic-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plactic monoid
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operators
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Operators
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guarded-first-return-pullback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guarded first-return pullback and exact linearity classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schur-guarded-first-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operator: Schur-Complement Guarded First-Return Transfer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schensted-insertion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Schensted insertion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Constructions
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Constructions
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-order-assembly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Assembly of local first-return cyclic orders into a primitive necklace
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-realisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Binary realisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-commutation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Biword commutation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-block-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Block refinement, canonical cut insertion, and exact assembly for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-period/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central local period
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../central-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../certified-free-hull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Certified hull rewriting: free, ω-free, ζ-free and right-unitary hulls of a finite set of words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../derivation-branching-poset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compatible-Cut Derivation, Branching Posets, and Boundary-Annotated Linear Derivation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../singer-transvection-first-return-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Construction: Singer+Transvection First-Return Prefix Code
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../critical-factorisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Critical factorisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-bifix-cut-advance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cut-advance permutations, cyclic derived bifix codes, coset automata, and internal-transformation surgery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ebwt-swap-surgery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  eBWT Adjacent-Swap Surgery and Closed-Form Binary Fibre Reconstruction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-transitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact binary period sets before and after appending
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../derived-ebwt-branching-oracle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact Derived-eBWT, Zero-Extra-Depth Branching Oracle, and O(n) k-Bonacci BWT-RLE Constructions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cycle-fibre-enumeration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact inversion and fibre enumeration for local first-return cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-observation-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact observation-space return constructions and affine-induction classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automata-normaliser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fibonacci normalisation: minimal letter-to-letter normalisers, the source figures, and two-sided non-sequentiality
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maximal-suffix-critical-cut/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Maximal-suffix cut
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reconstructing a partially observed period history
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reconstructing a partially observed period history
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-a-quotient-with-bundles-of-possible-mismatches" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. A quotient with bundles of possible mismatches
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-an-exact-polynomial-reusable-under-fixed-letters" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. An exact polynomial, reusable under fixed letters
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-construction-uniqueness-and-forgetting" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Construction, uniqueness and forgetting
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-pairwise-compatibility-does-not-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Pairwise compatibility does not compose
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-sparse-histories-with-unbounded-alphabet-demand" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Sparse histories with unbounded alphabet demand
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#executable-reference-and-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Executable reference and limits
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-history-observation-bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reconstructing after erasing prefix observations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-return-morphism-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The Finite Return-Morphism (S-adic) Graph and Exact Free-Group Algorithms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../free-hull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The free hull, computed: flattening, hull factorisation and transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automata-skew-binary-counterexample/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The minimal-polynomial hypothesis cannot be dropped: skew binary (canonical system of beta = 2)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-envelope-return-decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three-envelope return decomposition, Krylov return operation, and dimension vs. cost
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numeration-zero-automata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Zero automata of linear numeration systems: carry states, the Fibonacci window, minimality and normalisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Laws
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-dendric-bifix-codes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Complete bifix codes, finite-index bases, and multi-orbit decoding on finite cyclic dendric words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conjugacy-equation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conjugacy equations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numeration-representation-counts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Counting representations in the Fibonacci system: an ℕ-linear representation on normal forms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../defect-theorem-graph-bound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Defect along flattening: the dependency-graph bound, refined and delimited
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-dendric-return-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dendric Languages and Return-Word Theory on Finite Cyclic Words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-sorting-coherence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exactly when biword sorting schedules agree
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automaton-states/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fibonacci zero automata: signed phi-polynomials as a model set, a second proof of the window, and the exact state count
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../field-dependent-polynomial-lifts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Field-dependent Koopman observation spaces and Frobenius-twist polynomial lifts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fine–Wilf and period graphs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trace-swap-path-coherence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Independent-letter swaps: normal forms and path coherence
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operation-preserving-forgetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Knuth equivalence and forgetting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compatible-cut-derivation-composition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws of Compatible-Cut Return Derivation, Composition, and Branching
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module-rigidity-and-hankel-return-blowup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws: (U, P_B)-Module Rigidity, Noncommutative Hankel Blowup, and Envelope Separations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-letter-local-cyclic-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-letter compatibility, catalysis, and obstructions of local first-return cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multiletter-local-cycle-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-letter local cyclic orders: injectivity, compatibility, catalysis, and splicing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ebwt-multi-necklace-first-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-Necklace (eBWT) Local First-Return Realisability and Fibre Laws
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../polynomial-lifts-and-stable-envelopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Polynomial lifting, finite-rank observation spaces, and stable envelopes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-order-realisability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Realisability, obstructions, and counting for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../return-derivation-branching-bwt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Return-Word Derivation Functoriality, Context Branching, eBWT Run Monotonicity, and Dendric-vs-BWT Separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statistic-transport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistic transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hull-rank-chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The hull rank chain r ≤ r_u ≤ r_ω ≤ r_f ≤ Card(X), its strictness and its transports
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-period-fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three periods
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zero-automaton-recognisability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  When is the zero automaton of a linear numeration system finite?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Derivations
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Derivations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../robinson-schensted/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Robinson–Schensted
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sources and standing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-a-quotient-with-bundles-of-possible-mismatches" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. A quotient with bundles of possible mismatches
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-an-exact-polynomial-reusable-under-fixed-letters" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. An exact polynomial, reusable under fixed letters
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-construction-uniqueness-and-forgetting" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Construction, uniqueness and forgetting
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-pairwise-compatibility-does-not-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Pairwise compatibility does not compose
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-sparse-histories-with-unbounded-alphabet-demand" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Sparse histories with unbounded alphabet demand
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#executable-reference-and-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Executable reference and limits
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="reconstructing-a-partially-observed-period-history">Reconstructing a partially observed period history<a class="headerlink" href="#reconstructing-a-partially-observed-period-history" title="Permanent link">&para;</a></h1>
+<div class="record-statement">
+<p>Exact period sets at selected prefix lengths correspond bijectively to colourings of a position quotient that cut every forbidden-period comparison bundle. A signed partition polynomial counts the fibre for every alphabet size, supports reconstruction and exact forgetting tests, and detects global obstructions. Sparse ruler histories force arbitrarily many distinct letters.</p>
+<p class="record-standing"><strong>Standing</strong> independently-proved</p>
+</div>
+
+<p>Fix a length <span class="arithmatex">\(N\)</span> and selected prefix lengths <span class="arithmatex">\(S\subseteq\{0,\ldots,N\}\)</span>.
+For each <span class="arithmatex">\(n\in S\)</span>, prescribe an <strong>exact</strong> positive period set <span class="arithmatex">\(P_n\)</span>:
+<span class="arithmatex">\(P_0=\varnothing\)</span>, and for <span class="arithmatex">\(n&gt;0\)</span> require <span class="arithmatex">\(n\in P_n\subseteq\{1,\ldots,n\}\)</span>.
+Positions are zero-based. Adjoin 0 to translate to the
+<a href="../period-sets/">period-set convention</a>.
+The fibre <span class="arithmatex">\(F_H(q)\)</span> consists of words on the labelled alphabet <span class="arithmatex">\(\{0,\ldots,q-1\}\)</span>
+whose prefix of length <span class="arithmatex">\(n\)</span> has exactly <span class="arithmatex">\(P_n\)</span>, for every observation in <span class="arithmatex">\(H\)</span>.</p>
+<p>The <a href="../binary-period-transitions/">one-letter construction</a>
+merges equal positions and demands a mismatch for each forbidden old period.
+The <a href="https://github.com/spin-arb/word-algebra/blob/0acccbecfcaaa620312e21f04ad2fdd92815748a/research/factorisation-and-periodicity/period-transition-fibres/README.md">transition fibre count</a>
+uses inclusion–exclusion on equality partitions. Both extend directly to
+nonconsecutive observations, but compatibility now involves all observed prefixes
+together. The construction below retains that information explicitly.</p>
+<h2 id="1-a-quotient-with-bundles-of-possible-mismatches">1. A quotient with bundles of possible mismatches<a class="headerlink" href="#1-a-quotient-with-bundles-of-possible-mismatches" title="Permanent link">&para;</a></h2>
+<p>Let <span class="arithmatex">\(E_H\)</span> be the equivalence relation on positions <span class="arithmatex">\(0,\ldots,N-1\)</span> generated by</p>
+<div class="arithmatex">\[i\sim i+p\quad(n\in S,\ p\in P_n,\ 0\le i&lt;n-p).\]</div>
+<p>Its blocks are the forced letter classes. For every missing shift
+<span class="arithmatex">\(e=(n,p)\)</span> with <span class="arithmatex">\(n\in S\)</span> and <span class="arithmatex">\(1\le p&lt;n\)</span>, <span class="arithmatex">\(p\notin P_n\)</span>, form a bundle <span class="arithmatex">\(B_e\)</span> of
+unordered pairs of <strong>different</strong> blocks containing <span class="arithmatex">\(i\)</span> and <span class="arithmatex">\(i+p\)</span>, for
+<span class="arithmatex">\(0\le i&lt;n-p\)</span>. Repeated pairs may be discarded.</p>
+<p><strong>Quotient theorem.</strong> A word lies in <span class="arithmatex">\(F_H(q)\)</span> exactly when it is obtained by
+colouring the blocks of <span class="arithmatex">\(E_H\)</span> with <span class="arithmatex">\(q\)</span> colours so that each bundle <span class="arithmatex">\(B_e\)</span>
+contains an edge whose endpoint colours differ. The maps between words and
+admissible block colourings are inverse.</p>
+<p>Indeed, every prescribed period identifies the indicated positions, so every
+word in the fibre is constant on each block. Conversely, a block colouring
+satisfies all prescribed periods. A missing shift fails precisely when at least
+one of its comparisons has different colours, which is exactly the bundle rule.
+All blocks occur in the word, so neither direction loses data. Alphabet
+relabelings commute with both maps.</p>
+<p>For binary colours this is a cut problem: choose a cut of the quotient vertices
+that intersects every bundle. It is a disjunction of inequalities for each
+bundle, <strong>not</strong> a demand that every edge cross the cut. Replacing a bundle by
+pairwise inequality constraints would change the problem.</p>
+<p><strong>Unrestricted-alphabet criterion.</strong> Some finite alphabet realises <span class="arithmatex">\(H\)</span> if and
+only if every <span class="arithmatex">\(B_e\)</span> is nonempty. Necessity follows from the theorem. For
+sufficiency, give every block its own letter. Thus a failure has a short
+certificate: a particular forbidden <span class="arithmatex">\((n,p)\)</span> all of whose comparisons lie inside
+forced classes. The union of the prescribed-period equality edges certifies
+the classes by paths. At most <span class="arithmatex">\(|E_H|\le N\)</span> letters are needed when <span class="arithmatex">\(N&gt;0\)</span>.</p>
+<p>Nonempty bundles need not admit a binary cut. The already-known observations
+<span class="arithmatex">\(P_3=\{2,3\}\)</span> and <span class="arithmatex">\(P_4=\{4\}\)</span> identify positions 0 and 2, and require the
+three resulting classes to have pairwise different letters. They have no
+binary witness and have the ternary witnesses obtained by renaming <code>abac</code>.
+Section 5 makes this alphabet obstruction arbitrarily large.</p>
+<h2 id="2-an-exact-polynomial-reusable-under-fixed-letters">2. An exact polynomial, reusable under fixed letters<a class="headerlink" href="#2-an-exact-polynomial-reusable-under-fixed-letters" title="Permanent link">&para;</a></h2>
+<p>Let <span class="arithmatex">\(D\)</span> be the set of forbidden observations <span class="arithmatex">\((n,p)\)</span>. For <span class="arithmatex">\(T\subseteq D\)</span>, let
+<span class="arithmatex">\(E_T\)</span> be obtained from <span class="arithmatex">\(E_H\)</span> by additionally identifying every pair <span class="arithmatex">\(i,i+p\)</span>
+for every <span class="arithmatex">\((n,p)\in T\)</span>. Write <span class="arithmatex">\(c(T)\)</span> for its number of blocks. Then</p>
+<div class="arithmatex">\[C_H(q):=|F_H(q)|=\sum_{T\subseteq D}(-1)^{|T|}q^{c(T)}.\tag{1}\]</div>
+<p>To prove (1), consider any colouring satisfying the positive observations,
+and let <span class="arithmatex">\(A\subseteq D\)</span> be the forbidden periods that it accidentally satisfies.
+Its coefficient in the sum is <span class="arithmatex">\(\sum_{T\subseteq A}(-1)^{|T|}\)</span>, hence 1 if
+<span class="arithmatex">\(A\)</span> is empty and 0 otherwise. This is an identity for all nonnegative integers
+<span class="arithmatex">\(q\)</span>, with <span class="arithmatex">\(0^0=1\)</span> accounting for the empty word. It defines a polynomial of
+degree at most <span class="arithmatex">\(N\)</span>; coefficients may be negative.</p>
+<p>Compile (1) without enumerating words. Start with coefficient 1 at <span class="arithmatex">\(E_H\)</span>.
+For each forbidden event, retain each current partition term and subtract its
+coefficient at the partition obtained by imposing that event's equalities.
+Combine identical partitions and delete zero coefficients. Induction is exactly
+the two choices in inclusion–exclusion. An event already processed is idempotent,
+so duplicate events can be removed. A cancelled term stays irrelevant under
+future processing because future joins depend only on its partition.</p>
+<p>Pins specify fixed letters at selected positions. For a compiled partition <span class="arithmatex">\(E\)</span>,
+replace <span class="arithmatex">\(q^{|E|}\)</span> by 0 when a block has conflicting pins, and otherwise by
+<span class="arithmatex">\(q^{|E|-r}\)</span>, where <span class="arithmatex">\(r\)</span> is the number of pinned blocks. The same cancellation
+proof gives the pinned fibre size. Thus one compilation supports many pin,
+count, construction and indexing queries.</p>
+<p>Compilation can be exponential. There are at most <span class="arithmatex">\(2^{|D|}\)</span> uncombined terms,
+and all retained partitions coarsen <span class="arithmatex">\(E_H\)</span>, so their number is also bounded by
+the Bell number of <span class="arithmatex">\(|E_H|\)</span>. No polynomial-time claim follows. The implementation
+stores partitions of the original positions for clarity; it does not enumerate
+words while compiling or answering count queries.</p>
+<h2 id="3-construction-uniqueness-and-forgetting">3. Construction, uniqueness and forgetting<a class="headerlink" href="#3-construction-uniqueness-and-forgetting" title="Permanent link">&para;</a></h2>
+<p><strong>Construction and indexing.</strong> At the first free position, try colours in
+alphabet order and count completions after pinning each. These disjoint blocks
+partition the current fibre. Choose the block containing a requested zero-based
+rank and subtract the sizes of earlier blocks; continue. A positive count always
+leaves a next choice, so this constructs a word whenever one exists. Conversely,
+add the earlier block sizes along a word to recover its rank. The two operations
+are inverse, also with pre-existing pins.</p>
+<p><strong>Binary uniqueness.</strong> For <span class="arithmatex">\(N&gt;0\)</span>, alphabet exchange is a free involution on the
+binary fibre, so <span class="arithmatex">\(H\)</span> reconstructs a word up to exchange exactly when
+<span class="arithmatex">\(C_H(2)=2\)</span>, or equivalently the count with position 0 pinned to 0 is 1.
+For <span class="arithmatex">\(N=0\)</span> the sole empty word is fixed, and its fibre size is 1. Complete
+binary history always reconstructs: for each <span class="arithmatex">\(2\le i\le N\)</span>, period <span class="arithmatex">\(i-1\)</span>
+of the length-<span class="arithmatex">\(i\)</span> prefix says exactly whether position <span class="arithmatex">\(i-1\)</span> equals position 0.
+This also shows that the membership of these <span class="arithmatex">\(N-1\)</span> periods alone suffices;
+the other entries of a <strong>known valid</strong> complete history can be forgotten.
+It does not make arbitrary supplied tables valid.</p>
+<p><strong>Forgetting selected observations.</strong> For <span class="arithmatex">\(H'\subseteq H\)</span> on the same total
+length and alphabet, <span class="arithmatex">\(F_H(q)\subseteq F_{H'}(q)\)</span>. Therefore</p>
+<div class="arithmatex">\[F_H(q)=F_{H'}(q)\quad\Longleftrightarrow\quad C_H(q)=C_{H'}(q).\tag{2}\]</div>
+<p>This decides precisely which entire observations can be forgotten while
+retaining the fibre, and in particular reconstructibility. Greedily delete an
+observation when (2) holds. The result is inclusion-minimal: a deletion that
+failed had a witness outside the target fibre, and deleting other observations
+cannot invalidate that witness. The result need not have minimum cardinality.
+Applied to an empty fibre, the same operation returns a deletion-minimal
+incompatible subhistory. It proves that every proper subset of that subhistory
+is compatible; it does not claim a smallest possible obstruction.</p>
+<p>For <span class="arithmatex">\(N&gt;0\)</span>, equality in (2) at <span class="arithmatex">\(q=N\)</span> decides redundancy <strong>over every finite
+alphabet</strong>. Any word on any alphabet uses at most <span class="arithmatex">\(N\)</span> different letters, and an
+injective relabeling into <span class="arithmatex">\(N\)</span> colours preserves every period. Equivalently the
+two counting polynomials agree. Binary redundancy can be strictly weaker.</p>
+<p>For example, <span class="arithmatex">\(P_2=\{2\}\)</span> and <span class="arithmatex">\(P_4=\{4\}\)</span> determine <code>abbb</code> up to binary
+exchange. To see this, write the first two letters as <code>ab</code>. The absence of
+period 3 at length 4 forces the last letter to be <code>b</code>. If the third were <code>a</code>,
+period 2 would hold, so the third is <code>b</code>. The additional observation
+<span class="arithmatex">\(P_3=\{3\}\)</span> is redundant for binary words. It is not redundant over three
+letters: <code>abac</code> satisfies the length-2 and length-4 observations but violates
+the length-3 one. The ternary counts are respectively 30 and 24. Both retained
+binary observations are necessary: deleting length 2 permits <code>aaab</code>, and
+deleting length 4 permits <code>abab</code>. Thus a genuine intermediate prefix can be
+forgotten while preserving reconstruction.</p>
+<p><strong>Unobserved suffixes.</strong> Let <span class="arithmatex">\(M\)</span> be the largest observed length, or 0 when
+there are no observations. All constraints involve only positions below <span class="arithmatex">\(M\)</span>;
+hence <span class="arithmatex">\(C_H(q)=q^{N-M}C_{H|M}(q)\)</span>. For binary <span class="arithmatex">\(N&gt;1\)</span>, a nonempty reconstructing
+history must observe <span class="arithmatex">\(N\)</span>: if <span class="arithmatex">\(M\ge1\)</span> and <span class="arithmatex">\(M&lt;N\)</span>, its nonempty fibre has at least
+<span class="arithmatex">\(2\cdot2^{N-M}\ge4\)</span> words; if <span class="arithmatex">\(M=0\)</span>, it has <span class="arithmatex">\(2^N\ge4\)</span>. For <span class="arithmatex">\(N=1\)</span>, no
+observations are needed to reconstruct up to exchange.</p>
+<h2 id="4-pairwise-compatibility-does-not-compose">4. Pairwise compatibility does not compose<a class="headerlink" href="#4-pairwise-compatibility-does-not-compose" title="Permanent link">&para;</a></h2>
+<p>Prescribe the following three exact sets:</p>
+<table>
+<thead>
+<tr>
+<th>Prefix length</th>
+<th>Positive periods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td><span class="arithmatex">\(\{1,2\}\)</span></td>
+</tr>
+<tr>
+<td>4</td>
+<td><span class="arithmatex">\(\{3,4\}\)</span></td>
+</tr>
+<tr>
+<td>5</td>
+<td><span class="arithmatex">\(\{4,5\}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Every pair has a binary witness of total length 5: <code>00100</code> for lengths 2 and
+4, <code>00010</code> for lengths 2 and 5, and <code>01000</code> for lengths 4 and 5. Yet no alphabet
+can realise all three. Period 1 at length 2 equates positions 0 and 1;
+period 3 at length 4 equates 0 and 3; period 4 at length 5 equates 0 and 4.
+Consequently both comparisons for period 3 at length 5 agree (0 with 3 and
+1 with 4), contradicting its prescribed absence. The quotient reports the
+empty bundle <span class="arithmatex">\((5,3)\)</span>, and (1) is the zero polynomial.</p>
+<p>This is a deletion-minimal obstruction. It shows that joining separately
+realisable pairs of observations can fail through equalities spread across
+three times. Pairwise tests alone cannot establish global compatibility.</p>
+<h2 id="5-sparse-histories-with-unbounded-alphabet-demand">5. Sparse histories with unbounded alphabet demand<a class="headerlink" href="#5-sparse-histories-with-unbounded-alphabet-demand" title="Permanent link">&para;</a></h2>
+<p>Let <span class="arithmatex">\(k\ge1\)</span>, <span class="arithmatex">\(N=2^k-1\)</span>, and define the ruler word recursively by</p>
+<div class="arithmatex">\[R_1(a_1)=a_1,\qquad
+R_j(a_1,\ldots,a_j)=R_{j-1}\,a_j\,R_{j-1}.\]</div>
+<p>Its position <span class="arithmatex">\(i-1\)</span> carries <span class="arithmatex">\(a_{1+\nu_2(i)}\)</span> for <span class="arithmatex">\(1\le i\le N\)</span>.
+Take the following <span class="arithmatex">\(k\)</span> observations, denoted <span class="arithmatex">\(H_k\)</span>:</p>
+<ul>
+<li>at every length <span class="arithmatex">\(2^j\)</span>, <span class="arithmatex">\(1\le j&lt;k\)</span>, prescribe just <span class="arithmatex">\(\{2^j\}\)</span>;</li>
+<li>at length <span class="arithmatex">\(N\)</span>, prescribe <span class="arithmatex">\(P_k=\{2^k-2^t:0\le t&lt;k\}\)</span>.</li>
+</ul>
+<p><strong>Ruler-history theorem.</strong> The fibre of <span class="arithmatex">\(H_k\)</span> consists exactly of
+<span class="arithmatex">\(R_k(a_1,\ldots,a_k)\)</span> with the <span class="arithmatex">\(k\)</span> letters pairwise distinct. Consequently</p>
+<div class="arithmatex">\[C_{H_k}(q)=q(q-1)\cdots(q-k+1).\tag{3}\]</div>
+<p>In particular its smallest alphabet has size <span class="arithmatex">\(k\)</span>, although it records only
+<span class="arithmatex">\(k=\log_2(N+1)\)</span> prefixes. This is an explicit family, not a claim that these
+observations are minimal.</p>
+<p><em>Forced form.</em> Set <span class="arithmatex">\(d=2^{k-1}\)</span>, so <span class="arithmatex">\(N=2d-1\)</span> and
+<span class="arithmatex">\(P_k=\{d\}\cup(d+P_{k-1})\)</span>. Period <span class="arithmatex">\(d\)</span> forces a word to have form <span class="arithmatex">\(A,x,A\)</span>
+with <span class="arithmatex">\(|A|=d-1\)</span>. For <span class="arithmatex">\(r\in P_{k-1}\)</span>, shift <span class="arithmatex">\(d+r\)</span> is a period of <span class="arithmatex">\(A,x,A\)</span>
+exactly when <span class="arithmatex">\(r\)</span> is a period of <span class="arithmatex">\(A\)</span>: its comparisons are the prefix and suffix
+comparisons inside the repeated copy. Induction shows that the positive final
+observations force precisely the ruler form, with <span class="arithmatex">\(k\)</span> freely chosen letters
+before negative constraints are imposed. There are exactly <span class="arithmatex">\(k\)</span> forced classes,
+not merely at most <span class="arithmatex">\(k\)</span>: taking all letters distinct satisfies all positive
+constraints and separates those classes.</p>
+<p><em>Forced distinctions.</em> Proceed in increasing <span class="arithmatex">\(j\)</span>. Once
+<span class="arithmatex">\(a_1,\ldots,a_j\)</span> are distinct, <span class="arithmatex">\(R_j\)</span> has exactly <span class="arithmatex">\(P_j\)</span> as periods (proved below).
+Appending <span class="arithmatex">\(a_{j+1}\)</span> preserves a positive old period <span class="arithmatex">\(p\)</span> precisely when its
+new comparison with position <span class="arithmatex">\(2^j-1-p\)</span> agrees. For
+<span class="arithmatex">\(p=2^j-2^t\)</span>, this position is <span class="arithmatex">\(2^t-1\)</span> and carries <span class="arithmatex">\(a_{t+1}\)</span>.
+The observation at length <span class="arithmatex">\(2^j\)</span> excludes all these old periods, so
+<span class="arithmatex">\(a_{j+1}\)</span> differs from every earlier letter. Starting with <span class="arithmatex">\(j=1\)</span> forces all
+<span class="arithmatex">\(k\)</span> letters distinct. This uses precisely the one-letter survival formula.</p>
+<p><em>Exact periods and converse.</em> In <span class="arithmatex">\(R_j=A,a_j,A\)</span> with distinct letters,
+<span class="arithmatex">\(a_j\)</span> occurs only at the centre. Every shift <span class="arithmatex">\(p&lt;2^{j-1}\)</span> compares that centre
+to another position and fails. Shift <span class="arithmatex">\(2^{j-1}\)</span> holds. Larger shifts have form
+<span class="arithmatex">\(2^{j-1}+r\)</span> and hold exactly for periods <span class="arithmatex">\(r\)</span> of <span class="arithmatex">\(A\)</span>. Induction gives exactly
+<span class="arithmatex">\(P_j\)</span>. Appending a new distinct letter kills each positive old period and
+cannot create a previously absent one, so the length-<span class="arithmatex">\(2^j\)</span> prefix has only
+its trivial period. Thus every distinct-letter ruler word realises <span class="arithmatex">\(H_k\)</span>.
+The <span class="arithmatex">\(k\)</span> letter choices occur in the word and determine it injectively, proving
+(3) and the inverse reconstruction.</p>
+<h2 id="executable-reference-and-limits">Executable reference and limits<a class="headerlink" href="#executable-reference-and-limits" title="Permanent link">&para;</a></h2>
+<p>The standard-library implementation accepts positive period sets and exposes
+<code>History.count</code>, <code>polynomial</code>, <code>unrank</code>, <code>rank</code>, <code>quotient_bundles</code>,
+<code>distinct_class_word</code>, <code>unrestricted_obstruction</code>, <code>forgettable</code>,
+<code>minimal_observations</code>, <code>minimal_obstruction</code>, and <code>ruler_history</code>.
+For example, from the repository root:</p>
+<p><code>sh
+python3 -I research/factorisation-and-periodicity/partial-period-hypergraphs/history.py 4 '{"2":[2],"4":[4]}' --unrank 0
+python3 -I research/factorisation-and-periodicity/partial-period-hypergraphs/history.py 5 '{"2":[1,2],"4":[3,4],"5":[4,5]}'
+python3 -I research/factorisation-and-periodicity/partial-period-hypergraphs/check.py</code></p>
+<p>The first constructs <code>0111</code>; the second returns count zero and forbidden
+observation <code>(5,3)</code>. The checker uses direct word comparisons, independently of
+the quotient and polynomial algorithms. Exact finite ranges and outputs are
+in the <a href="https://github.com/spin-arb/word-algebra/blob/df39ac1a877cd2e870253b4a07203eedd16c7003/research/factorisation-and-periodicity/partial-period-hypergraphs/log.md">investigation log</a>.
+These checks are evidence for the code; the universal assertions rest on the
+arguments above. No independent second-reader receipt is claimed.</p>
+<h2 id="record-details">Record details<a class="headerlink" href="#record-details" title="Permanent link">&para;</a></h2>
+<dl class="record-meta">
+<dt>Library identifier</dt><dd><a href="/word-algebra/partial-period-histories/">partial-period-histories</a></dd>
+<dt>Record type</dt><dd>construction</dd>
+<dt>Notation</dt><dd>H = {(n,P_n)}; E_H = forced equality partition; C_H(q) = exact fibre size</dd>
+<dt>Hypotheses</dt><dd><ul><li>finite word of specified length N</li><li>observations at selected prefix lengths from 0 through N</li><li>positive periods include the prefix length; the empty prefix has none</li><li>a labelled alphabet of q letters, q a nonnegative integer</li></ul></dd>
+<dt>Source locators</dt><dd><ul><li>Independent extension of the integrated binary-period-transitions and period-transition-fibres constructions; repository pin a4029b2c4b0a62d7057599f97b1e07e30e656aa0</li><li>No new attribution to a Lothaire theorem or source-coverage claim</li></ul></dd>
+<dt>Dependencies</dt><dd><ul><li><a href="/word-algebra/period-sets/">period-set</a></li><li><a href="/word-algebra/binary-period-transitions/">binary-period-transitions</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/0acccbecfcaaa620312e21f04ad2fdd92815748a/research/factorisation-and-periodicity/period-transition-fibres/README.md">research/factorisation-and-periodicity/period-transition-fibres/README.md</a></li></ul></dd>
+<dt>Evidence locators</dt><dd><ul><li><a href="https://github.com/spin-arb/word-algebra/blob/df39ac1a877cd2e870253b4a07203eedd16c7003/research/factorisation-and-periodicity/partial-period-hypergraphs/log.md">research/factorisation-and-periodicity/partial-period-hypergraphs/log.md</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/df39ac1a877cd2e870253b4a07203eedd16c7003/research/factorisation-and-periodicity/partial-period-hypergraphs/history.py">research/factorisation-and-periodicity/partial-period-hypergraphs/history.py</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/df39ac1a877cd2e870253b4a07203eedd16c7003/research/factorisation-and-periodicity/partial-period-hypergraphs/check.py">research/factorisation-and-periodicity/partial-period-hypergraphs/check.py</a></li></ul></dd>
+</dl>
+
+<p><a href="https://github.com/spin-arb/word-algebra/blob/df39ac1a877cd2e870253b4a07203eedd16c7003/library/constructions/partial-period-histories/partial-period-histories.md">Library file at its recorded revision</a> · <a href="https://github.com/spin-arb/word-algebra/commit/df39ac1a877cd2e870253b4a07203eedd16c7003">Introducing commit</a> · <a href="../sources/">Sources and standing</a></p>
+<h2 id="computational-realisations-and-evidence">Computational realisations and evidence<a class="headerlink" href="#computational-realisations-and-evidence" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/0acccbecfcaaa620312e21f04ad2fdd92815748a/research/factorisation-and-periodicity/period-transition-fibres/README.md">README.md</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/df39ac1a877cd2e870253b4a07203eedd16c7003/research/factorisation-and-periodicity/partial-period-hypergraphs/history.py">history.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/df39ac1a877cd2e870253b4a07203eedd16c7003/research/factorisation-and-periodicity/partial-period-hypergraphs/check.py">check.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/df39ac1a877cd2e870253b4a07203eedd16c7003/research/factorisation-and-periodicity/partial-period-hypergraphs/log.md">log.md</a></li>
+</ul>
+<h2 id="read-alongside">Read alongside<a class="headerlink" href="#read-alongside" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../period-sets/">Period sets</a></li>
+<li><a href="../binary-period-transitions/">Exact binary period sets before and after appending</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Word algebra · Independent mathematical research
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.top","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      
+        <script src="../assets/vendor/katex.min.js"></script>
+      
+        <script src="../assets/math.js"></script>
+      
+    
+  </body>
+</html>

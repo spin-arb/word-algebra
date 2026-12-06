@@ -1,0 +1,2699 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research on words, periods, tableaux and the operations that connect them.">
+      
+      
+      
+        <link rel="canonical" href="https://spin-arb.github.io/word-algebra/ebwt-multi-necklace-first-return/">
+      
+      
+      
+        <link rel="prev" href="../multiletter-local-cycle-compatibility/">
+      
+      
+        <link rel="next" href="../polynomial-lifts-and-stable-envelopes/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/mark.svg">
+      <meta name="generator" content="zensical-0.0.71">
+    
+    
+      
+        <title>Multi-Necklace (eBWT) Local First-Return Realisability and Fibre Laws - Word algebra</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.68ef4dbf.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/vendor/katex.min.css">
+    
+      <link rel="stylesheet" href="../assets/site.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Word algebra" class="md-header__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Word algebra
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Multi-Necklace (eBWT) Local First-Return Realisability and Fibre Laws
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Word algebra" class="md-nav__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    Word algebra
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Word algebra
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Catalogue
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Structures
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Structures
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Period sets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plactic-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plactic monoid
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operators
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Operators
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guarded-first-return-pullback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guarded first-return pullback and exact linearity classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schur-guarded-first-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operator: Schur-Complement Guarded First-Return Transfer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schensted-insertion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Schensted insertion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Constructions
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Constructions
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-order-assembly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Assembly of local first-return cyclic orders into a primitive necklace
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-realisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Binary realisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-commutation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Biword commutation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-block-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Block refinement, canonical cut insertion, and exact assembly for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-period/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central local period
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../central-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../certified-free-hull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Certified hull rewriting: free, ω-free, ζ-free and right-unitary hulls of a finite set of words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../derivation-branching-poset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compatible-Cut Derivation, Branching Posets, and Boundary-Annotated Linear Derivation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../singer-transvection-first-return-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Construction: Singer+Transvection First-Return Prefix Code
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../critical-factorisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Critical factorisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-bifix-cut-advance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cut-advance permutations, cyclic derived bifix codes, coset automata, and internal-transformation surgery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ebwt-swap-surgery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  eBWT Adjacent-Swap Surgery and Closed-Form Binary Fibre Reconstruction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-transitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact binary period sets before and after appending
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../derived-ebwt-branching-oracle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact Derived-eBWT, Zero-Extra-Depth Branching Oracle, and O(n) k-Bonacci BWT-RLE Constructions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cycle-fibre-enumeration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact inversion and fibre enumeration for local first-return cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-observation-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact observation-space return constructions and affine-induction classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automata-normaliser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fibonacci normalisation: minimal letter-to-letter normalisers, the source figures, and two-sided non-sequentiality
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maximal-suffix-critical-cut/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Maximal-suffix cut
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../partial-period-histories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reconstructing a partially observed period history
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-history-observation-bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reconstructing after erasing prefix observations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-return-morphism-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The Finite Return-Morphism (S-adic) Graph and Exact Free-Group Algorithms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../free-hull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The free hull, computed: flattening, hull factorisation and transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automata-skew-binary-counterexample/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The minimal-polynomial hypothesis cannot be dropped: skew binary (canonical system of beta = 2)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-envelope-return-decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three-envelope return decomposition, Krylov return operation, and dimension vs. cost
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numeration-zero-automata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Zero automata of linear numeration systems: carry states, the Fibonacci window, minimality and normalisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Laws
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-dendric-bifix-codes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Complete bifix codes, finite-index bases, and multi-orbit decoding on finite cyclic dendric words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conjugacy-equation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conjugacy equations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numeration-representation-counts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Counting representations in the Fibonacci system: an ℕ-linear representation on normal forms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../defect-theorem-graph-bound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Defect along flattening: the dependency-graph bound, refined and delimited
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-dendric-return-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dendric Languages and Return-Word Theory on Finite Cyclic Words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-sorting-coherence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exactly when biword sorting schedules agree
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automaton-states/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fibonacci zero automata: signed phi-polynomials as a model set, a second proof of the window, and the exact state count
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../field-dependent-polynomial-lifts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Field-dependent Koopman observation spaces and Frobenius-twist polynomial lifts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fine–Wilf and period graphs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trace-swap-path-coherence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Independent-letter swaps: normal forms and path coherence
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operation-preserving-forgetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Knuth equivalence and forgetting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compatible-cut-derivation-composition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws of Compatible-Cut Return Derivation, Composition, and Branching
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module-rigidity-and-hankel-return-blowup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws: (U, P_B)-Module Rigidity, Noncommutative Hankel Blowup, and Envelope Separations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-letter-local-cyclic-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-letter compatibility, catalysis, and obstructions of local first-return cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multiletter-local-cycle-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-letter local cyclic orders: injectivity, compatibility, catalysis, and splicing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-Necklace (eBWT) Local First-Return Realisability and Fibre Laws
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-Necklace (eBWT) Local First-Return Realisability and Fibre Laws
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#setup-and-conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Setup and conventions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary-of-laws-and-standing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Summary of laws and standing
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#l1-primitivity-and-cycle-partition-rigidity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        L1. Primitivity and cycle-partition rigidity
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#l2-binary-fixed-point-prefixsuffix-rigidity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        L2. Binary fixed-point prefix/suffix rigidity
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#l3-binary-almost-global-injectivity-exact-image-count-and-cycle-stratified-strict-injectivity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        L3. Binary almost-global injectivity, exact image count, and cycle-stratified strict injectivity
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#l4-universal-multi-to-single-necklace-equivalence-for-single-cycle-tuples" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        L4. Universal multi-to-single-necklace equivalence for single-cycle tuples
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#l5-non-contiguous-cycle-count-spectra-and-fixed-point-free-varying-c-threshold" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        L5. Non-contiguous cycle-count spectra and fixed-point-free varying-<span class="arithmatex">\(c\)</span> threshold
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#classical-precedents-and-scope-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Classical precedents and scope boundary
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#used-by" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Used by
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../polynomial-lifts-and-stable-envelopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Polynomial lifting, finite-rank observation spaces, and stable envelopes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-order-realisability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Realisability, obstructions, and counting for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../return-derivation-branching-bwt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Return-Word Derivation Functoriality, Context Branching, eBWT Run Monotonicity, and Dendric-vs-BWT Separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statistic-transport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistic transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hull-rank-chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The hull rank chain r ≤ r_u ≤ r_ω ≤ r_f ≤ Card(X), its strictness and its transports
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-period-fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three periods
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zero-automaton-recognisability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  When is the zero automaton of a linear numeration system finite?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Derivations
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Derivations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../robinson-schensted/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Robinson–Schensted
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sources and standing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#setup-and-conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Setup and conventions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary-of-laws-and-standing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Summary of laws and standing
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#l1-primitivity-and-cycle-partition-rigidity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        L1. Primitivity and cycle-partition rigidity
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#l2-binary-fixed-point-prefixsuffix-rigidity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        L2. Binary fixed-point prefix/suffix rigidity
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#l3-binary-almost-global-injectivity-exact-image-count-and-cycle-stratified-strict-injectivity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        L3. Binary almost-global injectivity, exact image count, and cycle-stratified strict injectivity
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#l4-universal-multi-to-single-necklace-equivalence-for-single-cycle-tuples" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        L4. Universal multi-to-single-necklace equivalence for single-cycle tuples
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#l5-non-contiguous-cycle-count-spectra-and-fixed-point-free-varying-c-threshold" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        L5. Non-contiguous cycle-count spectra and fixed-point-free varying-<span class="arithmatex">\(c\)</span> threshold
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#classical-precedents-and-scope-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Classical precedents and scope boundary
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#used-by" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Used by
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="multi-necklace-ebwt-local-first-return-realisability-and-fibre-laws">Multi-Necklace (eBWT) Local First-Return Realisability and Fibre Laws<a class="headerlink" href="#multi-necklace-ebwt-local-first-return-realisability-and-fibre-laws" title="Permanent link">&para;</a></h1>
+<div class="record-statement">
+<p>In the full Gessel-Reutenauer / extended BWT (eBWT) setting: (1) every cycle of sigma in G(n) spells a primitive necklace and every cycle of length &gt;= 2 meets &gt;= 2 blocks; (2) for k=2, Phi_{n_0,n_1} is injective everywhere except on the single identity pair (id_{n_0}, id_{n_1}) whose fibre has size min(n_0,n_1)+1 with distinct global cycle counts, giving exact image cardinality comb(n_0+n_1, n_0) - min(n_0,n_1) and strict injectivity at every fixed global cycle count c &gt;= 1 (in particular on primitive binary necklaces); (3) for all k &gt;= 1 and all single-cycle local tuples, multi-necklace eBWT realisability coincides with single-necklace realisability; (4) for arbitrary local cycle types at k &gt;= 3, global cycle-count spectra inside a fibre can be non-contiguous (minimal witness {3, 5} at (4,4,1)) and fixed-point-free varying-c ternary fibres require N &gt;= 12 (unique witness at (4,4,4)).</p>
+<p class="record-standing"><strong>Standing</strong> independently-proved</p>
+</div>
+
+<h2 id="setup-and-conventions">Setup and conventions<a class="headerlink" href="#setup-and-conventions" title="Permanent link">&para;</a></h2>
+<p>Let <span class="arithmatex">\(A = \{a_0 &lt; a_1 &lt; \dots &lt; a_{k-1}\}\)</span> be a finite ordered alphabet (<span class="arithmatex">\(k \ge 1\)</span>) and <span class="arithmatex">\(\mathbf{n} = (n_0, \dots, n_{k-1}) \in \mathbb{Z}_{\ge 0}^k\)</span> a Parikh vector of total length <span class="arithmatex">\(N = \sum_{c=0}^{k-1} n_c\)</span>. Partition <span class="arithmatex">\([N] := \{0, 1, \dots, N-1\}\)</span> into contiguous <strong>first-letter blocks</strong>
+$<span class="arithmatex">\(B_c := \{C_c, C_c + 1, \dots, C_c + n_c - 1\}, \qquad C_c := \sum_{j &lt; c} n_j.\)</span>$
+Write <span class="arithmatex">\(F : [N] \to \{0, \dots, k-1\}\)</span> for the block index (<span class="arithmatex">\(F(x) = c \iff x \in B_c\)</span>).</p>
+<p>Let <span class="arithmatex">\(\mathcal{G}(\mathbf{n}) \subseteq S_N\)</span> be the set of permutations <span class="arithmatex">\(\sigma \in S_N\)</span> strictly increasing on every block <span class="arithmatex">\(B_c\)</span>:
+$<span class="arithmatex">\(\sigma(i) &lt; \sigma(i+1) \quad \text{whenever } i, i+1 \in B_c.\)</span>$
+Equivalently, <span class="arithmatex">\(\mathrm{Des}(\sigma) \subseteq \{C_1 - 1, \dots, C_{k-1} - 1\}\)</span>. Setting <span class="arithmatex">\(L[j] := F(\sigma^{-1}(j))\)</span> gives a canonical bijection <span class="arithmatex">\(\mathcal{G}(\mathbf{n}) \leftrightarrow A^{\mathbf{n}}\)</span> (with <span class="arithmatex">\(|\mathcal{G}(\mathbf{n})| = \binom{N}{n_0, \dots, n_{k-1}}\)</span>) whose inverse sends a word <span class="arithmatex">\(L \in A^{\mathbf{n}}\)</span> to the FL-map <span class="arithmatex">\(\sigma = \mathrm{LF}_L^{-1}\)</span> (inverse of the standard permutation of <span class="arithmatex">\(L\)</span>). Under the Gessel–Reutenauer (1993) and extended Burrows–Wheeler Transform (eBWT; Mantaci–Restivo–Rosone–Sciortino 2007) bijection, <span class="arithmatex">\(\mathcal{G}(\mathbf{n})\)</span> is in canonical bijection with finite multisets of primitive necklaces over <span class="arithmatex">\(A\)</span> of total Parikh vector <span class="arithmatex">\(\mathbf{n}\)</span>, where each cycle of <span class="arithmatex">\(\sigma\)</span> spells one primitive necklace via <span class="arithmatex">\(x \mapsto F(x), F(\sigma(x)), \dots\)</span>.</p>
+<p>The <strong>local first-return projection</strong> is
+$<span class="arithmatex">\(\Phi_{\mathbf{n}} : \mathcal{G}(\mathbf{n}) \to S_{n_0} \times \dots \times S_{n_{k-1}}, \qquad \Phi_{\mathbf{n}}(\sigma) = (\pi_0, \dots, \pi_{k-1}),\)</span>$
+where for each non-empty block <span class="arithmatex">\(B_c\)</span> and local rank <span class="arithmatex">\(r \in [n_c]\)</span>,
+$<span class="arithmatex">\(\pi_c(r) := \sigma^{t_c(C_c + r)}(C_c + r) - C_c, \qquad t_c(x) := \min\{t \ge 1 : \sigma^t(x) \in B_c\}.\)</span>$
+(For <span class="arithmatex">\(n_c = 0\)</span>, <span class="arithmatex">\(S_0\)</span> has the unique empty permutation <span class="arithmatex">\(\emptyset\)</span>. For <span class="arithmatex">\(N = 0\)</span>, <span class="arithmatex">\(\mathcal{G}(\mathbf{0}) = \{\emptyset\}\)</span>.) Let <span class="arithmatex">\(\mathcal{C}_m \subseteq S_m\)</span> denote the set of single <span class="arithmatex">\(m\)</span>-cycles (<span class="arithmatex">\(\mathcal{C}_0 = \{\emptyset\}, \mathcal{C}_1 = \{\mathrm{id}_1\}\)</span>), <span class="arithmatex">\(c(\tau)\)</span> the number of disjoint cycles of a permutation <span class="arithmatex">\(\tau\)</span>, and <span class="arithmatex">\(\mathrm{fix}(\tau)\)</span> its number of fixed points.</p>
+<hr />
+<h2 id="summary-of-laws-and-standing">Summary of laws and standing<a class="headerlink" href="#summary-of-laws-and-standing" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Law</th>
+<th>Statement</th>
+<th>Standing</th>
+<th>Proof / Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>L1</strong></td>
+<td>Primitivity, cycle-partition transport, and fixed-point-free ternary relation <span class="arithmatex">\(c(\sigma) = \frac{c(\pi_0)+c(\pi_1)+c(\pi_2)-t(\sigma)}{2}\)</span></td>
+<td>independently-proved</td>
+<td>Proofs below; checked exhaustively on all binary words (<span class="arithmatex">\(N \le 14\)</span>) and ternary words (<span class="arithmatex">\(N \le 9\)</span>, plus <span class="arithmatex">\((4,4,4)\)</span>).</td>
+</tr>
+<tr>
+<td><strong>L2</strong></td>
+<td>Binary fixed-point prefix/suffix rigidity on <span class="arithmatex">\(B_0\)</span> and <span class="arithmatex">\(B_1\)</span></td>
+<td>independently-proved</td>
+<td>Proof below; checked exhaustively on all <span class="arithmatex">\(32{,}767\)</span> binary words (<span class="arithmatex">\(N \le 14\)</span>).</td>
+</tr>
+<tr>
+<td><strong>L3</strong></td>
+<td>Binary almost-global injectivity, exact image cardinality <span class="arithmatex">\(\binom{n_0+n_1}{n_0} - \min(n_0, n_1)\)</span>, and cycle-stratified strict injectivity</td>
+<td>independently-proved</td>
+<td>Direct 7-step proof below; checked exhaustively on all <span class="arithmatex">\(32{,}767\)</span> binary words (<span class="arithmatex">\(N \le 14\)</span>).</td>
+</tr>
+<tr>
+<td><strong>L4</strong></td>
+<td>Universal multi-to-single-necklace realisability equivalence for single-cycle tuples (all <span class="arithmatex">\(k \ge 1\)</span>), exact multi-cycle occupancy threshold, and disjoint-alphabet super-additivity</td>
+<td>independently-proved</td>
+<td>Constructive proof via <code>library/constructions/ebwt-swap-surgery.md</code> (C3–C4); checked across <span class="arithmatex">\(k \in \{2,3,4\}\)</span>.</td>
+</tr>
+<tr>
+<td><strong>L5</strong></td>
+<td>Gapped cycle-count spectra exist at <span class="arithmatex">\(k = 3\)</span>: exact spectrum <span class="arithmatex">\(\{3, 5\}\)</span> at <span class="arithmatex">\((4,4,1)\)</span> and <span class="arithmatex">\((1,4,4)\)</span>; minimal fixed-point-free varying-<span class="arithmatex">\(c\)</span> ternary fibre is at <span class="arithmatex">\(N = 12\)</span>, <span class="arithmatex">\((4,4,4)\)</span></td>
+<td>independently-proved</td>
+<td>Complete analytic case proof for <span class="arithmatex">\((4,4,1)\)</span> and exact <span class="arithmatex">\(N \ge 12\)</span> proof from L1; witnessed exhaustively in <code>verify_all.py</code>.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="l1-primitivity-and-cycle-partition-rigidity">L1. Primitivity and cycle-partition rigidity<a class="headerlink" href="#l1-primitivity-and-cycle-partition-rigidity" title="Permanent link">&para;</a></h2>
+<p><strong>Proposition L1.</strong> Let <span class="arithmatex">\(\sigma \in \mathcal{G}(\mathbf{n})\)</span> with <span class="arithmatex">\(\Phi_{\mathbf{n}}(\sigma) = (\pi_0, \dots, \pi_{k-1})\)</span>.</p>
+<ol>
+<li><em>(Primitivity of every cycle.)</em> For every cycle <span class="arithmatex">\(C\)</span> of <span class="arithmatex">\(\sigma\)</span>, its cyclic first-letter word <span class="arithmatex">\(w(C) = (F(x), F(\sigma(x)), \dots, F(\sigma^{|C|-1}(x)))\)</span> is primitive.</li>
+<li><em>(Support rigidity.)</em> Every cycle <span class="arithmatex">\(C\)</span> of <span class="arithmatex">\(\sigma\)</span> of length <span class="arithmatex">\(|C| \ge 2\)</span> intersects at least two blocks: <span class="arithmatex">\(|A(C)| \ge 2\)</span>, where <span class="arithmatex">\(A(C) := \{F(x) : x \in C\}\)</span>. Every <span class="arithmatex">\(1\)</span>-cycle <span class="arithmatex">\(\{x\}\)</span> of <span class="arithmatex">\(\sigma\)</span> lies in some <span class="arithmatex">\(B_c\)</span> and gives a fixed point <span class="arithmatex">\(x - C_c\)</span> of <span class="arithmatex">\(\pi_c\)</span>.</li>
+<li><em>(Cycle-partition transport.)</em> For every cycle <span class="arithmatex">\(C\)</span> of <span class="arithmatex">\(\sigma\)</span> and every block <span class="arithmatex">\(B_c\)</span> with <span class="arithmatex">\(C \cap B_c \ne \emptyset\)</span>, the set <span class="arithmatex">\(C \cap B_c\)</span> is a single cycle of <span class="arithmatex">\(\pi_c^{\mathrm{glob}}\)</span>. Hence <span class="arithmatex">\(\max_c c(\pi_c) \le c(\sigma) \le \sum_c c(\pi_c)\)</span>.</li>
+<li>
+<p><em>(Binary cycle-count identity.)</em> For <span class="arithmatex">\(k = 2\)</span>, let <span class="arithmatex">\(f_c(\sigma)\)</span> be the number of <span class="arithmatex">\(1\)</span>-cycles of <span class="arithmatex">\(\sigma\)</span> in <span class="arithmatex">\(B_c\)</span> and <span class="arithmatex">\(m(\sigma)\)</span> the number of cycles of <span class="arithmatex">\(\sigma\)</span> of length <span class="arithmatex">\(\ge 2\)</span>. Then <span class="arithmatex">\(f_c(\sigma) \le \mathrm{fix}(\pi_c)\)</span>,
+    $<span class="arithmatex">\(c(\pi_0) - f_0(\sigma) = m(\sigma) = c(\pi_1) - f_1(\sigma), \qquad c(\sigma) = c(\pi_0) + c(\pi_1) - m(\sigma).\)</span>$</p>
+</li>
+<li>
+<p><em>(Fixed-point-free ternary identity.)</em> For <span class="arithmatex">\(k = 3\)</span>, if <span class="arithmatex">\(\mathrm{fix}(\pi_c) = 0\)</span> for all <span class="arithmatex">\(c \in \{0, 1, 2\}\)</span>, let <span class="arithmatex">\(t(\sigma)\)</span> be the number of cycles of <span class="arithmatex">\(\sigma\)</span> visiting all three blocks (<span class="arithmatex">\(A(C) = \{0, 1, 2\}\)</span>). Then
+    $<span class="arithmatex">\(c(\sigma) = \frac{c(\pi_0) + c(\pi_1) + c(\pi_2) - t(\sigma)}{2}.\)</span>$
+    In particular, changing <span class="arithmatex">\(c(\sigma)\)</span> within a fixed-point-free ternary fibre requires changing <span class="arithmatex">\(t(\sigma)\)</span> by a multiple of <span class="arithmatex">\(2\)</span>, hence requires <span class="arithmatex">\(c(\pi_c) \ge 2\)</span> and <span class="arithmatex">\(n_c \ge 4\)</span> for every <span class="arithmatex">\(c \in \{0, 1, 2\}\)</span>, so <span class="arithmatex">\(N \ge 12\)</span>.</p>
+</li>
+</ol>
+<p><strong>Proof.</strong></p>
+<ol>
+<li>Suppose <span class="arithmatex">\(w(C) = u^d\)</span> for a primitive word <span class="arithmatex">\(u\)</span> of length <span class="arithmatex">\(\ell = |C|/d\)</span> with <span class="arithmatex">\(d \ge 1\)</span>. For any <span class="arithmatex">\(x \in C\)</span>, the <span class="arithmatex">\(d\)</span> elements <span class="arithmatex">\(S := \{x, \sigma^\ell(x), \dots, \sigma^{(d-1)\ell}(x)\} \subseteq C\)</span> all share the exact same letter sequence <span class="arithmatex">\(u = (u_0, \dots, u_{\ell-1})\)</span> for the next <span class="arithmatex">\(\ell\)</span> steps of <span class="arithmatex">\(\sigma\)</span>. Since <span class="arithmatex">\(\sigma\)</span> is strictly increasing on each block <span class="arithmatex">\(B_{u_j}\)</span>, the composition <span class="arithmatex">\(\sigma^\ell\)</span> is strictly increasing on <span class="arithmatex">\(S\)</span> and maps <span class="arithmatex">\(S\)</span> bijectively onto <span class="arithmatex">\(S\)</span>. The only strictly increasing bijection of a finite totally ordered set to itself is the identity; hence <span class="arithmatex">\(\sigma^\ell(x) = x\)</span>, forcing <span class="arithmatex">\(|C| \mid \ell\)</span> and thus <span class="arithmatex">\(d = 1\)</span>.</li>
+<li>If <span class="arithmatex">\(A(C) = \{c\}\)</span>, then <span class="arithmatex">\(w(C) = a_c^{|C|}\)</span>, which by (1) is primitive only when <span class="arithmatex">\(|C| = 1\)</span>. For a <span class="arithmatex">\(1\)</span>-cycle <span class="arithmatex">\(\{x\} \subseteq B_c\)</span>, <span class="arithmatex">\(\sigma(x) = x \in B_c\)</span>, so <span class="arithmatex">\(t_c(x) = 1\)</span> and <span class="arithmatex">\(\pi_c(x - C_c) = x - C_c\)</span>.</li>
+<li>Following <span class="arithmatex">\(\sigma\)</span> around <span class="arithmatex">\(C\)</span> visits the elements of <span class="arithmatex">\(C \cap B_c\)</span> in a single cyclic order, which is by definition one cycle of <span class="arithmatex">\(\pi_c^{\mathrm{glob}}\)</span>. Each global cycle meets at least one block and at most one local cycle per block, yielding <span class="arithmatex">\(\max_c c(\pi_c) \le c(\sigma) \le \sum_c c(\pi_c)\)</span>.</li>
+<li>For <span class="arithmatex">\(k = 2\)</span>, by (2) every cycle of length <span class="arithmatex">\(\ge 2\)</span> meets both <span class="arithmatex">\(B_0\)</span> and <span class="arithmatex">\(B_1\)</span>, contributing <span class="arithmatex">\(1\)</span> cycle to <span class="arithmatex">\(\pi_0\)</span> and <span class="arithmatex">\(1\)</span> to <span class="arithmatex">\(\pi_1\)</span>. Each <span class="arithmatex">\(1\)</span>-cycle in <span class="arithmatex">\(B_c\)</span> contributes <span class="arithmatex">\(1\)</span> fixed point to <span class="arithmatex">\(\pi_c\)</span> (hence <span class="arithmatex">\(f_c(\sigma) \le \mathrm{fix}(\pi_c)\)</span>) and <span class="arithmatex">\(0\)</span> to the other block. Thus <span class="arithmatex">\(c(\pi_0) = f_0(\sigma) + m(\sigma)\)</span>, <span class="arithmatex">\(c(\pi_1) = f_1(\sigma) + m(\sigma)\)</span>, and <span class="arithmatex">\(c(\sigma) = f_0(\sigma) + f_1(\sigma) + m(\sigma) = c(\pi_0) + c(\pi_1) - m(\sigma)\)</span>.</li>
+<li>When <span class="arithmatex">\(k = 3\)</span> and <span class="arithmatex">\(\mathrm{fix}(\pi_c) = 0\)</span> for all <span class="arithmatex">\(c\)</span>, by (2) <span class="arithmatex">\(\sigma\)</span> has no <span class="arithmatex">\(1\)</span>-cycles, so every global cycle has support size <span class="arithmatex">\(2\)</span> or <span class="arithmatex">\(3\)</span>. Letting <span class="arithmatex">\(a_{ij}\)</span> be the number of cycles with support <span class="arithmatex">\(\{i, j\}\)</span>, we have <span class="arithmatex">\(c(\pi_0) = a_{01} + a_{02} + t\)</span>, <span class="arithmatex">\(c(\pi_1) = a_{01} + a_{12} + t\)</span>, and <span class="arithmatex">\(c(\pi_2) = a_{02} + a_{12} + t\)</span>. Summing gives <span class="arithmatex">\(c(\pi_0) + c(\pi_1) + c(\pi_2) = 2(a_{01} + a_{02} + a_{12}) + 3t = 2c(\sigma) + t\)</span>, proving the formula. If <span class="arithmatex">\(\sigma_1, \sigma_2\)</span> lie in the same fibre with <span class="arithmatex">\(c(\sigma_1) &lt; c(\sigma_2)\)</span>, then <span class="arithmatex">\(t(\sigma_1) \ge t(\sigma_2) + 2 \ge 2\)</span>; since each full-support cycle contributes a local cycle of length <span class="arithmatex">\(\ge 2\)</span> to every block (as <span class="arithmatex">\(\mathrm{fix}(\pi_c) = 0\)</span>), each block has <span class="arithmatex">\(c(\pi_c) \ge t(\sigma_1) \ge 2\)</span> and <span class="arithmatex">\(n_c \ge 4\)</span>, giving <span class="arithmatex">\(N \ge 12\)</span>. <span class="arithmatex">\(\square\)</span></li>
+</ol>
+<hr />
+<h2 id="l2-binary-fixed-point-prefixsuffix-rigidity">L2. Binary fixed-point prefix/suffix rigidity<a class="headerlink" href="#l2-binary-fixed-point-prefixsuffix-rigidity" title="Permanent link">&para;</a></h2>
+<p><strong>Lemma L2.</strong> For any <span class="arithmatex">\(\sigma \in \mathcal{G}(n_0, n_1)\)</span>:</p>
+<ol>
+<li>The fixed points of <span class="arithmatex">\(\sigma\)</span> in <span class="arithmatex">\(B_0\)</span> form a prefix <span class="arithmatex">\(\{0, 1, \dots, f_0 - 1\}\)</span>, and <span class="arithmatex">\(\sigma(i) &gt; i\)</span> for all <span class="arithmatex">\(i \in \{f_0, \dots, n_0 - 1\}\)</span>.</li>
+<li>The fixed points of <span class="arithmatex">\(\sigma\)</span> in <span class="arithmatex">\(B_1\)</span> form a suffix <span class="arithmatex">\(\{N - f_1, \dots, N - 1\}\)</span>, and <span class="arithmatex">\(\sigma(j) &lt; j\)</span> for all <span class="arithmatex">\(j \in \{n_0, \dots, N - f_1 - 1\}\)</span>.</li>
+</ol>
+<p><strong>Proof.</strong></p>
+<ol>
+<li>If <span class="arithmatex">\(\sigma(x) = x\)</span> for <span class="arithmatex">\(x \in B_0\)</span>, strict monotonicity on <span class="arithmatex">\(B_0\)</span> forces <span class="arithmatex">\(\sigma(i) &lt; \sigma(x) = x\)</span> for all <span class="arithmatex">\(0 \le i &lt; x\)</span>, so <span class="arithmatex">\(\sigma\)</span> maps <span class="arithmatex">\(\{0, \dots, x-1\}\)</span> strictly increasingly into itself, forcing <span class="arithmatex">\(\sigma(i) = i\)</span> for all <span class="arithmatex">\(0 \le i \le x\)</span>. Thus the fixed points in <span class="arithmatex">\(B_0\)</span> form a prefix <span class="arithmatex">\([0, f_0)\)</span>. If <span class="arithmatex">\(f_0 &lt; n_0\)</span>, then <span class="arithmatex">\(\sigma(f_0) \notin [0, f_0)\)</span> (already covered by <span class="arithmatex">\(\sigma([0, f_0))\)</span>) and <span class="arithmatex">\(\sigma(f_0) \ne f_0\)</span>, so <span class="arithmatex">\(\sigma(f_0) \ge f_0 + 1\)</span>. By induction using <span class="arithmatex">\(\sigma(i+1) \ge \sigma(i) + 1\)</span>, <span class="arithmatex">\(\sigma(i) &gt; i\)</span> for all <span class="arithmatex">\(f_0 \le i &lt; n_0\)</span>.</li>
+<li>Symmetrically, if <span class="arithmatex">\(\sigma(y) = y\)</span> for <span class="arithmatex">\(y \in B_1\)</span>, strict monotonicity maps <span class="arithmatex">\(\{y+1, \dots, N-1\}\)</span> strictly increasingly into itself, forcing <span class="arithmatex">\(\sigma(j) = j\)</span> for all <span class="arithmatex">\(j \ge y\)</span>; downward induction from <span class="arithmatex">\(N - f_1 - 1\)</span> gives <span class="arithmatex">\(\sigma(j) &lt; j\)</span> for all <span class="arithmatex">\(n_0 \le j &lt; N - f_1\)</span>. <span class="arithmatex">\(\square\)</span></li>
+</ol>
+<hr />
+<h2 id="l3-binary-almost-global-injectivity-exact-image-count-and-cycle-stratified-strict-injectivity">L3. Binary almost-global injectivity, exact image count, and cycle-stratified strict injectivity<a class="headerlink" href="#l3-binary-almost-global-injectivity-exact-image-count-and-cycle-stratified-strict-injectivity" title="Permanent link">&para;</a></h2>
+<p><strong>Theorem L3.</strong> Let <span class="arithmatex">\(n_0, n_1 \ge 0\)</span> and <span class="arithmatex">\(N = n_0 + n_1\)</span>.</p>
+<ol>
+<li><em>(Almost-global injectivity.)</em> If <span class="arithmatex">\(\sigma_1, \sigma_2 \in \mathcal{G}(n_0, n_1)\)</span> satisfy <span class="arithmatex">\(\Phi_{n_0, n_1}(\sigma_1) = \Phi_{n_0, n_1}(\sigma_2) = (\pi_0, \pi_1)\)</span> and <span class="arithmatex">\(\sigma_1 \ne \sigma_2\)</span>, then <span class="arithmatex">\((\pi_0, \pi_1) = (\mathrm{id}_{n_0}, \mathrm{id}_{n_1})\)</span>.</li>
+<li>
+<p><em>(Exact identity fibre.)</em> For all <span class="arithmatex">\(n_0, n_1 \ge 0\)</span>,
+    $<span class="arithmatex">\(\Phi_{n_0, n_1}^{-1}(\mathrm{id}_{n_0}, \mathrm{id}_{n_1}) = \{\sigma^{(s)} : 0 \le s \le \min(n_0, n_1)\},\)</span>$
+    where <span class="arithmatex">\(\sigma^{(s)}\)</span> fixes <span class="arithmatex">\([0, n_0 - s)\)</span> and <span class="arithmatex">\([n_0 + s, N)\)</span> and swaps <span class="arithmatex">\((n_0 - s + t) \leftrightarrow (n_0 + t)\)</span> for <span class="arithmatex">\(0 \le t &lt; s\)</span>. Its necklace multiset is <span class="arithmatex">\(\{a_0^{n_0 - s}, (a_0 a_1)^s, a_1^{n_1 - s}\}\)</span> (multiplicities <span class="arithmatex">\(n_0 - s\)</span>, <span class="arithmatex">\(s\)</span>, <span class="arithmatex">\(n_1 - s\)</span> of the primitive necklaces <span class="arithmatex">\([a_0]\)</span>, <span class="arithmatex">\([a_0 a_1]\)</span>, <span class="arithmatex">\([a_1]\)</span>), with global cycle count <span class="arithmatex">\(c(\sigma^{(s)}) = N - s\)</span>.</p>
+</li>
+<li>
+<p><em>(Exact image cardinality.)</em>
+    $<span class="arithmatex">\(|\mathrm{Im}(\Phi_{n_0, n_1})| = \binom{n_0 + n_1}{n_0} - \min(n_0, n_1).\)</span>$</p>
+</li>
+<li>
+<p><em>(Cycle-stratified strict injectivity.)</em> For every fixed global cycle count <span class="arithmatex">\(c \in \{1, \dots, N\}\)</span>, the restriction of <span class="arithmatex">\(\Phi_{n_0, n_1}\)</span> to <span class="arithmatex">\(\mathcal{G}_c(n_0, n_1) := \{\sigma \in \mathcal{G}(n_0, n_1) : c(\sigma) = c\}\)</span> is <strong>strictly injective</strong> (no exceptions). In particular (<span class="arithmatex">\(c = 1\)</span>), every primitive binary necklace of Parikh vector <span class="arithmatex">\((n_0, n_1)\)</span> is uniquely determined by its local first-return pair <span class="arithmatex">\((\pi_0, \pi_1)\)</span>, and the number of binary primitive-necklace-realisable single-cycle pairs equals the exact primitive necklace count <span class="arithmatex">\(\frac{1}{N} \sum_{d \mid \gcd(n_0, n_1)} \mu(d) \binom{N/d}{n_0/d}\)</span> (for <span class="arithmatex">\(N \ge 1\)</span>).</p>
+</li>
+</ol>
+<p><strong>Proof.</strong>
+For any <span class="arithmatex">\(\sigma \in \mathcal{G}(n_0, n_1)\)</span>, let <span class="arithmatex">\(s(\sigma) := |\{i \in B_0 : \sigma(i) \in B_1\}| \in [0, \min(n_0, n_1)]\)</span> be its crossing (run) count and <span class="arithmatex">\(r(\sigma) := n_0 - s(\sigma)\)</span>. Because <span class="arithmatex">\(\sigma\)</span> is strictly increasing on <span class="arithmatex">\(B_0\)</span> and <span class="arithmatex">\(B_1\)</span>, the preimages split into contiguous prefix/suffix pairs:</p>
+<ul>
+<li><span class="arithmatex">\(P_0(\sigma) = [0, r) \xrightarrow{\sigma} B_0\)</span> and <span class="arithmatex">\(S_0(\sigma) = [r, n_0) \xrightarrow{\sigma} B_1\)</span>,</li>
+<li><span class="arithmatex">\(P_1(\sigma) = [n_0, n_0 + s) \xrightarrow{\sigma} B_0\)</span> and <span class="arithmatex">\(S_1(\sigma) = [n_0 + s, N) \xrightarrow{\sigma} B_1\)</span>.</li>
+</ul>
+<p>On <span class="arithmatex">\(P_0(\sigma)\)</span>, <span class="arithmatex">\(\sigma(i) = \pi_0(i)\)</span>; on <span class="arithmatex">\(S_1(\sigma)\)</span>, <span class="arithmatex">\(\sigma(n_0 + j) = n_0 + \pi_1(j)\)</span>. Because <span class="arithmatex">\(\sigma\)</span> is strictly increasing on <span class="arithmatex">\(P_1(\sigma)\)</span> onto <span class="arithmatex">\(B_0 \setminus \sigma(P_0(\sigma))\)</span> and on <span class="arithmatex">\(S_0(\sigma)\)</span> onto <span class="arithmatex">\(B_1 \setminus \sigma(S_1(\sigma))\)</span>, the pair <span class="arithmatex">\((\pi_0, \pi_1)\)</span> together with <span class="arithmatex">\(s(\sigma)\)</span> uniquely determines <span class="arithmatex">\(\sigma\)</span> (see also <code>library/constructions/ebwt-swap-surgery.md</code>, C1).</p>
+<ol>
+<li>
+<p>Suppose <span class="arithmatex">\(\sigma_1 \ne \sigma_2\)</span> both realise <span class="arithmatex">\((\pi_0, \pi_1)\)</span>. Then <span class="arithmatex">\(s_1 := s(\sigma_1) \ne s(\sigma_2) =: s_2\)</span>; without loss of generality <span class="arithmatex">\(0 \le s_1 &lt; s_2 \le \min(n_0, n_1)\)</span> (so <span class="arithmatex">\(n_0, n_1 \ge 1\)</span> and <span class="arithmatex">\(s_2 \ge 1\)</span>). Set <span class="arithmatex">\(r_1 := n_0 - s_1 &gt; n_0 - s_2 =: r_2 \ge 0\)</span>, and let <span class="arithmatex">\(L_1, L_2 \in \{0, 1\}^N\)</span> be the BWT words of <span class="arithmatex">\(\sigma_1, \sigma_2\)</span>.</p>
+<ul>
+<li>The positions of <span class="arithmatex">\(0\)</span> in <span class="arithmatex">\(L_m[0..n_0-1]\)</span> are <span class="arithmatex">\(A_m := \{\pi_0(0) &lt; \dots &lt; \pi_0(r_m - 1)\}\)</span> (<span class="arithmatex">\(m = 1, 2\)</span>), so <span class="arithmatex">\(A_2 \subsetneq A_1\)</span>.</li>
+<li>The local positions of <span class="arithmatex">\(1\)</span> in <span class="arithmatex">\(L_m[n_0..N-1]\)</span> are <span class="arithmatex">\(D_m := \{\pi_1(s_m) &lt; \dots &lt; \pi_1(n_1 - 1)\}\)</span> (<span class="arithmatex">\(m = 1, 2\)</span>), so <span class="arithmatex">\(D_2 \subsetneq D_1\)</span>.</li>
+<li><strong>Claim A:</strong> <span class="arithmatex">\(L_2[n_0] = 0\)</span>. Indeed, either <span class="arithmatex">\(0 \notin D_1\)</span> (hence <span class="arithmatex">\(0 \notin D_2\)</span>), or <span class="arithmatex">\(0 \in D_1\)</span> in which case <span class="arithmatex">\(0 = \min D_1 = \pi_1(s_1)\)</span> (by strict monotonicity of <span class="arithmatex">\(\pi_1\)</span> on <span class="arithmatex">\([s_1, n_1)\)</span>), and since <span class="arithmatex">\(s_1 &lt; s_2\)</span> we have <span class="arithmatex">\(0 = \pi_1(s_1) \notin D_2\)</span>. In both cases <span class="arithmatex">\(0 \notin D_2\)</span>, so <span class="arithmatex">\(L_2[n_0] = 0\)</span>.</li>
+<li>Because <span class="arithmatex">\(r_2 &lt; r_1 \le n_0\)</span>, <span class="arithmatex">\(r_2\)</span> is the minimum element of <span class="arithmatex">\(S_0(\sigma_2)\)</span>. Since <span class="arithmatex">\(\sigma_2|_{S_0(\sigma_2)}\)</span> maps strictly increasingly onto the <span class="arithmatex">\(0\)</span>-positions of <span class="arithmatex">\(L_2[n_0..N-1]\)</span> and <span class="arithmatex">\(L_2[n_0] = 0\)</span>, we obtain <span class="arithmatex">\(\sigma_2(r_2) = n_0\)</span>.</li>
+<li>
+<p>Because <span class="arithmatex">\(s_2 \ge 1\)</span>, <span class="arithmatex">\(n_0 \in P_1(\sigma_2)\)</span> is the minimum element of <span class="arithmatex">\(P_1(\sigma_2)\)</span>, so <span class="arithmatex">\(\sigma_2(n_0) = \min(B_0 \setminus A_2) \in B_0\)</span>. Hence the first return of <span class="arithmatex">\(r_2\)</span> to <span class="arithmatex">\(B_0\)</span> under <span class="arithmatex">\(\sigma_2\)</span> is
+ $<span class="arithmatex">\(\pi_0(r_2) = \sigma_2(\sigma_2(r_2)) = \min(B_0 \setminus A_2).\)</span>$
+ On the other hand, since <span class="arithmatex">\(r_2 \in P_0(\sigma_1)\)</span> and <span class="arithmatex">\(\pi_0\)</span> is strictly increasing on <span class="arithmatex">\([0, r_1)\)</span>, every element of <span class="arithmatex">\(A_2 = \{\pi_0(0), \dots, \pi_0(r_2 - 1)\}\)</span> is strictly less than <span class="arithmatex">\(\pi_0(r_2)\)</span>, whereas every element of <span class="arithmatex">\(B_0 \setminus A_2\)</span> is <span class="arithmatex">\(\ge \pi_0(r_2)\)</span>. Therefore <span class="arithmatex">\(A_2 = \{0, 1, \dots, \pi_0(r_2) - 1\}\)</span>. Comparing cardinalities (<span class="arithmatex">\(|A_2| = r_2\)</span>) yields <span class="arithmatex">\(\pi_0(r_2) = r_2\)</span> and <span class="arithmatex">\(A_2 = \{0, 1, \dots, r_2 - 1\}\)</span> (also valid when <span class="arithmatex">\(r_2 = 0\)</span>, where <span class="arithmatex">\(A_2 = \emptyset\)</span>).</p>
+</li>
+<li>
+<p><strong>Claim B:</strong> <span class="arithmatex">\(L_2[n_0 - 1] = 1\)</span>. Either <span class="arithmatex">\(n_0 - 1 \notin A_1\)</span> (hence <span class="arithmatex">\(\notin A_2\)</span>), or <span class="arithmatex">\(n_0 - 1 = \max A_1 = \pi_0(r_1 - 1) \notin A_2\)</span> since <span class="arithmatex">\(r_2 \le r_1 - 1\)</span>. In both cases <span class="arithmatex">\(n_0 - 1 \notin A_2\)</span>, so <span class="arithmatex">\(L_2[n_0 - 1] = 1\)</span>.</p>
+</li>
+<li>
+<p>Because <span class="arithmatex">\(s_2 \ge 1\)</span>, <span class="arithmatex">\(n_0 + s_2 - 1\)</span> is the maximum element of <span class="arithmatex">\(P_1(\sigma_2)\)</span>, so <span class="arithmatex">\(\sigma_2(n_0 + s_2 - 1) = n_0 - 1 = \max S_0(\sigma_2)\)</span>, and <span class="arithmatex">\(\sigma_2(n_0 - 1) = n_0 + \max([n_1] \setminus D_2) \in B_1\)</span>. Hence the first return of <span class="arithmatex">\(s_2 - 1\)</span> to <span class="arithmatex">\(B_1\)</span> under <span class="arithmatex">\(\sigma_2\)</span> is
+ $<span class="arithmatex">\(\pi_1(s_2 - 1) = \max([n_1] \setminus D_2).\)</span>$
+ Since <span class="arithmatex">\(s_2 - 1 \ge s_1\)</span>, <span class="arithmatex">\(\pi_1\)</span> is strictly increasing on <span class="arithmatex">\([s_2 - 1, n_1)\)</span>, so every element of <span class="arithmatex">\(D_2 = \{\pi_1(s_2), \dots, \pi_1(n_1 - 1)\}\)</span> is strictly greater than <span class="arithmatex">\(\pi_1(s_2 - 1)\)</span> while every element of <span class="arithmatex">\([n_1] \setminus D_2\)</span> is <span class="arithmatex">\(\le \pi_1(s_2 - 1)\)</span>. Therefore <span class="arithmatex">\(D_2 = \{\pi_1(s_2 - 1) + 1, \dots, n_1 - 1\}\)</span>; comparing cardinalities (<span class="arithmatex">\(|D_2| = n_1 - s_2\)</span>) gives <span class="arithmatex">\(\pi_1(s_2 - 1) = s_2 - 1\)</span> and <span class="arithmatex">\(D_2 = \{s_2, s_2 + 1, \dots, n_1 - 1\}\)</span> (also valid when <span class="arithmatex">\(s_2 = n_1\)</span>, where <span class="arithmatex">\(D_2 = \emptyset\)</span>).</p>
+</li>
+<li>
+<p><strong>Conclusion:</strong> Knowing <span class="arithmatex">\(A_2 = [0, r_2)\)</span> and <span class="arithmatex">\(D_2 = [s_2, n_1)\)</span> determines <span class="arithmatex">\(\sigma_2\)</span> completely: <span class="arithmatex">\(\sigma_2(i) = i\)</span> on <span class="arithmatex">\([0, r_2)\)</span>, <span class="arithmatex">\(\sigma_2(r_2 + t) = n_0 + t\)</span> and <span class="arithmatex">\(\sigma_2(n_0 + t) = r_2 + t\)</span> for <span class="arithmatex">\(0 \le t &lt; s_2\)</span>, and <span class="arithmatex">\(\sigma_2(n_0 + j) = n_0 + j\)</span> on <span class="arithmatex">\([s_2, n_1)\)</span>. Thus <span class="arithmatex">\(\sigma_2^2 = \mathrm{id}_N\)</span> and <span class="arithmatex">\(\Phi_{n_0, n_1}(\sigma_2) = (\mathrm{id}_{n_0}, \mathrm{id}_{n_1})\)</span>.</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Direct check shows every <span class="arithmatex">\(\sigma^{(s)}\)</span> (<span class="arithmatex">\(0 \le s \le \min(n_0, n_1)\)</span>) lies in <span class="arithmatex">\(\mathcal{G}(n_0, n_1)\)</span> and satisfies <span class="arithmatex">\(\Phi_{n_0, n_1}(\sigma^{(s)}) = (\mathrm{id}_{n_0}, \mathrm{id}_{n_1})\)</span> with <span class="arithmatex">\(c(\sigma^{(s)}) = (n_0 - s) + s + (n_1 - s) = N - s\)</span>; uniqueness per <span class="arithmatex">\(s\)</span> shows there are no other elements in the fibre.</p>
+</li>
+<li>Since <span class="arithmatex">\(|\mathcal{G}(n_0, n_1)| = \binom{N}{n_0}\)</span>, all fibres outside <span class="arithmatex">\((\mathrm{id}_{n_0}, \mathrm{id}_{n_1})\)</span> have size <span class="arithmatex">\(1\)</span>, and the identity fibre has size <span class="arithmatex">\(\min(n_0, n_1) + 1\)</span>, the image size is <span class="arithmatex">\(\binom{N}{n_0} - \min(n_0, n_1)\)</span> (valid also when <span class="arithmatex">\(n_0 = 0\)</span> or <span class="arithmatex">\(n_1 = 0\)</span>, giving <span class="arithmatex">\(1 - 0 = 1\)</span>).</li>
+<li>Within the unique non-singleton fibre <span class="arithmatex">\(\Phi_{n_0, n_1}^{-1}(\mathrm{id}_{n_0}, \mathrm{id}_{n_1})\)</span>, the global cycle counts <span class="arithmatex">\(c(\sigma^{(s)}) = N - s\)</span> are pairwise distinct across <span class="arithmatex">\(s \in [0, \min(n_0, n_1)]\)</span>. Thus for every fixed <span class="arithmatex">\(c\)</span>, at most one element of <span class="arithmatex">\(\mathcal{G}_c(n_0, n_1)\)</span> maps to <span class="arithmatex">\((\mathrm{id}_{n_0}, \mathrm{id}_{n_1})\)</span>, and by (1) at most one maps to any other pair. <span class="arithmatex">\(\square\)</span></li>
+</ol>
+<hr />
+<h2 id="l4-universal-multi-to-single-necklace-equivalence-for-single-cycle-tuples">L4. Universal multi-to-single-necklace equivalence for single-cycle tuples<a class="headerlink" href="#l4-universal-multi-to-single-necklace-equivalence-for-single-cycle-tuples" title="Permanent link">&para;</a></h2>
+<p><strong>Theorem L4.</strong> Let <span class="arithmatex">\(k \ge 1\)</span>, <span class="arithmatex">\(\mathbf{n} = (n_0, \dots, n_{k-1}) \in \mathbb{Z}_{\ge 1}^k\)</span>, and <span class="arithmatex">\((\pi_0, \dots, \pi_{k-1}) \in \mathcal{C}_{n_0} \times \dots \times \mathcal{C}_{n_{k-1}}\)</span> (every local first-return map is a single cycle).</p>
+<ol>
+<li><em>(Universal realisability equivalence.)</em> There exists <span class="arithmatex">\(\sigma \in \mathcal{G}(\mathbf{n})\)</span> (arbitrary <span class="arithmatex">\(c(\sigma) \ge 1\)</span>, i.e. a multiset of primitive necklaces) with <span class="arithmatex">\(\Phi_{\mathbf{n}}(\sigma) = (\pi_0, \dots, \pi_{k-1})\)</span> <strong>if and only if</strong> there exists a single-cycle <span class="arithmatex">\(\sigma^* \in \mathcal{G}_1(\mathbf{n})\)</span> (one primitive necklace) with <span class="arithmatex">\(\Phi_{\mathbf{n}}(\sigma^*) = (\pi_0, \dots, \pi_{k-1})\)</span>.</li>
+<li>
+<p><em>(Exact multi-cycle occupancy threshold.)</em></p>
+<ul>
+<li>If <span class="arithmatex">\(k \in \{2, 3\}\)</span> and <span class="arithmatex">\(n_c \ge 2\)</span> for every <span class="arithmatex">\(c\)</span>, then <strong>every</strong> <span class="arithmatex">\(\sigma \in \Phi_{\mathbf{n}}^{-1}(\pi_0, \dots, \pi_{k-1})\)</span> automatically has <span class="arithmatex">\(c(\sigma) = 1\)</span> (no multi-necklace realisations exist in the fibre).</li>
+<li>If <span class="arithmatex">\(k \ge 4\)</span> (with all <span class="arithmatex">\(n_c \ge 2\)</span>) or if <span class="arithmatex">\(k \ge 2\)</span> and <span class="arithmatex">\(n_c = 1\)</span> for some <span class="arithmatex">\(c\)</span>, multi-necklace realisations (<span class="arithmatex">\(c(\sigma) \ge 2\)</span>) exist inside <span class="arithmatex">\(\Phi_{\mathbf{n}}^{-1}(\pi_0, \dots, \pi_{k-1})\)</span> precisely when <span class="arithmatex">\(\{0, \dots, k-1\}\)</span> admits a non-trivial partition <span class="arithmatex">\(A_1 \sqcup \dots \sqcup A_m\)</span> (<span class="arithmatex">\(m \ge 2\)</span>) such that each sub-tuple <span class="arithmatex">\((\pi_c)_{c \in A_r}\)</span> is realisable on <span class="arithmatex">\(A_r\)</span> (requiring <span class="arithmatex">\(|A_r| \ge 2\)</span> whenever all <span class="arithmatex">\(n_c \ge 2\)</span> in <span class="arithmatex">\(A_r\)</span>). Every such multi-necklace realisation is constructively merged into a single primitive necklace in the same fibre by <span class="arithmatex">\(m - 1\)</span> fibre-preserving block-boundary BWT swaps.</li>
+</ul>
+</li>
+<li>
+<p><em>(Disjoint-alphabet realisability super-additivity.)</em> Let <span class="arithmatex">\(\{0, \dots, k-1\} = A_1 \sqcup \dots \sqcup A_m\)</span> be any partition into non-empty subsets (not necessarily contiguous in alphabet order). If for each <span class="arithmatex">\(r \in \{1, \dots, m\}\)</span> the sub-tuple <span class="arithmatex">\((\pi_c)_{c \in A_r}\)</span> is realisable by a primitive necklace on <span class="arithmatex">\(A_r\)</span> (preserving the induced alphabet order on <span class="arithmatex">\(A_r\)</span>), then <span class="arithmatex">\((\pi_0, \dots, \pi_{k-1})\)</span> is realisable by a single primitive necklace on <span class="arithmatex">\(A\)</span>.</p>
+</li>
+</ol>
+<p><strong>Proof.</strong></p>
+<ol>
+<li>The "if" direction is immediate. Conversely, suppose <span class="arithmatex">\(\sigma \in \mathcal{G}(\mathbf{n})\)</span> satisfies <span class="arithmatex">\(\Phi_{\mathbf{n}}(\sigma) = (\pi_0, \dots, \pi_{k-1})\)</span> with <span class="arithmatex">\(m = c(\sigma) \ge 2\)</span>. Because each <span class="arithmatex">\(\pi_c\)</span> is a single cycle, every block <span class="arithmatex">\(B_c\)</span> is contained entirely in a single cycle of <span class="arithmatex">\(\sigma\)</span>. Hence the cycles <span class="arithmatex">\(C_1, \dots, C_m\)</span> of <span class="arithmatex">\(\sigma\)</span> have pairwise disjoint letter supports <span class="arithmatex">\(A(C_1) \sqcup \dots \sqcup A(C_m) = \{0, \dots, k-1\}\)</span>. Since <span class="arithmatex">\(m \ge 2\)</span> and <span class="arithmatex">\(C_1, \dots, C_m\)</span> partition <span class="arithmatex">\([N]\)</span> into unions of complete blocks, there exists an adjacent pair <span class="arithmatex">\((j, j+1)\)</span> (necessarily a block boundary) with <span class="arithmatex">\(j \in C_p\)</span> and <span class="arithmatex">\(j+1 \in C_q\)</span> for <span class="arithmatex">\(p \ne q\)</span>. Because <span class="arithmatex">\(A(C_p) \cap A(C_q) = \emptyset\)</span>, the BWT letters <span class="arithmatex">\(L[j] \in A(C_p)\)</span> and <span class="arithmatex">\(L[j+1] \in A(C_q)\)</span> are distinct, so <span class="arithmatex">\(\sigma' := (j\ j+1) \circ \sigma \in \mathcal{G}(\mathbf{n})\)</span> is a valid elementary BWT swap. It merges <span class="arithmatex">\(C_p\)</span> and <span class="arithmatex">\(C_q\)</span> (<span class="arithmatex">\(c(\sigma') = m - 1\)</span>), and by the Fibre-Preserving Swap Theorem (<code>library/constructions/ebwt-swap-surgery.md</code>, C3), <span class="arithmatex">\(\Phi_{\mathbf{n}}(\sigma') = \Phi_{\mathbf{n}}(\sigma)\)</span> because <span class="arithmatex">\(A(C_p) \cap A(C_q) = \emptyset\)</span>. Repeating <span class="arithmatex">\(m - 1\)</span> times yields <span class="arithmatex">\(\sigma^* \in \mathcal{G}_1(\mathbf{n})\)</span> with <span class="arithmatex">\(\Phi_{\mathbf{n}}(\sigma^*) = (\pi_0, \dots, \pi_{k-1})\)</span>.</li>
+<li>If <span class="arithmatex">\(k \in \{2, 3\}\)</span> and all <span class="arithmatex">\(n_c \ge 2\)</span>, any partition of <span class="arithmatex">\(\{0, \dots, k-1\}\)</span> into <span class="arithmatex">\(m \ge 2\)</span> non-empty parts contains a singleton part <span class="arithmatex">\(\{c\}\)</span>; a cycle supported solely on <span class="arithmatex">\(B_c\)</span> would force <span class="arithmatex">\(\sigma|_{B_c} = \mathrm{id}_{B_c}\)</span> by L1(2), contradicting that <span class="arithmatex">\(\pi_c\)</span> is a single <span class="arithmatex">\(n_c\)</span>-cycle for <span class="arithmatex">\(n_c \ge 2\)</span>. When a valid partition <span class="arithmatex">\(A_1 \sqcup \dots \sqcup A_m\)</span> with realisable sub-tuples exists, the disjoint union construction in (3) produces an <span class="arithmatex">\(m\)</span>-cycle realisation in the fibre.</li>
+<li>For each <span class="arithmatex">\(r\)</span>, let <span class="arithmatex">\(\sigma_r \in \mathcal{G}((n_c)_{c \in A_r})\)</span> realise <span class="arithmatex">\((\pi_c)_{c \in A_r}\)</span>. Define <span class="arithmatex">\(\sigma \in S_N\)</span> by transporting each <span class="arithmatex">\(\sigma_r\)</span> via the unique order-preserving bijection from <span class="arithmatex">\([\sum_{c \in A_r} n_c]\)</span> onto <span class="arithmatex">\(\bigcup_{c \in A_r} B_c \subseteq [N]\)</span>. Because this embedding is strictly order-preserving on every block <span class="arithmatex">\(B_c\)</span> (<span class="arithmatex">\(c \in A_r\)</span>), <span class="arithmatex">\(\sigma\)</span> is strictly increasing on every <span class="arithmatex">\(B_c\)</span>, so <span class="arithmatex">\(\sigma \in \mathcal{G}(\mathbf{n})\)</span>; its cycles are the images of the cycles of <span class="arithmatex">\(\sigma_r\)</span>, giving <span class="arithmatex">\(\Phi_{\mathbf{n}}(\sigma) = (\pi_0, \dots, \pi_{k-1})\)</span>. Applying (1) merges <span class="arithmatex">\(\sigma\)</span> into a single primitive necklace <span class="arithmatex">\(\sigma^* \in \mathcal{G}_1(\mathbf{n})\)</span> in the same fibre. <span class="arithmatex">\(\square\)</span></li>
+</ol>
+<p><em>Boundary remark (<span class="arithmatex">\(n_c = 0\)</span>):</em> Empty blocks contribute no elements to <span class="arithmatex">\([N]\)</span> and can be deleted before applying L4.</p>
+<hr />
+<h2 id="l5-non-contiguous-cycle-count-spectra-and-fixed-point-free-varying-c-threshold">L5. Non-contiguous cycle-count spectra and fixed-point-free varying-<span class="arithmatex">\(c\)</span> threshold<a class="headerlink" href="#l5-non-contiguous-cycle-count-spectra-and-fixed-point-free-varying-c-threshold" title="Permanent link">&para;</a></h2>
+<p>For arbitrary local cycle types at <span class="arithmatex">\(k \ge 3\)</span>, the global cycle-count spectrum <span class="arithmatex">\(\mathrm{Spec}_{\mathbf{n}}(\pi) := \{c(\sigma) : \sigma \in \Phi_{\mathbf{n}}^{-1}(\pi)\}\)</span> need not be an interval of integers.</p>
+<p><strong>Proposition L5a (Gapped cycle-count spectrum at <span class="arithmatex">\(N = 9\)</span>).</strong>
+For <span class="arithmatex">\(\mathbf{n} = (4, 4, 1)\)</span> over <span class="arithmatex">\(\{a &lt; b &lt; c\}\)</span> and <span class="arithmatex">\(\pi = ((0)(1)(2\,3),\; (0)(1)(2\,3),\; (0))\)</span> (in one-line notation <span class="arithmatex">\(((0,1,3,2), (0,1,3,2), (0))\)</span>):
+$<span class="arithmatex">\(\mathrm{Spec}_{(4,4,1)}(\pi) = \{3, 5\}.\)</span>$
+Specifically:</p>
+<ul>
+<li><span class="arithmatex">\(c = 3\)</span> is realised by <span class="arithmatex">\(3\)</span> multisets: <span class="arithmatex">\(\{[ab], [ab], [ababc]\}\)</span>, <span class="arithmatex">\(\{[ab], [ab], [abacb]\}\)</span>, <span class="arithmatex">\(\{[ab], [ab], [abbac]\}\)</span>.</li>
+<li><span class="arithmatex">\(c = 5\)</span> is realised by <span class="arithmatex">\(2\)</span> multisets: <span class="arithmatex">\(\{[a], [a], [aab], [b], [bbc]\}\)</span> and <span class="arithmatex">\(\{[a], [a], [aabbc], [b], [b]\}\)</span>.</li>
+<li><span class="arithmatex">\(c = 4\)</span> is <strong>impossible</strong> (and no <span class="arithmatex">\(c \notin \{3, 5\}\)</span> exists).</li>
+<li>By order reversal (<span class="arithmatex">\(a \leftrightarrow c\)</span> with reversed local ranks), <span class="arithmatex">\(\mathbf{n} = (1, 4, 4)\)</span> with <span class="arithmatex">\(\pi^{\mathrm{rev}} = ((0), (0\,1)(2)(3), (0\,1)(2)(3))\)</span> also has exact spectrum <span class="arithmatex">\(\{3, 5\}\)</span>. Moreover, the binary pair <span class="arithmatex">\(((0)(1)(2\,3), (0)(1)(2\,3))\)</span> is unrealisable in <span class="arithmatex">\(\mathcal{G}(4, 4)\)</span>, so the single auxiliary letter <span class="arithmatex">\(c\)</span> catalyses both <span class="arithmatex">\(c = 3\)</span> and <span class="arithmatex">\(c = 5\)</span> multi-necklace realisations while leaving a gap at <span class="arithmatex">\(c = 4\)</span>.</li>
+</ul>
+<p><strong>Proof.</strong>
+By L1(3), <span class="arithmatex">\(c(\sigma) \ge \max(3, 3, 1) = 3\)</span>. Since <span class="arithmatex">\(\pi_a\)</span> and <span class="arithmatex">\(\pi_b\)</span> each contain a <span class="arithmatex">\(2\)</span>-cycle, at least one cycle of <span class="arithmatex">\(\sigma\)</span> meets <span class="arithmatex">\(B_a\)</span> with length <span class="arithmatex">\(\ge 2\)</span> and at least one meets <span class="arithmatex">\(B_b\)</span> with length <span class="arithmatex">\(\ge 2\)</span>; with <span class="arithmatex">\(7\)</span> local cycles in total and no <span class="arithmatex">\(1\)</span>-letter cycle able to carry a <span class="arithmatex">\(2\)</span>-cycle, any decomposition has at most <span class="arithmatex">\(5\)</span> global cycles (attained by the two explicit <span class="arithmatex">\(c=5\)</span> witnesses above, and <span class="arithmatex">\(c=3\)</span> by the three explicit witnesses above).</p>
+<p>Suppose for contradiction that <span class="arithmatex">\(\sigma \in \mathcal{G}(4, 4, 1)\)</span> realises <span class="arithmatex">\(\pi\)</span> with <span class="arithmatex">\(c(\sigma) = 4\)</span>. Let <span class="arithmatex">\(s_1, s_2, s_3\)</span> be the numbers of global cycles of support sizes <span class="arithmatex">\(1, 2, 3\)</span>. Then <span class="arithmatex">\(s_1 + s_2 + s_3 = 4\)</span> and <span class="arithmatex">\(s_1 + 2s_2 + 3s_3 = 7\)</span>, so <span class="arithmatex">\(s_2 + 2s_3 = 3\)</span>. Since <span class="arithmatex">\(s_3 \le c(\pi_c) = 1\)</span>, there are exactly two cases:</p>
+<ul>
+<li>
+<p><strong>Case 1: <span class="arithmatex">\((s_1, s_2, s_3) = (2, 1, 1)\)</span>.</strong> The <span class="arithmatex">\(3\)</span>-letter cycle uses <span class="arithmatex">\((0)_c\)</span>, so the two <span class="arithmatex">\(1\)</span>-letter cycles come from <span class="arithmatex">\(\{[a], [b]\}\)</span>. Neither <span class="arithmatex">\(\{[a], [a]\}\)</span> nor <span class="arithmatex">\(\{[b], [b]\}\)</span> is possible, because the remaining <span class="arithmatex">\(2\)</span> global cycles cannot cover <span class="arithmatex">\(3\)</span> local cycles of the opposite block. Hence the <span class="arithmatex">\(1\)</span>-letter cycles are <span class="arithmatex">\(\{[a], [b]\}\)</span>, leaving one <span class="arithmatex">\(1\)</span>-cycle and one <span class="arithmatex">\(2\)</span>-cycle in each of <span class="arithmatex">\(B_a, B_b\)</span> plus <span class="arithmatex">\((0)_c\)</span> for one <span class="arithmatex">\(\{a, b\}\)</span>-cycle and one <span class="arithmatex">\(\{a, b, c\}\)</span>-cycle:</p>
+<ul>
+<li><em>Subcase 1a:</em> <span class="arithmatex">\(\{[a], [b], [ab], [w]\}\)</span> with <span class="arithmatex">\(w\)</span> of Parikh vector <span class="arithmatex">\((2, 2, 1)\)</span>. To place the two fixed points of <span class="arithmatex">\(\pi_a\)</span> at ranks <span class="arithmatex">\(0, 1\)</span> in <span class="arithmatex">\(B_a\)</span>, both <span class="arithmatex">\(a\)</span>-rotations of <span class="arithmatex">\(w\)</span> must exceed <span class="arithmatex">\((ab)^\omega\)</span>, forbidding factor <span class="arithmatex">\(aa\)</span> in <span class="arithmatex">\(w\)</span>. To place the two fixed points of <span class="arithmatex">\(\pi_b\)</span> at ranks <span class="arithmatex">\(0, 1\)</span> in <span class="arithmatex">\(B_b\)</span>, both <span class="arithmatex">\(b\)</span>-rotations of <span class="arithmatex">\(w\)</span> must exceed <span class="arithmatex">\(b^\omega\)</span>, forbidding factor <span class="arithmatex">\(ba\)</span> in <span class="arithmatex">\(w\)</span>. Since <span class="arithmatex">\(w\)</span> has two <span class="arithmatex">\(a\)</span>'s and only one <span class="arithmatex">\(c\)</span>, by pigeonhole at least one <span class="arithmatex">\(a\)</span> is preceded by <span class="arithmatex">\(a\)</span> or <span class="arithmatex">\(b\)</span>, contradiction.</li>
+<li><em>Subcase 1b:</em> <span class="arithmatex">\(\{[a], [b], [aab], [w]\}\)</span> with <span class="arithmatex">\(w\)</span> of Parikh vector <span class="arithmatex">\((1, 2, 1)\)</span>. The unique <span class="arithmatex">\(a\)</span>-rotation of <span class="arithmatex">\(w\)</span> starts <span class="arithmatex">\(ab\dots\)</span> or <span class="arithmatex">\(ac\dots\)</span> and is strictly greater than both <span class="arithmatex">\(a\)</span>-rotations <span class="arithmatex">\(aab, aba\)</span> of <span class="arithmatex">\([aab]\)</span> (since <span class="arithmatex">\(w\)</span> contains <span class="arithmatex">\(c &gt; b\)</span>), placing its fixed point at rank <span class="arithmatex">\(3\)</span> in <span class="arithmatex">\(B_a\)</span>, contradicting <span class="arithmatex">\(\pi_a = (0)(1)(2\,3)\)</span>.</li>
+<li><em>Subcase 1c:</em> <span class="arithmatex">\(\{[a], [b], [abb], [w]\}\)</span> with <span class="arithmatex">\(w\)</span> of Parikh vector <span class="arithmatex">\((2, 1, 1)\)</span>. Both <span class="arithmatex">\(b\)</span>-rotations <span class="arithmatex">\(bab &lt; bba\)</span> of <span class="arithmatex">\([abb]\)</span> are strictly less than <span class="arithmatex">\(b^\omega\)</span>, placing <span class="arithmatex">\([b]\)</span> at rank <span class="arithmatex">\(\ge 2\)</span> in <span class="arithmatex">\(B_b\)</span>, contradicting <span class="arithmatex">\(\pi_b = (0)(1)(2\,3)\)</span>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Case 2: <span class="arithmatex">\((s_1, s_2, s_3) = (1, 3, 0)\)</span>.</strong></p>
+<ul>
+<li><em>Subcase 2a:</em> The <span class="arithmatex">\(1\)</span>-letter cycle is <span class="arithmatex">\([c]\)</span>. Deleting the fixed point <span class="arithmatex">\([c]\)</span> at row <span class="arithmatex">\(8\)</span> yields a binary realisation in <span class="arithmatex">\(\mathcal{G}(4, 4)\)</span> of <span class="arithmatex">\(((0)(1)(2\,3), (0)(1)(2\,3))\)</span>. By the binary descent-margin construction (<code>library/constructions/ebwt-swap-surgery.md</code>, C1), <span class="arithmatex">\(\mathrm{Des}(\pi_b) = \{2\}\)</span> forces <span class="arithmatex">\(s \ge 3\)</span>; <span class="arithmatex">\(s = 4\)</span> yields <span class="arithmatex">\((\mathrm{id}_4, \mathrm{id}_4)\)</span>, while <span class="arithmatex">\(s = 3\)</span> yields <span class="arithmatex">\(\sigma^{(3)} = (0)(1\,4)(2\,5)(3\,7\,6)\)</span> with <span class="arithmatex">\(\pi_a(\sigma^{(3)}) = \mathrm{id}_4 \ne (0)(1)(2\,3)\)</span>. Thus no binary realisation exists.</li>
+<li><em>Subcase 2b:</em> The <span class="arithmatex">\(1\)</span>-letter cycle is <span class="arithmatex">\([a]\)</span>, forcing two <span class="arithmatex">\(\{a, b\}\)</span>-cycles and one <span class="arithmatex">\(\{b, c\}\)</span>-cycle:</li>
+<li>With <span class="arithmatex">\([bc]\)</span>: either <span class="arithmatex">\(\{[a], [ab], [aabb], [bc]\}\)</span> (in <span class="arithmatex">\(B_a\)</span>, <span class="arithmatex">\(a^\omega &lt; aabb &lt; (ab)^\omega &lt; abba\)</span> puts <span class="arithmatex">\((ab)^\omega\)</span> at rank <span class="arithmatex">\(2\)</span>, giving <span class="arithmatex">\(\pi_a = (0)(1\,3)(2)\)</span>), or <span class="arithmatex">\(\{[a], [aab], [abb], [bc]\}\)</span> (in <span class="arithmatex">\(B_b\)</span>, <span class="arithmatex">\(bab &lt; bba &lt; bca\)</span> puts <span class="arithmatex">\([bc]\)</span> at rank <span class="arithmatex">\(3\)</span>, contradicting <span class="arithmatex">\(\pi_b\)</span>).</li>
+<li>
+<p>With <span class="arithmatex">\([bbc]\)</span>: <span class="arithmatex">\(\{[a], [ab], [aab], [bbc]\}\)</span>, where in <span class="arithmatex">\(B_a\)</span> we have <span class="arithmatex">\(a^\omega &lt; aab &lt; (ab)^\omega &lt; aba\)</span>, again giving <span class="arithmatex">\(\pi_a = (0)(1\,3)(2)\)</span>.</p>
+</li>
+<li>
+<p><em>Subcase 2c:</em> The <span class="arithmatex">\(1\)</span>-letter cycle is <span class="arithmatex">\([b]\)</span>, forcing two <span class="arithmatex">\(\{a, b\}\)</span>-cycles and one <span class="arithmatex">\(\{a, c\}\)</span>-cycle. Every <span class="arithmatex">\(b\)</span>-rotation of the two <span class="arithmatex">\(\{a, b\}\)</span>-cycles contains <span class="arithmatex">\(a\)</span> and hence is strictly less than <span class="arithmatex">\(b^\omega\)</span>, placing <span class="arithmatex">\([b]\)</span> at rank <span class="arithmatex">\(3\)</span> in <span class="arithmatex">\(B_b\)</span>, contradicting <span class="arithmatex">\(\pi_b = (0)(1)(2\,3)\)</span>.</p>
+</li>
+</ul>
+</li>
+</ul>
+<p>Every case leads to contradiction, so <span class="arithmatex">\(4 \notin \mathrm{Spec}_{(4,4,1)}(\pi)\)</span>. <span class="arithmatex">\(\square\)</span></p>
+<p><strong>Proposition L5b (Minimal fixed-point-free varying-<span class="arithmatex">\(c\)</span> ternary fibre).</strong>
+By L1(5), <span class="arithmatex">\(N = 12\)</span> with <span class="arithmatex">\(\mathbf{n} = (4, 4, 4)\)</span> is the minimum possible length for a ternary fibre with <span class="arithmatex">\(\mathrm{fix}(\pi_0) = \mathrm{fix}(\pi_1) = \mathrm{fix}(\pi_2) = 0\)</span> and <span class="arithmatex">\(|\mathrm{Spec}_{\mathbf{n}}(\pi)| \ge 2\)</span>. Exhaustive enumeration of all <span class="arithmatex">\(34{,}650\)</span> words in <span class="arithmatex">\(\mathcal{G}(4, 4, 4)\)</span> shows this threshold is attained by a <strong>unique</strong> fibre:
+$<span class="arithmatex">\(\pi = \big((0\,2)(1\,3),\; (0\,1)(2\,3),\; (0\,2)(1\,3)\big), \qquad \mathrm{Spec}_{(4,4,4)}(\pi) = \{2, 3\},\)</span>$
+realised uniquely at <span class="arithmatex">\(c = 3\)</span> by <span class="arithmatex">\(\{[aabb], [aacc], [bbcc]\}\)</span> (<span class="arithmatex">\(L = bcaabacbccab\)</span>) and by <span class="arithmatex">\(9\)</span> distinct multisets at <span class="arithmatex">\(c = 2\)</span>, including <span class="arithmatex">\(\{[aabbcc], [aaccbb]\}\)</span> (<span class="arithmatex">\(L = cbaabcabccba\)</span>).</p>
+<hr />
+<h2 id="classical-precedents-and-scope-boundary">Classical precedents and scope boundary<a class="headerlink" href="#classical-precedents-and-scope-boundary" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Gessel–Reutenauer (1993)</strong> and <strong>Mantaci–Restivo–Rosone–Sciortino (2007)</strong> establish the bijection <span class="arithmatex">\(\mathcal{G}(\mathbf{n}) \leftrightarrow A^{\mathbf{n}} \leftrightarrow \{\text{multisets of primitive necklaces of Parikh vector }\mathbf{n}\}\)</span>; <strong>Crochemore–Désarménien–Perrin (2005)</strong> connect BWT explicitly to Gessel–Reutenauer; <strong>Higgins (2012)</strong> studies the partial order-preserving maps <span class="arithmatex">\(\sigma|_{B_c}\)</span> in <span class="arithmatex">\(\mathrm{POI}_N\)</span>.</li>
+<li>The local first-return projection <span class="arithmatex">\(\Phi_{\mathbf{n}}\)</span> on the full eBWT space <span class="arithmatex">\(\mathcal{G}(\mathbf{n})\)</span>, binary almost-global injectivity (L3), the universal multi-to-single-necklace merge theorem for single-cycle tuples (L4), and the gapped cycle-count spectrum / fixed-point-free threshold results (L5) are independently proved here.</li>
+<li>
+<p><strong>Open questions left open:</strong></p>
+<ol>
+<li>For <span class="arithmatex">\(k \ge 3\)</span>, what is the exact maximum size of a gap in <span class="arithmatex">\(\mathrm{Spec}_{\mathbf{n}}(\pi)\)</span> (can gaps of width <span class="arithmatex">\(\ge 2\)</span> occur)?</li>
+<li>For <span class="arithmatex">\(k \ge 3\)</span>, is there a polynomial-time decision algorithm for eBWT realisability of arbitrary <span class="arithmatex">\((\pi_0, \dots, \pi_{k-1})\)</span>, or does multi-letter fixed-bigram allocation become NP-hard?</li>
+</ol>
+</li>
+</ul>
+<h2 id="record-details">Record details<a class="headerlink" href="#record-details" title="Permanent link">&para;</a></h2>
+<dl class="record-meta">
+<dt>Library identifier</dt><dd><a href="/word-algebra/ebwt-multi-necklace-first-return/">ebwt-multi-necklace-first-return</a></dd>
+<dt>Record type</dt><dd>law</dd>
+<dt>Notation</dt><dd>A = {a_0 &lt; ... &lt; a_{k-1}}; Parikh vector n = (n_0,...,n_{k-1}) with sum N; blocks B_c = [C_c, C_c + n_c); G(n) = block-increasing permutations in S_N (FL-maps / eBWT multisets of primitive necklaces); Phi_n : G(n) -&gt; S_{n_0} x ... x S_{n_{k-1}} (local first-return projection); c(sigma) = global cycle count; Des(pi) = {i : pi(i) &gt; pi(i+1)}</dd>
+<dt>Hypotheses</dt><dd><ul><li>A finite totally ordered alphabet of size k &gt;= 1</li><li>Parikh vector n in Z_{&gt;= 0}^k with N = sum_c n_c (empty and singleton boundary cases stated explicitly)</li></ul></dd>
+<dt>Source locators</dt><dd><ul><li>I. M. Gessel and C. Reutenauer, Counting permutations with given cycle structure and descent set, J. Combin. Theory Ser. A 64(2) (1993), 189-215 (bijection between multisets of primitive necklaces and permutations with descent set contained in block boundaries)</li><li>M. Burrows and D. J. Wheeler, A block-sorting lossless data compression algorithm, Digital Systems Research Center Tech. Rep. 124 (1994)</li><li>M. Crochemore, J. Desarmenien, and D. Perrin, A note on the Burrows-Wheeler transformation, arXiv:cs/0502073 (2005)</li><li>S. Mantaci, A. Restivo, G. Rosone, and M. Sciortino, An extension of the Burrows-Wheeler Transform, Theor. Comput. Sci. 387(3) (2007), 298-312 (surjective eBWT on multisets of primitive necklaces)</li><li>P. M. Higgins, Burrows-Wheeler transformations and de Bruijn words, Theor. Comput. Sci. 457 (2012), 128-136 (eBWT as union of partial order-preserving maps)</li></ul></dd>
+<dt>Dependencies</dt><dd><ul><li><a href="/word-algebra/ebwt-swap-surgery/">library/constructions/ebwt-swap-surgery.md</a></li></ul></dd>
+<dt>Evidence locators</dt><dd><ul><li><a href="https://github.com/spin-arb/word-algebra/blob/dbcf6955b2e91a0ccab9aa6e0342671c110484e4/research/transformations-and-realisations/ebwt-multi-necklace-first-return/log.md">research/transformations-and-realisations/ebwt-multi-necklace-first-return/log.md</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/dbcf6955b2e91a0ccab9aa6e0342671c110484e4/research/transformations-and-realisations/ebwt-multi-necklace-first-return/ebwt_first_return.py">research/transformations-and-realisations/ebwt-multi-necklace-first-return/ebwt_first_return.py</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/dbcf6955b2e91a0ccab9aa6e0342671c110484e4/research/transformations-and-realisations/ebwt-multi-necklace-first-return/verify_all.py">research/transformations-and-realisations/ebwt-multi-necklace-first-return/verify_all.py</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/dbcf6955b2e91a0ccab9aa6e0342671c110484e4/research/transformations-and-realisations/ebwt-multi-necklace-first-return/verification-output.txt">research/transformations-and-realisations/ebwt-multi-necklace-first-return/verification-output.txt</a></li></ul></dd>
+</dl>
+
+<p><a href="https://github.com/spin-arb/word-algebra/blob/dbcf6955b2e91a0ccab9aa6e0342671c110484e4/library/laws/ebwt-multi-necklace-first-return.md">Library file at its recorded revision</a> · <a href="https://github.com/spin-arb/word-algebra/pull/17">Integration #17</a> · <a href="../sources/">Sources and standing</a></p>
+<h2 id="computational-realisations-and-evidence">Computational realisations and evidence<a class="headerlink" href="#computational-realisations-and-evidence" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/dbcf6955b2e91a0ccab9aa6e0342671c110484e4/research/transformations-and-realisations/ebwt-multi-necklace-first-return/log.md">log.md</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/dbcf6955b2e91a0ccab9aa6e0342671c110484e4/research/transformations-and-realisations/ebwt-multi-necklace-first-return/ebwt_first_return.py">ebwt_first_return.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/dbcf6955b2e91a0ccab9aa6e0342671c110484e4/research/transformations-and-realisations/ebwt-multi-necklace-first-return/verify_all.py">verify_all.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/dbcf6955b2e91a0ccab9aa6e0342671c110484e4/research/transformations-and-realisations/ebwt-multi-necklace-first-return/verification-output.txt">verification-output.txt</a></li>
+</ul>
+<h2 id="read-alongside">Read alongside<a class="headerlink" href="#read-alongside" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../ebwt-swap-surgery/">eBWT Adjacent-Swap Surgery and Closed-Form Binary Fibre Reconstruction</a></li>
+</ul>
+<h2 id="used-by">Used by<a class="headerlink" href="#used-by" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../derived-ebwt-branching-oracle/">Exact Derived-eBWT, Zero-Extra-Depth Branching Oracle, and O(n) k-Bonacci BWT-RLE Constructions</a></li>
+<li><a href="../return-derivation-branching-bwt/">Return-Word Derivation Functoriality, Context Branching, eBWT Run Monotonicity, and Dendric-vs-BWT Separation</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Word algebra · Independent mathematical research
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.top","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      
+        <script src="../assets/vendor/katex.min.js"></script>
+      
+        <script src="../assets/math.js"></script>
+      
+    
+  </body>
+</html>

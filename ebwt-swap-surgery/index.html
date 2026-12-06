@@ -1,0 +1,2722 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research on words, periods, tableaux and the operations that connect them.">
+      
+      
+      
+        <link rel="canonical" href="https://spin-arb.github.io/word-algebra/ebwt-swap-surgery/">
+      
+      
+      
+        <link rel="prev" href="../cyclic-bifix-cut-advance/">
+      
+      
+        <link rel="next" href="../binary-period-transitions/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/mark.svg">
+      <meta name="generator" content="zensical-0.0.71">
+    
+    
+      
+        <title>eBWT Adjacent-Swap Surgery and Closed-Form Binary Fibre Reconstruction - Word algebra</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.68ef4dbf.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/vendor/katex.min.css">
+    
+      <link rel="stylesheet" href="../assets/site.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Word algebra" class="md-header__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Word algebra
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              eBWT Adjacent-Swap Surgery and Closed-Form Binary Fibre Reconstruction
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Word algebra" class="md-nav__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    Word algebra
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Word algebra
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Catalogue
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Structures
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Structures
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Period sets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plactic-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plactic monoid
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operators
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Operators
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guarded-first-return-pullback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guarded first-return pullback and exact linearity classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schur-guarded-first-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operator: Schur-Complement Guarded First-Return Transfer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schensted-insertion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Schensted insertion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Constructions
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Constructions
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-order-assembly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Assembly of local first-return cyclic orders into a primitive necklace
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-realisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Binary realisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-commutation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Biword commutation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-block-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Block refinement, canonical cut insertion, and exact assembly for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-period/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central local period
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../central-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../certified-free-hull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Certified hull rewriting: free, ω-free, ζ-free and right-unitary hulls of a finite set of words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../derivation-branching-poset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compatible-Cut Derivation, Branching Posets, and Boundary-Annotated Linear Derivation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../singer-transvection-first-return-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Construction: Singer+Transvection First-Return Prefix Code
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../critical-factorisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Critical factorisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-bifix-cut-advance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cut-advance permutations, cyclic derived bifix codes, coset automata, and internal-transformation surgery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  eBWT Adjacent-Swap Surgery and Closed-Form Binary Fibre Reconstruction
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  eBWT Adjacent-Swap Surgery and Closed-Form Binary Fibre Reconstruction
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Conventions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c1-closed-form-binary-ebwt-reconstruction-and-exact-fibre-enumerator" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        C1. Closed-form binary eBWT reconstruction and exact fibre enumerator
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="C1. Closed-form binary eBWT reconstruction and exact fibre enumerator">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#domain-and-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Domain and data
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#construction-construct_binary_candidate-binary_fibre_closed_form" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Construction (<code>construct_binary_candidate</code>, <code>binary_fibre_closed_form</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proof-of-soundness-completeness-and-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Proof of soundness, completeness, and cost
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c2-elementary-bwt-adjacent-swap-surgery-calculus" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        C2. Elementary BWT adjacent-swap surgery calculus
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="C2. Elementary BWT adjacent-swap surgery calculus">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#operator-definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Operator definition
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exact-algebraic-action-on-phi_mathbfnsigma" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Exact algebraic action on <span class="arithmatex">\(\Phi_{\mathbf{n}}(\sigma)\)</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c3-exact-iff-characterisation-of-fibre-preserving-single-bwt-swaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        C3. Exact IFF characterisation of fibre-preserving single BWT swaps
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c4-constructive-multi-to-single-necklace-merge-algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        C4. Constructive multi-to-single-necklace merge algorithm
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c5-worked-surgery-certificates" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        C5. Worked surgery certificates
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="C5. Worked surgery certificates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-constructive-surgery-certificate-for-the-3-3-obstruction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Constructive surgery certificate for the <span class="arithmatex">\((3, 3)\)</span> obstruction
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-commuting-3-swap-triangle-surgery-on-4-4-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Commuting <span class="arithmatex">\(3\)</span>-swap triangle surgery on <span class="arithmatex">\((4, 4, 4)\)</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-transitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact binary period sets before and after appending
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../derived-ebwt-branching-oracle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact Derived-eBWT, Zero-Extra-Depth Branching Oracle, and O(n) k-Bonacci BWT-RLE Constructions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cycle-fibre-enumeration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact inversion and fibre enumeration for local first-return cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-observation-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact observation-space return constructions and affine-induction classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automata-normaliser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fibonacci normalisation: minimal letter-to-letter normalisers, the source figures, and two-sided non-sequentiality
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maximal-suffix-critical-cut/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Maximal-suffix cut
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../partial-period-histories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reconstructing a partially observed period history
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-history-observation-bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reconstructing after erasing prefix observations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-return-morphism-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The Finite Return-Morphism (S-adic) Graph and Exact Free-Group Algorithms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../free-hull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The free hull, computed: flattening, hull factorisation and transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automata-skew-binary-counterexample/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The minimal-polynomial hypothesis cannot be dropped: skew binary (canonical system of beta = 2)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-envelope-return-decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three-envelope return decomposition, Krylov return operation, and dimension vs. cost
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numeration-zero-automata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Zero automata of linear numeration systems: carry states, the Fibonacci window, minimality and normalisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Laws
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-dendric-bifix-codes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Complete bifix codes, finite-index bases, and multi-orbit decoding on finite cyclic dendric words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conjugacy-equation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conjugacy equations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numeration-representation-counts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Counting representations in the Fibonacci system: an ℕ-linear representation on normal forms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../defect-theorem-graph-bound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Defect along flattening: the dependency-graph bound, refined and delimited
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-dendric-return-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dendric Languages and Return-Word Theory on Finite Cyclic Words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-sorting-coherence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exactly when biword sorting schedules agree
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automaton-states/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fibonacci zero automata: signed phi-polynomials as a model set, a second proof of the window, and the exact state count
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../field-dependent-polynomial-lifts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Field-dependent Koopman observation spaces and Frobenius-twist polynomial lifts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fine–Wilf and period graphs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trace-swap-path-coherence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Independent-letter swaps: normal forms and path coherence
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operation-preserving-forgetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Knuth equivalence and forgetting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compatible-cut-derivation-composition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws of Compatible-Cut Return Derivation, Composition, and Branching
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module-rigidity-and-hankel-return-blowup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws: (U, P_B)-Module Rigidity, Noncommutative Hankel Blowup, and Envelope Separations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-letter-local-cyclic-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-letter compatibility, catalysis, and obstructions of local first-return cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multiletter-local-cycle-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-letter local cyclic orders: injectivity, compatibility, catalysis, and splicing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ebwt-multi-necklace-first-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-Necklace (eBWT) Local First-Return Realisability and Fibre Laws
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../polynomial-lifts-and-stable-envelopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Polynomial lifting, finite-rank observation spaces, and stable envelopes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-order-realisability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Realisability, obstructions, and counting for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../return-derivation-branching-bwt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Return-Word Derivation Functoriality, Context Branching, eBWT Run Monotonicity, and Dendric-vs-BWT Separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statistic-transport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistic transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hull-rank-chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The hull rank chain r ≤ r_u ≤ r_ω ≤ r_f ≤ Card(X), its strictness and its transports
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-period-fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three periods
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zero-automaton-recognisability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  When is the zero automaton of a linear numeration system finite?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Derivations
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Derivations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../robinson-schensted/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Robinson–Schensted
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sources and standing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Conventions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c1-closed-form-binary-ebwt-reconstruction-and-exact-fibre-enumerator" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        C1. Closed-form binary eBWT reconstruction and exact fibre enumerator
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="C1. Closed-form binary eBWT reconstruction and exact fibre enumerator">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#domain-and-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Domain and data
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#construction-construct_binary_candidate-binary_fibre_closed_form" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Construction (<code>construct_binary_candidate</code>, <code>binary_fibre_closed_form</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proof-of-soundness-completeness-and-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Proof of soundness, completeness, and cost
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c2-elementary-bwt-adjacent-swap-surgery-calculus" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        C2. Elementary BWT adjacent-swap surgery calculus
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="C2. Elementary BWT adjacent-swap surgery calculus">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#operator-definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Operator definition
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exact-algebraic-action-on-phi_mathbfnsigma" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Exact algebraic action on <span class="arithmatex">\(\Phi_{\mathbf{n}}(\sigma)\)</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c3-exact-iff-characterisation-of-fibre-preserving-single-bwt-swaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        C3. Exact IFF characterisation of fibre-preserving single BWT swaps
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c4-constructive-multi-to-single-necklace-merge-algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        C4. Constructive multi-to-single-necklace merge algorithm
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c5-worked-surgery-certificates" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        C5. Worked surgery certificates
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="C5. Worked surgery certificates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-constructive-surgery-certificate-for-the-3-3-obstruction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Constructive surgery certificate for the <span class="arithmatex">\((3, 3)\)</span> obstruction
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-commuting-3-swap-triangle-surgery-on-4-4-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Commuting <span class="arithmatex">\(3\)</span>-swap triangle surgery on <span class="arithmatex">\((4, 4, 4)\)</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="ebwt-adjacent-swap-surgery-and-closed-form-binary-fibre-reconstruction">eBWT Adjacent-Swap Surgery and Closed-Form Binary Fibre Reconstruction<a class="headerlink" href="#ebwt-adjacent-swap-surgery-and-closed-form-binary-fibre-reconstruction" title="Permanent link">&para;</a></h1>
+<div class="record-statement">
+<p>Exact constructive operators on G(n): (C1) O(N * min(n_0, n_1)) closed-form binary eBWT fibre reconstruction via crossing count s and descent-margin lower bound; (C2) exact algebraic transformation law of Phi_n under every elementary BWT adjacent swap sigma&#x27; = (j j+1) o sigma (intra-block swaps unconditionally satisfy pi&#x27;_c = (j j+1) o pi_c); (C3) exact IFF characterisation of fibre-preserving single BWT swaps (block-boundary disjoint-support merges and splits); (C4) O(N)-step constructive multi-to-single-necklace merger for single-cycle tuples; (C5) explicit surgery certificates for the (3,3) obstruction ((0 2 1),(0 1 2)) and the 3-swap commuting triangle surgery on (4,4,4).</p>
+<p class="record-standing"><strong>Standing</strong> independently-proved</p>
+</div>
+
+<h2 id="conventions">Conventions<a class="headerlink" href="#conventions" title="Permanent link">&para;</a></h2>
+<p>We use the notation of <a href="../ebwt-multi-necklace-first-return/"><code>ebwt-multi-necklace-first-return</code></a>: <span class="arithmatex">\(A = \{a_0 &lt; \dots &lt; a_{k-1}\}\)</span>, Parikh vector <span class="arithmatex">\(\mathbf{n} = (n_0, \dots, n_{k-1})\)</span> of sum <span class="arithmatex">\(N\)</span>, blocks <span class="arithmatex">\(B_c = [C_c, C_c + n_c)\)</span>, block-increasing FL-permutations <span class="arithmatex">\(\mathcal{G}(\mathbf{n}) \subseteq S_N\)</span>, BWT word <span class="arithmatex">\(L[j] = F(\sigma^{-1}(j)) \in A^{\mathbf{n}}\)</span>, and local first-return projection <span class="arithmatex">\(\Phi_{\mathbf{n}}(\sigma) = (\pi_0, \dots, \pi_{k-1}) \in S_{n_0} \times \dots \times S_{n_{k-1}}\)</span>. Permutation composition acts right-to-left: <span class="arithmatex">\((\alpha \circ \beta)(x) = \alpha(\beta(x))\)</span>.</p>
+<hr />
+<h2 id="c1-closed-form-binary-ebwt-reconstruction-and-exact-fibre-enumerator">C1. Closed-form binary eBWT reconstruction and exact fibre enumerator<a class="headerlink" href="#c1-closed-form-binary-ebwt-reconstruction-and-exact-fibre-enumerator" title="Permanent link">&para;</a></h2>
+<h3 id="domain-and-data">Domain and data<a class="headerlink" href="#domain-and-data" title="Permanent link">&para;</a></h3>
+<p>Input: arbitrary <span class="arithmatex">\((\pi_0, \pi_1) \in S_{n_0} \times S_{n_1}\)</span> (<span class="arithmatex">\(n_0, n_1 \ge 0\)</span>, <span class="arithmatex">\(N = n_0 + n_1\)</span>).
+Output: the complete eBWT fibre <span class="arithmatex">\(\Phi_{n_0, n_1}^{-1}(\pi_0, \pi_1) \subseteq \mathcal{G}(n_0, n_1)\)</span>.</p>
+<h3 id="construction-construct_binary_candidate-binary_fibre_closed_form">Construction (<code>construct_binary_candidate</code>, <code>binary_fibre_closed_form</code>)<a class="headerlink" href="#construction-construct_binary_candidate-binary_fibre_closed_form" title="Permanent link">&para;</a></h3>
+<p>Define the <strong>descent-margin lower bound</strong>:
+$<span class="arithmatex">\(s_{\min}(\pi_0, \pi_1) := \max\Big(\{0\} \cup \{n_0 - 1 - d : d \in \mathrm{Des}(\pi_0)\} \cup \{d + 1 : d \in \mathrm{Des}(\pi_1)\}\Big),\)</span>$
+where <span class="arithmatex">\(\mathrm{Des}(\tau) = \{i \in \{0, \dots, m-2\} : \tau(i) &gt; \tau(i+1)\}\)</span>. Equivalently, <span class="arithmatex">\(s_{\min} = \max(n_0 - 1 - \min \mathrm{Des}(\pi_0),\; \max \mathrm{Des}(\pi_1) + 1)\)</span> (taking the respective term to be <span class="arithmatex">\(0\)</span> when the descent set is empty).</p>
+<p>For each integer <span class="arithmatex">\(s \in [s_{\min}(\pi_0, \pi_1),\; \min(n_0, n_1)]\)</span>, set <span class="arithmatex">\(r := n_0 - s\)</span> and form the unique candidate <span class="arithmatex">\(\sigma^{(s)} \in \mathcal{G}(n_0, n_1)\)</span> by:</p>
+<ol>
+<li>On <span class="arithmatex">\(P_0 := [0, r)\)</span>: <span class="arithmatex">\(\sigma^{(s)}(i) := \pi_0(i) \in B_0\)</span>.</li>
+<li>On <span class="arithmatex">\(P_1 := [n_0, n_0 + s)\)</span>: <span class="arithmatex">\(\sigma^{(s)}|_{P_1}\)</span> is the unique strictly increasing bijection onto <span class="arithmatex">\(B_0 \setminus \pi_0(P_0)\)</span>.</li>
+<li>On <span class="arithmatex">\(S_1 := [n_0 + s, N)\)</span>: <span class="arithmatex">\(\sigma^{(s)}(n_0 + j) := n_0 + \pi_1(j) \in B_1\)</span>.</li>
+<li>On <span class="arithmatex">\(S_0 := [r, n_0)\)</span>: <span class="arithmatex">\(\sigma^{(s)}|_{S_0}\)</span> is the unique strictly increasing bijection onto <span class="arithmatex">\(B_1 \setminus (n_0 + \pi_1([s, n_1)))\)</span>.</li>
+</ol>
+<p>Finally test whether <span class="arithmatex">\(\Phi_{n_0, n_1}(\sigma^{(s)}) = (\pi_0, \pi_1)\)</span>, collecting all passing <span class="arithmatex">\((s, \sigma^{(s)})\)</span>.</p>
+<h3 id="proof-of-soundness-completeness-and-cost">Proof of soundness, completeness, and cost<a class="headerlink" href="#proof-of-soundness-completeness-and-cost" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Necessity of <span class="arithmatex">\(s \ge s_{\min}\)</span> and uniqueness per <span class="arithmatex">\(s\)</span>:</strong> For any <span class="arithmatex">\(\sigma \in \Phi_{n_0, n_1}^{-1}(\pi_0, \pi_1)\)</span> with crossing count <span class="arithmatex">\(s = |\{i \in B_0 : \sigma(i) \in B_1\}|\)</span> and <span class="arithmatex">\(r = n_0 - s\)</span>, strict monotonicity of <span class="arithmatex">\(\sigma\)</span> on <span class="arithmatex">\(B_0\)</span> forces <span class="arithmatex">\(\sigma^{-1}(B_0) \cap B_0 = [0, r) = P_0\)</span> (since every element of <span class="arithmatex">\(B_0\)</span> is less than every element of <span class="arithmatex">\(B_1\)</span>), so <span class="arithmatex">\(\pi_0(i) = \sigma(i)\)</span> is strictly increasing on <span class="arithmatex">\([0, r)\)</span>, forcing <span class="arithmatex">\(r - 1 \le \min \mathrm{Des}(\pi_0)\)</span> whenever <span class="arithmatex">\(\mathrm{Des}(\pi_0) \ne \emptyset\)</span>, i.e. <span class="arithmatex">\(s \ge n_0 - 1 - \min \mathrm{Des}(\pi_0)\)</span>. Symmetrically, <span class="arithmatex">\(\sigma^{-1}(B_1) \cap B_1 = [n_0 + s, N) = S_1\)</span> forces <span class="arithmatex">\(\pi_1\)</span> to be strictly increasing on <span class="arithmatex">\([s, n_1)\)</span>, so <span class="arithmatex">\(s \ge \max \mathrm{Des}(\pi_1) + 1\)</span> whenever <span class="arithmatex">\(\mathrm{Des}(\pi_1) \ne \emptyset\)</span>. Since <span class="arithmatex">\(\sigma\)</span> is bijective and strictly increasing on <span class="arithmatex">\(P_1\)</span> and <span class="arithmatex">\(S_0\)</span>, <span class="arithmatex">\(\sigma\)</span> MUST equal <span class="arithmatex">\(\sigma^{(s)}\)</span>.</li>
+<li><strong>Sufficiency and early stopping:</strong> Every <span class="arithmatex">\(s \in [s_{\min}, \min(n_0, n_1)]\)</span> makes <span class="arithmatex">\(\pi_0|_{[0, r)}\)</span> and <span class="arithmatex">\(\pi_1|_{[s, n_1)}\)</span> strictly increasing, so <span class="arithmatex">\(\sigma^{(s)}\)</span> is well-defined and lies in <span class="arithmatex">\(\mathcal{G}(n_0, n_1)\)</span> (strictly increasing on <span class="arithmatex">\(B_0\)</span> because <span class="arithmatex">\(\sigma^{(s)}(P_0) \subseteq B_0 &lt; B_1 \supseteq \sigma^{(s)}(S_0)\)</span>, and similarly on <span class="arithmatex">\(B_1\)</span>). By Theorem L3 (<code>ebwt-multi-necklace-first-return.md</code>), whenever <span class="arithmatex">\((\pi_0, \pi_1) \ne (\mathrm{id}_{n_0}, \mathrm{id}_{n_1})\)</span> at most ONE <span class="arithmatex">\(s\)</span> passes.</li>
+<li><strong>Cost:</strong> Building <span class="arithmatex">\(\sigma^{(s)}\)</span> and checking <span class="arithmatex">\(\Phi_{n_0, n_1}(\sigma^{(s)}) = (\pi_0, \pi_1)\)</span> each take <span class="arithmatex">\(O(N)\)</span> time; scanning <span class="arithmatex">\(s \in [s_{\min}, \min(n_0, n_1)]\)</span> takes <span class="arithmatex">\(O(N \cdot (\min(n_0, n_1) - s_{\min} + 1)) \le O(N \cdot \min(n_0, n_1))\)</span> time and <span class="arithmatex">\(O(N)\)</span> space — avoiding any search over the <span class="arithmatex">\(\binom{N}{n_0}\)</span> words of <span class="arithmatex">\(\mathcal{G}(n_0, n_1)\)</span>.</li>
+<li><strong>Boundary cases:</strong> If <span class="arithmatex">\(n_0 = 0\)</span> or <span class="arithmatex">\(n_1 = 0\)</span>, <span class="arithmatex">\(s_{\min} = \min(n_0, n_1) = 0\)</span>; the unique candidate is <span class="arithmatex">\(\mathrm{id}_N\)</span>, passing iff the non-empty <span class="arithmatex">\(\pi_c = \mathrm{id}_N\)</span>.</li>
+</ul>
+<hr />
+<h2 id="c2-elementary-bwt-adjacent-swap-surgery-calculus">C2. Elementary BWT adjacent-swap surgery calculus<a class="headerlink" href="#c2-elementary-bwt-adjacent-swap-surgery-calculus" title="Permanent link">&para;</a></h2>
+<h3 id="operator-definition">Operator definition<a class="headerlink" href="#operator-definition" title="Permanent link">&para;</a></h3>
+<p>Given <span class="arithmatex">\(\sigma \in \mathcal{G}(\mathbf{n})\)</span> with BWT word <span class="arithmatex">\(L \in A^{\mathbf{n}}\)</span> and an index <span class="arithmatex">\(j \in \{0, \dots, N-2\}\)</span> with <span class="arithmatex">\(L[j] \ne L[j+1]\)</span>, the <strong>elementary BWT adjacent swap</strong> at <span class="arithmatex">\(j\)</span> swaps <span class="arithmatex">\(L[j] \leftrightarrow L[j+1]\)</span> to form <span class="arithmatex">\(L' = L \circ (j\ j+1)\)</span>.</p>
+<p><strong>Lemma C2a.</strong> <span class="arithmatex">\(\sigma' := \mathrm{LF}_{L'}^{-1} = (j\ j+1) \circ \sigma\)</span>, and <span class="arithmatex">\(\sigma' \in \mathcal{G}(\mathbf{n})\)</span>. Conversely, <span class="arithmatex">\((j\ j+1) \circ \sigma \in \mathcal{G}(\mathbf{n})\)</span> if and only if <span class="arithmatex">\(L[j] \ne L[j+1]\)</span>.</p>
+<p><em>Proof.</em> Let <span class="arithmatex">\(x := \sigma^{-1}(j) \in B_{L[j]}\)</span> and <span class="arithmatex">\(y := \sigma^{-1}(j+1) \in B_{L[j+1]}\)</span>. Swapping two adjacent distinct letters in <span class="arithmatex">\(L\)</span> preserves the occurrence rank of every letter at every position, so <span class="arithmatex">\(\mathrm{LF}_{L'} = \mathrm{LF}_L \circ (j\ j+1)\)</span> and hence <span class="arithmatex">\(\sigma' = \mathrm{LF}_{L'}^{-1} = (j\ j+1) \circ \sigma\)</span>. Since <span class="arithmatex">\(L[j] \ne L[j+1]\)</span>, <span class="arithmatex">\(x\)</span> and <span class="arithmatex">\(y\)</span> lie in distinct blocks; on <span class="arithmatex">\(B_{L[j]}\)</span> the sole value change is <span class="arithmatex">\(j \mapsto j+1\)</span> (which cannot collide with or invert any other image of <span class="arithmatex">\(B_{L[j]}\)</span> since <span class="arithmatex">\(\sigma^{-1}(j+1) = y \notin B_{L[j]}\)</span>), and symmetrically on <span class="arithmatex">\(B_{L[j+1]}\)</span>. Conversely, if <span class="arithmatex">\(L[j] = L[j+1] = c\)</span>, then <span class="arithmatex">\(x &lt; y\)</span> both lie in <span class="arithmatex">\(B_c\)</span> (in fact <span class="arithmatex">\(y = x + 1\)</span>) and <span class="arithmatex">\(((j\ j+1)\circ\sigma)(x) = j+1 &gt; j = ((j\ j+1)\circ\sigma)(y)\)</span>, violating block monotonicity. <span class="arithmatex">\(\square\)</span></p>
+<p>The valid elementary BWT swaps generate a connected undirected graph on <span class="arithmatex">\(\mathcal{G}(\mathbf{n})\)</span> (the adjacent-transposition graph on the multiset rearrangement class <span class="arithmatex">\(A^{\mathbf{n}}\)</span>). A swap at <span class="arithmatex">\(j\)</span> is <strong>intra-block</strong> (inside <span class="arithmatex">\(B_c\)</span>) if <span class="arithmatex">\(j, j+1 \in B_c\)</span>, and <strong>block-boundary</strong> if <span class="arithmatex">\(j = C_d - 1 \in B_{d-1}\)</span> and <span class="arithmatex">\(j + 1 = C_d \in B_d\)</span> for some <span class="arithmatex">\(d \in \{1, \dots, k-1\}\)</span> (with <span class="arithmatex">\(n_{d-1}, n_d \ge 1\)</span>).</p>
+<h3 id="exact-algebraic-action-on-phi_mathbfnsigma">Exact algebraic action on <span class="arithmatex">\(\Phi_{\mathbf{n}}(\sigma)\)</span><a class="headerlink" href="#exact-algebraic-action-on-phi_mathbfnsigma" title="Permanent link">&para;</a></h3>
+<p>For any block <span class="arithmatex">\(B_c\)</span> (<span class="arithmatex">\(n_c \ge 1\)</span>) and any node <span class="arithmatex">\(z \in [N]\)</span>, define (when the <span class="arithmatex">\(\sigma\)</span>-cycle of <span class="arithmatex">\(z\)</span> intersects <span class="arithmatex">\(B_c\)</span>):</p>
+<ul>
+<li><span class="arithmatex">\(u_c(z) \in [n_c]\)</span>: local rank of the first hit of <span class="arithmatex">\(B_c\)</span> walking backward from <span class="arithmatex">\(z\)</span> along <span class="arithmatex">\(\sigma^{-1}\)</span> (starting at <span class="arithmatex">\(z\)</span> itself, <span class="arithmatex">\(t \ge 0\)</span>);</li>
+<li><span class="arithmatex">\(v_c(z) \in [n_c]\)</span>: local rank of the first hit of <span class="arithmatex">\(B_c\)</span> walking forward from <span class="arithmatex">\(z\)</span> along <span class="arithmatex">\(\sigma\)</span> (starting at <span class="arithmatex">\(z\)</span> itself, <span class="arithmatex">\(t \ge 0\)</span>).</li>
+</ul>
+<p>Write <span class="arithmatex">\(u_c(z) = \bot\)</span> (resp. <span class="arithmatex">\(v_c(z) = \bot\)</span>) if the cycle of <span class="arithmatex">\(z\)</span> is disjoint from <span class="arithmatex">\(B_c\)</span>.</p>
+<p><strong>Theorem C2b (BWT Swap Surgery Law).</strong> Let <span class="arithmatex">\(\sigma \in \mathcal{G}(\mathbf{n})\)</span>, <span class="arithmatex">\(L[j] \ne L[j+1]\)</span>, <span class="arithmatex">\(x = \sigma^{-1}(j)\)</span>, <span class="arithmatex">\(y = \sigma^{-1}(j+1)\)</span>, and <span class="arithmatex">\(\sigma' = (j\ j+1) \circ \sigma\)</span> with <span class="arithmatex">\(\Phi_{\mathbf{n}}(\sigma) = (\pi_0, \dots, \pi_{k-1})\)</span> and <span class="arithmatex">\(\Phi_{\mathbf{n}}(\sigma') = (\pi'_0, \dots, \pi'_{k-1})\)</span>. For <strong>every</strong> block <span class="arithmatex">\(B_c\)</span> (<span class="arithmatex">\(0 \le c &lt; k\)</span>):</p>
+<ol>
+<li>The condition <span class="arithmatex">\((u_c(x) \ne \bot \text{ and } u_c(y) \ne \bot \text{ and } u_c(x) \ne u_c(y))\)</span> is equivalent to <span class="arithmatex">\((v_c(j) \ne \bot \text{ and } v_c(j+1) \ne \bot \text{ and } v_c(j) \ne v_c(j+1))\)</span>.</li>
+<li>
+<p>If this condition holds, then <span class="arithmatex">\(\pi'_c\)</span> differs from <span class="arithmatex">\(\pi_c\)</span> by a single explicit transposition:
+    $<span class="arithmatex">\(\pi'_c = \pi_c \circ \big(u_c(x)\;\; u_c(y)\big) = \big(v_c(j)\;\; v_c(j+1)\big) \circ \pi_c.\)</span>$</p>
+</li>
+<li>
+<p>Otherwise (either at least one of the cycles of <span class="arithmatex">\(j, j+1\)</span> is disjoint from <span class="arithmatex">\(B_c\)</span>, or <span class="arithmatex">\(u_c(x) = u_c(y) \ne \bot\)</span>), <span class="arithmatex">\(\pi_c\)</span> is <strong>unchanged</strong>:
+    $<span class="arithmatex">\(\pi'_c = \pi_c.\)</span>$</p>
+</li>
+<li>
+<p><em>(Unconditional intra-block law.)</em> Whenever <span class="arithmatex">\(j, j+1 \in B_c\)</span> (with local ranks <span class="arithmatex">\(\ell, \ell+1 \in [n_c]\)</span>), <span class="arithmatex">\(v_c(j) = \ell \ne \ell+1 = v_c(j+1)\)</span>, so <strong>unconditionally</strong>:
+    $<span class="arithmatex">\(\pi'_c = (\ell\;\;\ell+1) \circ \pi_c, \qquad \mathrm{sgn}(\pi'_c) = -\mathrm{sgn}(\pi_c).\)</span>$</p>
+</li>
+</ol>
+<p><strong>Proof.</strong>
+Replacing <span class="arithmatex">\(\sigma\)</span> by <span class="arithmatex">\(\sigma' = (j\ j+1) \circ \sigma\)</span> modifies the functional digraph of <span class="arithmatex">\(\sigma\)</span> only by replacing the two directed edges <span class="arithmatex">\(e_1 = (x \to j)\)</span> and <span class="arithmatex">\(e_2 = (y \to j+1)\)</span> with <span class="arithmatex">\(e'_1 = (x \to j+1)\)</span> and <span class="arithmatex">\(e'_2 = (y \to j)\)</span>. Consider the decomposition of the cycles meeting <span class="arithmatex">\(B_c\)</span> into directed first-return arcs <span class="arithmatex">\(\gamma_r : (C_c + r) \to \dots \to (C_c + \pi_c(r))\)</span> whose internal vertices all lie outside <span class="arithmatex">\(B_c\)</span>:</p>
+<ul>
+<li>Notice that <span class="arithmatex">\(e_1\)</span> lies on <span class="arithmatex">\(\gamma_r\)</span> iff <span class="arithmatex">\(r = u_c(x)\)</span> (and then <span class="arithmatex">\(\pi_c(u_c(x)) = v_c(j)\)</span>), and <span class="arithmatex">\(e_2\)</span> lies on <span class="arithmatex">\(\gamma_s\)</span> iff <span class="arithmatex">\(s = u_c(y)\)</span> (and then <span class="arithmatex">\(\pi_c(u_c(y)) = v_c(j+1)\)</span>). Since <span class="arithmatex">\(\pi_c\)</span> is a bijection, <span class="arithmatex">\(u_c(x) = u_c(y) \iff v_c(j) = v_c(j+1)\)</span> whenever both exist, establishing (1).</li>
+<li><strong>Case 1 (<span class="arithmatex">\(e_1\)</span> and <span class="arithmatex">\(e_2\)</span> lie on two distinct first-return arcs <span class="arithmatex">\(\gamma_{u_c(x)}\)</span> and <span class="arithmatex">\(\gamma_{u_c(y)}\)</span>):</strong> Every other first-return arc <span class="arithmatex">\(\gamma_r\)</span> (<span class="arithmatex">\(r \notin \{u_c(x), u_c(y)\}\)</span>) uses neither <span class="arithmatex">\(e_1\)</span> nor <span class="arithmatex">\(e_2\)</span>, so <span class="arithmatex">\(\pi'_c(r) = \pi_c(r)\)</span>. The arc starting at <span class="arithmatex">\(C_c + u_c(x)\)</span> reaches <span class="arithmatex">\(x\)</span>, takes <span class="arithmatex">\(e'_1 = (x \to j+1)\)</span>, and follows the remainder of <span class="arithmatex">\(\gamma_{u_c(y)}\)</span> to <span class="arithmatex">\(C_c + v_c(j+1) = C_c + \pi_c(u_c(y))\)</span>, so <span class="arithmatex">\(\pi'_c(u_c(x)) = \pi_c(u_c(y))\)</span>. Symmetrically <span class="arithmatex">\(\pi'_c(u_c(y)) = \pi_c(u_c(x))\)</span>. Hence <span class="arithmatex">\(\pi'_c = \pi_c \circ (u_c(x)\ u_c(y)) = (v_c(j)\ v_c(j+1)) \circ \pi_c\)</span>.</li>
+<li><strong>Case 2 (at least one of <span class="arithmatex">\(e_1, e_2\)</span> lies on a cycle <span class="arithmatex">\(D\)</span> disjoint from <span class="arithmatex">\(B_c\)</span>):</strong> If both lie on <span class="arithmatex">\(B_c\)</span>-disjoint cycles, no first-return arc of <span class="arithmatex">\(B_c\)</span> is touched, so <span class="arithmatex">\(\pi'_c = \pi_c\)</span>. If exactly one (say <span class="arithmatex">\(e_1\)</span>) lies on a first-return arc <span class="arithmatex">\(\gamma_r\)</span> while <span class="arithmatex">\(e_2\)</span> lies on a <span class="arithmatex">\(B_c\)</span>-disjoint cycle <span class="arithmatex">\(D\)</span>, rewiring <span class="arithmatex">\(e_1, e_2 \mapsto e'_1, e'_2\)</span> splices the entire <span class="arithmatex">\(B_c\)</span>-avoiding loop <span class="arithmatex">\(D\)</span> into the interior of <span class="arithmatex">\(\gamma_r\)</span> before returning to <span class="arithmatex">\(j\)</span> and continuing to <span class="arithmatex">\(C_c + \pi_c(r)\)</span>; hence every first-return endpoint is preserved and <span class="arithmatex">\(\pi'_c = \pi_c\)</span>.</li>
+<li><strong>Case 3 (both <span class="arithmatex">\(e_1\)</span> and <span class="arithmatex">\(e_2\)</span> lie on the SAME first-return arc <span class="arithmatex">\(\gamma_r\)</span>, i.e. <span class="arithmatex">\(u_c(x) = u_c(y) = r\)</span>):</strong> Along <span class="arithmatex">\(\gamma_r\)</span>, one edge precedes the other; without loss of generality <span class="arithmatex">\(\gamma_r\)</span> has the form <span class="arithmatex">\((C_c + r) \rightsquigarrow x \xrightarrow{e_1} j \rightsquigarrow y \xrightarrow{e_2} (j+1) \rightsquigarrow (C_c + \pi_c(r))\)</span> with no internal vertex in <span class="arithmatex">\(B_c\)</span>. Under <span class="arithmatex">\(\sigma'\)</span>, the segment <span class="arithmatex">\(j \rightsquigarrow y \xrightarrow{e'_2} j\)</span> pinches off as a <span class="arithmatex">\(B_c\)</span>-disjoint cycle, while the path from <span class="arithmatex">\(C_c + r\)</span> goes <span class="arithmatex">\((C_c + r) \rightsquigarrow x \xrightarrow{e'_1} (j+1) \rightsquigarrow (C_c + \pi_c(r))\)</span>, preserving <span class="arithmatex">\(\pi'_c(r) = \pi_c(r)\)</span> and all other arcs.</li>
+<li><strong>Part (4):</strong> If <span class="arithmatex">\(j, j+1 \in B_c\)</span>, then <span class="arithmatex">\(j = C_c + \ell\)</span> and <span class="arithmatex">\(j+1 = C_c + \ell + 1\)</span> are already in <span class="arithmatex">\(B_c\)</span>, so <span class="arithmatex">\(v_c(j) = \ell \ne \ell+1 = v_c(j+1)\)</span> and (2) gives <span class="arithmatex">\(\pi'_c = (\ell\ \ell+1) \circ \pi_c\)</span>. <span class="arithmatex">\(\square\)</span></li>
+</ul>
+<hr />
+<h2 id="c3-exact-iff-characterisation-of-fibre-preserving-single-bwt-swaps">C3. Exact IFF characterisation of fibre-preserving single BWT swaps<a class="headerlink" href="#c3-exact-iff-characterisation-of-fibre-preserving-single-bwt-swaps" title="Permanent link">&para;</a></h2>
+<p><strong>Theorem C3.</strong> Let <span class="arithmatex">\(\sigma \in \mathcal{G}(\mathbf{n})\)</span>, <span class="arithmatex">\(L[j] \ne L[j+1]\)</span>, and <span class="arithmatex">\(\sigma' = (j\ j+1) \circ \sigma\)</span>. Then <span class="arithmatex">\(\Phi_{\mathbf{n}}(\sigma') = \Phi_{\mathbf{n}}(\sigma)\)</span> <strong>if and only if</strong>:</p>
+<ol>
+<li><span class="arithmatex">\(j\)</span> is a <strong>block boundary</strong> (<span class="arithmatex">\(F(j) &lt; F(j+1)\)</span>), and</li>
+<li>
+<p>Either:</p>
+<ul>
+<li><em>(Disjoint-support merge)</em> <span class="arithmatex">\(j\)</span> and <span class="arithmatex">\(j+1\)</span> lie in distinct cycles <span class="arithmatex">\(C_p \ne C_q\)</span> of <span class="arithmatex">\(\sigma\)</span> with <span class="arithmatex">\(A(C_p) \cap A(C_q) = \emptyset\)</span>, or</li>
+<li><em>(Disjoint-support split)</em> <span class="arithmatex">\(j\)</span> and <span class="arithmatex">\(j+1\)</span> lie in the same cycle <span class="arithmatex">\(C\)</span> of <span class="arithmatex">\(\sigma\)</span>, and the two cycles <span class="arithmatex">\(C'_1, C'_2\)</span> of <span class="arithmatex">\(\sigma'\)</span> containing <span class="arithmatex">\(j\)</span> and <span class="arithmatex">\(j+1\)</span> satisfy <span class="arithmatex">\(A(C'_1) \cap A(C'_2) = \emptyset\)</span>.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Proof.</strong>
+By Theorem C2b(4), an intra-block swap inside <span class="arithmatex">\(B_c\)</span> always changes <span class="arithmatex">\(\pi_c\)</span> by <span class="arithmatex">\((\ell\ \ell+1) \ne \mathrm{id}\)</span>, so (1) is necessary.</p>
+<ul>
+<li>Suppose <span class="arithmatex">\(j\)</span> and <span class="arithmatex">\(j+1\)</span> lie in distinct cycles <span class="arithmatex">\(C_p \ne C_q\)</span> of <span class="arithmatex">\(\sigma\)</span>. For any block <span class="arithmatex">\(B_c\)</span>, <span class="arithmatex">\(u_c(x) \in C_p\)</span> and <span class="arithmatex">\(u_c(y) \in C_q\)</span> can never be equal when both exist; hence by Theorem C2b, <span class="arithmatex">\(\pi'_c = \pi_c\)</span> iff at least one of <span class="arithmatex">\(C_p, C_q\)</span> is disjoint from <span class="arithmatex">\(B_c\)</span> (i.e. <span class="arithmatex">\(c \notin A(C_p) \cap A(C_q)\)</span>). Holding for all <span class="arithmatex">\(c\)</span> is equivalent to <span class="arithmatex">\(A(C_p) \cap A(C_q) = \emptyset\)</span> (which also automatically forces <span class="arithmatex">\(F(j) \ne F(j+1)\)</span>).</li>
+<li>Suppose <span class="arithmatex">\(j\)</span> and <span class="arithmatex">\(j+1\)</span> lie in the same cycle <span class="arithmatex">\(C\)</span> of <span class="arithmatex">\(\sigma\)</span>. Then <span class="arithmatex">\(\sigma' = (j\ j+1) \circ \sigma\)</span> splits <span class="arithmatex">\(C\)</span> into two distinct cycles <span class="arithmatex">\(C'_1 \ni j\)</span> and <span class="arithmatex">\(C'_2 \ni j+1\)</span>. Since <span class="arithmatex">\(\sigma = (j\ j+1) \circ \sigma'\)</span> is the inverse swap, <span class="arithmatex">\(\Phi_{\mathbf{n}}(\sigma') = \Phi_{\mathbf{n}}(\sigma)\)</span> holds iff the reverse merge from <span class="arithmatex">\(\sigma'\)</span> to <span class="arithmatex">\(\sigma\)</span> is fibre-preserving, which by the first bullet holds iff <span class="arithmatex">\(A(C'_1) \cap A(C'_2) = \emptyset\)</span>. <span class="arithmatex">\(\square\)</span></li>
+</ul>
+<p><strong>Corollary C3a (No single-swap same-<span class="arithmatex">\(c\)</span> move inside a fibre).</strong> Every fibre-preserving elementary BWT swap changes <span class="arithmatex">\(c(\sigma)\)</span> by <span class="arithmatex">\(\pm 1\)</span>. Therefore any two distinct <span class="arithmatex">\(\sigma_1, \sigma_2 \in \Phi_{\mathbf{n}}^{-1}(\pi)\)</span> with <span class="arithmatex">\(c(\sigma_1) = c(\sigma_2)\)</span> (in particular, two distinct primitive necklaces with the same local first-return cycles for <span class="arithmatex">\(k \ge 3\)</span>) have BWT-swap distance at least <span class="arithmatex">\(2\)</span> (every path between them must leave the fibre on its first step).</p>
+<hr />
+<h2 id="c4-constructive-multi-to-single-necklace-merge-algorithm">C4. Constructive multi-to-single-necklace merge algorithm<a class="headerlink" href="#c4-constructive-multi-to-single-necklace-merge-algorithm" title="Permanent link">&para;</a></h2>
+<p><strong>Algorithm (<code>merge_multi_to_single</code>):</strong></p>
+<ul>
+<li><strong>Input:</strong> <span class="arithmatex">\(\sigma \in \mathcal{G}(\mathbf{n})\)</span> with <span class="arithmatex">\(m = c(\sigma) \ge 1\)</span> cycles such that <span class="arithmatex">\(\Phi_{\mathbf{n}}(\sigma) = (\pi_0, \dots, \pi_{k-1}) \in \mathcal{C}_{n_0} \times \dots \times \mathcal{C}_{n_{k-1}}\)</span> (every local first-return map is a single cycle).</li>
+<li>
+<p><strong>Loop:</strong> While <span class="arithmatex">\(c(\sigma) &gt; 1\)</span>:</p>
+<ol>
+<li>Compute the cycle id of each index <span class="arithmatex">\(i \in [N]\)</span>.</li>
+<li>Find any <span class="arithmatex">\(j \in \{0, \dots, N-2\}\)</span> with <span class="arithmatex">\(j\)</span> and <span class="arithmatex">\(j+1\)</span> in distinct cycles (such <span class="arithmatex">\(j\)</span> exists because <span class="arithmatex">\(c(\sigma) \ge 2\)</span> and is automatically a block boundary with <span class="arithmatex">\(L[j] \ne L[j+1]\)</span>).</li>
+<li>Update <span class="arithmatex">\(\sigma \leftarrow (j\ j+1) \circ \sigma\)</span> and record <span class="arithmatex">\(j\)</span>.</li>
+</ol>
+</li>
+<li>
+<p><strong>Output:</strong> <span class="arithmatex">\(\sigma^* \in \mathcal{G}_1(\mathbf{n})\)</span> (a single primitive necklace) with <span class="arithmatex">\(\Phi_{\mathbf{n}}(\sigma^*) = (\pi_0, \dots, \pi_{k-1})\)</span>, together with the sequence of <span class="arithmatex">\(m - 1\)</span> fibre-preserving block-boundary swap positions.</p>
+</li>
+<li><strong>Correctness and cost:</strong> Proven in Theorem L4(1) via Theorem C3; executes <span class="arithmatex">\(m - 1 \le k - 1\)</span> swaps (each taking <span class="arithmatex">\(O(N)\)</span> naive time, or <span class="arithmatex">\(O(N)\)</span> total with union-find over the <span class="arithmatex">\(k\)</span> block-boundaries).</li>
+<li><strong>Worked interleaved composition witness (<code>verify_all.py</code>):</strong> Taking the disjoint-alphabet binary primitive necklaces <span class="arithmatex">\(w_{02} = a^3 c^3\)</span> on <span class="arithmatex">\(\{a &lt; c\}\)</span> and <span class="arithmatex">\(w_{13} = bbdbdd\)</span> on <span class="arithmatex">\(\{b &lt; d\}\)</span> over <span class="arithmatex">\(\{a &lt; b &lt; c &lt; d\}\)</span>, their eBWT disjoint union has <span class="arithmatex">\(\mathbf{n} = (3, 3, 3, 3)\)</span> and <span class="arithmatex">\(c(\sigma) = 2\)</span>. A single block-boundary swap at <span class="arithmatex">\(j = 2\)</span> (between <span class="arithmatex">\(B_a\)</span> and <span class="arithmatex">\(B_b\)</span>) merges them into the single length-<span class="arithmatex">\(12\)</span> primitive necklace <code>aabbdbddaccc</code> preserving all four local <span class="arithmatex">\(3\)</span>-cycles identically.</li>
+</ul>
+<hr />
+<h2 id="c5-worked-surgery-certificates">C5. Worked surgery certificates<a class="headerlink" href="#c5-worked-surgery-certificates" title="Permanent link">&para;</a></h2>
+<h3 id="1-constructive-surgery-certificate-for-the-3-3-obstruction">1. Constructive surgery certificate for the <span class="arithmatex">\((3, 3)\)</span> obstruction<a class="headerlink" href="#1-constructive-surgery-certificate-for-the-3-3-obstruction" title="Permanent link">&para;</a></h3>
+<p>Take <span class="arithmatex">\(\mathbf{n} = (3, 3)\)</span> over <span class="arithmatex">\(\{a &lt; b\}\)</span> and local <span class="arithmatex">\(3\)</span>-cycles <span class="arithmatex">\(\pi_a = (0\,2\,1) = [2, 0, 1]\)</span>, <span class="arithmatex">\(\pi_b = (0\,1\,2) = [1, 2, 0]\)</span>.</p>
+<ol>
+<li>
+<p><strong>Closed-form descent-margin reduction (C1):</strong> <span class="arithmatex">\(\mathrm{Des}(\pi_a) = \{0\}\)</span> gives <span class="arithmatex">\(s \ge 3 - 1 - 0 = 2\)</span>; <span class="arithmatex">\(\mathrm{Des}(\pi_b) = \{1\}\)</span> gives <span class="arithmatex">\(s \ge 1 + 1 = 2\)</span>. Hence <span class="arithmatex">\(s \in \{2, 3\}\)</span>.</p>
+<ul>
+<li><span class="arithmatex">\(s = 3\)</span> yields <span class="arithmatex">\(\sigma^{(3)} = (0\,3)(1\,4)(2\,5)\)</span> (<span class="arithmatex">\(L = bbb|aaa\)</span>, <span class="arithmatex">\(\{[ab]^3\}\)</span>, <span class="arithmatex">\(\Phi = (\mathrm{id}_3, \mathrm{id}_3)\)</span>).</li>
+<li><span class="arithmatex">\(s = 2\)</span> yields the <strong>unique</strong> candidate <span class="arithmatex">\(\sigma^{(2)} = (0\,2\,5\,3)(1\,4)\)</span> (<span class="arithmatex">\(L = bba|baa\)</span>, <span class="arithmatex">\(\{[aabb], [ab]\}\)</span>, <span class="arithmatex">\(c = 2\)</span>), whose actual local returns are <span class="arithmatex">\(\Phi(\sigma^{(2)}) = ((0\,2)(1),\; (0)(1\,2))\)</span>.
+This certifies impossibility in two <span class="arithmatex">\(O(N)\)</span> evaluations without enumerating <span class="arithmatex">\(\mathcal{G}(3, 3)\)</span>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Swap-neighbourhood explanation (C2):</strong> Starting from <span class="arithmatex">\(\sigma^{(2)}\)</span> (<span class="arithmatex">\(L = bba|baa\)</span>), merging its two cycles into a <span class="arithmatex">\(6\)</span>-cycle with <span class="arithmatex">\(\pi_a = (0\,2\,1)\)</span> via an intra-<span class="arithmatex">\(B_a\)</span> swap requires left-multiplying <span class="arithmatex">\((0\,2)(1)\)</span> by <span class="arithmatex">\((0\,1)\)</span> (since <span class="arithmatex">\((0\,1)(0\,2)(1) = (0\,2\,1)\)</span>), which by Lemma C2a requires <span class="arithmatex">\(L[0] \ne L[1]\)</span>. <strong>Obstruction:</strong> <span class="arithmatex">\(\pi_a(0) = 2\)</span> forced <span class="arithmatex">\(L[2] = a\)</span>, consuming the sole <span class="arithmatex">\(a\)</span> in <span class="arithmatex">\(L[0..2]\)</span> and leaving <span class="arithmatex">\(L[0] = L[1] = b\)</span>, so the swap <span class="arithmatex">\((0\,1)\)</span> is forbidden by block-monotonicity. All three valid swaps from <span class="arithmatex">\(L = bba|baa\)</span> miss <span class="arithmatex">\(((0\,2\,1), (0\,1\,2))\)</span>:</p>
+<ul>
+<li><span class="arithmatex">\(j = 1\)</span> (intra-<span class="arithmatex">\(B_a\)</span>): <span class="arithmatex">\(bab|baa\)</span> (<span class="arithmatex">\([aababb]\)</span>, <span class="arithmatex">\(c = 1\)</span>), <span class="arithmatex">\(\Phi = ((0\,1\,2), (0\,1\,2))\)</span>;</li>
+<li><span class="arithmatex">\(j = 2\)</span> (boundary): <span class="arithmatex">\(bbb|aaa\)</span> (<span class="arithmatex">\(\{[ab]^3\}\)</span>, <span class="arithmatex">\(c = 3\)</span>), <span class="arithmatex">\(\Phi = (\mathrm{id}_3, \mathrm{id}_3)\)</span>;</li>
+<li><span class="arithmatex">\(j = 3\)</span> (intra-<span class="arithmatex">\(B_b\)</span>): <span class="arithmatex">\(bba|aba\)</span> (<span class="arithmatex">\([aabbab]\)</span>, <span class="arithmatex">\(c = 1\)</span>), <span class="arithmatex">\(\Phi = ((0\,2\,1), (0\,2\,1))\)</span>.
+Meanwhile the remaining three single-cycle pairs of <span class="arithmatex">\((3, 3)\)</span> are uniquely realised by <span class="arithmatex">\([aaabbb]\)</span> (<span class="arithmatex">\(s = 1\)</span>), <span class="arithmatex">\([aababb]\)</span> (<span class="arithmatex">\(s = 2\)</span>), and <span class="arithmatex">\([aabbab]\)</span> (<span class="arithmatex">\(s = 2\)</span>).</li>
+</ul>
+</li>
+</ol>
+<h3 id="2-commuting-3-swap-triangle-surgery-on-4-4-4">2. Commuting <span class="arithmatex">\(3\)</span>-swap triangle surgery on <span class="arithmatex">\((4, 4, 4)\)</span><a class="headerlink" href="#2-commuting-3-swap-triangle-surgery-on-4-4-4" title="Permanent link">&para;</a></h3>
+<p>In the unique minimal fixed-point-free varying-<span class="arithmatex">\(c\)</span> ternary fibre <span class="arithmatex">\(\Phi_{(4,4,4)}^{-1}((0\,2)(1\,3), (0\,1)(2\,3), (0\,2)(1\,3))\)</span> (Proposition L5b), the unique <span class="arithmatex">\(c = 3\)</span> realisation <span class="arithmatex">\(\{[aabb], [aacc], [bbcc]\}\)</span> (<span class="arithmatex">\(L = \mathbf{bc}aa\mid b\mathbf{ac}b\mid cc\mathbf{ab}\)</span>) has pairwise overlapping supports <span class="arithmatex">\(\{a,b\}, \{a,c\}, \{b,c\}\)</span>, so by Theorem C3 NO single swap is fibre-preserving. Applying the three disjoint (hence commuting) intra-block swaps <span class="arithmatex">\(j = 0 \in B_a\)</span>, <span class="arithmatex">\(j = 5 \in B_b\)</span>, <span class="arithmatex">\(j = 10 \in B_c\)</span> traverses:</p>
+<ul>
+<li>Start (<span class="arithmatex">\(c = 3\)</span>): <code>bcaabacbccab</code>, <span class="arithmatex">\(\{[aabb], [aacc], [bbcc]\}\)</span>, <span class="arithmatex">\(\Phi = ((0\,2)(1\,3), (0\,1)(2\,3), (0\,2)(1\,3))\)</span>;</li>
+<li>After <span class="arithmatex">\(j = 0\)</span> (<span class="arithmatex">\(c = 2\)</span>): <code>cbaabacbccab</code>, <span class="arithmatex">\(\{[aabbaacc], [bbcc]\}\)</span> (<span class="arithmatex">\(\pi_a\)</span> merges into a <span class="arithmatex">\(4\)</span>-cycle; <span class="arithmatex">\(\pi_b, \pi_c\)</span> unchanged because <span class="arithmatex">\([aabb]\)</span> avoids <span class="arithmatex">\(B_c\)</span> and <span class="arithmatex">\([aacc]\)</span> avoids <span class="arithmatex">\(B_b\)</span>);</li>
+<li>After <span class="arithmatex">\(j = 5\)</span> (<span class="arithmatex">\(c = 1\)</span>): <code>cbaabcabccab</code>, <span class="arithmatex">\(\{[aabbccbbaacc]\}\)</span> (<span class="arithmatex">\(\pi_b, \pi_c\)</span> merge into <span class="arithmatex">\(4\)</span>-cycles; <span class="arithmatex">\(\pi_a\)</span> unchanged);</li>
+<li>After <span class="arithmatex">\(j = 10\)</span> (<span class="arithmatex">\(c = 2\)</span>): <code>cbaabcabccba</code>, <span class="arithmatex">\(\{[aabbcc], [aaccbb]\}\)</span> (all three <span class="arithmatex">\(4\)</span>-cycles split simultaneously back to the exact original tuple <span class="arithmatex">\(((0\,2)(1\,3), (0\,1)(2\,3), (0\,2)(1\,3))\)</span>).</li>
+</ul>
+<h2 id="record-details">Record details<a class="headerlink" href="#record-details" title="Permanent link">&para;</a></h2>
+<dl class="record-meta">
+<dt>Library identifier</dt><dd><a href="/word-algebra/ebwt-swap-surgery/">ebwt-swap-surgery</a></dd>
+<dt>Record type</dt><dd>construction</dd>
+<dt>Notation</dt><dd>G(n) = block-increasing FL-permutations in S_N; L in A^n with L[j] = F(sigma^{-1}(j)); elementary BWT swap sigma&#x27; = (j j+1) o sigma for L[j] != L[j+1]; Phi_n(sigma) = (pi_0,...,pi_{k-1}); u_c(x), v_c(j) backward/forward hit maps into B_c; binary crossing count s = |{i in B_0 : sigma(i) in B_1}|</dd>
+<dt>Hypotheses</dt><dd><ul><li>A finite totally ordered alphabet of size k &gt;= 1</li><li>Parikh vector n in Z_{&gt;= 0}^k with N = sum_c n_c</li><li>Valid swap positions j in {0,...,N-2} satisfy L[j] != L[j+1]</li></ul></dd>
+<dt>Source locators</dt><dd><ul><li>I. M. Gessel and C. Reutenauer, Counting permutations with given cycle structure and descent set, J. Combin. Theory Ser. A 64(2) (1993), 189-215</li><li>S. Mantaci, A. Restivo, G. Rosone, and M. Sciortino, An extension of the Burrows-Wheeler Transform, Theor. Comput. Sci. 387(3) (2007), 298-312</li><li>P. M. Higgins, Burrows-Wheeler transformations and de Bruijn words, Theor. Comput. Sci. 457 (2012), 128-136</li></ul></dd>
+<dt>Dependencies</dt><dd><ul><li><a href="/word-algebra/ebwt-multi-necklace-first-return/">library/laws/ebwt-multi-necklace-first-return.md</a></li></ul></dd>
+<dt>Evidence locators</dt><dd><ul><li><a href="https://github.com/spin-arb/word-algebra/blob/dbcf6955b2e91a0ccab9aa6e0342671c110484e4/research/transformations-and-realisations/ebwt-multi-necklace-first-return/log.md">research/transformations-and-realisations/ebwt-multi-necklace-first-return/log.md</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/dbcf6955b2e91a0ccab9aa6e0342671c110484e4/research/transformations-and-realisations/ebwt-multi-necklace-first-return/ebwt_first_return.py">research/transformations-and-realisations/ebwt-multi-necklace-first-return/ebwt_first_return.py</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/dbcf6955b2e91a0ccab9aa6e0342671c110484e4/research/transformations-and-realisations/ebwt-multi-necklace-first-return/verify_all.py">research/transformations-and-realisations/ebwt-multi-necklace-first-return/verify_all.py</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/dbcf6955b2e91a0ccab9aa6e0342671c110484e4/research/transformations-and-realisations/ebwt-multi-necklace-first-return/verification-output.txt">research/transformations-and-realisations/ebwt-multi-necklace-first-return/verification-output.txt</a></li></ul></dd>
+</dl>
+
+<p><a href="https://github.com/spin-arb/word-algebra/blob/dbcf6955b2e91a0ccab9aa6e0342671c110484e4/library/constructions/ebwt-swap-surgery.md">Library file at its recorded revision</a> · <a href="https://github.com/spin-arb/word-algebra/pull/17">Integration #17</a> · <a href="../sources/">Sources and standing</a></p>
+<h2 id="computational-realisations-and-evidence">Computational realisations and evidence<a class="headerlink" href="#computational-realisations-and-evidence" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/dbcf6955b2e91a0ccab9aa6e0342671c110484e4/research/transformations-and-realisations/ebwt-multi-necklace-first-return/log.md">log.md</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/dbcf6955b2e91a0ccab9aa6e0342671c110484e4/research/transformations-and-realisations/ebwt-multi-necklace-first-return/ebwt_first_return.py">ebwt_first_return.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/dbcf6955b2e91a0ccab9aa6e0342671c110484e4/research/transformations-and-realisations/ebwt-multi-necklace-first-return/verify_all.py">verify_all.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/dbcf6955b2e91a0ccab9aa6e0342671c110484e4/research/transformations-and-realisations/ebwt-multi-necklace-first-return/verification-output.txt">verification-output.txt</a></li>
+</ul>
+<h2 id="read-alongside">Read alongside<a class="headerlink" href="#read-alongside" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../ebwt-multi-necklace-first-return/">Multi-Necklace (eBWT) Local First-Return Realisability and Fibre Laws</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Word algebra · Independent mathematical research
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.top","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      
+        <script src="../assets/vendor/katex.min.js"></script>
+      
+        <script src="../assets/math.js"></script>
+      
+    
+  </body>
+</html>

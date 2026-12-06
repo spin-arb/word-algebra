@@ -1,0 +1,2877 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research on words, periods, tableaux and the operations that connect them.">
+      
+      
+      
+        <link rel="canonical" href="https://spin-arb.github.io/word-algebra/cyclic-dendric-bifix-codes/">
+      
+      
+      
+        <link rel="prev" href="../numeration-zero-automata/">
+      
+      
+        <link rel="next" href="../conjugacy-equation/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/mark.svg">
+      <meta name="generator" content="zensical-0.0.71">
+    
+    
+      
+        <title>Complete bifix codes, finite-index bases, and multi-orbit decoding on finite cyclic dendric words - Word algebra</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.68ef4dbf.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/vendor/katex.min.css">
+    
+      <link rel="stylesheet" href="../assets/site.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Word algebra" class="md-header__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Word algebra
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Complete bifix codes, finite-index bases, and multi-orbit decoding on finite cyclic dendric words
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Word algebra" class="md-nav__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    Word algebra
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Word algebra
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Catalogue
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Structures
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Structures
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Period sets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plactic-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plactic monoid
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operators
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Operators
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guarded-first-return-pullback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guarded first-return pullback and exact linearity classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schur-guarded-first-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operator: Schur-Complement Guarded First-Return Transfer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schensted-insertion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Schensted insertion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Constructions
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Constructions
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-order-assembly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Assembly of local first-return cyclic orders into a primitive necklace
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-realisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Binary realisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-commutation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Biword commutation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-block-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Block refinement, canonical cut insertion, and exact assembly for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-period/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central local period
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../central-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../certified-free-hull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Certified hull rewriting: free, ω-free, ζ-free and right-unitary hulls of a finite set of words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../derivation-branching-poset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compatible-Cut Derivation, Branching Posets, and Boundary-Annotated Linear Derivation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../singer-transvection-first-return-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Construction: Singer+Transvection First-Return Prefix Code
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../critical-factorisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Critical factorisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-bifix-cut-advance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cut-advance permutations, cyclic derived bifix codes, coset automata, and internal-transformation surgery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ebwt-swap-surgery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  eBWT Adjacent-Swap Surgery and Closed-Form Binary Fibre Reconstruction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-transitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact binary period sets before and after appending
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../derived-ebwt-branching-oracle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact Derived-eBWT, Zero-Extra-Depth Branching Oracle, and O(n) k-Bonacci BWT-RLE Constructions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cycle-fibre-enumeration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact inversion and fibre enumeration for local first-return cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-observation-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact observation-space return constructions and affine-induction classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automata-normaliser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fibonacci normalisation: minimal letter-to-letter normalisers, the source figures, and two-sided non-sequentiality
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maximal-suffix-critical-cut/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Maximal-suffix cut
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../partial-period-histories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reconstructing a partially observed period history
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-history-observation-bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reconstructing after erasing prefix observations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-return-morphism-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The Finite Return-Morphism (S-adic) Graph and Exact Free-Group Algorithms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../free-hull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The free hull, computed: flattening, hull factorisation and transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automata-skew-binary-counterexample/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The minimal-polynomial hypothesis cannot be dropped: skew binary (canonical system of beta = 2)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-envelope-return-decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three-envelope return decomposition, Krylov return operation, and dimension vs. cost
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numeration-zero-automata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Zero automata of linear numeration systems: carry states, the Fibonacci window, minimality and normalisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Laws
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Complete bifix codes, finite-index bases, and multi-orbit decoding on finite cyclic dendric words
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Complete bifix codes, finite-index bases, and multi-orbit decoding on finite cyclic dendric words
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary-of-laws-counterexamples-and-conjectures" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Summary of laws, counterexamples, and conjectures
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#complete-proofs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Complete Proofs
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Complete Proofs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#proof-of-l1-equivalence-of-completeness-and-maximality-cut-advance-bijection-and-constant-straddle" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Proof of L1 (Equivalence of Completeness and Maximality; Cut-Advance Bijection and Constant Straddle)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proof-of-l2-occurrence-independence-of-mathrmint_z-cyclic-derived-code-partialz-and-partition-of-pz" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Proof of L2 (Occurrence-Independence of <span class="arithmatex">\(\mathrm{int}_Z\)</span>, Cyclic Derived Code <span class="arithmatex">\(\partial(Z)\)</span>, and Partition of <span class="arithmatex">\(P(Z)\)</span>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proof-of-l3-universal-cardinality-defect-and-incidence-graph-euler-defect-identities" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Proof of L3 (Universal Cardinality Defect and Incidence-Graph Euler Defect Identities)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proof-of-l4-sharp-local-acyclicity-free-basis-theorem" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Proof of L4 (Sharp Local Acyclicity / Free-Basis Theorem)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proof-of-l5-sharp-local-finite-index-basis-theorem" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Proof of L5 (Sharp Local Finite-Index Basis Theorem)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proof-of-l6-uniform-code-l_kw-stallings-characterisation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Proof of L6 (Uniform Code <span class="arithmatex">\(L_k([w])\)</span> Stallings Characterisation)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proof-of-l7-multi-orbit-bifix-decoding-dendricity-theorem" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Proof of L7 (Multi-Orbit Bifix Decoding Dendricity Theorem)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proof-of-l8-and-l9-generalized-internal-surgery-and-christoffel-degree-2-parity-dichotomy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Proof of L8 and L9 (Generalized Internal Surgery and Christoffel Degree-2 Parity Dichotomy)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#minimal-counterexamples-and-separations-ce1ce6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Minimal Counterexamples and Separations (CE1–CE6)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-conjectures-computational-evidence-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Open Conjectures (Computational Evidence Only)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conjugacy-equation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conjugacy equations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numeration-representation-counts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Counting representations in the Fibonacci system: an ℕ-linear representation on normal forms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../defect-theorem-graph-bound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Defect along flattening: the dependency-graph bound, refined and delimited
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-dendric-return-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dendric Languages and Return-Word Theory on Finite Cyclic Words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-sorting-coherence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exactly when biword sorting schedules agree
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automaton-states/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fibonacci zero automata: signed phi-polynomials as a model set, a second proof of the window, and the exact state count
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../field-dependent-polynomial-lifts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Field-dependent Koopman observation spaces and Frobenius-twist polynomial lifts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fine–Wilf and period graphs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trace-swap-path-coherence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Independent-letter swaps: normal forms and path coherence
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operation-preserving-forgetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Knuth equivalence and forgetting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compatible-cut-derivation-composition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws of Compatible-Cut Return Derivation, Composition, and Branching
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module-rigidity-and-hankel-return-blowup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws: (U, P_B)-Module Rigidity, Noncommutative Hankel Blowup, and Envelope Separations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-letter-local-cyclic-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-letter compatibility, catalysis, and obstructions of local first-return cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multiletter-local-cycle-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-letter local cyclic orders: injectivity, compatibility, catalysis, and splicing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ebwt-multi-necklace-first-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-Necklace (eBWT) Local First-Return Realisability and Fibre Laws
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../polynomial-lifts-and-stable-envelopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Polynomial lifting, finite-rank observation spaces, and stable envelopes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-order-realisability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Realisability, obstructions, and counting for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../return-derivation-branching-bwt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Return-Word Derivation Functoriality, Context Branching, eBWT Run Monotonicity, and Dendric-vs-BWT Separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statistic-transport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistic transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hull-rank-chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The hull rank chain r ≤ r_u ≤ r_ω ≤ r_f ≤ Card(X), its strictness and its transports
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-period-fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three periods
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zero-automaton-recognisability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  When is the zero automaton of a linear numeration system finite?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Derivations
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Derivations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../robinson-schensted/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Robinson–Schensted
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sources and standing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary-of-laws-counterexamples-and-conjectures" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Summary of laws, counterexamples, and conjectures
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#complete-proofs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Complete Proofs
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Complete Proofs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#proof-of-l1-equivalence-of-completeness-and-maximality-cut-advance-bijection-and-constant-straddle" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Proof of L1 (Equivalence of Completeness and Maximality; Cut-Advance Bijection and Constant Straddle)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proof-of-l2-occurrence-independence-of-mathrmint_z-cyclic-derived-code-partialz-and-partition-of-pz" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Proof of L2 (Occurrence-Independence of <span class="arithmatex">\(\mathrm{int}_Z\)</span>, Cyclic Derived Code <span class="arithmatex">\(\partial(Z)\)</span>, and Partition of <span class="arithmatex">\(P(Z)\)</span>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proof-of-l3-universal-cardinality-defect-and-incidence-graph-euler-defect-identities" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Proof of L3 (Universal Cardinality Defect and Incidence-Graph Euler Defect Identities)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proof-of-l4-sharp-local-acyclicity-free-basis-theorem" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Proof of L4 (Sharp Local Acyclicity / Free-Basis Theorem)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proof-of-l5-sharp-local-finite-index-basis-theorem" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Proof of L5 (Sharp Local Finite-Index Basis Theorem)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proof-of-l6-uniform-code-l_kw-stallings-characterisation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Proof of L6 (Uniform Code <span class="arithmatex">\(L_k([w])\)</span> Stallings Characterisation)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proof-of-l7-multi-orbit-bifix-decoding-dendricity-theorem" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Proof of L7 (Multi-Orbit Bifix Decoding Dendricity Theorem)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proof-of-l8-and-l9-generalized-internal-surgery-and-christoffel-degree-2-parity-dichotomy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Proof of L8 and L9 (Generalized Internal Surgery and Christoffel Degree-2 Parity Dichotomy)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#minimal-counterexamples-and-separations-ce1ce6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Minimal Counterexamples and Separations (CE1–CE6)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-conjectures-computational-evidence-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Open Conjectures (Computational Evidence Only)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="complete-bifix-codes-finite-index-bases-and-multi-orbit-decoding-on-finite-cyclic-dendric-words">Complete bifix codes, finite-index bases, and multi-orbit decoding on finite cyclic dendric words<a class="headerlink" href="#complete-bifix-codes-finite-index-bases-and-multi-orbit-decoding-on-finite-cyclic-dendric-words" title="Permanent link">&para;</a></h1>
+<div class="record-statement">
+<p>Transfers the Berstel-Perrin-Reutenauer and BDDLPRR bifix-code theory from minimal dendric shifts to finite cyclic words [w] of length N over A (|A|=d&gt;=2) with sharp local hypotheses on strict internal factors I(Z): (L1) equivalence of L([w])-maximality, prefix-completeness, suffix-completeness, and bijectivity of tilde_phi_Z, with constant straddle degree k = (1/N) sum |z^+(i)| = sum_{O in Orb(phi_Z)} w(O) (while L_{&lt;N}-maximality fails completeness minimally on 001); (L2) occurrence-independence of containment depth int_Z(u) = k-1-|u|+e_Z(u) and the universal cyclic derived-code theorem partial(Z) of degree k-1 with closed-form lift tilde_phi_{partial(Z)}(i) = min(tilde_phi_Z(i), max_{r&lt;i&lt;tilde_phi_Z(r)} tilde_phi_Z(r)) and suffix-code partition P(Z) = bigsqcup Y_t; (L3) two universal defect identities: |Z| - (k(d-1)+1) = sum_{u in I(Z)} int_Z(u) m_{[w]}(u) and |V(G(Z))| - |E(G(Z))| - (k-1) = -sum_{u in I(Z)} (|u|+1) int_Z(u) m_{[w]}(u); (L4) sharp local acyclicity theorem: for ANY finite bifix code Z subset L([w]) (complete or not), acyclic E_{[w]}(u) for all u in I(Z) implies G(Z) is a forest, C(Z) = St(Z) is reversible, and Z is a free basis of &lt;Z&gt; &lt;= F_A; (L5) sharp local Finite-Index Basis Theorem: if Z is [w]-complete of degree k and E_{[w]}(u) is a tree for every u in I(Z) (in particular if [w] is M-dendric and max|z| &lt;= M+2), then |Z| = k(d-1)+1 and Z is a free basis of an index-k subgroup of F_A; (L6) exact Stallings characterisation of uniform codes L_k([w]) (exact bi-implications at k=2; connected (k-2)-horizon implies &lt;L_k([w])&gt; = H_k of index k); (L7) multi-orbit bifix decoding dendricity M_max(L_dec([w],Z)) &gt;= floor((M+2)/L_max) - 2 (exact equality on uniform Christoffel codes) vs single-orbit failure when |Orb(phi_Z)| &gt;= 2; (L8) degree-2 parity dichotomy on binary Christoffel words (exact p=1 vs p&gt;=2 saturation boundary and exactly two 1-orbit vs one 2-orbit codes); (L9) generalized internal-transformation surgery with exact cardinality-change and universal-cover transposition laws.</p>
+<p class="record-standing"><strong>Standing</strong> independently-proved (L1-L9 and CE1-CE6 proved here and verified computationally; unchecked by a second reader); CJ1-CJ2 are conjectures with computational-evidence</p>
+</div>
+
+<h2 id="summary-of-laws-counterexamples-and-conjectures">Summary of laws, counterexamples, and conjectures<a class="headerlink" href="#summary-of-laws-counterexamples-and-conjectures" title="Permanent link">&para;</a></h2>
+<p>All proofs below are self-contained and currently unchecked by a second reader. Finite checks <code>Check 1</code>–<code>Check 5</code> are reproducible via <a href="https://github.com/spin-arb/word-algebra/blob/603093ba65b94efc6afcc662e0167718c28ad369/research/factorisation-and-periodicity/cyclic-dendric-bifix-codes/verify_all.py">verify_all.py</a> and logged in <a href="https://github.com/spin-arb/word-algebra/blob/603093ba65b94efc6afcc662e0167718c28ad369/research/factorisation-and-periodicity/cyclic-dendric-bifix-codes/verification-output.txt">verification-output.txt</a>.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Statement</th>
+<th>Standing</th>
+<th>Verification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>L1</strong></td>
+<td>Completeness–maximality equivalence, cut-advance bijection <span class="arithmatex">\(\phi_Z \in \mathrm{Sym}(\mathbb{Z}/N\mathbb{Z})\)</span>, and constant straddle degree $k = \frac{1}{N}\sum</td>
+<td>z^+(i)</td>
+<td>= \sum_{O} w(O)$</td>
+</tr>
+<tr>
+<td><strong>L2</strong></td>
+<td>Occurrence-independent containment depth <span class="arithmatex">\(\mathrm{int}_Z(u) = k - 1 - \|u\| + e_Z(u)\)</span>, universal cyclic derived code <span class="arithmatex">\(\partial(Z)\)</span> of degree <span class="arithmatex">\(k - 1\)</span> (algebraic = geometric), and partition <span class="arithmatex">\(P(Z) = \bigsqcup_{t=1}^k Y_t\)</span></td>
+<td>independently-proved</td>
+<td>Check 1 (12,137 derived codes)</td>
+</tr>
+<tr>
+<td><strong>L3</strong></td>
+<td>Universal Cardinality Defect Identity <span class="arithmatex">\(\|Z\| - (k(d-1)+1) = \sum_{u \in I(Z)} \mathrm{int}_Z(u)\, m_{[w]}(u)\)</span> and Universal Incidence-Graph Euler Defect Identity $</td>
+<td>V(G(Z))</td>
+<td>-</td>
+</tr>
+<tr>
+<td><strong>L4</strong></td>
+<td>Sharp Local Acyclicity / Free-Basis Theorem: for ANY finite bifix code <span class="arithmatex">\(Z \subset L([w])\)</span> (complete or non-complete), acyclic <span class="arithmatex">\(E_{[w]}(u)\)</span> for all <span class="arithmatex">\(u \in I(Z)\)</span> <span class="arithmatex">\(\implies\)</span> <span class="arithmatex">\(G(Z)\)</span> is a forest, <span class="arithmatex">\(C(Z) = \mathrm{St}(Z)\)</span> is reversible, and <span class="arithmatex">\(Z\)</span> is a free basis of <span class="arithmatex">\(\langle Z \rangle \le F_A\)</span></td>
+<td>independently-proved</td>
+<td>Check 1 (6,496 complete) + Check 2 (5,201 non-complete)</td>
+</tr>
+<tr>
+<td><strong>L5</strong></td>
+<td>Sharp Local Finite-Index Basis Theorem: if <span class="arithmatex">\(Z\)</span> is <span class="arithmatex">\([w]\)</span>-complete of degree <span class="arithmatex">\(k\)</span> and <span class="arithmatex">\(E_{[w]}(u)\)</span> is a tree for every <span class="arithmatex">\(u \in I(Z)\)</span> (in particular if <span class="arithmatex">\([w]\)</span> is <span class="arithmatex">\(M\)</span>-dendric and <span class="arithmatex">\(\max_{z \in Z}\|z\| \le M + 2\)</span>), then <span class="arithmatex">\(\|Z\| = k(d-1)+1\)</span>, <span class="arithmatex">\(C(Z) = \mathrm{St}(Z)\)</span> is <span class="arithmatex">\(d\)</span>-regular on <span class="arithmatex">\(k\)</span> vertices, and <span class="arithmatex">\(Z\)</span> is a free basis of an index-<span class="arithmatex">\(k\)</span> subgroup of <span class="arithmatex">\(F_A\)</span></td>
+<td>independently-proved</td>
+<td>Check 1 (946 codes) + Check 3 (99 Christoffel + 57 Tribonacci)</td>
+</tr>
+<tr>
+<td><strong>L6</strong></td>
+<td>Uniform code <span class="arithmatex">\(L_k([w])\)</span>: connected <span class="arithmatex">\((k-2)\)</span>-horizon <span class="arithmatex">\(\implies \langle L_k([w]) \rangle = H_k\)</span> (exact index <span class="arithmatex">\(k\)</span>); at <span class="arithmatex">\(k=2\)</span>, exact bi-implications: acyclic <span class="arithmatex">\(E(\varepsilon) \iff L_2\)</span> free basis, connected <span class="arithmatex">\(E(\varepsilon) \iff [F_A : \langle L_2 \rangle] = 2\)</span>, tree <span class="arithmatex">\(E(\varepsilon) \iff L_2\)</span> index-2 free basis</td>
+<td>independently-proved</td>
+<td>Check 2 (513 <span class="arithmatex">\(L_2\)</span> + 656 <span class="arithmatex">\(L_k\)</span>)</td>
+</tr>
+<tr>
+<td><strong>L7</strong></td>
+<td>Multi-Orbit Bifix Decoding Dendricity: <span class="arithmatex">\(L_{\mathrm{dec}}([w], Z) = f_Z^{-1}(L([w]))\)</span>, <span class="arithmatex">\(E_{\mathrm{dec}}(u) \cong E_{[w]}^{(Z,Z)}(f_Z(u))\)</span>, and <span class="arithmatex">\(M_{\max}(L_{\mathrm{dec}}([w], Z)) \ge \lfloor (M + 2) / L_{\max} \rfloor - 2\)</span> (exact equality on uniform codes of Christoffel words), whereas individual orbits can fail even <span class="arithmatex">\(0\)</span>-dendricity when $</td>
+<td>\mathrm{Orb}(\phi_Z)</td>
+<td>\ge 2$</td>
+</tr>
+<tr>
+<td><strong>L8</strong></td>
+<td>Binary Christoffel Degree-2 Parity Dichotomy: on <span class="arithmatex">\(\mathrm{Christoffel}(p, q)\)</span> (<span class="arithmatex">\(1 \le p &lt; q\)</span>, <span class="arithmatex">\(\gcd(p,q)=1\)</span>, <span class="arithmatex">\(N = p+q\)</span>), <span class="arithmatex">\(\{Z_0, Z_1, Z_2\}\)</span> have orbit counts <span class="arithmatex">\((1\text{ if }N\text{ odd else }2,\; 1\text{ if }q\text{ odd else }2,\; 1\text{ if }p\text{ odd else }2)\)</span> — always two single-orbit and one two-orbit; saturation boundary occurs at <span class="arithmatex">\(p = 1\)</span> (<span class="arithmatex">\(\|Z_2\| = 2\)</span>) vs <span class="arithmatex">\(p \ge 2\)</span> (<span class="arithmatex">\(\|Z_2\| = 3\)</span>, index-2 basis)</td>
+<td>independently-proved</td>
+<td>Check 3 (99 Christoffel words <span class="arithmatex">\(3 \le N \le 25\)</span>)</td>
+</tr>
+<tr>
+<td><strong>L9</strong></td>
+<td>Generalized Internal-Transformation Surgery: factor-maximal <span class="arithmatex">\(T_x(Z)\)</span> (both non-unary and unary self-overlapping) preserves degree <span class="arithmatex">\(k\)</span>, acts on <span class="arithmatex">\(\tilde{\phi}_Z\)</span> by <span class="arithmatex">\(\tilde{\phi}_{T_x(Z)} = \tilde{\phi}_Z \circ \prod_{i \in \mathrm{Occ}(x)}^{\nearrow} (i-1, i)\)</span> (flipping <span class="arithmatex">\(\mathrm{sgn}(\phi_Z)\)</span> by $(-1)^{</td>
+<td>\mathrm{Occ}_{[w]}(x)</td>
+<td>}$), and changes <span class="arithmatex">\(\|Z\|\)</span> by <span class="arithmatex">\(m_{[w]}(x)\)</span> (non-unary) or <span class="arithmatex">\(\sum_{m=r}^{m_{\max}(c)} m_{[w]}(c^m)\)</span> (unary)</td>
+</tr>
+<tr>
+<td><strong>CJ1</strong></td>
+<td>General Connected-Horizon Finite-Index Conjecture: for any <span class="arithmatex">\([w]\)</span>-complete bifix code <span class="arithmatex">\(Z\)</span> of degree <span class="arithmatex">\(k\)</span>, if <span class="arithmatex">\(E_{[w]}(u)\)</span> is connected for all <span class="arithmatex">\(u \in I(Z)\)</span>, then <span class="arithmatex">\([F_A : \langle Z \rangle] \le k\)</span> (finite index, possibly strictly <span class="arithmatex">\(&lt; k\)</span> as in CE4)</td>
+<td>conjecture + computational-evidence</td>
+<td>Check 1 (1,434 codes, 0 violations, 222 with strict index <span class="arithmatex">\(&lt; k\)</span>)</td>
+</tr>
+<tr>
+<td><strong>CJ2</strong></td>
+<td>Full BPR degree-<span class="arithmatex">\(k\)</span> internal-transformation graph connectivity on arbitrary finite cyclic words <span class="arithmatex">\([w]\)</span></td>
+<td>conjecture + computational-evidence</td>
+<td>Check 4 (20/20 degree-<span class="arithmatex">\(k\)</span> graphs connected across binary/ternary/Tribonacci)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="complete-proofs">Complete Proofs<a class="headerlink" href="#complete-proofs" title="Permanent link">&para;</a></h2>
+<h3 id="proof-of-l1-equivalence-of-completeness-and-maximality-cut-advance-bijection-and-constant-straddle">Proof of L1 (Equivalence of Completeness and Maximality; Cut-Advance Bijection and Constant Straddle)<a class="headerlink" href="#proof-of-l1-equivalence-of-completeness-and-maximality-cut-advance-bijection-and-constant-straddle" title="Permanent link">&para;</a></h3>
+<p>Let <span class="arithmatex">\(Z \subset L([w]) \setminus \{\varepsilon\}\)</span> be a finite bifix code, with <span class="arithmatex">\(L_{\max} = \max_{z \in Z}|z|\)</span>.</p>
+<ol>
+<li>
+<p><strong>Prefix-completeness <span class="arithmatex">\(\implies\)</span> bijectivity of <span class="arithmatex">\(\tilde{\phi}_Z\)</span> <span class="arithmatex">\(\implies\)</span> suffix-completeness.</strong>
+    Suppose every <span class="arithmatex">\(i \in \mathbb{Z}/N\mathbb{Z}\)</span> starts a word <span class="arithmatex">\(z^+(i) \in Z\)</span> (unique by prefix-freeness). Define <span class="arithmatex">\(\tilde{\phi}_Z(i) = i + |z^+(i \bmod N)|\)</span> on <span class="arithmatex">\(\mathbb{Z}\)</span> and <span class="arithmatex">\(\phi_Z(i \bmod N) = \tilde{\phi}_Z(i) \bmod N\)</span>. If <span class="arithmatex">\(\tilde{\phi}_Z(i_1) = \tilde{\phi}_Z(i_2)\)</span> with <span class="arithmatex">\(i_1 &lt; i_2\)</span>, then <span class="arithmatex">\(z^+(i_2 \bmod N) = w^\infty[i_2 : \tilde{\phi}_Z(i_2)]\)</span> is a proper suffix of <span class="arithmatex">\(z^+(i_1 \bmod N) = w^\infty[i_1 : \tilde{\phi}_Z(i_1)]\)</span>, contradicting suffix-freeness of <span class="arithmatex">\(Z\)</span> (note this holds even when <span class="arithmatex">\(|z^+(i_1)| \ge N\)</span>). Thus <span class="arithmatex">\(\tilde{\phi}_Z\)</span> is injective on <span class="arithmatex">\(\mathbb{Z}\)</span>. Since <span class="arithmatex">\(\tilde{\phi}_Z(i + N) = \tilde{\phi}_Z(i) + N\)</span>, <span class="arithmatex">\(\phi_Z\)</span> is injective on the finite set <span class="arithmatex">\(\mathbb{Z}/N\mathbb{Z}\)</span>, hence a bijection; consequently <span class="arithmatex">\(\tilde{\phi}_Z\)</span> is surjective onto <span class="arithmatex">\(\mathbb{Z}\)</span>, so every <span class="arithmatex">\(j \in \mathbb{Z}/N\mathbb{Z}\)</span> is the endpoint of <span class="arithmatex">\(z^+(\phi_Z^{-1}(j)) \in Z\)</span>, proving suffix-completeness. By left-right reversal symmetry, suffix-completeness <span class="arithmatex">\(\implies\)</span> prefix-completeness.</p>
+</li>
+<li>
+<p><strong><span class="arithmatex">\(L([w])\)</span>-maximality <span class="arithmatex">\(\iff\)</span> <span class="arithmatex">\([w]\)</span>-completeness.</strong>
+    If <span class="arithmatex">\(Z\)</span> is prefix-complete, every <span class="arithmatex">\(x \in L([w]) \setminus Z\)</span> starting at position <span class="arithmatex">\(i\)</span> is prefix-comparable with <span class="arithmatex">\(z^+(i) \in Z\)</span>, so <span class="arithmatex">\(Z \cup \{x\}\)</span> is not prefix-free; hence <span class="arithmatex">\(Z\)</span> is <span class="arithmatex">\(L([w])\)</span>-maximal. Conversely, suppose <span class="arithmatex">\(Z\)</span> is not prefix-complete. By (1), <span class="arithmatex">\(Z\)</span> is also not suffix-complete, so there exist <span class="arithmatex">\(i_0, j_0 \in \mathbb{Z}/N\mathbb{Z}\)</span> such that no word in <span class="arithmatex">\(Z\)</span> starts at <span class="arithmatex">\(i_0\)</span> and no word in <span class="arithmatex">\(Z\)</span> ends at <span class="arithmatex">\(j_0\)</span>. Choose an integer <span class="arithmatex">\(L &gt; L_{\max}\)</span> with <span class="arithmatex">\(i_0 + L \equiv j_0 \pmod N\)</span>, and set <span class="arithmatex">\(x = w^\infty[i_0 : i_0 + L] \in L([w])\)</span>. Because <span class="arithmatex">\(|x| &gt; L_{\max}\)</span>, <span class="arithmatex">\(x\)</span> is neither a prefix nor a suffix of any <span class="arithmatex">\(z \in Z\)</span>; by choice of <span class="arithmatex">\(i_0\)</span>, <span class="arithmatex">\(x\)</span> has no prefix in <span class="arithmatex">\(Z\)</span>; by choice of <span class="arithmatex">\(j_0\)</span>, <span class="arithmatex">\(x\)</span> has no suffix in <span class="arithmatex">\(Z\)</span>. Hence <span class="arithmatex">\(Z \cup \{x\}\)</span> is a strictly larger bifix code in <span class="arithmatex">\(L([w])\)</span>, so <span class="arithmatex">\(Z\)</span> is not <span class="arithmatex">\(L([w])\)</span>-maximal.</p>
+</li>
+<li>
+<p><strong>Constant straddle and cyclic degree.</strong>
+    For each <span class="arithmatex">\(j \in \mathbb{Z}\)</span>, let <span class="arithmatex">\(c_Z(j) = \#\{i \in \mathbb{Z} : i \le j &lt; \tilde{\phi}_Z(i)\}\)</span>. Passing from <span class="arithmatex">\(j\)</span> to <span class="arithmatex">\(j + 1\)</span>, the set <span class="arithmatex">\(\{i \in \mathbb{Z} : i \le j &lt; \tilde{\phi}_Z(i)\}\)</span> gains the unique element <span class="arithmatex">\(i = j + 1\)</span> (since <span class="arithmatex">\(\tilde{\phi}_Z(j+1) &gt; j + 1\)</span>) and loses the unique element <span class="arithmatex">\(i = \tilde{\phi}_Z^{-1}(j + 1)\)</span> (unique because <span class="arithmatex">\(\tilde{\phi}_Z\)</span> is a bijection of <span class="arithmatex">\(\mathbb{Z}\)</span>). Hence <span class="arithmatex">\(c_Z(j + 1) - c_Z(j) = 1 - 1 = 0\)</span>, so <span class="arithmatex">\(c_Z(j) \equiv k\)</span> is constant. Summing over <span class="arithmatex">\(j = 0, \dots, N - 1\)</span> counts each interval <span class="arithmatex">\([i, \tilde{\phi}_Z(i))\)</span> (one representative per residue <span class="arithmatex">\(i \bmod N\)</span>) exactly <span class="arithmatex">\(|z^+(i)|\)</span> times, giving <span class="arithmatex">\(k N = \sum_{i=0}^{N-1} |z^+(i)|\)</span>. On each orbit <span class="arithmatex">\(O = (i_0, \dots, i_{m-1})\)</span> of <span class="arithmatex">\(\phi_Z\)</span>, lifting the closed cycle on <span class="arithmatex">\(\mathbb{Z}/N\mathbb{Z}\)</span> to <span class="arithmatex">\(\mathbb{Z}\)</span> advances <span class="arithmatex">\(i_0\)</span> by <span class="arithmatex">\(\sum_{t=0}^{m-1} |z^+(i_t)| \equiv 0 \pmod N\)</span>, so <span class="arithmatex">\(w(O) = \frac{1}{N} \sum_{i \in O} |z^+(i)| \in \mathbb{Z}_{\ge 1}\)</span> and <span class="arithmatex">\(\sum_{O \in \mathrm{Orb}(\phi_Z)} w(O) = k\)</span>. <span class="arithmatex">\(\square\)</span></p>
+</li>
+</ol>
+<hr />
+<h3 id="proof-of-l2-occurrence-independence-of-mathrmint_z-cyclic-derived-code-partialz-and-partition-of-pz">Proof of L2 (Occurrence-Independence of <span class="arithmatex">\(\mathrm{int}_Z\)</span>, Cyclic Derived Code <span class="arithmatex">\(\partial(Z)\)</span>, and Partition of <span class="arithmatex">\(P(Z)\)</span>)<a class="headerlink" href="#proof-of-l2-occurrence-independence-of-mathrmint_z-cyclic-derived-code-partialz-and-partition-of-pz" title="Permanent link">&para;</a></h3>
+<p>Let <span class="arithmatex">\(Z \subset L([w]) \setminus \{\varepsilon\}\)</span> be <span class="arithmatex">\([w]\)</span>-complete of cyclic degree <span class="arithmatex">\(k\)</span>.</p>
+<ol>
+<li>
+<p><strong>Occurrence-independent containment depth.</strong>
+    Fix any <span class="arithmatex">\(u \in L([w])\)</span> of length <span class="arithmatex">\(L \ge 0\)</span> and any occurrence <span class="arithmatex">\(i \in \mathbb{Z}\)</span> with <span class="arithmatex">\(w^\infty[i : i + L] = u\)</span>. Among the <span class="arithmatex">\(k - 1\)</span> intervals <span class="arithmatex">\([r, \tilde{\phi}_Z(r)]\)</span> with <span class="arithmatex">\(r &lt; i &lt; \tilde{\phi}_Z(r)\)</span>, partition them by whether <span class="arithmatex">\(\tilde{\phi}_Z(r) \le i + L\)</span> or <span class="arithmatex">\(\tilde{\phi}_Z(r) &gt; i + L\)</span>. For each <span class="arithmatex">\(b \in \{1, \dots, L\}\)</span>, the unique preimage <span class="arithmatex">\(r = \tilde{\phi}_Z^{-1}(i + b)\)</span> satisfies <span class="arithmatex">\(r \ge i\)</span> if and only if <span class="arithmatex">\(z^-(i + b) \in Z\)</span> is a suffix of <span class="arithmatex">\(u[0 : b]\)</span>, and <span class="arithmatex">\(r &lt; i\)</span> otherwise. Letting <span class="arithmatex">\(e_Z(u) := \#\{ b \in \{1, \dots, L\} : u[0 : b] \text{ has a suffix in } Z \}\)</span> (which depends only on <span class="arithmatex">\(u\)</span> and <span class="arithmatex">\(Z\)</span>, not on <span class="arithmatex">\(i\)</span>), exactly <span class="arithmatex">\(L - e_Z(u)\)</span> positions <span class="arithmatex">\(b \in \{1, \dots, L\}\)</span> have <span class="arithmatex">\(r &lt; i\)</span>. Therefore the number of intervals strictly containing <span class="arithmatex">\([i, i + L]\)</span> is
+    $<span class="arithmatex">\(\mathrm{int}_Z(u) := \#\{ r &lt; i : \tilde{\phi}_Z(r) &gt; i + L \} = (k - 1) - \big(L - e_Z(u)\big) = k - 1 - |u| + e_Z(u),\)</span>$
+    independent of the occurrence <span class="arithmatex">\(i\)</span>. Immediate corollaries:</p>
+<ul>
+<li><span class="arithmatex">\(u \in I(Z) \iff \mathrm{int}_Z(u) \ge 1\)</span> (so every <span class="arithmatex">\(u \in K(Z) = Z \cap I(Z)\)</span> is strictly contained in some codeword at <em>every</em> occurrence);</li>
+<li>for <span class="arithmatex">\(u \in H_{[w]}(Z)\)</span>, <span class="arithmatex">\(e_Z(u) = 0 \implies |u| \le k - 1\)</span>;</li>
+<li>for <span class="arithmatex">\(u \in Z\)</span> with <span class="arithmatex">\(|u| &lt; k\)</span>, <span class="arithmatex">\(\mathrm{int}_Z(u) = k - |u| + F_Z(u) \ge 1 \implies u \in K(Z)\)</span> (hence <span class="arithmatex">\(K(Z) \neq \emptyset\)</span> whenever <span class="arithmatex">\(Z \neq L_k([w])\)</span>).</li>
+</ul>
+</li>
+<li>
+<p><strong>Geometric derived lift <span class="arithmatex">\(\tilde{\psi}\)</span> is an <span class="arithmatex">\(N\)</span>-periodic bijection of degree <span class="arithmatex">\(k - 1\)</span>.</strong>
+    Assume <span class="arithmatex">\(k \ge 2\)</span> and define <span class="arithmatex">\(\tilde{\psi}(i) := \min\!\big(\tilde{\phi}_Z(i),\; \max\{\tilde{\phi}_Z(r) : r &lt; i &lt; \tilde{\phi}_Z(r)\}\big)\)</span>. The maximum is over <span class="arithmatex">\(k - 1 \ge 1\)</span> values <span class="arithmatex">\(&gt; i\)</span>, so <span class="arithmatex">\(\tilde{\psi}(i) &gt; i\)</span> and <span class="arithmatex">\(\tilde{\psi}(i + N) = \tilde{\psi}(i) + N\)</span>. By occurrence-independence, <span class="arithmatex">\(\tilde{\psi}(i) = \tilde{\phi}_Z(i)\)</span> iff <span class="arithmatex">\(z^+(i) \in K(Z)\)</span>, and otherwise <span class="arithmatex">\(\tilde{\psi}(i) = \max\{\tilde{\phi}_Z(r) : r &lt; i &lt; \tilde{\phi}_Z(r)\} &lt; \tilde{\phi}_Z(i)\)</span>.</p>
+<ul>
+<li><em>Injectivity:</em> Suppose <span class="arithmatex">\(\tilde{\psi}(i_1) = \tilde{\psi}(i_2) = j\)</span> with <span class="arithmatex">\(i_1 &lt; i_2\)</span>. Let <span class="arithmatex">\(r_0 = \tilde{\phi}_Z^{-1}(j)\)</span>; then <span class="arithmatex">\(r_0 \le i_1 &lt; i_2 &lt; j = \tilde{\phi}_Z(r_0)\)</span>. If <span class="arithmatex">\(r_0 = i_1\)</span>, then <span class="arithmatex">\(z^+(i_1) \in K(Z)\)</span>, so <span class="arithmatex">\(\mathrm{int}_Z(z^+(i_1)) \ge 1\)</span> supplies <span class="arithmatex">\(s &lt; i_1 &lt; i_2\)</span> with <span class="arithmatex">\(\tilde{\phi}_Z(s) &gt; j\)</span>, forcing <span class="arithmatex">\(\max\{\tilde{\phi}_Z(r) : r &lt; i_2 &lt; \tilde{\phi}_Z(r)\} &gt; j\)</span>; since also <span class="arithmatex">\(\tilde{\phi}_Z(i_2) \neq \tilde{\phi}_Z(i_1) = j\)</span>, <span class="arithmatex">\(\tilde{\psi}(i_2) \neq j\)</span>, contradiction. If <span class="arithmatex">\(r_0 &lt; i_1\)</span>, then <span class="arithmatex">\(z^+(i_1) \notin K(Z)\)</span>, so <span class="arithmatex">\(\tilde{\phi}_Z(i_1) &gt; j\)</span>; then <span class="arithmatex">\(i_1 &lt; i_2 &lt; j &lt; \tilde{\phi}_Z(i_1)\)</span> again forces <span class="arithmatex">\(\max\{\tilde{\phi}_Z(r) : r &lt; i_2 &lt; \tilde{\phi}_Z(r)\} &gt; j\)</span> and <span class="arithmatex">\(\tilde{\psi}(i_2) \neq j\)</span>, contradiction. Thus <span class="arithmatex">\(\tilde{\psi}\)</span> is injective, hence an <span class="arithmatex">\(N\)</span>-periodic bijection of <span class="arithmatex">\(\mathbb{Z}\)</span>.</li>
+<li><em>Degree <span class="arithmatex">\(k - 1\)</span>:</em> Fix <span class="arithmatex">\(j \in \mathbb{Z}\)</span> and order the <span class="arithmatex">\(k\)</span> indices <span class="arithmatex">\(S_Z(j) = \{i \le j : \tilde{\phi}_Z(i) &gt; j\}\)</span> as <span class="arithmatex">\(i_1 &lt; i_2 &lt; \dots &lt; i_k \le j\)</span>. For every <span class="arithmatex">\(t \in \{2, \dots, k\}\)</span>, <span class="arithmatex">\(i_1 &lt; i_t\)</span> and <span class="arithmatex">\(\tilde{\phi}_Z(i_1) &gt; j\)</span>, so both <span class="arithmatex">\(\tilde{\phi}_Z(i_t) &gt; j\)</span> and <span class="arithmatex">\(\max\{\tilde{\phi}_Z(r) : r &lt; i_t &lt; \tilde{\phi}_Z(r)\} &gt; j\)</span>, giving <span class="arithmatex">\(\tilde{\psi}(i_t) &gt; j\)</span>. For <span class="arithmatex">\(i_1 = \min S_Z(j)\)</span>, every <span class="arithmatex">\(r &lt; i_1\)</span> satisfies <span class="arithmatex">\(\tilde{\phi}_Z(r) \le j\)</span>, so <span class="arithmatex">\(\tilde{\psi}(i_1) \le j\)</span>. Since <span class="arithmatex">\(\tilde{\psi}(i) \le \tilde{\phi}_Z(i)\)</span> for all <span class="arithmatex">\(i\)</span>, <span class="arithmatex">\(\{i \le j : \tilde{\psi}(i) &gt; j\} = \{i_2, \dots, i_k\}\)</span> has exact cardinality <span class="arithmatex">\(k - 1\)</span>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Bifix property and algebraic identity.</strong>
+    Set <span class="arithmatex">\(Z' := \{ w^\infty[i : \tilde{\psi}(i)] : i \in \mathbb{Z}/N\mathbb{Z} \}\)</span>. Notice that for every <span class="arithmatex">\(i\)</span>, if <span class="arithmatex">\(z^+(i) \notin K(Z)\)</span>, then no <span class="arithmatex">\(r &lt; i\)</span> satisfies <span class="arithmatex">\(\tilde{\phi}_Z(r) &gt; \tilde{\psi}(i)\)</span>, so <span class="arithmatex">\(\mathrm{int}_Z(w^\infty[i : \tilde{\psi}(i)]) = 0\)</span>.</p>
+<ul>
+<li><em>Prefix-free:</em> If <span class="arithmatex">\(u_1 = w^\infty[i_1 : \tilde{\psi}(i_1)]\)</span> were a proper prefix of <span class="arithmatex">\(u_2 = w^\infty[i_2 : \tilde{\psi}(i_2)]\)</span>: if <span class="arithmatex">\(u_1 \in K(Z) \subseteq Z\)</span>, then <span class="arithmatex">\(u_1\)</span> is a proper prefix of <span class="arithmatex">\(z^+(i_2) \in Z\)</span> (as <span class="arithmatex">\(\tilde{\psi}(i_2) \le \tilde{\phi}_Z(i_2)\)</span>), contradicting prefix-freeness of <span class="arithmatex">\(Z\)</span>. If <span class="arithmatex">\(u_1 \notin K(Z)\)</span>, then <span class="arithmatex">\(\mathrm{int}_Z(u_1) = 0\)</span>; yet at <span class="arithmatex">\(i_2\)</span>, <span class="arithmatex">\(i_2 + |u_1| &lt; \tilde{\psi}(i_2) \le \max\{\tilde{\phi}_Z(r) : r &lt; i_2 &lt; \tilde{\phi}_Z(r)\}\)</span> yields some <span class="arithmatex">\(r &lt; i_2\)</span> with <span class="arithmatex">\(\tilde{\phi}_Z(r) &gt; i_2 + |u_1|\)</span>, forcing <span class="arithmatex">\(\mathrm{int}_Z(u_1) \ge 1\)</span>, contradiction.</li>
+<li><em>Suffix-free:</em> If <span class="arithmatex">\(u_1 = w^\infty[i_1 : \tilde{\psi}(i_1)]\)</span> were a proper suffix of <span class="arithmatex">\(u_2 = w^\infty[i_2 : \tilde{\psi}(i_2)]\)</span>, let <span class="arithmatex">\(i_2' = \tilde{\psi}(i_2) - |u_1| &gt; i_2\)</span>. If <span class="arithmatex">\(u_1 \in K(Z) \subseteq Z\)</span>, then <span class="arithmatex">\(r_2 = \tilde{\phi}_Z^{-1}(\tilde{\psi}(i_2)) \le i_2 &lt; i_2'\)</span> makes <span class="arithmatex">\(u_1\)</span> a proper suffix of <span class="arithmatex">\(z^+(r_2) \in Z\)</span>, contradicting suffix-freeness of <span class="arithmatex">\(Z\)</span>. If <span class="arithmatex">\(u_1 \notin K(Z)\)</span>, then <span class="arithmatex">\(\mathrm{int}_Z(u_1) = 0\)</span>; yet if <span class="arithmatex">\(\tilde{\phi}_Z(i_2) &gt; \tilde{\psi}(i_2)\)</span> then <span class="arithmatex">\([i_2, \tilde{\phi}_Z(i_2)]\)</span> strictly contains <span class="arithmatex">\([i_2', \tilde{\psi}(i_2)]\)</span>, while if <span class="arithmatex">\(\tilde{\phi}_Z(i_2) = \tilde{\psi}(i_2)\)</span> then <span class="arithmatex">\(z^+(i_2) \in K(Z)\)</span> gives some <span class="arithmatex">\(s &lt; i_2 &lt; i_2'\)</span> with <span class="arithmatex">\(\tilde{\phi}_Z(s) &gt; \tilde{\psi}(i_2)\)</span>, again forcing <span class="arithmatex">\(\mathrm{int}_Z(u_1) \ge 1\)</span>, contradiction.</li>
+<li><em>Algebraic equality <span class="arithmatex">\(Z' = \max_{\text{pref,suff}}(W(Z))\)</span>:</em> Every <span class="arithmatex">\(u \in Z'\)</span> lies in <span class="arithmatex">\(W(Z) = (K(Z) \cup (P(Z) \cap S(Z))) \setminus \{\varepsilon\}\)</span> (either <span class="arithmatex">\(u \in K(Z)\)</span>, or <span class="arithmatex">\(u = w^\infty[i : j^*]\)</span> is a proper prefix of <span class="arithmatex">\(z^+(i)\)</span> and proper suffix of <span class="arithmatex">\(z^-(j^*)\)</span>). Conversely, let <span class="arithmatex">\(v \in W(Z)\)</span> start at position <span class="arithmatex">\(i\)</span> and set <span class="arithmatex">\(u = z'^+(i) \in Z'\)</span>. Could <span class="arithmatex">\(|v| &gt; |u|\)</span>? If <span class="arithmatex">\(v \in K(Z)\)</span>, then <span class="arithmatex">\(u \notin K(Z)\)</span> (bifix) so <span class="arithmatex">\(\mathrm{int}_Z(u) = 0\)</span>, impossible since <span class="arithmatex">\(u\)</span> is a prefix of <span class="arithmatex">\(v \in K(Z)\)</span> (<span class="arithmatex">\(\mathrm{int}_Z(v) \ge 1\)</span>). If <span class="arithmatex">\(v \in P(Z) \cap S(Z)\)</span>, then <span class="arithmatex">\(u \notin K(Z)\)</span> (prefix-freeness of <span class="arithmatex">\(Z\)</span>), so <span class="arithmatex">\(u = w^\infty[i : j^*]\)</span> with <span class="arithmatex">\(j^* = \max\{\tilde{\phi}_Z(r) : r &lt; i &lt; \tilde{\phi}_Z(r)\} &lt; j' := i + |v| &lt; \tilde{\phi}_Z(i)\)</span>. Let <span class="arithmatex">\(r' = \tilde{\phi}_Z^{-1}(j')\)</span>. Since <span class="arithmatex">\(j' &gt; j^*\)</span>, we cannot have <span class="arithmatex">\(r' &lt; i\)</span>; since <span class="arithmatex">\(j' &lt; \tilde{\phi}_Z(i)\)</span>, <span class="arithmatex">\(r' \neq i\)</span>; hence <span class="arithmatex">\(i &lt; r' &lt; j'\)</span>, making <span class="arithmatex">\(z^-(j') \in Z\)</span> a proper suffix of <span class="arithmatex">\(v \in S(Z)\)</span>, contradicting suffix-freeness of <span class="arithmatex">\(Z\)</span>. Thus every <span class="arithmatex">\(v \in W(Z)\)</span> is a prefix of some <span class="arithmatex">\(u \in Z'\)</span>, so <span class="arithmatex">\(\max_{\text{pref,suff}}(W(Z)) = Z'\)</span>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Canonical suffix-code partition of <span class="arithmatex">\(P(Z)\)</span>.</strong>
+    Clearly <span class="arithmatex">\(P(Z') \subseteq P(Z)\)</span>. For any <span class="arithmatex">\(j \in \mathbb{Z}\)</span>, the proof of degree <span class="arithmatex">\(k - 1\)</span> above shows that among the <span class="arithmatex">\(k\)</span> proper prefixes <span class="arithmatex">\(\{w^\infty[i_1 : j], \dots, w^\infty[i_k : j]\} \subseteq P(Z)\)</span> ending at <span class="arithmatex">\(j\)</span>, <span class="arithmatex">\(w^\infty[i_t : j] \in P(Z')\)</span> for <span class="arithmatex">\(t = 2, \dots, k\)</span>, while <span class="arithmatex">\(w^\infty[i_1 : j] \notin P(Z')\)</span> (since <span class="arithmatex">\(\tilde{\psi}(i_1) \le j\)</span>). Thus <span class="arithmatex">\(Y_1 := P(Z) \setminus P(Z')\)</span> contains a unique word <span class="arithmatex">\(w^\infty[i_1 : j]\)</span> ending at every <span class="arithmatex">\(j \in \mathbb{Z}/N\mathbb{Z}\)</span>, and any proper suffix of <span class="arithmatex">\(w^\infty[i_1 : j]\)</span> belongs to <span class="arithmatex">\(P(Z')\)</span> and not to <span class="arithmatex">\(Y_1\)</span>. Hence <span class="arithmatex">\(Y_1\)</span> is a <span class="arithmatex">\([w]\)</span>-complete suffix code, and a word <span class="arithmatex">\(u\)</span> is a proper suffix of some <span class="arithmatex">\(y \in Y_1\)</span> iff <span class="arithmatex">\(i_1 &lt; j - |u|\)</span> at an occurrence of <span class="arithmatex">\(u\)</span> ending at <span class="arithmatex">\(j\)</span>, iff <span class="arithmatex">\(\mathrm{int}_Z(u) \ge 1\)</span>, iff <span class="arithmatex">\(u \in I(Z)\)</span>. Iterating along <span class="arithmatex">\(Z = Z_k \to Z_{k-1} \to \dots \to Z_1 = A\)</span> gives <span class="arithmatex">\(P(Z) = \bigsqcup_{t=1}^k Y_t\)</span>, and each <span class="arithmatex">\(u \in I(Z)\)</span> appears as a proper suffix of <span class="arithmatex">\(Y_t\)</span> for exactly <span class="arithmatex">\(\mathrm{int}_Z(u)\)</span> indices <span class="arithmatex">\(t\)</span> (corresponding to those <span class="arithmatex">\(i_t \in S_Z(j)\)</span> with <span class="arithmatex">\(i_t &lt; j - |u|\)</span>). By reversal symmetry, <span class="arithmatex">\(S(Z) = \bigsqcup_{t=1}^k X_t\)</span> with <span class="arithmatex">\(X_1 = S(Z) \setminus S(Z')\)</span> a <span class="arithmatex">\([w]\)</span>-complete prefix code whose proper prefixes equal <span class="arithmatex">\(I(Z)\)</span>. <span class="arithmatex">\(\square\)</span></p>
+</li>
+</ol>
+<hr />
+<h3 id="proof-of-l3-universal-cardinality-defect-and-incidence-graph-euler-defect-identities">Proof of L3 (Universal Cardinality Defect and Incidence-Graph Euler Defect Identities)<a class="headerlink" href="#proof-of-l3-universal-cardinality-defect-and-incidence-graph-euler-defect-identities" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong>Prefix-trie and suffix-trie telescoping lemmas.</strong>
+    For any <span class="arithmatex">\([w]\)</span>-complete prefix code <span class="arithmatex">\(X \subset L([w])\)</span>, every <span class="arithmatex">\(p \in P(X)\)</span> has all right extensions <span class="arithmatex">\(\{p a : a \in R_{[w]}(p)\}\)</span> in <span class="arithmatex">\(P(X) \cup X\)</span> (since <span class="arithmatex">\(z^+(i)\)</span> cannot terminate at or before <span class="arithmatex">\(p\)</span>). Counting edges vs nodes of the prefix trie <span class="arithmatex">\(\mathcal{T}_P(X)\)</span> gives
+    $<span class="arithmatex">\(|X| = 1 + \sum_{p \in P(X)} r(p), \qquad r(p) := |R_{[w]}(p)| - 1.\)</span>$
+    Dually, for any <span class="arithmatex">\(u \in L([w])\)</span>, expanding Cassaigne's multiplicity yields
+    $<span class="arithmatex">\(\sum_{a \in L_{[w]}(u)} r(au) = |B_{[w]}(u)| - |L_{[w]}(u)| = r(u) + m_{[w]}(u).\)</span>$
+    For any <span class="arithmatex">\([w]\)</span>-complete suffix code <span class="arithmatex">\(Y \subset L([w])\)</span>, every proper suffix <span class="arithmatex">\(u \in S(Y)\)</span> has all left extensions <span class="arithmatex">\(\{a u : a \in L_{[w]}(u)\}\)</span> in <span class="arithmatex">\(S(Y) \cup Y\)</span>. Telescoping the above flow identity down the suffix trie of <span class="arithmatex">\(Y\)</span> from root <span class="arithmatex">\(\varepsilon\)</span> (where <span class="arithmatex">\(r(\varepsilon) = d - 1\)</span>) to leaves <span class="arithmatex">\(Y\)</span> gives:
+    $<span class="arithmatex">\(\sum_{y \in Y} r(y) = (d - 1) + \sum_{u \in S(Y)} m_{[w]}(u),\)</span>$
+    and multiplying by length (using <span class="arithmatex">\(|au| r(au) - |u| r(u) = r(u) + (|u| + 1) m_{[w]}(u)\)</span> at each internal node <span class="arithmatex">\(u \in S(Y)\)</span>) gives:
+    $<span class="arithmatex">\(\sum_{y \in Y} |y|\, r(y) = \sum_{u \in S(Y)} r(u) + \sum_{u \in S(Y)} (|u| + 1)\, m_{[w]}(u).\)</span>$</p>
+</li>
+<li>
+<p><strong>Universal Cardinality Defect Identity.</strong>
+    Applying the prefix-trie formula to <span class="arithmatex">\(Z\)</span>, partitioning <span class="arithmatex">\(P(Z) = \bigsqcup_{t=1}^k Y_t\)</span> (Law L2), and applying the suffix-trie sum to each <span class="arithmatex">\(Y_t\)</span>:
+    $<span class="arithmatex">\(|Z| - 1 = \sum_{p \in P(Z)} r(p) = \sum_{t=1}^k \sum_{y \in Y_t} r(y) = k(d - 1) + \sum_{t=1}^k \sum_{u \in S(Y_t)} m_{[w]}(u) = k(d - 1) + \sum_{u \in I(Z)} \mathrm{int}_Z(u)\, m_{[w]}(u).\)</span>$</p>
+</li>
+<li>
+<p><strong>Universal Incidence-Graph Euler Defect Identity.</strong>
+    In the prefix trie <span class="arithmatex">\(\mathcal{T}_P(Z)\)</span>, the number of codewords <span class="arithmatex">\(z \in Z\)</span> having <span class="arithmatex">\(p \in P(Z)\)</span> as a proper prefix is <span class="arithmatex">\(c_P(p) = 1 + \sum_{q \in P(Z),\, p \preceq q} r(q)\)</span>. Summing over all <span class="arithmatex">\(p \in P(Z)\)</span> counts each <span class="arithmatex">\(z \in Z\)</span> exactly <span class="arithmatex">\(|z|\)</span> times:
+    $<span class="arithmatex">\(\sum_{z \in Z} |z| = |P(Z)| + \sum_{q \in P(Z)} (|q| + 1)\, r(q).\)</span>$
+    Subtracting <span class="arithmatex">\(|Z| = 1 + \sum_{q \in P(Z)} r(q)\)</span> yields <span class="arithmatex">\(|E(G(Z))| = \sum_{z \in Z}(|z| - 1) = (|P(Z)| - 1) + \sum_{q \in P(Z)} |q|\, r(q)\)</span>, whence
+    $<span class="arithmatex">\(\chi(G(Z)) := |V(G(Z))| - |E(G(Z))| = (|S(Z)| - 1) - \sum_{q \in P(Z)} |q|\, r(q).\)</span>$
+    For <span class="arithmatex">\(k \ge 2\)</span> and <span class="arithmatex">\(Z' = \partial(Z)\)</span>, subtracting <span class="arithmatex">\(\chi(G(Z'))\)</span> from <span class="arithmatex">\(\chi(G(Z))\)</span> uses <span class="arithmatex">\(X_1 = S(Z) \setminus S(Z')\)</span> (<span class="arithmatex">\(P(X_1) = I(Z)\)</span>) and <span class="arithmatex">\(Y_1 = P(Z) \setminus P(Z')\)</span> (<span class="arithmatex">\(S(Y_1) = I(Z)\)</span>):
+    $<span class="arithmatex">\(\chi(G(Z)) - \chi(G(Z')) = |X_1| - \sum_{y \in Y_1} |y|\, r(y) = \Big(1 + \sum_{u \in I(Z)} r(u)\Big) - \Big(\sum_{u \in I(Z)} r(u) + \sum_{u \in I(Z)} (|u| + 1)\, m_{[w]}(u)\Big) = 1 - \sum_{u \in I(Z)} (|u| + 1)\, m_{[w]}(u).\)</span>$
+    Summing over the derived chain <span class="arithmatex">\(Z = Z_k \to \dots \to Z_1 = A\)</span> (where <span class="arithmatex">\(\chi(G(A)) = 0 - 0 = 0\)</span>) and noting that each <span class="arithmatex">\(u \in I(Z)\)</span> belongs to <span class="arithmatex">\(I(Z_{k+1-t})\)</span> for exactly <span class="arithmatex">\(\mathrm{int}_Z(u)\)</span> steps gives
+    $<span class="arithmatex">\(|V(G(Z))| - |E(G(Z))| - (k - 1) = -\sum_{u \in I(Z)} (|u| + 1)\, \mathrm{int}_Z(u)\, m_{[w]}(u). \qquad \square\)</span>$</p>
+</li>
+</ol>
+<hr />
+<h3 id="proof-of-l4-sharp-local-acyclicity-free-basis-theorem">Proof of L4 (Sharp Local Acyclicity / Free-Basis Theorem)<a class="headerlink" href="#proof-of-l4-sharp-local-acyclicity-free-basis-theorem" title="Permanent link">&para;</a></h3>
+<p>Let <span class="arithmatex">\(Z \subset L([w]) \setminus \{\varepsilon\}\)</span> be <strong>any</strong> finite bifix code (complete or non-complete) such that <span class="arithmatex">\(E_{[w]}(u)\)</span> is acyclic for every <span class="arithmatex">\(u \in I(Z)\)</span>.</p>
+<ol>
+<li>
+<p><strong>Reduction to the finite factorial sublanguage <span class="arithmatex">\(F := \mathrm{Fact}(Z)\)</span>.</strong>
+    For every <span class="arithmatex">\(u \in F\)</span>: if <span class="arithmatex">\(B_F(u) \neq \emptyset\)</span>, then some <span class="arithmatex">\(a u b \in F\)</span> is a factor of some <span class="arithmatex">\(z \in Z\)</span>, so <span class="arithmatex">\(u \in I(Z)\)</span> and <span class="arithmatex">\(E_F(u) \subseteq E_{[w]}(u)\)</span> is a subgraph of an acyclic graph, hence acyclic; if <span class="arithmatex">\(B_F(u) = \emptyset\)</span>, <span class="arithmatex">\(E_F(u)\)</span> has no edges and is trivially acyclic. Thus <span class="arithmatex">\(E_F(u)\)</span> is acyclic for <strong>every</strong> <span class="arithmatex">\(u \in F\)</span>.</p>
+</li>
+<li>
+<p><strong>Generalized Extension Graph Acyclicity Lemma on <span class="arithmatex">\(F\)</span>.</strong>
+    We claim that for any finite suffix code <span class="arithmatex">\(U \subset A^+\)</span> and prefix code <span class="arithmatex">\(V \subset A^+\)</span>, the bipartite graph <span class="arithmatex">\(E_F^{(U, V)}(\varepsilon)\)</span> on <span class="arithmatex">\(U \sqcup V\)</span> with edge set <span class="arithmatex">\(\{(x, y) \in U \times V : x y \in F\}\)</span> is acyclic.
+    <em>Proof:</em> By induction on <span class="arithmatex">\(\sum_{y \in V}(|y| - 1) + \sum_{x \in U}(|x| - 1)\)</span>. Base case <span class="arithmatex">\(U, V \subseteq A\)</span>: <span class="arithmatex">\(E_F^{(U, V)}(\varepsilon) \subseteq E_F(\varepsilon)\)</span>, acyclic. For the right-expansion step on <span class="arithmatex">\((A, V')\)</span>: if <span class="arithmatex">\(V'\)</span> is obtained from a prefix code <span class="arithmatex">\(V\)</span> by replacing a single word <span class="arithmatex">\(y \in V\)</span> with its non-empty right extensions <span class="arithmatex">\(\{y b : b \in R'\}\)</span> (or deleting <span class="arithmatex">\(y\)</span> if <span class="arithmatex">\(R' = \emptyset\)</span>), removing <span class="arithmatex">\(y\)</span> from the forest <span class="arithmatex">\(E_F^{(A, V)}(\varepsilon)\)</span> puts its neighbors <span class="arithmatex">\(L_F(y)\)</span> in pairwise distinct connected components; gluing the forest <span class="arithmatex">\(E_F(y)\)</span> onto <span class="arithmatex">\(L_F(y)\)</span> introduces no cycle (any cycle using <span class="arithmatex">\(E_F(y)\)</span> would either stay inside <span class="arithmatex">\(E_F(y)\)</span> or exit and re-enter <span class="arithmatex">\(E_F(y)\)</span> at two distinct vertices of <span class="arithmatex">\(L_F(y)\)</span> via <span class="arithmatex">\(E_F^{(A, V)}(\varepsilon) \setminus \{y\}\)</span>, impossible). Thus <span class="arithmatex">\(E_F^{(A, V')}(\varepsilon)\)</span> is acyclic, and by replacing <span class="arithmatex">\(F\)</span> with <span class="arithmatex">\(x^{-1} F\)</span> (whose extension graphs are <span class="arithmatex">\(E_{x^{-1}F}(y) \subseteq E_F(xy)\)</span>, still acyclic!), <span class="arithmatex">\(E_F^{(A, V)}(x)\)</span> is acyclic for every <span class="arithmatex">\(x \in F\)</span>. Symmetrically, left-expanding <span class="arithmatex">\(x \in U\)</span> by <span class="arithmatex">\(\{a x : a \in L'\}\)</span> replaces vertex <span class="arithmatex">\(x\)</span> in the forest <span class="arithmatex">\(E_F^{(U, V)}(\varepsilon)\)</span> by the forest <span class="arithmatex">\(E_F^{(A, V)}(x)\)</span> on its neighbor set <span class="arithmatex">\(R_{F, V}(x)\)</span>, preserving acyclicity.</p>
+</li>
+<li>
+<p><strong>Suffix/prefix incomparability within components and acyclicity of <span class="arithmatex">\(G(Z)\)</span>.</strong>
+    Suppose two prefixes in the same connected component of <span class="arithmatex">\(G(Z)\)</span> are suffix-comparable (or two suffixes are prefix-comparable). Choose a shortest path in <span class="arithmatex">\(G(Z)\)</span> witnessing either phenomenon; by reversal symmetry suppose it is <span class="arithmatex">\(p_1 - s_1 - p_2 - \dots - s_{r-1} - p_r\)</span> (<span class="arithmatex">\(r \ge 2\)</span>) with <span class="arithmatex">\(p_r = x p_1\)</span> (<span class="arithmatex">\(x \in A^+\)</span>). If <span class="arithmatex">\(r = 2\)</span>, then <span class="arithmatex">\(p_1 s_1 \in Z\)</span> is a proper suffix of <span class="arithmatex">\(p_2 s_1 = x p_1 s_1 \in Z\)</span>, contradicting suffix-freeness of <span class="arithmatex">\(Z\)</span>. If <span class="arithmatex">\(r \ge 3\)</span>, by minimality of <span class="arithmatex">\(r\)</span>, <span class="arithmatex">\(U := \{p_1, \dots, p_{r-1}\}\)</span> is a suffix code and <span class="arithmatex">\(V := \{s_1, \dots, s_{r-1}\}\)</span> is a prefix code; moreover <span class="arithmatex">\(p_1 s_{r-1}\)</span> is a suffix of <span class="arithmatex">\(p_r s_{r-1} \in Z\)</span>, so <span class="arithmatex">\(p_1 s_{r-1} \in F\)</span>. Hence <span class="arithmatex">\((p_1, s_1) - (p_2, s_1) - \dots - (p_{r-1}, s_{r-1}) - (p_1, s_{r-1})\)</span> is a simple cycle of length <span class="arithmatex">\(2(r - 1) \ge 4\)</span> in <span class="arithmatex">\(E_F^{(U, V)}(\varepsilon)\)</span>, contradicting Step 2.
+    Therefore, for every connected component <span class="arithmatex">\(c\)</span> of <span class="arithmatex">\(G(Z)\)</span>, its prefix set <span class="arithmatex">\(P_c\)</span> is a suffix code and its suffix set <span class="arithmatex">\(S_c\)</span> is a prefix code. Thus <span class="arithmatex">\(c \subseteq E_F^{(P_c, S_c)}(\varepsilon)\)</span> is acyclic (a tree), so <span class="arithmatex">\(G(Z)\)</span> is a forest.</p>
+</li>
+<li>
+<p><strong>Reversibility of the coset automaton <span class="arithmatex">\(C(Z)\)</span> (hence <span class="arithmatex">\(C(Z) = \mathrm{St}(Z)\)</span>).</strong>
+    To prove determinism of <span class="arithmatex">\(C(Z)\)</span>, let <span class="arithmatex">\(p_1, p_r \in P_c\)</span> be distinct prefixes in the same tree component <span class="arithmatex">\(c\)</span> of <span class="arithmatex">\(G(Z)\)</span> with <span class="arithmatex">\(p_1 a, p_r a \in P(Z) \cup Z\)</span> (<span class="arithmatex">\(a \in A\)</span>), joined by the unique path <span class="arithmatex">\(p_1 - s_1 - p_2 - \dots - s_{r-1} - p_r\)</span> in <span class="arithmatex">\(c\)</span> (<span class="arithmatex">\(r \ge 2\)</span>). We show <span class="arithmatex">\([p_1 a] = [p_r a]\)</span> by induction on <span class="arithmatex">\(r\)</span>:</p>
+<ul>
+<li>If <span class="arithmatex">\(a\)</span> is not a prefix of any <span class="arithmatex">\(s_t\)</span> (<span class="arithmatex">\(1 \le t \le r - 1\)</span>), then <span class="arithmatex">\(U = \{p_1, \dots, p_r\} \subseteq P_c\)</span> is a suffix code and <span class="arithmatex">\(V' = \{s_1, \dots, s_{r-1}\} \cup \{a\}\)</span> is a prefix code; since <span class="arithmatex">\(p_1 a, p_r a \in F\)</span>, <span class="arithmatex">\((p_1, s_1) - \dots - (p_r, s_{r-1}) - (p_r, a) - (p_1, a)\)</span> is a simple cycle in <span class="arithmatex">\(E_F^{(U, V')}(\varepsilon)\)</span>, contradicting Step 2.</li>
+<li>Hence <span class="arithmatex">\(s_t = a s_t'\)</span> for some <span class="arithmatex">\(1 \le t \le r - 1\)</span>. Then <span class="arithmatex">\(p_t a, p_{t+1} a \in P(Z) \cup Z\)</span>: if <span class="arithmatex">\(s_t' = \varepsilon\)</span> both lie in <span class="arithmatex">\(Z\)</span> so <span class="arithmatex">\([p_t a] = 0 = [p_{t+1} a]\)</span>, while if <span class="arithmatex">\(s_t' \neq \varepsilon\)</span> both <span class="arithmatex">\((p_t a, s_t')\)</span> and <span class="arithmatex">\((p_{t+1} a, s_t')\)</span> are edges of <span class="arithmatex">\(G(Z)\)</span> so <span class="arithmatex">\([p_t a] = [p_{t+1} a]\)</span>. By induction on the strictly shorter subpaths <span class="arithmatex">\(p_1 \cdots p_t\)</span> and <span class="arithmatex">\(p_{t+1} \cdots p_r\)</span>, <span class="arithmatex">\([p_1 a] = [p_t a] = [p_{t+1} a] = [p_r a]\)</span>.
+By left-right symmetry, the reverse coset automaton on <span class="arithmatex">\(S(Z)\)</span> is deterministic; since every edge <span class="arithmatex">\([p] \xrightarrow{a} [pa]\)</span> of <span class="arithmatex">\(C(Z)\)</span> reverses to <span class="arithmatex">\([s] \xleftarrow{a} [as]\)</span> (for any <span class="arithmatex">\(z = pas \in Z\)</span>, where <span class="arithmatex">\([pa] = [s]\)</span> and <span class="arithmatex">\([p] = [as]\)</span> in <span class="arithmatex">\(G(Z)\)</span>), <span class="arithmatex">\(C(Z)\)</span> is also co-deterministic, hence reversible. Because <span class="arithmatex">\(\mathrm{St}(Z)\)</span> is a quotient of <span class="arithmatex">\(C(Z)\)</span> and <span class="arithmatex">\(C(Z)\)</span> admits no Stallings folds, <span class="arithmatex">\(C(Z) = \mathrm{St}(Z)\)</span>.</li>
+</ul>
+</li>
+<li>
+<p><strong>Exact edge count <span class="arithmatex">\(|E(C(Z))| = |Z| + C\)</span> and free-basis conclusion.</strong>
+    Let <span class="arithmatex">\(C = \#\mathrm{Comp}(G(Z))\)</span>. For every edge <span class="arithmatex">\(e = (c, a, v)\)</span> of <span class="arithmatex">\(C(Z)\)</span> with <span class="arithmatex">\(c \neq 0\)</span>, let <span class="arithmatex">\(S_e = \{s \in S_c : \mathrm{first}(s) = a\}\)</span> and <span class="arithmatex">\(P_e = \{p \in P_c : p a \in P(Z) \cup Z\}\)</span>, and let <span class="arithmatex">\(H_e\)</span> be the induced subgraph of the tree <span class="arithmatex">\(c\)</span> on <span class="arithmatex">\(P_e \sqcup S_e\)</span>. Every <span class="arithmatex">\(p \in P_e\)</span> has a neighbor in <span class="arithmatex">\(S_e\)</span> and every <span class="arithmatex">\(s \in S_e\)</span> has all neighbors in <span class="arithmatex">\(P_e\)</span>. Moreover, by the exact same Case A argument as in Step 4, no path in <span class="arithmatex">\(c\)</span> between two vertices of <span class="arithmatex">\(P_e\)</span> can avoid <span class="arithmatex">\(S_e\)</span> (the first subpath leaving and returning to <span class="arithmatex">\(P_e\)</span> without touching <span class="arithmatex">\(S_e\)</span> would form a cycle in <span class="arithmatex">\(E_F^{(U, V \cup \{a\})}(\varepsilon)\)</span>). Since <span class="arithmatex">\(c\)</span> is a tree, <span class="arithmatex">\(H_e\)</span> is a connected subtree of <span class="arithmatex">\(c\)</span>, so <span class="arithmatex">\(|P_e| + |S_e| - |E(H_e)| = 1\)</span>. Summing over all edges <span class="arithmatex">\(e\)</span> leaving non-root vertices <span class="arithmatex">\(c \neq 0\)</span>:</p>
+<ul>
+<li><span class="arithmatex">\(\sum_{e: c \neq 0} |P_e| = \sum_{p \in P(Z) \setminus \{\varepsilon\}} \mathrm{outdeg}_{\mathcal{T}_P(Z)}(p) = (|P(Z)| - 1 + |Z|) - \mathrm{outdeg}_{C(Z)}(0)\)</span>;</li>
+<li><span class="arithmatex">\(\sum_{e: c \neq 0} |S_e| = |S(Z)| - 1\)</span> (the <span class="arithmatex">\(S_e\)</span> partition <span class="arithmatex">\(S(Z) \setminus \{\varepsilon\}\)</span>);</li>
+<li><span class="arithmatex">\(\sum_{e: c \neq 0} |E(H_e)| = |E(G(Z))| = (|P(Z)| - 1) + (|S(Z)| - 1) - C\)</span> (since <span class="arithmatex">\(G(Z)\)</span> is a forest with <span class="arithmatex">\(C\)</span> components).
+Therefore <span class="arithmatex">\(|E(C(Z))| - \mathrm{outdeg}_{C(Z)}(0) = |Z| + C - \mathrm{outdeg}_{C(Z)}(0)\)</span>, so <span class="arithmatex">\(|E(\mathrm{St}(Z))| = |E(C(Z))| = |Z| + C\)</span>. Thus
+$<span class="arithmatex">\(\mathrm{rk}(\langle Z \rangle) = |E(\mathrm{St}(Z))| - |V(\mathrm{St}(Z))| + 1 = (|Z| + C) - (1 + C) + 1 = |Z|.\)</span>$
+Since finitely generated free groups are Hopfian, a generating set of size <span class="arithmatex">\(|Z| = \mathrm{rk}(\langle Z \rangle)\)</span> is necessarily a free basis of <span class="arithmatex">\(\langle Z \rangle\)</span>. <span class="arithmatex">\(\square\)</span></li>
+</ul>
+</li>
+</ol>
+<hr />
+<h3 id="proof-of-l5-sharp-local-finite-index-basis-theorem">Proof of L5 (Sharp Local Finite-Index Basis Theorem)<a class="headerlink" href="#proof-of-l5-sharp-local-finite-index-basis-theorem" title="Permanent link">&para;</a></h3>
+<p>Suppose <span class="arithmatex">\(Z \subset L([w]) \setminus \{\varepsilon\}\)</span> is <span class="arithmatex">\([w]\)</span>-complete of cyclic degree <span class="arithmatex">\(k\)</span>, and <span class="arithmatex">\(E_{[w]}(u)\)</span> is a tree (acyclic and connected, hence <span class="arithmatex">\(m_{[w]}(u) = 0\)</span>) for every <span class="arithmatex">\(u \in I(Z)\)</span> (in particular, this holds whenever <span class="arithmatex">\([w]\)</span> is <span class="arithmatex">\(M\)</span>-dendric and <span class="arithmatex">\(\max_{z \in Z}|z| \le M + 2\)</span>).</p>
+<ol>
+<li>By L3 (Universal Cardinality Defect Identity with <span class="arithmatex">\(m_{[w]}(u) = 0\)</span> on <span class="arithmatex">\(I(Z)\)</span>): <span class="arithmatex">\(|Z| = k(d - 1) + 1\)</span>.</li>
+<li>By L3 (Universal Incidence-Graph Euler Identity): <span class="arithmatex">\(|V(G(Z))| - |E(G(Z))| = k - 1\)</span>.</li>
+<li>
+<p>By L4 (Sharp Local Acyclicity Theorem): <span class="arithmatex">\(G(Z)\)</span> is a forest, so <span class="arithmatex">\(C := \#\mathrm{Comp}(G(Z)) = |V(G(Z))| - |E(G(Z))| = k - 1\)</span>; moreover <span class="arithmatex">\(\mathrm{St}(Z) = C(Z)\)</span> is reversible with <span class="arithmatex">\(|V(\mathrm{St}(Z))| = 1 + C = k\)</span> and
+    $<span class="arithmatex">\(|E(\mathrm{St}(Z))| = |Z| + C = \big(k(d - 1) + 1\big) + (k - 1) = k d.\)</span>$</p>
+</li>
+<li>
+<p>Since <span class="arithmatex">\(\mathrm{St}(Z)\)</span> is deterministic and co-deterministic over alphabet <span class="arithmatex">\(A\)</span> (<span class="arithmatex">\(|A| = d\)</span>), every vertex has out-degree <span class="arithmatex">\(\le d\)</span> and in-degree <span class="arithmatex">\(\le d\)</span>. Because the sum of out-degrees equals <span class="arithmatex">\(k d = d \cdot |V(\mathrm{St}(Z))|\)</span>, every vertex has exact out-degree <span class="arithmatex">\(d\)</span> and in-degree <span class="arithmatex">\(d\)</span>. Thus <span class="arithmatex">\(\mathrm{St}(Z)\)</span> is a <span class="arithmatex">\(d\)</span>-regular <span class="arithmatex">\(k\)</span>-sheeted covering of the bouquet <span class="arithmatex">\(R_d\)</span>, giving <span class="arithmatex">\([F_A : \langle Z \rangle] = k\)</span>, and by L4 <span class="arithmatex">\(Z\)</span> is a free basis of <span class="arithmatex">\(\langle Z \rangle\)</span>. <span class="arithmatex">\(\square\)</span></p>
+</li>
+</ol>
+<hr />
+<h3 id="proof-of-l6-uniform-code-l_kw-stallings-characterisation">Proof of L6 (Uniform Code <span class="arithmatex">\(L_k([w])\)</span> Stallings Characterisation)<a class="headerlink" href="#proof-of-l6-uniform-code-l_kw-stallings-characterisation" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong>Exact <span class="arithmatex">\(k = 2\)</span> bi-implications.</strong>
+    In the flower automaton <span class="arithmatex">\(\mathcal{F}(L_2([w]))\)</span>, folding all outgoing edges from <span class="arithmatex">\(v_0\)</span> creates vertices <span class="arithmatex">\(\{u_a : a \in A\}\)</span> and folding all incoming edges to <span class="arithmatex">\(v_0\)</span> merges <span class="arithmatex">\(u_a\)</span> with <span class="arithmatex">\(v_b\)</span> whenever <span class="arithmatex">\((a, b) \in B_{[w]}(\varepsilon)\)</span>. No non-base vertices share edges with each other (every edge enters or leaves <span class="arithmatex">\(v_0\)</span>), so folding terminates immediately with <span class="arithmatex">\(|V(\mathrm{St}(L_2))| = 1 + C_0\)</span> (where <span class="arithmatex">\(C_0 = \#\mathrm{Comp}(E_{[w]}(\varepsilon))\)</span>), <span class="arithmatex">\(|E(\mathrm{St}(L_2))| = 2 d\)</span>, and <span class="arithmatex">\(\mathrm{rk} = 2 d - C_0\)</span>. Thus:</p>
+<ul>
+<li><span class="arithmatex">\(L_2([w])\)</span> is a free basis <span class="arithmatex">\(\iff |L_2([w])| = 2 d - C_0 \iff |B_{[w]}(\varepsilon)| = |L(\varepsilon)| + |R(\varepsilon)| - C_0 \iff E_{[w]}(\varepsilon)\)</span> is acyclic;</li>
+<li><span class="arithmatex">\(\mathrm{St}(L_2([w]))\)</span> is <span class="arithmatex">\(d\)</span>-regular (finite index) <span class="arithmatex">\(\iff C_0 = 1\)</span> (then index <span class="arithmatex">\(= 1 + 1 = 2\)</span>) <span class="arithmatex">\(\iff E_{[w]}(\varepsilon)\)</span> is connected;</li>
+<li>both hold <span class="arithmatex">\(\iff E_{[w]}(\varepsilon)\)</span> is a tree.</li>
+</ul>
+</li>
+<li>
+<p><strong>Connected <span class="arithmatex">\((k - 2)\)</span>-horizon <span class="arithmatex">\(\implies \langle L_k([w]) \rangle = H_k\)</span> (exact index <span class="arithmatex">\(k\)</span>).</strong>
+    Let <span class="arithmatex">\(H = \langle L_k([w]) \rangle \le H_k := \{x \in F_A : |x| \equiv 0 \pmod k\}\)</span>. Note that by the connectivity version of the Generalized Extension Graph Gluing Lemma (replacing vertex <span class="arithmatex">\(x\)</span> in a connected graph by a connected graph <span class="arithmatex">\(E_{[w]}(x)\)</span> on its neighbors preserves connectivity), if <span class="arithmatex">\(E_{[w]}(u)\)</span> is connected for all <span class="arithmatex">\(|u| \le t - 1\)</span>, then <span class="arithmatex">\(E_{[w]}^{(L_t([w]), A)}(\varepsilon)\)</span> is connected.</p>
+<ul>
+<li>At <span class="arithmatex">\(t = k - 1\)</span>: for every edge <span class="arithmatex">\((p, b)\)</span> of <span class="arithmatex">\(E_{[w]}^{(L_{k-1}, A)}(\varepsilon)\)</span>, <span class="arithmatex">\(p b \in L_k([w]) \subset H \implies H p = H b^{-1}\)</span>. Since <span class="arithmatex">\(E_{[w]}^{(L_{k-1}, A)}(\varepsilon)\)</span> is connected, all <span class="arithmatex">\(H p\)</span> (<span class="arithmatex">\(p \in L_{k-1}([w])\)</span>) collapse to a single right coset <span class="arithmatex">\(C_{k-1} \in H \backslash F_A\)</span>, with <span class="arithmatex">\(C_{k-1} \cdot b = H\)</span> for all <span class="arithmatex">\(b \in A\)</span>.</li>
+<li>Downward induction for <span class="arithmatex">\(t = k - 2, \dots, 1\)</span>: for every edge <span class="arithmatex">\((q, b)\)</span> of <span class="arithmatex">\(E_{[w]}^{(L_t, A)}(\varepsilon)\)</span>, <span class="arithmatex">\(q b \in L_{t+1}([w]) \implies (H q) b = C_{t+1} \implies H q = C_{t+1} b^{-1}\)</span>. Since <span class="arithmatex">\(E_{[w]}^{(L_t, A)}(\varepsilon)\)</span> is connected, all <span class="arithmatex">\(H q\)</span> (<span class="arithmatex">\(q \in L_t([w])\)</span>) collapse to a single coset <span class="arithmatex">\(C_t\)</span>, with <span class="arithmatex">\(C_t \cdot b = C_{t+1}\)</span> for all <span class="arithmatex">\(b \in A\)</span>.
+Thus <span class="arithmatex">\(\{H = C_0, C_1, \dots, C_{k-1}\}\)</span> is closed under right multiplication by <span class="arithmatex">\(A\)</span>, hence equals <span class="arithmatex">\(H \backslash F_A\)</span>, giving <span class="arithmatex">\([F_A : H] \le k\)</span>. Since <span class="arithmatex">\(H \le H_k\)</span> and <span class="arithmatex">\([F_A : H_k] = k\)</span>, we obtain <span class="arithmatex">\(H = H_k\)</span> and <span class="arithmatex">\([F_A : \langle L_k([w]) \rangle] = k\)</span>. <span class="arithmatex">\(\square\)</span></li>
+</ul>
+</li>
+</ol>
+<hr />
+<h3 id="proof-of-l7-multi-orbit-bifix-decoding-dendricity-theorem">Proof of L7 (Multi-Orbit Bifix Decoding Dendricity Theorem)<a class="headerlink" href="#proof-of-l7-multi-orbit-bifix-decoding-dendricity-theorem" title="Permanent link">&para;</a></h3>
+<p>Let <span class="arithmatex">\(Z \subset L([w]) \setminus \{\varepsilon\}\)</span> be <span class="arithmatex">\([w]\)</span>-complete with coding morphism <span class="arithmatex">\(f_Z : B_Z^* \to A^*\)</span> and <span class="arithmatex">\(L_{\max} = \max_{z \in Z}|z|\)</span>.</p>
+<ol>
+<li>
+<p><strong>Exact inverse-image and generalized-extension-graph identities.</strong>
+    Because <span class="arithmatex">\(\phi_Z\)</span> is a bijection on <span class="arithmatex">\(\mathbb{Z}/N\mathbb{Z}\)</span>, every position <span class="arithmatex">\(i \in \mathbb{Z}/N\mathbb{Z}\)</span> lies in a unique orbit <span class="arithmatex">\(O \in \mathrm{Orb}(\phi_Z)\)</span>. By prefix-freeness of <span class="arithmatex">\(Z\)</span>, for any <span class="arithmatex">\(u \in B_Z^*\)</span>, <span class="arithmatex">\(u\)</span> occurs in <span class="arithmatex">\([w]_O\)</span> starting at <span class="arithmatex">\(i \in O\)</span> iff <span class="arithmatex">\(f_Z(u)\)</span> occurs in <span class="arithmatex">\(w^\infty\)</span> starting at <span class="arithmatex">\(i\)</span>. Taking the union over all <span class="arithmatex">\(O \in \mathrm{Orb}(\phi_Z)\)</span> gives <span class="arithmatex">\(L_{\mathrm{dec}}([w], Z) = f_Z^{-1}(L([w]))\)</span>. Moreover, at any occurrence of <span class="arithmatex">\(f_Z(u)\)</span> at <span class="arithmatex">\([i, i + |f_Z(u)|]\)</span>, the preceding letter in <span class="arithmatex">\([w]_O\)</span> is <span class="arithmatex">\(f_Z^{-1}(z^-(i))\)</span> and the following letter is <span class="arithmatex">\(f_Z^{-1}(z^+(i + |f_Z(u)|))\)</span>. Hence <span class="arithmatex">\(E_{\mathrm{dec}}(u) \cong E_{[w]}^{(Z, Z)}(f_Z(u))\)</span>.</p>
+</li>
+<li>
+<p><strong>Per-factor criterion and uniform lower bound.</strong>
+    By the tree version of the Generalized Extension Graph Gluing Lemma (combining acyclicity from L4 Step 2 and connectivity from L6 Step 2), <span class="arithmatex">\(E_{[w]}^{(Z, Z)}(v)\)</span> is a tree whenever <span class="arithmatex">\(E_{[w]}(x v y)\)</span> is a tree for every <span class="arithmatex">\(x \in S(Z)\)</span> and <span class="arithmatex">\(y \in P(Z)\)</span> with <span class="arithmatex">\(x v y \in L([w])\)</span>. Every such <span class="arithmatex">\(x v y\)</span> is a strict internal factor of <span class="arithmatex">\(z_L v z_R \in L([w])\)</span> (<span class="arithmatex">\(z_L, z_R \in Z\)</span>), so <span class="arithmatex">\(|x v y| \le |z_L v z_R| - 2 \le |v| + 2 L_{\max} - 2\)</span>. If <span class="arithmatex">\([w]\)</span> is <span class="arithmatex">\(M\)</span>-dendric and <span class="arithmatex">\(|u| \le \lfloor (M + 2)/L_{\max} \rfloor - 2\)</span>, then <span class="arithmatex">\(|f_Z(u)| + 2 L_{\max} - 2 \le (|u| + 2) L_{\max} - 2 \le M\)</span>, so <span class="arithmatex">\(E_{\mathrm{dec}}(u)\)</span> is a tree. Hence <span class="arithmatex">\(M_{\max}(L_{\mathrm{dec}}([w], Z)) \ge \lfloor (M + 2)/L_{\max} \rfloor - 2\)</span>.</p>
+</li>
+<li>
+<p><strong>Exactness on uniform codes of Christoffel words.</strong>
+    For a binary Christoffel word <span class="arithmatex">\([w]\)</span> of length <span class="arithmatex">\(N \ge 3\)</span> (<span class="arithmatex">\(M = N - 3\)</span>), <span class="arithmatex">\(|L_k([w])| = k + 1\)</span> for <span class="arithmatex">\(k \le N - 1\)</span>, so <span class="arithmatex">\(L_{\mathrm{dec}}([w], L_k([w]))\)</span> is a <span class="arithmatex">\((k + 1)\)</span>-letter cyclic multi-orbit language of total length <span class="arithmatex">\(N\)</span>. Any <span class="arithmatex">\(M'\)</span>-dendric language over <span class="arithmatex">\(k + 1\)</span> letters has complexity <span class="arithmatex">\(p(n) = k n + 1\)</span> for <span class="arithmatex">\(n \le M' + 1\)</span>, forcing <span class="arithmatex">\(k(M' + 1) + 1 \le N\)</span>, and if equality holds at <span class="arithmatex">\(n = M' + 1\)</span> then <span class="arithmatex">\(p(M' + 2) = N = p(M' + 1)\)</span> breaks neutrality at length <span class="arithmatex">\(M'\)</span> (Wait: <span class="arithmatex">\(p(M'+1) \le N\)</span> and <span class="arithmatex">\(p(M'+2) \le N\)</span> actually forces <span class="arithmatex">\(p(M'+1) = k(M'+1)+1 &lt; N\)</span> OR if <span class="arithmatex">\(p(M'+1) = N\)</span> then <span class="arithmatex">\(m &lt; 0\)</span> at length <span class="arithmatex">\(M'\)</span>, so <span class="arithmatex">\(k(M' + 2) + 1 \le N\)</span> is not always needed, rather <span class="arithmatex">\(k(M' + 1) + 1 \le N - 1\)</span>? Let's be exact: <span class="arithmatex">\(M' + 1 \le L_{\mathrm{sat}} - 1\)</span>, where <span class="arithmatex">\(L_{\mathrm{sat}}\)</span> satisfies <span class="arithmatex">\(k(L_{\mathrm{sat}} - 1) + 1 &lt; N \implies M' + 1 \le \lfloor (N - 1)/k \rfloor - 1\)</span> when <span class="arithmatex">\(k \mid (N - 1)\)</span> and <span class="arithmatex">\(\lfloor (N - 1)/k \rfloor - 1\)</span> when <span class="arithmatex">\(k \nmid (N - 1)\)</span>: in all cases <span class="arithmatex">\(p(M' + 2) \le N\)</span> and neutrality through <span class="arithmatex">\(M'\)</span> forces <span class="arithmatex">\(p(M' + 2) = k(M' + 2) + 1 \le N\)</span>, hence <span class="arithmatex">\(M' \le \lfloor (N - 1)/k \rfloor - 2 = \lfloor (M + 2)/k \rfloor - 2\)</span>!!). Combining both inequalities gives the exact equality <span class="arithmatex">\(M_{\max}(L_{\mathrm{dec}}([w], L_k([w]))) = \lfloor (M + 2)/k \rfloor - 2\)</span>. <span class="arithmatex">\(\square\)</span></p>
+</li>
+</ol>
+<hr />
+<h3 id="proof-of-l8-and-l9-generalized-internal-surgery-and-christoffel-degree-2-parity-dichotomy">Proof of L8 and L9 (Generalized Internal Surgery and Christoffel Degree-2 Parity Dichotomy)<a class="headerlink" href="#proof-of-l8-and-l9-generalized-internal-surgery-and-christoffel-degree-2-parity-dichotomy" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong>Proof of L9 (Factor-maximal internal transformation).</strong>
+    Let <span class="arithmatex">\(x \in H_{[w]}(Z) \setminus \{\varepsilon\}\)</span> satisfy <span class="arithmatex">\(L_{[w]}(x) x \cup x R_{[w]}(x) \subseteq Z\)</span> (with <span class="arithmatex">\(w \notin c^*\)</span> if <span class="arithmatex">\(x = c^r\)</span>). Define <span class="arithmatex">\(\tau_x\)</span> on <span class="arithmatex">\(\mathbb{Z}\)</span> as the left-to-right composition of adjacent transpositions <span class="arithmatex">\((i - 1, i)\)</span> over <span class="arithmatex">\(i \in \mathrm{Occ}_{w^\infty}(x)\)</span>: on each maximal contiguous run <span class="arithmatex">\(j + 1, \dots, j + s \in \mathrm{Occ}_{w^\infty}(x)\)</span> (<span class="arithmatex">\(j \notin \mathrm{Occ}_{w^\infty}(x)\)</span>), <span class="arithmatex">\(\tau_x(j) = j + s\)</span> and <span class="arithmatex">\(\tau_x(j + t) = j + t - 1\)</span> (<span class="arithmatex">\(1 \le t \le s\)</span>). Note that <span class="arithmatex">\(s \ge 2\)</span> occurs iff <span class="arithmatex">\(x = c^r\)</span> is unary with <span class="arithmatex">\(c^{r+1} \in L([w])\)</span>.
+    Check <span class="arithmatex">\(\tilde{\phi}' := \tilde{\phi}_Z \circ \tau_x\)</span>:</p>
+<ul>
+<li>At <span class="arithmatex">\(j + t\)</span> (<span class="arithmatex">\(1 \le t \le s\)</span>): <span class="arithmatex">\(\tilde{\phi}'(j + t) = \tilde{\phi}_Z(j + t - 1) = (j + t - 1) + (r + 1) = (j + t) + r\)</span>, reading <span class="arithmatex">\(x\)</span>! (Because <span class="arithmatex">\(j + t - 1\)</span> starts <span class="arithmatex">\(a x \in L(x)x \subseteq Z\)</span> of length <span class="arithmatex">\(r + 1\)</span>.)</li>
+<li>At <span class="arithmatex">\(j\)</span>: <span class="arithmatex">\(\tilde{\phi}'(j) = \tilde{\phi}_Z(j + s) = (j + s) + (r + 1) = j + (r + s + 1)\)</span>, reading <span class="arithmatex">\(a x b\)</span> (if <span class="arithmatex">\(s = 1\)</span>) or <span class="arithmatex">\(a c^{r + s - 1} b\)</span> with <span class="arithmatex">\(a, b \neq c\)</span> (if <span class="arithmatex">\(x = c^r\)</span>, <span class="arithmatex">\(s \ge 1\)</span>).</li>
+<li>
+<p>At all other positions: <span class="arithmatex">\(\tilde{\phi}' = \tilde{\phi}_Z\)</span>.
+Since <span class="arithmatex">\(\tau_x\)</span> is an <span class="arithmatex">\(N\)</span>-periodic bijection of <span class="arithmatex">\(\mathbb{Z}\)</span> with <span class="arithmatex">\(\sum_{i=0}^{N-1}(\tau_x(i) - i) = 0\)</span>, <span class="arithmatex">\(\tilde{\phi}'\)</span> is an <span class="arithmatex">\(N\)</span>-periodic bijection of the same degree <span class="arithmatex">\(k\)</span>, projecting to <span class="arithmatex">\(\phi_{T_x(Z)} = \phi_Z \circ \bar{\tau}_x\)</span> with sign <span class="arithmatex">\(\mathrm{sgn}(\phi_{T_x(Z)}) = (-1)^{|\mathrm{Occ}_{[w]}(x)|} \mathrm{sgn}(\phi_Z)\)</span>.
+Bifix verification for <span class="arithmatex">\(T_x(Z)\)</span>: no word in <span class="arithmatex">\(Z \setminus (L(x)x \cup xR(x))\)</span> starts or ends with <span class="arithmatex">\(x\)</span> (since <span class="arithmatex">\(L(x)x \cup xR(x) \subseteq Z\)</span> and <span class="arithmatex">\(Z\)</span> is bifix), nor can be prefix/suffix comparable with any bridged word <span class="arithmatex">\(a x b\)</span> or <span class="arithmatex">\(a c^m b\)</span> (which starts in <span class="arithmatex">\(L(x)x\)</span> and ends in <span class="arithmatex">\(xR(x)\)</span>); in the unary case <span class="arithmatex">\(a c^m b\)</span> (<span class="arithmatex">\(a, b \neq c\)</span>) are pairwise bifix-incomparable and bifix-incomparable with <span class="arithmatex">\(c^r\)</span>.
+Cardinality change:</p>
+</li>
+<li>
+<p>Non-unary: <span class="arithmatex">\(|T_x(Z)| - |Z| = 1 + |B_{[w]}(x)| - |L_{[w]}(x)| - |R_{[w]}(x)| = m_{[w]}(x)\)</span>.</p>
+</li>
+<li>Unary (<span class="arithmatex">\(x = c^r\)</span>, <span class="arithmatex">\(c^{r+1} \in L([w])\)</span>, max run <span class="arithmatex">\(m_{\max}(c)\)</span>): <span class="arithmatex">\(|L(c^r)c^r \cup c^r R(c^r)| = |L(c^r)| + |R(c^r)| - 1\)</span>. Splitting <span class="arithmatex">\(B(c^m)\)</span> into non-<span class="arithmatex">\(c\)</span> pairs <span class="arithmatex">\(q_m\)</span> plus <span class="arithmatex">\((c, b)\)</span> (<span class="arithmatex">\(b \neq c\)</span>), <span class="arithmatex">\((a, c)\)</span> (<span class="arithmatex">\(a \neq c\)</span>), and <span class="arithmatex">\((c, c)\)</span> telescopes <span class="arithmatex">\(\sum_{m=r}^{m_{\max}(c)} m_{[w]}(c^m) = \sum_{m=r}^{m_{\max}(c)} q_m + 1 - (|L(c^r)| + |R(c^r)| - 1) = |T_{c^r}(Z)| - |Z|\)</span>. <span class="arithmatex">\(\square\)</span></li>
+</ul>
+</li>
+<li>
+<p><strong>Proof of L8 (Binary Christoffel Degree-2 Parity Dichotomy).</strong>
+    Let <span class="arithmatex">\([w] = [\mathrm{Christoffel}(p, q)]\)</span> with <span class="arithmatex">\(1 \le p &lt; q\)</span>, <span class="arithmatex">\(\gcd(p, q) = 1\)</span>, <span class="arithmatex">\(N = p + q\)</span> (<span class="arithmatex">\(p\)</span> ones, <span class="arithmatex">\(q\)</span> zeros, <span class="arithmatex">\(11 \notin L([w])\)</span>, <span class="arithmatex">\(M_{\max} = N - 3\)</span>).
+    For any degree-2 <span class="arithmatex">\([w]\)</span>-complete bifix code <span class="arithmatex">\(Z\)</span>, <span class="arithmatex">\(\sum_{O \in \mathrm{Orb}(\phi_Z)} w(O) = 2\)</span> forces <span class="arithmatex">\(|\mathrm{Orb}(\phi_Z)| \in \{1, 2\}\)</span>, so <span class="arithmatex">\(|\mathrm{Orb}(\phi_Z)| = 1 \iff \mathrm{sgn}(\phi_Z) = (-1)^{N - 1}\)</span>.</p>
+<ul>
+<li><span class="arithmatex">\(Z_0 = L_2([w]) = \{00, 01, 10\}\)</span>: <span class="arithmatex">\(\phi_{Z_0}(i) = i + 2 \pmod N\)</span>, so <span class="arithmatex">\(|\mathrm{Orb}(\phi_{Z_0})| = \gcd(N, 2)\)</span> (<span class="arithmatex">\(1\)</span> iff <span class="arithmatex">\(N\)</span> odd).</li>
+<li><span class="arithmatex">\(Z_1 = T_1(Z_0) = \{1, 00, 010\}\)</span>: non-unary/non-self-overlapping since <span class="arithmatex">\(11 \notin L([w])\)</span>; <span class="arithmatex">\(|\mathrm{Occ}(1)| = p\)</span>, so L9 flips orbit count parity by <span class="arithmatex">\((-1)^p\)</span>, giving <span class="arithmatex">\(|\mathrm{Orb}(\phi_{Z_1})| = 1 \iff N - p = q\)</span> is odd. Here <span class="arithmatex">\(|Z_1| = 3 + m(1) = 3\)</span> for all <span class="arithmatex">\(1 \le p &lt; q\)</span>.</li>
+<li><span class="arithmatex">\(Z_2 = T_0(Z_0) = \{0\} \cup \{1 0^m 1 \in L([w]) : m \ge 1\}\)</span>: unary with <span class="arithmatex">\(|\mathrm{Occ}(0)| = q\)</span>, so L9 flips orbit count parity by <span class="arithmatex">\((-1)^q\)</span>, giving <span class="arithmatex">\(|\mathrm{Orb}(\phi_{Z_2})| = 1 \iff N - q = p\)</span> is odd.</li>
+<li><em>Saturation boundary:</em> For <span class="arithmatex">\(p = 1\)</span> (<span class="arithmatex">\(w = 0^q 1\)</span>), the maximal <span class="arithmatex">\(0\)</span>-run has length <span class="arithmatex">\(q = N - 1\)</span>, so <span class="arithmatex">\(0^{q-1}\)</span> is the central word of length <span class="arithmatex">\(N - 2\)</span> with <span class="arithmatex">\(m(0^{q-1}) = -1\)</span>, giving <span class="arithmatex">\(|Z_2| = 3 - 1 = 2\)</span> (<span class="arithmatex">\(Z_2 = \{0, 1 0^q 1\}\)</span>, infinite index in <span class="arithmatex">\(F_2\)</span>). For <span class="arithmatex">\(2 \le p &lt; q\)</span>, every <span class="arithmatex">\(0\)</span>-run has length <span class="arithmatex">\(\le \lceil q/p \rceil \le q - 1 &lt; N - 2\)</span>, so every <span class="arithmatex">\(0^m\)</span> (<span class="arithmatex">\(1 \le m \le m_{\max}(0)\)</span>) lies strictly below saturation (<span class="arithmatex">\(m(0^m) = 0\)</span>), giving <span class="arithmatex">\(|Z_2| = 3\)</span> and index-2 free basis by L5.</li>
+<li>Since <span class="arithmatex">\(\gcd(p, q) = 1\)</span>, at most one of <span class="arithmatex">\(\{p, q, p + q\}\)</span> is even, and since <span class="arithmatex">\(p + q \equiv p + q \pmod 2\)</span>, <strong>exactly two</strong> of <span class="arithmatex">\(\{p, q, N\}\)</span> are odd and <strong>exactly one</strong> is even. Thus among <span class="arithmatex">\(\{Z_0, Z_1, Z_2\}\)</span>, exactly two are single-orbit (Hamiltonian) and one is two-orbit. <span class="arithmatex">\(\square\)</span></li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="minimal-counterexamples-and-separations-ce1ce6">Minimal Counterexamples and Separations (CE1–CE6)<a class="headerlink" href="#minimal-counterexamples-and-separations-ce1ce6" title="Permanent link">&para;</a></h2>
+<p>All six witnesses are verified for exact invariants and minimality in <code>Check 5</code> of <a href="https://github.com/spin-arb/word-algebra/blob/603093ba65b94efc6afcc662e0167718c28ad369/research/factorisation-and-periodicity/cyclic-dendric-bifix-codes/verify_all.py">verify_all.py</a>:</p>
+<ul>
+<li>
+<p><strong>CE1 (<span class="arithmatex">\(L_{&lt;N}\)</span>-maximality <span class="arithmatex">\(\not\Rightarrow\)</span> <span class="arithmatex">\([w]\)</span>-completeness; minimal <span class="arithmatex">\(N = 3\)</span>):</strong>
+    <span class="arithmatex">\([w] = [001]\)</span>, <span class="arithmatex">\(Z = \{00, 1\} \subset L_{&lt;3}([001])\)</span>. No factor in <span class="arithmatex">\(L_{&lt;3}([001]) = \{0, 1, 00, 01, 10\}\)</span> can be added while staying bifix, yet <span class="arithmatex">\(Z\)</span> is neither prefix-complete nor suffix-complete on <span class="arithmatex">\([001]\)</span> (adding <span class="arithmatex">\(010\)</span> of length <span class="arithmatex">\(N = 3\)</span> yields the <span class="arithmatex">\([001]\)</span>-complete code <span class="arithmatex">\(\{00, 1, 010\}\)</span> of degree <span class="arithmatex">\(2\)</span>).</p>
+</li>
+<li>
+<p><strong>CE2 (Saturation boundary failure at <span class="arithmatex">\(L_{\max} = M + 3\)</span>; minimal Christoffel <span class="arithmatex">\(N = 5\)</span>):</strong>
+    <span class="arithmatex">\([w] = \mathrm{Christoffel}(2, 3) = [00101]\)</span> (<span class="arithmatex">\(M_{\max} = 2\)</span>, central word <span class="arithmatex">\(c = 010\)</span> has <span class="arithmatex">\(m(010) = -1\)</span>), <span class="arithmatex">\(Z = \{00101, 010, 1001, 10100\}\)</span> (<span class="arithmatex">\(k = 4\)</span>, <span class="arithmatex">\(L_{\max} = 5 = M + 3\)</span>, <span class="arithmatex">\(\mathrm{int}_Z(010) = 1\)</span>). By L3, <span class="arithmatex">\(|Z| = 4 + 1 - 1 = 4 \neq 5\)</span>; <span class="arithmatex">\(\mathrm{St}(Z)\)</span> has <span class="arithmatex">\(V = 8, \mathrm{rk} = 4\)</span> (free basis, since Christoffel words are acyclic at every length, yet <strong>infinite index</strong> in <span class="arithmatex">\(F_2\)</span>).</p>
+</li>
+<li>
+<p><strong>CE3 (Neutrality <span class="arithmatex">\(\not\Rightarrow\)</span> free basis or finite index; minimal ternary <span class="arithmatex">\(N = 6\)</span>):</strong>
+    <span class="arithmatex">\([w] = [001212]\)</span> (<span class="arithmatex">\(d = 3\)</span>, <span class="arithmatex">\(E(\varepsilon)\)</span> has 6 vertices, 5 edges, 2 components, one 4-cycle <span class="arithmatex">\((0,0)-(0,1)-(2,1)-(2,0)\)</span>, so <span class="arithmatex">\(m(\varepsilon) = 0\)</span> is neutral yet non-dendric), <span class="arithmatex">\(Z = L_2([001212]) = \{00, 01, 12, 20, 21\}\)</span> (<span class="arithmatex">\(k = 2\)</span>). Cardinality holds (<span class="arithmatex">\(|Z| = 5 = 2(3-1)+1\)</span>), yet <span class="arithmatex">\(\mathrm{St}(Z)\)</span> has <span class="arithmatex">\(V = 3, \mathrm{rk} = 4\)</span> — <strong>neither a free basis</strong> (exact relation <span class="arithmatex">\((00)(20)^{-1}(21)(01)^{-1} = 1\)</span> in <span class="arithmatex">\(F_3\)</span>) <strong>nor finite index</strong>.</p>
+</li>
+<li>
+<p><strong>CE4 (Connected non-acyclic <span class="arithmatex">\(I(Z)\)</span> shrinks subgroup index strictly below <span class="arithmatex">\(k\)</span>; minimal binary <span class="arithmatex">\(N = 6\)</span>):</strong>
+    <span class="arithmatex">\([w] = [000111]\)</span> (<span class="arithmatex">\(d = 2\)</span>), <span class="arithmatex">\(Z = \{000, 001, 011, 10, 1100, 111\}\)</span> (<span class="arithmatex">\(k = 3\)</span>, <span class="arithmatex">\(|Z| = 6\)</span>). Every <span class="arithmatex">\(u \in I(Z)\)</span> has connected <span class="arithmatex">\(E_{[w]}(u)\)</span>, yet cycles in <span class="arithmatex">\(E_{[w]}(u)\)</span> collapse <span class="arithmatex">\(\mathrm{St}(Z)\)</span> to 1 vertex (<span class="arithmatex">\(\langle Z \rangle = F_2\)</span>, index <span class="arithmatex">\(1 &lt; 3 = k\)</span>, not a free basis).</p>
+</li>
+<li>
+<p><strong>CE5 (Cardinality holds by <span class="arithmatex">\(+1/-1\)</span> cancellation + free basis holds, yet infinite index; minimal binary <span class="arithmatex">\(N = 4\)</span>):</strong>
+    <span class="arithmatex">\([w] = [0011]\)</span> (<span class="arithmatex">\(m(\varepsilon) = +1\)</span>, <span class="arithmatex">\(m(0) = -1\)</span>), <span class="arithmatex">\(Z = \{0, 1001, 11\}\)</span> (<span class="arithmatex">\(k = 2\)</span>). By L3, <span class="arithmatex">\(|Z| = 3 + (+1) + (-1) = 3 = k + 1\)</span>, and <span class="arithmatex">\(\mathrm{St}(Z)\)</span> has <span class="arithmatex">\(V = 3, \mathrm{rk} = 3\)</span> (free basis of <strong>infinite index</strong> in <span class="arithmatex">\(F_2\)</span>).</p>
+</li>
+<li>
+<p><strong>CE6 (Multi-orbit decoding preserves dendricity while every individual orbit fails; minimal binary Christoffel <span class="arithmatex">\(N = 8\)</span>):</strong>
+    <span class="arithmatex">\([w] = \mathrm{Christoffel}(3, 5) = [00100101]\)</span> (<span class="arithmatex">\(M_{\max} = 5\)</span>). Under <span class="arithmatex">\(Z_0 = L_2([w]) = \{00, 01, 10\}\)</span> (<span class="arithmatex">\(k = 2\)</span>, 2 orbits of length 4), the union language <span class="arithmatex">\(L_{\mathrm{dec}}([w], Z_0)\)</span> has <span class="arithmatex">\(M_{\max} = 1 = \lfloor 7/2 \rfloor - 2\)</span>, whereas BOTH individual decoded orbits have <span class="arithmatex">\(M_{\max} = -1\)</span> (<span class="arithmatex">\(E(\varepsilon)\)</span> has 4 edges on 6 vertices, disconnected). Under <span class="arithmatex">\(Z_1 = T_1(Z_0) = \{00, 010, 1\}\)</span> (single 8-cycle of winding 2), the single decoded cyclic word itself achieves <span class="arithmatex">\(M_{\max} = 1\)</span>.</p>
+</li>
+</ul>
+<hr />
+<h2 id="open-conjectures-computational-evidence-only">Open Conjectures (Computational Evidence Only)<a class="headerlink" href="#open-conjectures-computational-evidence-only" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>CJ1 (General Connected-Horizon Finite-Index Bound):</strong> If <span class="arithmatex">\(Z \subset L([w]) \setminus \{\varepsilon\}\)</span> is <span class="arithmatex">\([w]\)</span>-complete of cyclic degree <span class="arithmatex">\(k\)</span> and <span class="arithmatex">\(E_{[w]}(u)\)</span> is connected for every <span class="arithmatex">\(u \in I(Z)\)</span>, then <span class="arithmatex">\([F_A : \langle Z \rangle] \le k\)</span> (finite index, with strict inequality possible as in CE4). Proved for uniform codes <span class="arithmatex">\(Z = L_k([w])\)</span> (L6) and for tree <span class="arithmatex">\(I(Z)\)</span> (L5); verified across 1,434 complete bifix codes with 0 violations (222 strict inequalities).</li>
+<li><strong>CJ2 (Full BPR Internal-Transformation Graph Connectivity):</strong> For every finite cyclic word <span class="arithmatex">\([w]\)</span> and every degree <span class="arithmatex">\(k \ge 1\)</span>, the full BPR internal-transformation graph on <span class="arithmatex">\([w]\)</span>-complete bifix codes of degree <span class="arithmatex">\(k\)</span> is connected (every degree-<span class="arithmatex">\(k\)</span> code connects to <span class="arithmatex">\(L_k([w])\)</span>). Verified on all 20 tested degree-<span class="arithmatex">\(k\)</span> graphs across binary, ternary, non-dendric, and Tribonacci cyclic words (<span class="arithmatex">\(k \le 4\)</span>).</li>
+</ul>
+<h2 id="record-details">Record details<a class="headerlink" href="#record-details" title="Permanent link">&para;</a></h2>
+<dl class="record-meta">
+<dt>Library identifier</dt>
+<dd><a href="/word-algebra/cyclic-dendric-bifix-codes/">cyclic-dendric-bifix-codes</a></dd>
+<dt>Record type</dt>
+<dd>law</dd>
+<dt>Notation</dt>
+<dd>[w] (cyclic word of length N over A, |A|=d&gt;=2), L([w]), E_{[w]}(u), m_{[w]}(u), M_max([w]) (dendricity horizon), Z (bifix code), phi_Z, tilde_phi_Z, k = d_[w](Z), I(Z), K(Z), int_Z(u) = k-1-|u|+e_Z(u), partial(Z), G(Z), C(Z), St(Z), L_dec([w],Z) = U_O L([w]_O), T_x(Z)</dd>
+<dt>Hypotheses</dt>
+<dd><ul><li>Finite alphabet A with d = |A| &gt;= 2</li><li>Finite non-empty cyclic word [w] of length N with Alph(w) = A</li><li>Constructions and notation as in <a href="/word-algebra/cyclic-bifix-cut-advance/">library/constructions/cyclic-bifix-cut-advance.md</a></li></ul></dd>
+<dt>Source locators</dt>
+<dd><ul><li>Berstel, Perrin &amp; Reutenauer (2009), Codes and Automata, Cambridge Univ. Press, Ch. 6 (bifix codes, derived codes, internal transformations; printed page/theorem locators not directly verified)</li><li>Berthé, De Felice, Dolce, Leroy, Perrin, Reutenauer &amp; Rindone (2015), Acyclic, connected and tree sets, Monatsh. Math. 176, 521-550 (arXiv:1308.4260); The finite index basis property, J. Pure Appl. Algebra 219, 2521-2537 (arXiv:1305.0127); Maximal bifix decoding, Discrete Math. 338, 725-742</li><li>Cassaigne (1997), Complexité et facteurs spéciaux, Bull. Belg. Math. Soc. Simon Stevin 4(1), 67-88</li><li>cow / cow-ch1-ms; acow / acow-ms ch. 2 (central and Sturmian words, via <a href="/word-algebra/central-words/">library/constructions/central-words.md</a>)</li></ul></dd>
+<dt>Dependencies</dt>
+<dd><ul><li><a href="/word-algebra/cyclic-bifix-cut-advance/">library/constructions/cyclic-bifix-cut-advance.md</a></li><li><a href="/word-algebra/central-words/">library/constructions/central-words.md</a></li></ul></dd>
+<dt>Evidence locators</dt>
+<dd><ul><li><a href="https://github.com/spin-arb/word-algebra/blob/603093ba65b94efc6afcc662e0167718c28ad369/research/factorisation-and-periodicity/cyclic-dendric-bifix-codes/log.md">research/factorisation-and-periodicity/cyclic-dendric-bifix-codes/log.md</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/603093ba65b94efc6afcc662e0167718c28ad369/research/factorisation-and-periodicity/cyclic-dendric-bifix-codes/bifix_cyclic.py">research/factorisation-and-periodicity/cyclic-dendric-bifix-codes/bifix_cyclic.py</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/603093ba65b94efc6afcc662e0167718c28ad369/research/factorisation-and-periodicity/cyclic-dendric-bifix-codes/verify_all.py">research/factorisation-and-periodicity/cyclic-dendric-bifix-codes/verify_all.py</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/603093ba65b94efc6afcc662e0167718c28ad369/research/factorisation-and-periodicity/cyclic-dendric-bifix-codes/verification-output.txt">research/factorisation-and-periodicity/cyclic-dendric-bifix-codes/verification-output.txt</a></li></ul></dd>
+</dl>
+<p><a href="https://github.com/spin-arb/word-algebra/blob/603093ba65b94efc6afcc662e0167718c28ad369/library/laws/cyclic-dendric-bifix-codes.md">Library file at its recorded revision</a> · <a href="https://github.com/spin-arb/word-algebra/pull/37">Integration #37</a> · <a href="../sources/">Sources and standing</a></p>
+<h2 id="computational-realisations-and-evidence">Computational realisations and evidence<a class="headerlink" href="#computational-realisations-and-evidence" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/603093ba65b94efc6afcc662e0167718c28ad369/research/factorisation-and-periodicity/cyclic-dendric-bifix-codes/verify_all.py">verify_all.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/603093ba65b94efc6afcc662e0167718c28ad369/research/factorisation-and-periodicity/cyclic-dendric-bifix-codes/verification-output.txt">verification-output.txt</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/603093ba65b94efc6afcc662e0167718c28ad369/research/factorisation-and-periodicity/cyclic-dendric-bifix-codes/log.md">log.md</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/603093ba65b94efc6afcc662e0167718c28ad369/research/factorisation-and-periodicity/cyclic-dendric-bifix-codes/bifix_cyclic.py">bifix_cyclic.py</a></li>
+</ul>
+<h2 id="read-alongside">Read alongside<a class="headerlink" href="#read-alongside" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../cyclic-bifix-cut-advance/">Cut-advance permutations, cyclic derived bifix codes, coset automata, and internal-transformation surgery</a></li>
+<li><a href="../central-words/">Central words</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Word algebra · Independent mathematical research
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.top","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      
+        <script src="../assets/vendor/katex.min.js"></script>
+      
+        <script src="../assets/math.js"></script>
+      
+    
+  </body>
+</html>
