@@ -1,0 +1,42 @@
+
+== 1. carry automaton C(F,d) equals Z(F,d) on all words (brute force)
+d=1: lengths 0..10, 423 zero words, all agree; generic prune gives same state set
+d=2: lengths 0..7, 1104 zero words, all agree; generic prune gives same state set
+d=3: lengths 0..6, 1671 zero words, all agree; generic prune gives same state set
+
+== 2. state set = window S_d; minimality (Moore); accepting states
+d |C(F,d)| (= |S_d|; minimal trim DFA checked for d<=20; accepting = {(0,y): |y|<d})
+1:5 2:29 3:65 4:121 5:189 6:269 7:369 8:481 9:613 10:757 11:917 12:1089 13:1281 14:1485 15:1701 16:1937 17:2185 18:2453 19:2733 20:3029 21:3337 22:3665 23:4005 24:4365 25:4737 26:5121 27:5525 28:5941 29:6373 30:6817
+asymptotic constant 4 beta^3/sqrt5 = 7.577709 ; |S_d|/d^2 at d=30: 7.574444
+
+== 3. finite lemmas used in the window proof (independent of d)
+E_acc (|z|<=beta, |z'|<=beta/2): 3 points, all accessible with digits in {-1,0,1}: [(-2, -3), (0, 0), (2, 3)]
+E_co (|z|<=1/2, |z'|<=beta^2): 3 points, all co-accessible with digits in {-1,0,1}: [(0, -1), (0, 0), (0, 1)]
+greedy backward/forward walks of the proof checked on every window point for d<=12
+
+== 4. representation counts r_c(N) as a linear representation on <N>_F
+c=1: dim 5, agrees with brute force for N<=3000; minimal dim over {0,1}*: 5
+  state order [(0, 0), (-1, -2), (1, 2), (-1, -1), (1, 1)]
+  M_0 = [[1, 0, 1, 0, 0], [0, 0, 0, 1, 0], [0, 0, 0, 0, 0], [1, 1, 0, 0, 0], [0, 0, 1, 0, 0]]
+  M_1 = [[1, 1, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 1], [0, 1, 0, 0, 0], [1, 0, 1, 0, 0]]
+  r_1(0..39) = [1, 1, 1, 2, 1, 2, 2, 1, 3, 2, 2, 3, 1, 3, 3, 2, 4, 2, 3, 3, 1, 4, 3, 3, 5, 2, 4, 4, 2, 5, 3, 3, 4, 1, 4, 4, 3, 6, 3, 5]
+c=2: dim 29, agrees with brute force for N<=400; minimal dim over {0,1}*: 16
+c=3: dim 65, agrees with brute force for N<=120; minimal dim over {0,1}*: 29
+
+== 5. normalisation on {0..c}* via the product with the no-11 automaton
+c=1: all 8191 words of length <= 12 normalised correctly (unique accepted output)
+c=2: all 9841 words of length <= 8 normalised correctly (unique accepted output)
+c=3: all 5461 words of length <= 6 normalised correctly (unique accepted output)
+
+== 6. counterexamples outside the hypothesis
+u_n=n+1: witnesses f_k (k<=3) have value 0, digit sum k and U(f_k 0^n) = nk
+u_n=2F_n-1: f_k=(1,-1,-1)^k has U(f_k 0^n)=k for all n, and each is co-accessible (k<=5)
+u_i <= 2(u_0+...+u_{i-1}) + 1 for 1<=i<40 (all integers are signed {-1,0,1} values)
+co-accessible carry states within total length L (F | 2F-1 | n+1):
+L=2:1|1|1 L=3:5|1|7 L=4:5|9|7 L=5:5|9|13 L=6:5|11|21 L=7:5|21|31 L=8:5|21|55 L=9:5|31|57 L=10:5|35|93 L=11:5|45|109
+
+== 7. a second Pisot system (Tribonacci, characteristic = minimal polynomial)
+Tribonacci d=1: 7 trim states, Moore classes 7, agrees with brute force to length 9
+Tribonacci d=2: 91 trim states, Moore classes 91, agrees with brute force to length 6
+
+all checks passed in 21.7s
