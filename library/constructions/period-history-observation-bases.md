@@ -2,11 +2,12 @@
 id = "period-history-observation-bases"
 kind = "construction"
 notation = "P_i(w) = positive periods of the length-i prefix; w starts with 0"
-standing = "independently-proved"
-statement = "Selected exact prefix-period sets admit an erasure decoder branching only at unobserved positions; deletion witnesses certify minimal observation bases. Every nontrivial prefix length is indispensable for a universal fixed schedule, although promised two-run words admit optimal logarithmic adaptive sampling."
+standing = "independently-proved; checked by a second reader (claude, research/factorisation-and-periodicity/period-history-second-reading/log.md, reviewed record sha256 3b2d58df…dec195a) with two clarifications folded in; the reviewer's forced-core proposition is independently-proved and not second-read"
+statement = "Selected exact prefix-period sets admit an erasure decoder branching only at unobserved positions; deletion witnesses certify minimal observation bases, and observation k is forced into every basis exactly when flipping w_k changes no other prefix period set (so the last length always is). Every nontrivial prefix length is indispensable for a universal fixed schedule, although promised words 0^r1^(n−r) (at most two runs) admit optimal logarithmic adaptive sampling."
 hypotheses = ["finite binary words of known length", "reconstruction up to exchange of the two letters", "observations are complete positive period sets at selected prefix lengths"]
 sources = ["Independent arguments in this record; no assertion of literature novelty"]
 dependencies = ["binary-period-transitions", "research/factorisation-and-periodicity/period-transition-fibres/README.md"]
+review = "research/factorisation-and-periodicity/period-history-second-reading/log.md"
 ```
 
 # Reconstructing after erasing prefix observations
@@ -118,6 +119,9 @@ $\{2,4,6\}$. The first has deletion rivals `000001` and `010010`, respectively.
 For the second, rivals at lengths 2, 4, 6 are `001011`, `010111`, `010010`.
 These direct certificates show that minimal bases need not have equal size;
 the increasing and decreasing deletion orders return the two bases above.
+They are not all of them: exhaustive enumeration gives exactly three
+inclusion-minimal bases, $\{2,4,6\}$, $\{3,4,6\}$ and $\{5,6\}$
+(computational evidence, second reading).
 
 For an exact abstract characterization, put
 \[
@@ -130,6 +134,29 @@ The deletion construction supplies a transversal and a private witness for
 each of its members without first materializing the whole family. To specify
 a universal observation schedule, use all pairs of distinct words instead of
 one fixed target word.
+
+### Observations forced into every basis
+
+*Standing: independently-proved by the second reader; not itself second-read.*
+For $n\ge2$, a length $k\in\{2,\ldots,n\}$ lies in every observation basis
+of $w$ (the intersection of its inclusion-minimal bases) **if and only if**
+flipping $w_k$ changes no $P_i$ with $i\ne k$, that is, no $i>k$ and $p<i$
+satisfy the three conditions of the single-flip criterion below. In particular
+**$n$ lies in every basis**.
+
+*Proof.* If $D(w,v)=\{k\}$ for some $v$, every transversal contains $k$.
+Otherwise every $D(w,v)$ has a member other than $k$, so
+$\{2,\ldots,n\}\setminus\{k\}$ is a basis and a minimal basis inside it
+omits $k$. By the diagonal rule $D(w,v)$ contains every position at which $v$
+and $w$ differ, so $D(w,v)=\{k\}$ forces $v$ to be $w$ with $w_k$ flipped.
+That word agrees with $w$ below $k$, so its set $D$ lies in $\{k,\ldots,n\}$
+and equals $\{k\}$ exactly when no later prefix detects the flip. ∎
+
+So the forced core is computable in polynomial time without search, it bounds
+every basis size from below, and $w$ has a unique inclusion-minimal basis
+exactly when the core is itself a basis. For `010011` the core is $\{6\}$.
+Exhaustive checks through $n=9$ and an exploratory tally through $n=12$ are in
+the [second reading](../../research/factorisation-and-periodicity/period-history-second-reading/log.md).
 
 ## No nontrivial length can be omitted universally
 
@@ -157,10 +184,11 @@ for instance, observing the constant word's final period set already fixes it.
 
 ## A promise makes adaptive sampling exponentially cheaper
 
-Restrict the input family to
+Restrict the input family to the words with at most two runs
 \[
- \mathcal T_n=\{0^r1^{n-r}:1\le r\le n\},\quad n\ge1.
+ \mathcal T_n=\{0^r1^{n-r}:1\le r\le n\},\quad n\ge1
 \]
+(the one-run word $0^n$ is the case $r=n$).
 A query at length $i\ge2$ returns all shifts $1,\ldots,i$ if $i\le r$, and
 only $i$ if $i>r$. Thus it asks the threshold question $r\ge i$.
 The adjacent pairs $r=k-1,k$ prove that a fixed schedule still needs every
@@ -188,4 +216,8 @@ promised adaptive search. The separate
 compares with direct substring tests; the finite ranges and results are in the
 [investigation log](../../research/factorisation-and-periodicity/period-history-observation-bases/log.md).
 Finite checks support the implementation; the universal assertions above rest
-on their proofs and have not received a separate second-reader review.
+on their proofs. A second reader accepted every proof and found no objection
+([review log](../../research/factorisation-and-periodicity/period-history-second-reading/log.md),
+with an independent checker sharing no code with the original). The promised
+certificates are relative to $\mathcal T_n$: for $r=1<n$ the promised
+certificate $\{2\}$ omits $n$, which every unrestricted basis contains.
