@@ -1,0 +1,9 @@
+kind	statement	evidence	assumptions
+observation	Signed phi-polynomials form a one-sided model set: {sum_{k<n} b_k phi^k : |b_k|<=c} = {eta in Z[phi] : |conj(eta)| < c phi^2} for every c>=1; so the reachable states of the Fibonacci carry automaton on {-c..c} are exactly |phi x - y| < c	library/laws/fibonacci-zero-automaton-states.md (Theorem 1)	proof written here, not independently re-read
+oracle	Exact Beatty-floor formula for N(c) = |trim Z(F,c)| (5,29,65,121,189,...), matching PR #32's counts c<=30 and a direct exact count c<=80	library/laws/fibonacci-zero-automaton-states.md (Theorem 4); fibzero.py check 3	exact arithmetic in Q(sqrt5)
+conjecture	N(c) - (4 phi^3/sqrt5) c^2 = O(log c)	log.md A2: values in (-8,4) for c<=1200	finite computational evidence only
+observation	ACW Figure 7.3 (manuscript p. 226) is the c=1 window automaton edge for edge; Figure 7.4 has 4 states, the Moore-minimal pair-DFA size of the {0,1} normaliser	library/constructions/fibonacci-zero-automata/normaliser.md	figure read from a local rendering of the pinned PostScript
+oracle	Minimal pair-DFA normalisers on {0..K}: 4, 19, 41 states (K=1,2,3), equal to the minimal dimensions of r_K on no-11 words (PR #32), which they bound above	normaliser.md; fibzero.py check 5	brute-force agreement on stated lengths
+observation	Fibonacci same-length normalisation on {0,1} is neither left- nor right-sequential (families 01(01)^m{1,0} and 001^{2m} / 01^{2m+1})	normaliser.md (Theorem)	proof written here
+counterexample	Canonical system of the Pisot number 2, u_n=2^{n+1}-1 (char. poly (X-1)(X-2)): Z(U,1)=0* but Z(U,2) not recognisable; canonicity does not rescue Prop 7.3.11 without the minimal-polynomial hypothesis	library/constructions/fibonacci-zero-automata/skew-binary-counterexample.md; fibzero.py checks 8, 9	proof written here
+conjecture	Skew-binary normalisation on {0,1,2} (addition) is not a rational function	skew-binary-counterexample.md (normal forms of 2^k)	evidence only
