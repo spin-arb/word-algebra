@@ -2,7 +2,7 @@
 id = "law.sesquipower-unavoidability"
 kind = "law"
 notation = "M(k,n): least length forcing a factor that is a sesquipower of order n over k letters; Z(k,n): the same for a non-erasing image of the Zimin word Z_n; N(k,p,n): least length forcing over an ordered k-letter alphabet a factor u^p (u nonempty) or a factor w_1...w_n with (w_i) an n-sequence of Lyndon words, w_1 > ... > w_n; N_S(k,p,n): the same with the second alternative weakened to an n-divided factor (Shirshov)"
-standing = "source-stated (Theorem 4.1.2, Propositions 4.3.1-4.3.3, Lemma 4.3.4, Theorems 4.4.4, 4.4.5 and the finiteness conditions of sec. 4.5); independently-proved (M(k,1), M(k,2), Z(k,2) in closed form; N <= ... comparisons stated below); computational-evidence (exact small values by exhaustive search, with an independent brute-force confirmation of every value whose search space allows it)"
+standing = "source-stated (Theorem 4.1.2, Propositions 4.3.1-4.3.3, Lemma 4.3.4, Theorems 4.4.4, 4.4.5 and the finiteness conditions of sec. 4.5); independently-proved (M(k,1), M(k,2), Z(k,2) in closed form; N_S <= N and M <= Z); computational-evidence (exact small values by exhaustive search, with an independent brute-force confirmation of every value whose search space allows it)"
 statement = "Every long enough word over k letters has a factor that is a sesquipower of order n (Theorem 4.1.2). Every long enough word over an ordered k-letter alphabet has a p-th power factor or a factor whose bi-ideal canonical factorisation is a decreasing n-division into Lyndon words (Theorem 4.4.5, strengthening Shirshov). Exact small thresholds: M(2,3) = 13, Z(2,3) = 29, N(2,3,3) = 61, N(3,2,3) = 90 against N_S(2,3,3) = 8 and N_S(3,2,3) = 8. Requiring the Lyndon bi-ideal form makes the Shirshov threshold larger by an order of magnitude in these cases."
 hypotheses = ["finite alphabets; for N and N_S the alphabet is totally ordered and the order matters (no renaming symmetry)", "sesquipowers allow empty middles g_i; Z(k,n) uses non-erasing morphisms (strict bi-ideal sequences), see library/constructions/bi-ideal-sequences.md"]
 sources = [
@@ -13,7 +13,7 @@ sources = [
   "acow; acow-ms; manuscript pp. 142-143; ch. 4, Notes (attributions)",
 ]
 dependencies = ["library/constructions/bi-ideal-sequences.md", "library/constructions/lyndon-descent-derivation.md", "library/constructions/zimin-reduction.md"]
-evidence = ["research/factorisation-and-periodicity/bi-ideal-sesquipowers/LOG.md", "research/factorisation-and-periodicity/bi-ideal-sesquipowers/thresholds.py", "research/factorisation-and-periodicity/bi-ideal-sesquipowers/runs/", "research/factorisation-and-periodicity/bi-ideal-sesquipowers/crosscheck.py", "research/factorisation-and-periodicity/bi-ideal-sesquipowers/crosscheck.out", "research/factorisation-and-periodicity/bi-ideal-sesquipowers/witness_check.out"]
+evidence = ["research/factorisation-and-periodicity/bi-ideal-sesquipowers/LOG.md", "research/factorisation-and-periodicity/bi-ideal-sesquipowers/thresholds.py", "research/factorisation-and-periodicity/bi-ideal-sesquipowers/runs/", "research/factorisation-and-periodicity/bi-ideal-sesquipowers/crosscheck.py", "research/factorisation-and-periodicity/bi-ideal-sesquipowers/crosscheck.out", "research/factorisation-and-periodicity/bi-ideal-sesquipowers/witness_check.out", "research/factorisation-and-periodicity/bi-ideal-sesquipowers/witness_check2.out"]
 +++
 
 # Unavoidability of sesquipowers and the strengthened Shirshov theorem
@@ -66,12 +66,20 @@ Method (`thresholds.py`): depth-first extension search. A word is pruned as soon
 | N_S(3,3,2) | 7 | aabbcc | enumeration |
 | N_S(3,2,3) | 8 | abcacbc | enumeration |
 
-PENDING_OPEN_ROWS
+Capped searches (600 s wall each, shared CPU; lower bounds only, upper bounds `unknown`):
+
+| quantity | lower bound | survivor | survivor checked by definitions |
+|---|---|---|---|
+| M(3,3) | ≥ 41 | `runs/sesq_3_3.txt` | yes (`witness_check2.out`) |
+| M(2,4) | ≥ 191 | `runs/sesq_2_4.txt` | yes |
+| Z(3,3) | ≥ 112 | `runs/zimin_3_3.txt` | yes |
+| N(2,4,3) | ≥ 165 | `runs/shirshov-bi_2_3_4.txt` | yes |
+| N(2,3,4) | ≥ 3801 | `runs/shirshov-bi_2_4_3.txt` | no (too long for the definitional checker); against N_S(2,3,4) = 14 |
 
 The alphabet order is a < b < c. Run files are named `runs/MODE_k_n_p.txt`, with arguments in the order k, n, p.
 
 *Closed forms (independently proved).* M(k,1) = 1. A sesquipower of order 2 lies in uA*u, so its first letter occurs twice. Conversely a repeated letter a…a is itself one, so M(k,2) − 1 is the longest word without a repeated letter, which is k. A non-erasing image of Z_2 = x_1x_2x_1 contains a letter occurring twice with a nonempty gap, and conversely aaa or a v a (v ≠ ε) is such an image. So the avoiding words are those in which every letter forms a single run of length ≤ 2, and the longest has length 2k.
 
-*Comparisons.* N_S(k,p,n) ≤ N(k,p,n) always, since a factor as in (ii) is n-divided. The table shows the gap growing with n: at (2,3,2) the values are 5 vs 7, at (2,3,3) 8 vs 61, at (3,2,3) 8 vs 90. M(k,n) ≤ Z(k,n) always. Over two letters, M is 3 vs Z 5 at n = 2 and 13 vs 29 at n = 3. Reduction for N: by the decrease lemma (library/constructions/bi-ideal-sequences.md), condition (ii) is equivalent to a bi-ideal sequence of order n ending at the factor whose canonical factors are all Lyndon and whose first middle g_1 is nonempty. The search uses this form.
+*Comparisons.* N_S(k,p,n) ≤ N(k,p,n) always, since a factor as in (ii) is n-divided. The table shows the gap growing with n: at (2,3,2) the values are 5 vs 7, at (2,3,3) 8 vs 61, at (3,2,3) 8 vs 90, and at (2,3,4) 14 vs at least 3801. M(k,n) ≤ Z(k,n) always. Over two letters, M is 3 vs Z 5 at n = 2 and 13 vs 29 at n = 3. Reduction for N: by the decrease lemma (library/constructions/bi-ideal-sequences.md), condition (ii) is equivalent to a bi-ideal sequence of order n ending at the factor whose canonical factors are all Lyndon and whose first middle g_1 is nonempty. The search uses this form.
 
 Not established: no general formula for M, Z or N is claimed. Values beyond the table are `unknown`, including any comparison with published bounds, since no literature values were consulted.

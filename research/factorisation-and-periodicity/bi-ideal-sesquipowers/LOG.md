@@ -40,3 +40,4 @@ Decision rules, frozen:
 - Decrease lemma for n-sequences: 0 violations.
 - HB/HC: see the table in library/laws/sesquipower-unavoidability.md; independent full-enumeration confirmation of 17 small values (`crosscheck.out`) and survivor checks for 4 larger ones (`witness_check.out`).
 - HD: all checks pass for n = 2..9 on prefixes of length 2·10^6 of the Fibonacci, Thue–Morse and slope sqrt(2)−1 Sturmian words (`descent.out`); directive sequences constant (Fibonacci, Thue–Morse from level 3) and period 2 (sqrt(2)−1).
+- Rerun of the open cases (`run_open.sh`): all five capped at 600 s and are reported as lower bounds only. M(3,3) ≥ 41, M(2,4) ≥ 191, Z(3,3) ≥ 112, N(2,4,3) ≥ 165 (run file `shirshov-bi_2_3_4`), N(2,3,4) ≥ 3801 (run file `shirshov-bi_2_4_3`). The first four survivors avoid their properties under the definitional checker (`witness_check2.out`); the 3800-letter one was not checked that way.
