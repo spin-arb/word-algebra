@@ -41,9 +41,11 @@ Let n be the number of variables. The variable x is *eligible* when c_L(x) ≠ c
 
 **Isolation lemma.** If F is free for p then no two letters of F are adjacent in p, including a letter followed by itself: if xy is a factor with x, y in F then x^L – y^R is an edge, a path from x^L to y^R. Hence each gap of delta_F(p) (positions before, between and after its letters) receives at most one occurrence of an F-letter. This is the fact the length bound in `library/laws/reducible-pattern-length-bound.md` uses.
 
-## Singleton deletions are not enough (source-stated; implementation reproduces it)
+## Singleton deletions: enough up to 4 variables, not enough at 5
 
-The source states on manuscript p. 103 that sometimes a free set of more than one variable must be deleted, for p = αβαγα′βαδαβα′γα′βα′ (length 15, five variables). In the implementation (a = α, b = β, c = γ, d = α′, e = δ; word abacdbaeabdcdbd) all five singleton deletions yield irreducible patterns, whereas deleting {α, α′} yields a reducible pattern: the pattern is reducible but not reducible by singleton deletions alone. The source gives the example without proof; the computation (research log, `zimin.py`) confirms it, with the full list of free sets and the verdict for each.
+The source states on manuscript p. 103 that sometimes a free set of more than one variable must be deleted, for p = αβαγα′βαδαβα′γα′βα′ (length 15, five variables). In the implementation (a = α, b = β, c = γ, d = α′, e = δ; word abacdbaeabdcdbd) all five singleton deletions give irreducible patterns, whereas deleting {α, α′} gives a reducible pattern. The computation lists every free set and the verdict for each.
+
+**Exact result (computational-evidence over an exactly enumerated set; see the enumeration in `library/laws/reducible-pattern-length-bound.md`).** Every reducible pattern with at most 4 variables is reducible by singleton deletions alone (0 exceptions among the 1, 1, 2, 14, 438 reducible patterns with 0 to 4 variables). With 5 variables 814 of the 55572 reducible patterns are not; the shortest have length 10, twelve of them, for example abacbdebec, whose free sets are {a}, {b}, {e}, {a, e} and only {a, e} leads to a reducible pattern (deleting it gives bcbdbc). So the source's example is not minimal in length, and 5 variables is the least number for which pair deletions are needed. The enumeration is exact only for the reducibility notion defined here; it relies on no avoidance search.
 
 ## Zimin words (source-stated)
 
@@ -51,7 +53,7 @@ With variables α_0, α_1, …, Z_0 = ε and Z_{n+1} = Z_n α_n Z_n; Z_n has len
 
 ## Evidence
 
-Computational evidence is recorded in the investigation: the exhaustive search over words of length up to 2k reproduces Proposition 3.1.2's bound for k ≤ 4; the free-set definition reproduces both worked examples on manuscript p. 103; the cross-check of "reducible" against brute-force avoidance for all patterns of at most three variables and length at most seven is in `research/equations-and-constraints/zimin-avoidability/` (findings.tsv, runs/). A finite search does not prove avoidability; "unavoidable on k letters" is proved by exhaustion where the search terminated.
+Computational evidence is recorded in the investigation: the exhaustive search over words of length up to 2k reproduces Proposition 3.1.2's bound for k ≤ 4; the free-set definition reproduces both worked examples on manuscript p. 103; the cross-check of "reducible" against brute-force avoidance (all binary patterns of length at most 7; all patterns with at most 3 variables and length at most 5; part of the 3-variable length-6 patterns) is in `research/equations-and-constraints/zimin-avoidability/` (LOG.md results, findings.tsv, runs/). It agrees with the source's Theorem 3.3.3 count of binary patterns by avoidability index (7 unavoidable including the empty pattern, 22 of index 3). One frozen test rule fired on a reducible pattern at 4 letters and is explained in the log as an ill-posed rule, not a counterexample. A finite search does not prove avoidability; "unavoidable on k letters" is proved by exhaustion where the search terminated.
 
 ## Not established here
 
