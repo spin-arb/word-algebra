@@ -1,0 +1,47 @@
+=== Context-Family Four-Level Fibres & Enrichment Verification Suite ===
+
+[0] Boundary cases (N=0, N=1, k=1, unary, periodic blocks U^m)...
+  PASS: N=0, N=1, k=1, and 16 periodic block U^m checks (0 mismatches)
+
+[1] Exhaustive primitive necklaces (abc n<=9, abcd n<=8): Theorems 1, 2, 3 & Census...
+
+  Alphabet abc:
+   n | N_prim |     I1 |     I2 |     I3 |   I3+M |   I2+M |   I1+M | maxF12 | maxF23 | maxF34 | maxF3M
+   3 |      2 |      1 |      1 |      1 |      2 |      2 |      2 |      1 |      1 |      2 |      1
+   4 |      9 |      3 |      3 |      3 |      9 |      9 |      9 |      1 |      1 |      3 |      1
+   5 |     30 |      9 |     13 |     13 |     30 |     30 |     30 |      2 |      1 |      6 |      1
+   6 |     89 |     22 |     36 |     48 |     87 |     87 |     87 |      2 |      2 |     14 |      3
+   7 |    258 |     62 |    109 |    155 |    246 |    246 |    246 |      4 |      3 |      7 |      3
+   8 |    720 |    163 |    352 |    517 |    678 |    678 |    674 |      5 |      7 |      6 |      3
+   9 |   2016 |    458 |   1034 |   1620 |   1892 |   1892 |   1866 |      8 |     13 |      6 |      3
+
+  Alphabet abcd:
+   n | N_prim |     I1 |     I2 |     I3 |   I3+M |   I2+M |   I1+M | maxF12 | maxF23 | maxF34 | maxF3M
+   4 |      6 |      1 |      1 |      1 |      6 |      6 |      6 |      1 |      1 |      6 |      1
+   5 |     48 |      4 |      4 |      4 |     48 |     48 |     48 |      1 |      1 |     12 |      1
+   6 |    260 |     14 |     20 |     20 |    248 |    248 |    248 |      2 |      1 |     30 |      2
+   7 |   1200 |     52 |     98 |    134 |   1080 |   1080 |   1080 |      4 |      3 |     90 |      3
+   8 |   5100 |    169 |    394 |    689 |   4311 |   4311 |   4305 |      4 |      8 |    312 |      5
+  PASS: 9738 primitive necklaces, 112019 section columns, 35828 (k-1)-block reconstructions, 6127 sparse-indegree reconstructions (0 mismatches)
+
+[2] Exact return-rank Level-2 & Level-3 fibre enumerator vs exhaustive enumeration...
+  PASS: 637 Level-2 fibres and 896 Level-3 fibres matched 100% exhaustively
+
+[3] Theorem 4: Universal {1,2}^k Collapse (2^k double-factorial formula)...
+  k=3, n=(2, 2, 2): ALL 14 primitive necklaces (formula=14, vs doublet (k-1)!=2) collapse into 1 Level-3 fibre
+  k=4, n=(2, 2, 2, 2): ALL 312 primitive necklaces (formula=312, vs doublet (k-1)!=6) collapse into 1 Level-3 fibre
+  k=4, n=(2,2,1,1): ALL 30 primitive necklaces collapse into 1 Level-3 fibre
+
+[4] Theorem 2: Unbounded fixed-k=3 Level 1->2 family w_r & ascent-cut tightness...
+  PASS: w_r verified for m in {2,3,4,5,6,8,10} (|I1|=1, |I2|=m-1); exact 8/8 ascent-cut tightness at (3,4,2)
+
+[5] Theorem 5: Sentinel binary BWT aW (W in {b,c}^m, m<=10) -> (I1, M) strict injectivity...
+  PASS: 2026 sentinel binary words aW (m<=10) uniquely reconstructed in O(N) from (I1, M)
+
+[6] Sharp minimal witnesses & refutations...
+  PASS: all 6 minimal separation & refutation witnesses verified
+
+[7] Theorem 7: Exhaustive eBWT delimitation (binary N<=8, ternary N<=6)...
+  PASS: 1602 eBWT multisets (binary N<=8, ternary N<=6), 12596 section columns, 4296 (k-1)-block reconstructions; exact binary eBWT Level-2/3 exception verified (0 mismatches)
+
+ALL CHECKS PASSED IN 14.01s (0 mismatches).
