@@ -199,6 +199,17 @@ def main():
     assert a != b
     print("whole-column noncommutation:", json.dumps({"input": state, "01": a, "10": b}))
 
+    # The circuit counterexample above is not a Delta-image counterexample.
+    # This bounded observation is deliberately separate from all-biword DB.
+    delta_cases = 0
+    for n in range(5):
+        for b in product(alphabet, repeat=n):
+            state = prior.well_factorised_circuit(b)
+            outputs = {evaluate(state, p, prior.Q_H) for p in sorting_paths(state[0])}
+            assert len(outputs) == 1
+            delta_cases += 1
+    print("Q_H Delta-image states with no schedule failure, ternary lengths 0..4:", delta_cases)
+
 
 if __name__ == "__main__":
     main()

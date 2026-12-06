@@ -138,8 +138,13 @@ repeated letters. Theorem 2 does not need this presentation theorem.
    bottom `123`, path `010` yields `(123,213)` while `101` yields `(123,312)`.
    Both are fully sorted. This is already a length-three circuit witness;
    lengths below three cannot branch at overlapping descents. Consequently
-   arbitrary sorting cannot replace the prescribed trace in the existing
-   Q_H bijection. Its canonical trace-reversal proof remains valid.
+   there is no all-biword confluence theorem justifying arbitrary sorting in
+   the existing Q_H bijection. Its canonical trace-reversal proof remains
+   valid. This witness is not in the image of Δ: Δ(123) has top 123. Whether
+   all sorting schedules agree on Δ's image is not settled here; no failure
+   was found there through ternary length four. The initial draft inferred
+   that this witness itself prohibited changing the inverse's schedule;
+   that stronger inference is withdrawn (investigation log correction).
 2. **Confluent strict sorting, but not full braid.** On `{1,2}`, set
    `Q(x,y,a,b)=[x≠y]` when `a≠b` (values when `a=b` are irrelevant).
    Each C_i is involutive. DB is vacuous because there is no decreasing

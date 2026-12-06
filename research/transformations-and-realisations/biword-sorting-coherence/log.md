@@ -83,3 +83,21 @@ was written or run; its first Git commit bundled it with the results. Thus
 there is no separate pre-data Git attestation of that freeze. The initial
 output file was restored exactly from the captured first-run tool output after
 the complete-traversal run replaced `results.txt`; it is not a second execution.
+
+## Correction: all circuits versus the Delta image (before integration)
+
+The initial library draft stated, after the `(321,123)` counterexample,
+"Consequently arbitrary sorting cannot replace the prescribed trace in the
+existing Q_H bijection." This inference was too strong and is withdrawn.
+That circuit is not in the image of Delta: Delta(123) has top 123. The witness
+refutes all-biword confluence, including all-circuit confluence, but does not
+decide arbitrary sorting on the restricted Delta image used by the inverse.
+The record now states that limitation beside the corrected assertion.
+
+Within the already frozen ternary length-four bound, all 121 Delta-image
+states have a unique Q_H sorted endpoint across all schedules. This is an
+observation only, not a general theorem. Added the exact restricted-image
+check to `check.py`; `results-addendum.txt` preserves the complete rerun with
+this final line. Earlier outputs and their valid verdicts remain unchanged.
+The DB theorem, path construction, classification and separating witnesses
+are unaffected. No broader search was run.

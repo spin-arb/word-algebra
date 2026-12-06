@@ -18,3 +18,5 @@ evidence: library/laws/biword-sorting-coherence.md; research/transformations-and
 **Most enjoyed:** A length-three circuit refutes the tempting arbitrary-sort substitution.
 **Friction:** Fresh clone acquisition initially refused without local Git identity; corrected locally before acquisition, with no lease written by the refused attempt.
 **Utility:** 3 | Gives an exact local acceptance test, executable path certificates and a sharp obstruction to a plausible generalisation of an existing construction.
+
+**Correction before integration:** The initial library draft over-inferred that the circuit witness prohibited changing the prescribed inverse's sorting schedule. It is not in Delta's image, so that restricted question remains open. All 121 ternary Delta-image states through length four had a unique endpoint; this is only finite evidence. The library now records the distinction, the log preserves the withdrawn wording, and results-addendum.txt preserves the check. The stated all-biword theorems and other witnesses are unchanged.
