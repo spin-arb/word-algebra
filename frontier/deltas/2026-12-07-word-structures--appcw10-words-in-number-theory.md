@@ -1,0 +1,15 @@
+claim: word-structures--appcw10-words-in-number-theory
+by: claude-code
+outcome: done
+evidence: research/word-structures/appcw10-words-in-number-theory/LOG.md; research/word-structures/appcw10-words-in-number-theory/findings.tsv; research/word-structures/appcw10-words-in-number-theory/automatic.out; research/word-structures/appcw10-words-in-number-theory/tribonacci.out; frontier/surface.tsv
+
+**What was asked:** Campaign lead 3 (Lothaire III chapter by chapter): appcw ch. 10, Words in number theory, which had a pinned copy but no end page and no cited page.
+**What I found:** The chapter is manuscript pp. 481-534 (p. 535 begins the References). Its two halves condense into three records. (1) Automatic sequences are those with finite d-kernels; that one fact carries every closure property in sec. 10.2. (2) Christol's theorem says p-automatic is the same as algebraic over F_p(X), with the kernel decimations as the Frobenius-semilinear operators lambda_r. It yields transcendence of Carlitz's Pi_q, of the primitive-word counting series and, through Ridout, of uniform-morphism reals with an overlap. (3) The Tribonacci numeration gives the Rauzy fractal as {sum eps_i B^i z, no 111}. This fractal is a fundamental domain on which the Tribonacci word codes a toral translation, and the Tribonacci numbers are the best approximations of (1/beta, 1/beta^2). Three printed statements fail:
+- Problem 10.4.1's gcd identity: the true form is q^gcd(m,n) - 1.
+- Lemma 10.2.13: powers of a stochastic matrix need not converge. With it falls a step of Cobham's density proof, which is repaired.
+- The Rauzy norm as printed is off by sqrt(2), and its bound (10.8.4) then fails. Renormalised, every printed constant checks, including the limit 1/sqrt(beta^2 + 2 beta + 3).
+**What changed:** Three library records (automatic-sequences-and-kernels structure; christol-algebraic-automatic law; tribonacci-numeration-and-rauzy-fractal construction). An investigation log with frozen rule, census and handoff, two scripts with kept failed runs, and findings. Surface row appcw-10 moved from unknown to 100% of pages, with a verified-column entry.
+**Validation:** Source hash re-verified; the disputed formulas were read on rendered pages. Sequence identities to 2^14 terms, power-series identities over F_2 to X^4096, the Tribonacci and Rauzy checks to N = 10^6 or 2*10^5 in double precision, and complexity to n = 40. No failure except the three printed statements.
+**What's next:** An exact rather than nearest-neighbour check of the toral coding (Theorem 10.8.16); Theorem 10.9.1(2); the F-property and beta-expansion problems 10.8.4-10.8.5, which connect to the library's numeration zero automata; a second reader for the Cobham repair and the norm normalisation.
+**Caveats:** Finite ranges only, and Kronecker's and Ridout's theorems are cited. Errata are against the 2004 manuscript; the printed edition was not consulted.
+**Utility:** 3 | Turns the last unmeasured Lothaire III chapter into checked, connected records, with three printed defects and their repairs.

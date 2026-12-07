@@ -36,3 +36,24 @@ All of pp. 481-534 read. Numbered items, with manuscript page:
 Total: 57 numbered items, 15 problems. Defects noticed during the read, to be tested or argued before they are recorded: Proposition 10.2.4 uses an undefined q (its proof needs q = d); Corollary 10.2.10's proof applies Proposition 10.2.9 with a = d' - 1 where a = d' is needed; Corollary 10.2.11's maps and indices (A -> A, h_{d'}, u for the image sequence); Lemma 10.2.13 as stated (non-negative column-stochastic matrices need not have convergent powers) and the step of Proposition 10.2.15 that relies on it; Proposition 10.2.15's proof cites itself for the lemma; Proposition 10.3.3 mixes alpha and t in q := p^t; the Rauzy-norm matrix M on p. 516 has proportional rows (singular as printed); Proposition 10.8.12 cites Lemma 10.8.13 for the constant of Lemma 10.8.10.
 
 Records planned: automatic sequences and kernels (structure + laws), Christol's theorem with its kernel/Frobenius argument and the transcendence applications (law), the Tribonacci numeration and Rauzy fractal with the toral-translation coding and best approximations (construction).
+
+## Results (2026-12-07)
+
+Scripts and outputs: `automatic.py`/`automatic.out` (secs. 10.1-10.6, Problems 10.4.1, 10.5.1), `tribonacci.py`/`tribonacci.out` (secs. 10.7-10.9, Problem 10.7.1). Both final runs exit 0; `automatic.py` exits 0 while reporting the expected FAIL line for Problem 10.4.1 as printed. Failed runs are kept unchanged:
+- `automatic.run1.out`: a Cauchy-product kernel bound too small (k <= 6) and a wrong expectation that Thue-Morse has an overlap.
+- `tribonacci.run1.out`: the printed Euclidean reading of the Rauzy norm, which puts every constant off by sqrt(2).
+- `tribonacci.run2.out`: an assertion of conjugacy where the printed M gives minus the conjugate, and an absent scipy.
+- `tribonacci.run3.out`: right-special factors looked up among length-n factors.
+Findings are in `findings.tsv`.
+
+Records: library/structures/automatic-sequences-and-kernels.md (secs. 10.0-10.2), library/laws/christol-algebraic-automatic.md (secs. 10.3-10.6, Problems 10.4.1, 10.5.1, 10.5.2), library/constructions/tribonacci-numeration-and-rauzy-fractal.md (secs. 10.7-10.9, Problems 10.7.1-10.8.6).
+
+Coverage against the census: all 54 pages (481-534) are cited by the three records, and all 57 numbered items are cited with their page. All 15 problems are cited as exercise statements. Problems 10.4.1, 10.5.1 (f-h), 10.7.1 (c, e) and 10.7.2 also carry a check or an argument.
+
+Not done within budget, an exact handoff:
+- Theorem 10.9.1(2).
+- Problems 10.5.2, 10.7.3-10.7.5, 10.8.1-10.8.6 beyond citation.
+- An exact (non-proxy) check of the toral coding of Theorem 10.8.16.
+- Lemma 10.3.2 for q = p^t with t > 1.
+- A second reader for the repaired proof of Proposition 10.2.15 and for the Rauzy-norm normalisation.
+- Whether the 2005 printing corrects Problem 10.4.1, Lemma 10.2.13 and the Rauzy norm.
