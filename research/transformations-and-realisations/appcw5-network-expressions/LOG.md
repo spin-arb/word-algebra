@@ -67,3 +67,15 @@ Results (details in findings.tsv):
 Records written: library/constructions/star-expression-occurrence-extension.md, library/laws/star-and-clique-models.md, library/constructions/substring-parsimony-table.md.
 
 Coverage against the census: covered in records, pp. 227-240, 247 and 249 (problem statements, star and clique models, Speller and its set variant, Mitra-count, Footprinter, Winnower and Mitra-graph as pointers, edit distance as open). Covered in findings only: p. 245 example. Not covered (handoff): spacers and their notation (pp. 240-241), Mitra-dyad and both versions of Smile (pp. 241-243), meta-differences and restricted intervals (p. 243), Pratt constraints (pp. 243-244), maximality and bases (pp. 244-245) beyond the example, tandem arrays and Satellite (pp. 245-247), minimal covering set (p. 248). Next justified step: Satellite's wagon/train graphs (pp. 246-247) admit the same brute-force cross-check against the (P1)-(P3) definitions, and Smile's first version is Speller restricted to the min..max window after each X1 occurrence.
+
+## Attempt 2: Satellite (2026-12-07), the next step named above
+
+Frozen before running: compare Satellite's two graph tests (p. 247) with exhaustive chain search over all wagons (i, j) under unit-cost edit distance, for all words over {a,b} of length <= 9, |x| <= 3, d <= 1, q in {2,3}, windows (1,2), (2,3), (k,k), (1,4); the consensus test only where |x| is in the window, as on p. 246. Both readings of "a path of length 2q" (vertices, edges) are tested, and the definition with and without (P2).
+
+Ran `python3 -I satellite.py > satellite.out` (24 s) and `python3 satellite_repair.py > satellite_repair.out`. Rendered p. 247 re-read afterwards: it asserts that a node on a path of length 2q lies in a train satisfying (P1), (P2) and (P3).
+
+- Wagon DAG test: 0 disagreements on 228928 instances.
+- G_x: with the 2q-vertices reading it decides exactly (P1)+(P3); it misses (P2) on 3592 instances (shortest w = aa, x = aa, d = 1, q = 2, window [2,3]). The 2q-edges reading disagrees on 24354 instances.
+- Repair (window-length wagon edges except the last): 0 disagreements on 188048 instances.
+
+Record: library/constructions/tandem-array-train-tests.md. Coverage now adds pp. 245-246 to the records (18 of 24 pages). Remaining handoff: spacers and Smile (pp. 240-243), Pratt (pp. 243-244), maximality and bases beyond the example (pp. 244-245), minimal covering set (p. 248); a check of the 2005 printing and the cited tiling-motif paper.
