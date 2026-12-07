@@ -1,0 +1,12 @@
+kind	statement	evidence	assumptions
+replication	The exact finite-n Cov(N(u), N(v)) of p. 296 holds; independently proved by the pair decomposition.	runs/c1c2.txt; c1c2_covariance.py	four fixed chains; reduced pairs of lengths 2..4 binary / 2..3 ternary; n <= 10 / 7
+clarification	"L_n is invertible" (p. 296) holds for n >= the longest word length; below it a count is identically 0 and L_n is singular.	runs/c1c2.txt	q = 2, 3; same ranges
+replication	Sigma_{l-2} (p. 295) equals the exact delta-method asymptotic covariance of N - N^_{l-2}.	runs/c3.txt; c3_sigma.py; asym.py	l = 3, 4 binary, l = 3 ternary; four chains
+operation	Competing-renewal limiting rates: x = (Delta^T)^{-1} mu with Delta_{r,s} = delta_{rs} + sum_{p in P(w^r,w^s)} P_s(l_s - l_r + p); proved here.	runs/c4c5.txt; runs/c5c.txt; c4c5_clumps_renewals.py	13 186 (chain, family) cases, q <= 3, exact stationary product chain
+candidate-erratum	p. 302: Delta(z) printed with 1 in every entry and P_{r'}(p); the printed Lambda K fails in 13 058 of 13 186 cases (holds only for q = 1); delta alone fixes equal lengths (7 220 of 7 220), not unequal (4 690 failures).	runs/c4c5.txt; runs/c5c.txt	manuscript only; printed edition not consulted
+candidate-erratum	p. 301: (6.6.6) does not give the mixed-clump mean (fails for every case, singular for a single word without periods); with delta_{rs} added it gives exactly the competing-renewal rates (13 186 of 13 186).	runs/c4c5.txt	manuscript only
+candidate-erratum	p. 301: the typeset Y^c_i window i - l_r + 1 (length of the word at i) disagrees with the verbal definition in 231 876 of 14 300 490 text cases; the covering word's length is needed.	runs/c4c5.txt	binary n <= 9, ternary n <= 6
+refutation	p. 304: the bound on P(I^c_i(w^r) = 1, Y~_i(w^r) = 0) fails (21 915 of 432 980 pointwise cases; e.g. {aa, ab}, aaaa); the 0-1 bound holds (432 980 of 432 980) and is a union bound; the summed bound fails in 3 096 of 54 404.	runs/c6c7.txt; c6c7_bounds_scans.py	binary n <= 9, ternary n <= 6
+replication	r-scan premise (p. 269): successive inter-occurrence distances are independent, P(D1 = d1, D2 = d2) = f(d1) f(d2).	runs/c6c7.txt	words of length 2..3, d <= 6 / 4
+replication	p. 302 competing-renewal example reproduced.	runs/c4c5.txt	
+replication	Tables 6.1-6.2 (p. 310) on NC_001416.1: N^_m and sigma_m within rounding; all 8 Table 6.2 ranks; counts differ by <= 2 (version unknown).	runs/c8.txt; c8_lambda.py	Gaussian scores; plug-in with N^_m(w)/n for the word

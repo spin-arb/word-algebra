@@ -38,3 +38,20 @@ Exact rational arithmetic throughout. Chains: the four of the drawn-on investiga
 - C8 Tables 6.1-6.2 (p. 310): N(w), N^_1, N^_2 recomputed on the NCBI Lambda genome NC_001416.1 (48 502 letters, fetched 2026-12-07, sha256 recorded in runs/); scores' sigma recomputed by plug-in in the C3 limit with the fitted chain. Agreement within rounding is "reproduced"; otherwise the difference is reported, and the genome version used by the source is unknown.
 
 Budget: three hours wall clock, single-core Python; enumeration windows are capped at 2^12 / 3^8 texts per case. A cut run is reported as cut.
+
+## Results (2026-12-07, 23:20Z-00:05Z)
+
+Run outputs are in `runs/`. Every script reads only `chains.py` (values copied from the drawn-on record), `pat.py`, `asym.py` and its own definitions.
+
+- C1 (runs/c1c2.txt): 6 938 cases, 0 mismatches. The formula was also proved by the pair decomposition (in the library record). The first launch enumerated texts once per family and would not finish in budget; it was killed before any output and rewritten to cache the text table per (chain, n). No result was read from it.
+- C2 (runs/c1c2.txt): L_n is singular exactly when n is below the longest word length (a count identically 0); no singular case with n >= l. The tally separating the two was added to the script after the first complete run showed only the n < l pattern in its first 40 lines; the script was then rerun in full.
+- C3 (runs/c3.txt): 2 098 ordered pairs, 0 mismatches between the printed Sigma_{l-2} and the independent delta-method limit.
+- C4 (runs/c4c5.txt): the typeset Y^c_i disagrees with the verbal definition in 231 876 of 14 300 490 (text, family) cases; (6.6.6) fails in every finite-n case (55 078) and for every limiting rate (13 186); with delta_{rs} it fails for mixed clumps in 11 686 of 13 186 and equals the competing-renewal rates in 13 186 of 13 186.
+- C5 (runs/c4c5.txt, runs/c5c.txt): example reproduced; the q = 1 product chain gives mu/Q(1) for all 128 words; printed Lambda K fails 13 058 of 13 186 (agrees only for q = 1); delta-only fails 4 690, all with unequal lengths (0 of 7 220 equal-length families fail; c5c_lengths.py was added after runs/c4c5.txt to test that reading); length-fix-only fails 13 058; both fixes: 0 failures. The corrected equation was then proved (library record).
+- C6 (runs/c6c7.txt): the 0-1 bound holds in all 432 980 pointwise cases; the 1-0 bound fails in 21 915 of 432 980 (12 512 of them where no other family word can overlap w^r, so the printed bound is 0); the summed bound fails in 3 096 of 54 404. The per-kind tally was added after a first full run that reported only the total (25 011 violations); the rerun reproduces that total.
+- C7 (runs/c6c7.txt): 2 016 cases, 0 failures.
+- C8 (runs/c8.txt): NC_001416.1, 48 502 letters. N^_1, N^_2 and sigma within rounding; all eight Table 6.2 ranks; counts differ by at most 2. A first run plugged mu(w) = N(w)/n for the word itself into the maximal-model sigma (giving sigma_1(tag) = 13.44); that was this investigation's error in the plug-in, not a test of the source, and was replaced by N^_m(w)/n before recording. The independent fitted-chain route did not change.
+
+Records: library/laws/appcw6-remainder-multiple-pattern-statistics.md, library/constructions/appcw6-remainder-exceptional-word-scores.md.
+
+Surface numerator for appcw-6 after this investigation: pages now cited as read add pp. 268-270, 290 (as a located pointer), 294-306, 306-312, 315-325 (sec. 6.8 and Notes as located pointers). pp. 251-253 (contents and the 6.0 introduction: the questions where and how often, models Mm and Mm-3, HMMs outside scope, fitted parameters) and p. 328 (the end of the Notes: attributions for sec. 6.8, the autocorrelation polynomial to Guibas and Odlyzko, genome analysis) were read at 00:05Z and are cited too. Under the page rule of research/explore/surface-page-denominators/LOG.md (a page counts when a record cites it as read), the row reads 78 of 78; that rule counts pointer-level reading, and the depth differs by section, as the records say.

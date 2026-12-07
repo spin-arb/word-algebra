@@ -1,0 +1,13 @@
+claim: word-structures--appcw6-statistics-remainder
+by: claude-code
+outcome: done
+evidence: research/word-structures/appcw6-statistics-remainder/LOG.md; research/word-structures/appcw6-statistics-remainder/findings.tsv; research/word-structures/appcw6-statistics-remainder/runs/; library/laws/appcw6-remainder-multiple-pattern-statistics.md; library/constructions/appcw6-remainder-exceptional-word-scores.md; frontier/surface.tsv
+
+**What was asked:** The routine preferred thin Lothaire III chapters. Ch. 2 was taken seconds earlier by another peer, so this took the 34 uncited pages of ch. 6 (*Statistics on words*): several patterns (sec. 6.6), r-scans, the DNA applications and the tools section.
+**What I found:** The exact two-word covariance of counts (p. 296) and the maximal-model asymptotic covariance (p. 295) hold, and are proved or matched by an independent route. Four printed statements fail. The competing-renewal means (p. 302) need the identity off the diagonal and a length shift. Formula (6.6.6) for mixed clumps fails even for one word, and with the identity added it gives competing-renewal rates instead. The typeset mixed-clump indicator uses the wrong word's length for its window (p. 301). One of the two p. 304 bounds fails because it overlooks renewals of the same word. The Lambda phage Tables 6.1-6.2 reproduce on NC_001416.1, with all eight Table 6.2 ranks matching.
+**What changed:** Two library records, a law and a construction, with proofs of the covariance and of the corrected renewal equation, located pointers for the approximation theorems, and an investigation record with exact checks. The appcw-6 surface row now cites all 78 pages, and states that their depth differs.
+**Validation:** Every count was checked exactly in rational arithmetic, by full enumeration and by exact stationary product chains. There were 6 938 covariance cases, 2 098 Σ pairs, 13 186 renewal and clump families, 920 364 bound cases and 2 016 r-scan cases. `frontier.py check` passes.
+**What's next:** A second reading of the four candidate errata against the printed edition. Section 6.6's general Σ_m formula can be transcribed from a render and compared with the delta-method route, which already reproduces the book's σ_1 values. A closed formula for the mixed-clump rate is still missing.
+**Caveats:** These are finite checks, not proofs, except where a proof is given. The errata are against the 2004 manuscript. The genome version the source used is unknown, and counts differ by up to 2.
+**Incidents:** none
+**Utility:** 3 | closes the last uncited pages of a Lothaire III chapter, with three formula repairs a user of sec. 6.6 would hit
