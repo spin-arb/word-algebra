@@ -1,0 +1,49 @@
+texts up to length L=12; panel patterns: a, b, aa, ab, ba, bb, aaa, aab, aba, abb, baa, bab, bba, bbb, aaaa, aaab, aaba, aabb, abaa, abab, abba, abbb, baaa, baab, baba, babb, bbaa, bbab, bbba, bbbb, aabaa, ababa
+PASS (7.2.18) N_0(z) = S(z)/D(z), all panel patterns, n<=12, uniform
+FAIL p.349 display N_0(z) = z^m S(z)/D(z) as a generating function, uniform (expected FAIL: extra z^m)
+PASS (7.2.19)-(7.2.23),(7.2.34) N_r(z) for r=1..4, uniform
+PASS (7.2.25) E N_n = (n-m+1)P(w) for n>=m, uniform
+PASS (7.2.30) Var N_n = n c1 + c2 for n>=2m-1, uniform
+PASS p.349 duality with N(z,u) including r=0, uniform
+FAIL p.349 duality with N(z,u)=sum_(r>=1) as defined on p.336, uniform (expected FAIL)
+PASS (7.2.46) S(1)/P(w) = sum_(k in P(w)) 1/P(w_1^k), uniform
+  note: least n from which (7.2.30) holds, where below 2m-1 (uniform): a:0, b:0, aa:2, ab:2, ba:2, bb:2, aaa:4, aab:4, aba:4, abb:4, baa:4, bab:4, bba:4, bbb:4, aaaa:6, aaab:6, aaba:6, aabb:6, abaa:6, abab:6, abba:6, abbb:6, baaa:6, baab:6, baba:6, babb:6, bbaa:6, bbab:6, bbba:6, bbbb:6, aabaa:8, ababa:8
+PASS (7.2.18) N_0(z) = S(z)/D(z), all panel patterns, n<=12, p(a)=1/3
+FAIL p.349 display N_0(z) = z^m S(z)/D(z) as a generating function, p(a)=1/3 (expected FAIL: extra z^m)
+PASS (7.2.19)-(7.2.23),(7.2.34) N_r(z) for r=1..4, p(a)=1/3
+PASS (7.2.25) E N_n = (n-m+1)P(w) for n>=m, p(a)=1/3
+PASS (7.2.30) Var N_n = n c1 + c2 for n>=2m-1, p(a)=1/3
+PASS p.349 duality with N(z,u) including r=0, p(a)=1/3
+FAIL p.349 duality with N(z,u)=sum_(r>=1) as defined on p.336, p(a)=1/3 (expected FAIL)
+PASS (7.2.46) S(1)/P(w) = sum_(k in P(w)) 1/P(w_1^k), p(a)=1/3
+  note: least n from which (7.2.30) holds, where below 2m-1 (p(a)=1/3): a:0, b:0, aa:2, ab:2, ba:2, bb:2, aaa:4, aab:4, aba:4, abb:4, baa:4, bab:4, bba:4, bbb:4, aaaa:6, aaab:6, aaba:6, aabb:6, abaa:6, abab:6, abba:6, abbb:6, baaa:6, baab:6, baba:6, babb:6, bbaa:6, bbab:6, bbba:6, bbbb:6, aabaa:8, ababa:8
+PASS Thm 7.2.3 (7.2.7),(7.2.9) and Thm 7.2.5 (7.2.10)-(7.2.12) as word multisets, |x|<=10
+PASS Thm 7.3.2 (7.3.2),(7.3.4)-(7.3.7): N_r(z)=R^t M^(r-1) U, r=1..3, reduced sets, both sources
+PASS Thm 7.3.3(i) mean (n-m+1)P(W), reduced sets
+PASS Thm 7.3.3(i) variance formula for n>=2m-1, reduced sets
+PASS Example 7.3.1 by definition: S = [[1, z^2/25],[z/5, 1+z^2/25]]  [[[{0: Fraction(1, 1)}, {2: Fraction(1, 25)}], [{1: Fraction(1, 5)}, {0: Fraction(1, 1), 2: Fraction(1, 25)}]]]
+FAIL Example 7.3.1 as printed (off-diagonal constant 1) equals the definition (expected FAIL)
+PASS Example 7.3.4 by (7.3.10): exponents aa->ab 2, ab->ba 1, ba->ab 1 (printed: 1, 2, 0)  [[(('aa', 'aa'), 0), (('aa', 'ab'), 2), (('ab', 'ba'), 1), (('ab', 'bb'), 0), (('ba', 'aa'), 0), (('ba', 'ab'), 1), (('bb', 'ba'), 0), (('bb', 'bb'), 0)]]
+PASS Thm 7.3.5 (7.3.12) read as x^t(u) T(u)^(n-M) 1 = E u^N_n(W), W={ab,aab,aba}, M<=n<=L
+PASS Example 7.3.4 (continued) cycle weights 0,3,2,0,0,1 come from the printed matrix  [printed [0, 0, 0, 1, 2, 3], by definition [0, 0, 1, 2, 2, 3]]
+PASS Example 7.3.4: psi_W = 1 also for the corrected weights
+PASS Lemma 7.3.6(ii): T(1) stochastic so Lambda(0)=0 (printed Lambda(0)=1), Lambda'(0)=P(W)  [lambda'(1)=10/27, P(W)=10/27]
+PASS (7.3.30)-(7.3.31): T_lk(z) counts binary words all of whose 0-runs (incl. ends) have length in [l,k]
+PASS Example 7.3.11 recomputed: [z^n]T_13 = C(1/rho0)^n + (1/3)(-1)^(n+1) + O(0.83^n), C=0.532705, 1/rho0=1.465571  [max residual n=60..65: 2.39e-06, n=160..165: 1.16e-14]
+FAIL Example 7.3.11 printed constants 0.594(1.465)^n + 0.189(-1)^(n+1) (expected FAIL)  [relative error at n=40,41: 0.098, 0.097]
+PASS (7.4.5)-(7.4.6): E(Omega_n) = [z^n] O(z) exactly, hidden patterns with gaps (d=None unbounded)
+PASS Thm 7.4.4 + (7.4.13): unconstrained Var(Omega_n) ~ P(W)^2 kappa^2 n^(2m-1)/(2m-1)!, exact leading coefficient
+  note: ab/uniform: poly from n=0, lead 1/48 vs 1/48
+  note: aa/uniform: poly from n=0, lead 1/16 vs 1/16
+  note: aba/uniform: poly from n=0, lead 1/1280 vs 1/1280
+  note: abb/uniform: poly from n=0, lead 7/3840 vs 7/3840
+  note: aab/uniform: poly from n=0, lead 7/3840 vs 7/3840
+  note: ab/p(a)=1/3: poly from n=0, lead 2/81 vs 2/81
+  note: aa/p(a)=1/3: poly from n=0, lead 2/81 vs 2/81
+  note: aba/p(a)=1/3: poly from n=0, lead 1/1215 vs 1/1215
+  note: abb/p(a)=1/3: poly from n=0, lead 8/3645 vs 8/3645
+  note: aab/p(a)=1/3: poly from n=0, lead 1/810 vs 1/810
+PASS p.384 identity P(D_n>=k) = ((n-k+1) - sum_|w|=k P(N_n(w)=1))/n, n<=10
+FAIL p.384 as printed P(D_n>=k) = 1 - (1/n) sum_|w|=k N'_n,w(0) (expected FAIL for k>=2)
+
+34 checks, 27 PASS, 7 FAIL
