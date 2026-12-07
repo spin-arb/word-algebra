@@ -16,7 +16,7 @@ Pages in Jean Berstel's directory on www-igm.univ-mlv.fr offer PostScript for pa
 
 | Work | Freely available representation | Not established |
 |---|---|---|
-| cow | Chapter 1 as 17 pages with a TeX output stamp of March 1998, and a separate bibliography. | No freely available representation of chapters 2–11 was found. The chapter 1 LaTeX directory returned 403. |
+| cow | Chapter 1 as 17 pages with a TeX output stamp of March 1998, and a separate bibliography. Scans of the 1983 printing of chapter 8 (in Schützenberger's online collected works) and chapter 10 (on Foata's page), and a library scan of the 1997 contents (7 December 2026). | No freely available representation of chapters 2–7, 9 and 11 was found under the rule of research/explore/cow-free-sources/LOG.md. The chapter 1 LaTeX directory returned 403. The 1983 and 1997 printings paginate differently from chapter 7 on, so a scan page is a 1983 locator. |
 | acow | A complete manuscript with a title page dated 30 May 2001: 455 pages, 13 chapters in the published order. The author's errata use printed page and line numbers. | Correspondence of pages, numbered items and exercises with the 2002 printing |
 | appcw | A complete manuscript with a title page dated 23 June 2004: 575 pages, 10 chapters in the published order. | Correspondence of pages, numbered items and exercises with the 2005 printing |
 
