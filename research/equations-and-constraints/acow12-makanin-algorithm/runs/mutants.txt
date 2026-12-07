@@ -1,0 +1,6 @@
+MUTANT convexity read without the bar (left(x_p) vs left(x_{p+1})) -> NOT caught | 193 equations (d <= 4), 411 runs (0s): pass
+MUTANT Step 4 without the transported final indices i* -> caught | 159 equations (d <= 4), 341 runs (0s): FAIL (['x', 'x', 'y'], ['z'], 'aaa', 'Lemma 12.3.27 fails')
+MUTANT Step 3 transporting only first indices -> caught | 16 equations (d <= 4), 29 runs (0s): FAIL (['x', 'x'], ['y'], 'aa', 'rule 4 breaks well-formedness: not closed under duals')
+MUTANT Rule 4 without the new variable of Step 2 -> caught | 1 equations (d <= 4), 1 runs (0s): FAIL (['x'], ['y'], 'a', 'Lemma 12.3.21 fails')
+WITNESS xxx = yyxy, v = a^9, correct reading -> pass
+WITNESS xxx = yyxy, v = a^9, convexity read without the bar -> Lemma 12.3.25 fails
