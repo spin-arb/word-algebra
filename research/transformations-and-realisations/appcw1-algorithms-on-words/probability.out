@@ -1,0 +1,59 @@
+== Perron-Frobenius (pp. 68-70) ==
+PASS assertion 1: rho is an eigenvalue (4000 random nonnegative integer matrices, n <= 4)
+PASS assertion 2 for irreducible M: M <= N, M != N implies rho_M < rho_N (638 irreducible)
+PASS assertion 3 for irreducible M: rho is the only eigenvalue with a nonnegative eigenvector
+PASS assertion 4: irreducible M has a simple rho with a positive eigenvector
+PASS assertion 5: primitive M has all other eigenvalues of modulus < rho
+PASS M irreducible iff (I+M)^n > 0 for n >= 2 (p. 68)
+INFO n = 1: (I+M)^1 > 0 always, while [0] is irreducible only if k = 0 is admitted in the definition (M^0 = I); the definition on p. 68 does not say
+PASS M primitive iff irreducible and aperiodic (p. 68)
+REFUTED assertion 2 stated for any nonnegative M (p. 68): M = 0 <= N = [[0,1],[0,0]], M != N, rho_M = rho_N = 0.0
+REFUTED assertion 3 stated for any nonnegative M: rho is the only eigenvalue with a nonnegative eigenvector (p. 68): M = diag(1,2): the eigenvalue 1 < rho = 2 has the nonnegative eigenvector (1,0)
+PASS assertion 5: (M/rho)^n converges to v w with Mv = rho v, wM = rho w, wv = 1 (300 random primitive)
+REFUTED DominantEigenvalue as printed, (y, x) <- (Mx, y) read as a simultaneous assignment, returns rho (p. 70): it stops after two passes with r = min_i (M x0)_i/(x0)_i, e.g. (M, returned, rho) ([[2.0, 2.0, 0.0], [1.0, 0.0, 1.0], [2.0, 0.0, 1.0]], np.float64(2.0), np.float64(3.195823345445647))
+PASS repair: iterate x <- y, y <- Mx / r with r = min_i (Mx)_i/x_i; converges to rho on random primitive M
+PASS Example 1.7.3: eigenvalues phi and 1 - phi; (phi,1) eigenvector; (1,1) approximate for r = 1; M(1,1) approximate for r = 3/2 (pp. 70-71)
+PASS Problem 1.7.1: 1/(1-f(z)) = (I - Mz)^{-1}_{1,1} (random irreducible M, z inside the disc) (p. 93)
+== sources and entropy (pp. 71-78) ==
+PASS Example 1.8.1: pi(aab) = pi(aaba) = 1/8 (p. 72)
+PASS Example 1.8.2: (2/3, 1/3) is stationary: pi(x) = sum_a pi(ax), words <= 8 (p. 72)
+PASS Example 1.8.6: H^a = 1, H^b = 0, H = 2/3; H_n = H_1 + (n-1) * 2/3 exactly for the stationary chain (p. 77): H_14/14 = 0.684640
+PASS Example 1.8.3: pi(b^n) = 1/2 for n >= 1 (p. 73)
+PASS Example 1.8.5: mu(b^omega) = 1 - sum_i pi(b^i a) = 1/2 (p. 75)
+REFUTED Example 1.8.9: the distribution of Example 1.8.3 is stationary (p. 81): pi(x) != pi(ax) + pi(bx) at (x, pi(x), sum) [('a', Fraction(1, 2), Fraction(1, 4)), ('b', Fraction(1, 2), Fraction(3, 4)), ('aa', Fraction(1, 4), Fraction(1, 8))]
+PASS repair: the mixture pi = (Bernoulli(1/2,1/2) + Dirac(b^omega))/2 is stationary, with pi(b) = 3/4 but frequency of b in {1/2, 1}
+PASS Example 1.8.7: h(S) = log phi for the golden mean set (p. 78)
+REFUTED h(S) = log lambda for the adjacency matrix of any deterministic automaton recognising S (p. 78): S = a*, complete DFA with a sink: lambda = 2.0, h(S) = log 1 = 0
+PASS Example 1.8.8: v.w = 1, P = [[1/phi,1/phi^2],[1,0]], pi = (phi^2,1)/(1+phi^2), pi P = pi, entropy log phi (pp. 79-80)
+PASS every path of length n from i to j has probability w_i v_j / lambda^n (p. 79)
+REFUTED Figure 1.52 shows the distribution of the chain of Example 1.8.8 started in state 1 (p. 80): labels disagree at ['ba', 'bab', 'bb', 'bba', 'bbb']; the chain gives ba = 1/phi^3, bb = 1/phi^2, bab = 1/phi^3, bba = 1/phi^4, bbb = 1/phi^3; with the stationary pi, pi(a) = 0.2764 != 1/phi^2
+PASS the figure's a-subtree agrees with the chain started in state 1
+REFUTED Entropy(n) as printed (Prob(s) = Freq(s)/Card S, no minus sign) returns H_n/n (p. 86): text aab, n = 1: printed -0.5000, H_1 = 0.9183
+== Thue-Morse frequencies (Examples 1.8.4, 1.8.10, 1.8.11; Problems 1.8.1, 1.8.2) ==
+PASS Figure 1.49 values agree with factor frequencies in t (prefix of length 2^16, |error| < 1e-3) (p. 74)
+REFUTED Example 1.8.4: delta(w) is defined by mu(v) in {w, xwx} for even |w| (p. 73), factors of length 4..12: no v exists for 32 factors, e.g. ['aabb', 'bbaa', 'aababb', 'aabbab']
+PASS repair: mu(v) in {w, xwy} (x, y letters) for even |w|; v is unique for 4 <= |w| <= 12
+PASS and pi(w) = pi(delta(w))/2 matches the factor frequencies (|error| < 2e-3)
+PASS Example 1.8.11: mu2 = x->yz, y->yt, z->zx, t->zy; t2 = ytzyzxytzxyz...; M(2) as printed; left eigenvector (1/6,1/3,1/3,1/6) (p. 84)
+REFUTED Problem 1.8.2: U (l = 5, p = 3, the 12 factors in alphabetic order) as printed (p. 94): rows 2 and 3 differ: computed rows ['101101101101', '011011011011', '110110110110', '101101101101']; the printed U gives v2 U = [4 4 4 4 2 6 6 2 4 6 2 4], not all 4
+PASS Problem 1.8.2 with the computed U: v2 U = (4,...,4) for v2 = (1,2,2,1), so the 12 factors of length 5 are equifrequent: [4 4 4 4 4 4 4 4 4 4 4 4]
+REFUTED Problem 1.8.1 with M(l)_{x,y} = |f(x)|_y read literally (all occurrences in f(x)): U M(5) = M(2) U and equal dominant eigenvalues (p. 94): rho(M(5)) = 6.000, rho(M(2)) = 3.000
+PASS repair: with the induced block substitution (the first |f(x_1)| blocks, as in Example 1.8.11), U M(5) = M(2) U and both have dominant eigenvalue 2
+== statistics on words (pp. 86-89) ==
+PASS (1 - f(z))/(1 - z) is the series of q_n = P(X > n) and E(X) = g(1); with q_n = P(X >= n) as printed, g(1) = E(X) + 1 (p. 86)
+REFUTED C(z) - 1 = P(z)(1 - z) as printed (p. 87): for every w of length <= 4 the coefficients satisfy instead 1 - C(z) = P(z)(1 - z) (as used on p. 88): True
+PASS waiting time (1.9.1) T(w) = pi(Q)/pi(w) with Q from the periods of w, exactly (Bernoulli 1/3, 2/3; all w of length <= 4; hitting time solved over the rationals) (p. 87)
+PASS Example 1.9.1: T(a^m) = (1 - p^m)/(q p^m); 2^(m+1) - 2 at p = 1/2; T(aa) = 6, T(ab) = 4 (p. 88)
+PASS Example 1.9.1: C(z) = (1 - pz) p^m z^m / (1 - z + q p^m z^(m+1)) (the printed numerator has p^n for p^m), m <= 4, p = 1/3, z^29 (p. 88)
+PASS abaab: border array -1 0 0 1 1 2; state 3 goes to state 2 by b; R = {eps, aab} (p. 88): [-1, 0, 0, 1, 1, 2], 2, ['', 'aab']
+PASS random walk: f_2n = C(2n-2,n-1)/n p^n q^n, p in {1/2, 1/3}, n <= 7; D(1) = (1 - |p-q|)/2 (p. 89)
+INFO exact E[LCS]/n for uniform binary words (Table 1.4 bounds c_2 in [0.76, 0.86]):
+INFO   n = 1: E[LCS]/n = 0.5000
+INFO   n = 2: E[LCS]/n = 0.5625
+INFO   n = 3: E[LCS]/n = 0.6042
+INFO   n = 4: E[LCS]/n = 0.6309
+INFO   n = 5: E[LCS]/n = 0.6492
+INFO   n = 6: E[LCS]/n = 0.6633
+INFO   n = 7: E[LCS]/n = 0.6745
+INFO   n = 8: E[LCS]/n = 0.6836
+== 0 unexpected failures ==
