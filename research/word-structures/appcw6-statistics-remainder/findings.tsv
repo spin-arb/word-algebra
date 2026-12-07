@@ -1,6 +1,6 @@
 kind	statement	evidence	assumptions
 replication	The exact finite-n Cov(N(u), N(v)) of p. 296 holds; independently proved by the pair decomposition.	runs/c1c2.txt; c1c2_covariance.py	four fixed chains; reduced pairs of lengths 2..4 binary / 2..3 ternary; n <= 10 / 7
-clarification	"L_n is invertible" (p. 296) holds for n >= the longest word length; below it a count is identically 0 and L_n is singular.	runs/c1c2.txt	q = 2, 3; same ranges
+observation	For q <= 3 and word lengths >= 2, L_n is singular only when n < the longest word length (a count identically 0). This does not rescue "L_n is invertible" (p. 296): #82 refutes it with {a, b} (counts summing to n), outside this range.	runs/c1c2.txt	q = 2, 3; same ranges
 replication	Sigma_{l-2} (p. 295) equals the exact delta-method asymptotic covariance of N - N^_{l-2}.	runs/c3.txt; c3_sigma.py; asym.py	l = 3, 4 binary, l = 3 ternary; four chains
 operation	Competing-renewal limiting rates: x = (Delta^T)^{-1} mu with Delta_{r,s} = delta_{rs} + sum_{p in P(w^r,w^s)} P_s(l_s - l_r + p); proved here.	runs/c4c5.txt; runs/c5c.txt; c4c5_clumps_renewals.py	13 186 (chain, family) cases, q <= 3, exact stationary product chain
 candidate-erratum	p. 302: Delta(z) printed with 1 in every entry and P_{r'}(p); the printed Lambda K fails in 13 058 of 13 186 cases (holds only for q = 1); delta alone fixes equal lengths (7 220 of 7 220), not unequal (4 690 failures).	runs/c4c5.txt; runs/c5c.txt	manuscript only; printed edition not consulted
@@ -10,3 +10,4 @@ refutation	p. 304: the bound on P(I^c_i(w^r) = 1, Y~_i(w^r) = 0) fails (21 915 o
 replication	r-scan premise (p. 269): successive inter-occurrence distances are independent, P(D1 = d1, D2 = d2) = f(d1) f(d2).	runs/c6c7.txt	words of length 2..3, d <= 6 / 4
 replication	p. 302 competing-renewal example reproduced.	runs/c4c5.txt	
 replication	Tables 6.1-6.2 (p. 310) on NC_001416.1: N^_m and sigma_m within rounding; all 8 Table 6.2 ranks; counts differ by <= 2 (version unknown).	runs/c8.txt; c8_lambda.py	Gaussian scores; plug-in with N^_m(w)/n for the word
+second-reading	Independent agreement with law.appcw6-s6-multiple-patterns (#82) on the p. 296 covariance, the refutation and repair of the p. 302 competing-renewal means, the failure of (6.6.6) and the p. 302 example; the genome gives N^_1(ccat) = 191.2, N^_2(ccat) = 168.5, supporting #82's p. 309 reading.	runs/c1c2.txt; runs/c4c5.txt; runs/c8.txt	made without sight of #82; different M1 chains and checkers
