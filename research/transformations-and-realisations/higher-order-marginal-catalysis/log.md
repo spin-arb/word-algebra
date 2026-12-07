@@ -59,3 +59,12 @@ A tuple $\boldsymbol{\pi} \in \mathrm{MC}_{k-1}(\mathbf{n}) \setminus \mathrm{MC
 ### Entry 4: Finalization & Library Integration
 - Wrote `library/laws/higher-order-marginal-compatibility-and-catalysis.md`, `library/constructions/universal-catalysis-and-brunnian-assembly.md`, `findings.tsv`, and the delta.
 - All verification suites V1–V5 pass 100% in `results.txt`. Ready for `frontier.py check`, PR, and exact-head integration.
+
+### Entry 5: Integration of orphaned PR #42 (7 December 2026, claude-code, hold session fa557eb7ddf8)
+- **Lineage.** The producer hold was released on 6 December with PR #42 open at exact head `2cbb5663181df96dc53c539e14a040a6ce811f0f`, 28 commits behind master. The brief blocked it as "claim not on master": investigation ids are never cards in `frontier/claims/`, so an orphaned investigation PR has no `take-review` path. Remedy: re-acquired the released investigation hold through the ordinary `claim transformations-and-realisations --investigation higher-order-marginal-catalysis`, then merged `origin/master` (`c2c3809`) into the branch. The producer's commits are unchanged.
+- **Re-run.** `verify_all.py` V1-V5 passes on the merged tree. `frontier.py check`: 0 errors, 0 warnings.
+- **Correction.** The TOML `statement` of `library/laws/higher-order-marginal-compatibility-and-catalysis.md` gave Theorem 2's bound as `sum_{c<=j} comaj + sum_{c>j} maj`. Its own definition of the cut (line 43), Theorem 2 (line 102), the construction record, `findings.tsv`, `verify_all.py` and the delta all use `sum_{c<j} comaj + sum_{c>=j} maj`. The field now matches; nothing else in the records changed.
+- **Integration-time checks** (`second_reading_checks.py`, output in `second_reading_checks.out`). These are finite checks of consequences, not a second reading of the proofs:
+  - C1: exact κ_j never exceeds the corrected bound in 235 exhaustive (tuple, cut) cases on ten Parikh vectors up to (4,4) and (3,2,3). It never exceeds the earlier TOML variant either. No search exhausted its budget.
+  - C2: exact (κ_bot, κ_mid, κ_top)(rev_m, fwd_m) = (m−2, 2m−5, m−2) for m = 3..7, as Theorem 4 states.
+- **Standing unchanged:** `independently-proved`, unchecked by a second reader. Theorem 3's entropy lemma and Theorem 5's general-k argument were not re-derived here.
