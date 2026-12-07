@@ -1,0 +1,49 @@
+== (a) output-shifting construction (pp. 171-172) ==
+strategy=eps reading=copy: instances 3000, terminated 3000, GST 3000, relation preserved 3000
+strategy=eps reading=replace: instances 3000, terminated 3000, GST 3000, relation preserved 1917
+strategy=lcp reading=copy: instances 3000, terminated 3000, GST 3000, relation preserved 3000
+strategy=lcp reading=replace: instances 3000, terminated 3000, GST 3000, relation preserved 1917
+first disagreement for ('eps', 'replace') : [(0, 'a', 'xx', 4), (0, 'a', 'yx', 3), (1, 'a', 'xx', 4), (1, 'a', 'yy', 3), (1, 'b', '', 2), (2, 'a', '', 4), (2, 'b', '', 4), (2, 'b', 'xy', 4), (3, 'b', 'xy', 4)] T {4: {''}, 3: {''}}
+   input 'ab' expected ['yxxy'] got []
+first disagreement for ('lcp', 'replace') : [(0, 'a', 'xx', 4), (0, 'a', 'yx', 3), (1, 'a', 'xx', 4), (1, 'a', 'yy', 3), (1, 'b', '', 2), (2, 'a', '', 4), (2, 'b', '', 4), (2, 'b', 'xy', 4), (3, 'b', 'xy', 4)] T {4: {''}, 3: {''}}
+   input 'ab' expected ['yxxy'] got []
+hand witness (state 1 also entered on b): reference [('aa', ['x', 'y']), ('ba', [''])]
+   replacing reading [('aa', ['x', 'y'])]
+   copying reading   [('aa', ['x', 'y']), ('ba', [''])] GST True
+cyclic a^n -> {b^n, c^n}: cap 10 new states, terminated False, created 10
+cyclic a^n -> {b^n, c^n}: cap 50 new states, terminated False, created 50
+cyclic a^n -> {b^n, c^n}: cap 200 new states, terminated False, created 200
+== (b) GST <-> sequential then finite substitution (p. 171) ==
+random GSTs 500 (<= 4 states, inputs over {a,b} of length <= 6): GST -> seq o subst agrees 500; back to GST agrees 500
+== (c) bimachines: product, criterion, compilation (pp. 181-184) ==
+rule pairs 1770 (random rules over {a,b,c}, contexts of length <= 2), conflict search over all 3280 inputs of length <= 7
+criterion (contexts suffix-comparable on both sides and I1 n I2 nonempty) agrees with brute-force conflict search: 1770 / 1770
+pairs with a defined product: 1583; product equals position-wise 'whichever applies': 1583; commutative: 1583; identity neutral: 1583
+shortest conflict found: ('cba', ['c'], ['a'], ['b'], ['c'], ['a', 'b'], ['b'])
+pairwise-defined triples 2900; (b1.b2).b3 and b1.(b2.b3) both defined and equal on all inputs of length <= 6: 2900
+compiled bimachines 40: transducer on (left state, right state) has exactly one successful path per input, with the bimachine's output, on all inputs of length <= 7: 40
+== (d) intersection over X* vs intersection of relations (p. 180) ==
+T1 path [('a', ''), ('', 'b')] realises ('a', 'b') ; T2 path [('', 'b'), ('a', '')] realises ('a', 'b')
+relations intersect in {('a', 'b')} ; X*-languages intersect in set()
+R1 n R2 domain (n, m < 8): True
+== (e) Zipf law consequences (pp. 160-161) ==
+a=0.80 n=1: ranks with n <= n_r < n+1: 18327037; (3.1.2): 18327036.9; n1/n^2: 1000000.0
+a=0.80 n=10: ranks with n <= n_r < n+1: 199727; (3.1.2): 199726.5; n1/n^2: 10000.0
+a=0.80 n=100: ranks with n <= n_r < n+1: 1236; (3.1.2): 1236.1; n1/n^2: 100.0
+a=1.00 n=1: ranks with n <= n_r < n+1: 500000; (3.1.2): 500000.0; n1/n^2: 1000000.0
+a=1.00 n=10: ranks with n <= n_r < n+1: 9091; (3.1.2): 9090.9; n1/n^2: 10000.0
+a=1.00 n=100: ranks with n <= n_r < n+1: 100; (3.1.2): 99.0; n1/n^2: 100.0
+a=1.25 n=1: ranks with n <= n_r < n+1: 26857; (3.1.2): 26856.8; n1/n^2: 1000000.0
+a=1.25 n=10: ranks with n <= n_r < n+1: 735; (3.1.2): 734.1; n1/n^2: 10000.0
+a=1.25 n=100: ranks with n <= n_r < n+1: 12; (3.1.2): 12.6; n1/n^2: 100.0
+a=1, R=1000: N/n1 = H_R = 7.4855; ln R = 6.9078; ln R + Euler gamma = 7.4850
+a=1, R=100000: N/n1 = H_R = 12.0901; ln R = 11.5129; ln R + Euler gamma = 12.0901
+== (f) lemma-difference output code and output-aware DAWG minimisation (pp. 164-165) ==
+invented dictionary: 33 entries, 29 forms; code decodes to (lemma, tag) for every entry: True
+distinct (lemma, tag) outputs: 33; distinct terminal output strings under the code: 12
+trie states 78; minimal automaton with terminal outputs: 44 states
+lookup through the minimal automaton returns exactly the dictionary's (lemma, tag) set for every form: True
+output-blind minimisation: 27 states; terminal states forced to carry >1 distinct output: 2
+same trie with full lemma.tag outputs: 29 distinct outputs, 78 states after minimisation
+== (g) two-state tokenizer (pp. 159-160) ==
+texts over {a,b,' ','.'} of length <= 8: 87381; register-on-1->0 disagrees with maximal letter factors on 43690 (shortest 'a'); all of them end in a letter: True; with an end-of-text flush: 0 disagreements
