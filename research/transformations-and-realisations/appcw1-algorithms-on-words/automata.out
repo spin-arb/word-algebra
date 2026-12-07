@@ -1,0 +1,28 @@
+== sec 1.3 ==
+REFUTED Golden mean automaton recognises F_n words of length n (p. 21): counts [1, 2, 3, 5, 8, 13, 21, 34]..., F_n [0, 1, 1, 2, 3, 5, 8, 13]..., F_(n+2) [1, 2, 3, 5, 8, 13, 21, 34]...
+PASS repair: the count is F_(n+2), n <= 12 (as Example 1.7.1 states, p. 67)
+PASS Example 1.3.7: NFAtoDFA gives T = {{1,2},{1}} recognising the golden mean set (p. 24)
+PASS Example 1.3.8: Closure(Initial) = {1,2}; two-state DFA for a*b* (p. 24)
+REFUTED shuffle recursion as printed, case a = b: ua sh vb = (u sh v)a (p. 24): 178 of 225 pairs disagree, e.g. a sh ba: printed ['ba'], true ['aba', 'baa']
+PASS Gilbreath formula (1.3.1) F((ab)*) sh F((ab)*) = F((ab+ba)*) on all words of length <= 12 (p. 25): |lhs|=607, |rhs|=607
+PASS Example 1.3.10: minimal automaton of A*aA^n has 2^(n+1) states, n <= 6 (p. 27): [2, 4, 8, 16, 32, 64, 128]
+PASS Example 1.3.11: (a+bc+ab+c)* has a 3-state minimal automaton; determinisation gives 4 states (pp. 28-29): determinised 4, minimal 3
+PASS Moore's algorithm returns the Nerode partition (3000 random complete DFAs, <= 7 states) (p. 28)
+PASS Moore's loop refines at most n times (p. 28): max refining rounds observed 5
+PASS Hopcroft's algorithm (with (P,a) removed from S when taken) returns the Nerode partition (pp. 29-30)
+PASS AcyclicMinimization returns the Nerode partition on tries of 1500 random finite sets (p. 33)
+REFUTED AcyclicMinimization with line 5 as printed (k <- 0) returns the Nerode partition (p. 33): X = {a, ab}: classes [[''], ['a', 'ab']], Nerode [[''], ['a'], ['ab']]
+== sec 1.4 Thompson ==
+PASS Figure 1.26: (a+b)*b(a+1)(a+b)* gives 21 states and 27 edges (p. 38): 21 states, 27 edges
+PASS state counts follow n(a)=n(eps)=2, n(e+f)=n(e)+n(f)+2, n(ef)=n(e)+n(f)-1, n(e*)=n(e)+2 (3000 random expressions) (p. 38)
+PASS n(e) <= 2|e| and edges <= 2 * states (p. 38)
+PASS out-degree <= 2, and two out-edges are both epsilon (p. 37)
+PASS Thompson automata (star repaired) recognise W(e) on words <= 6
+REFUTED AutomatonStar as printed (Next1(TerminalA) assigned twice) recognises W(e)* (p. 38): for e = a it recognises ['', 'a']
+== sec 1.7.1 and Problem 1.8.5 ==
+REFUTED Example 1.7.1: S = S(b+ab) + eps describes the words without aa (p. 67): least solution misses e.g. ['a', 'ba', 'aba', 'bba']
+PASS repair: S = S(b+ba) + a + eps (derived from the printed S1, S2 equations)
+PASS Problem 1.8.5 u_F(z) = (1-z^n)/(1-2z+z^(n+1)) for words without a^n, n <= 5, lengths <= 14 (p. 95)
+== Problem 1.3.1 Viterbi ==
+PASS Problem 1.3.1 Viterbi, read with d(p,i) for words of length i+1 and d(p,-1) = [p initial], returns the minimal Hamming distance (pp. 92-93)
+== 0 unexpected failures ==

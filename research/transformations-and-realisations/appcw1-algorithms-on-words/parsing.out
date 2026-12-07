@@ -1,0 +1,20 @@
+== Examples 1.6.1, 1.6.2 ==
+PASS Lukasiewicz words in radix order begin b, abb, aabbb, ababb, aaabbbb, aababbb, aabbabb, abaabbb (p. 51): ['b', 'abb', 'aabbb', 'ababb', 'aaabbbb', 'aababbb', 'aabbabb', 'abaabbb']
+PASS Lukasiewicz: the last words in alphabetic order are ..., abb, b (p. 51): ['ababb', 'abb', 'b']
+REFUTED first words of D in radix order are ab, aabb, aababb (p. 52): radix order gives ['ab', 'aabb', 'aaabbb', 'aababb']
+REFUTED first words of D* in radix order are eps, ab, aabb, abab, aabbab (p. 52): radix order gives ['', 'ab', 'aabb', 'abab', 'aaabbb', 'aababb', 'aabbab']
+PASS D = aD*b (p. 52)
+PASS L = Mb (p. 52), words <= 15
+PASS x in M iff delta(x) = 0 and delta(p) >= 0 for every prefix p (p. 52)
+PASS x in L iff delta(x) = -1 and delta(p) >= 0 for every proper prefix p (p. 52)
+== Example 1.7.2 ==
+PASS every word of length 2n+1 with delta = -1 is primitive with exactly one conjugate in L, n <= 6 (p. 67)
+PASS u_2n = C(2n+1,n)/(2n+1) = C(2n,n)/(n+1), n <= 7 (p. 67): [1, 1, 2, 5, 14, 42, 132, 429]
+PASS f_2n = C(2n-2,n-1)/n, 1 <= n <= 7 (p. 67): [1, 1, 2, 5, 14, 42, 132]
+PASS D(z)^2 - D(z) + z^2 = 0 up to z^14 (p. 67)
+== LL(1): grammar (1.6.5) and Table 1.1 ==
+PASS Table 1.1 equals the LL(1) table computed by LLTable from First and Follow, with no conflict (p. 59): First(E)=['(', 'c'], Follow(E')=['$', ')'], Follow(T')=['$', ')', '+']
+== SLR(1): grammar (1.6.6) ==
+PASS the LR automaton of (1.6.6) has 12 states plus Accept and the S and R tables are disjoint (SLR(1)) (pp. 62-66): 12 states, 0 conflicts
+PASS LRParse on (1+2)*3 performs the reductions 6,4,2,6,4,1,5,4,6,3,2 of Fig. 1.43 in 19 configurations (pp. 61-63): reductions [6, 4, 2, 6, 4, 1, 5, 4, 6, 3, 2], configurations before Accept 19
+== 0 unexpected failures ==

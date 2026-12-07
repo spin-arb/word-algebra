@@ -1,0 +1,49 @@
+== sec 1.1 ==
+PASS conjugacy class size is p if p | n else n (p. 5), binary n<=12
+PASS radix order on binary numerals without leading zeroes = numeric order (p. 5), 1..599
+FAIL Fig 1.3: Hamming 3, subword distance 2 (p. 6): computed (3,4)
+INFO Fig 1.4 printed blocks equal Thue-Morse blocks t[0:32], t[32:64]: False
+FAIL Fig 1.4: Hamming 32, subword distance 6 (p. 7): computed (28,10)
+PASS subword distance = minimal number of indels (p. 6), binary words <= 4
+PASS prefix distance = tree path length (p. 7), binary <= 6 (definitional)
+== sec 1.2 ==
+PASS overlap(abacaba, acabaca) = 5 (p. 8)
+PASS Border(abaababa) = -1 0 0 1 1 2 3 2 3 (p. 8): [-1, 0, 0, 1, 1, 2, 3, 2, 3]
+PASS Border array = brute-force borders of all prefixes (p. 9)
+PASS Border uses at most 2|x| letter comparisons (p. 9)
+PASS border recursion (1.2.1) (p. 8)
+FAIL overlap recursion overlap(xa,y) (p. 8): ('bbbbbb', 'b')
+PASS NaiveStringMatching decides factor (p. 10)
+FAIL EXPECT-REFUTE naive worst case x=a^m b, y=a^n uses m(n-m-1) comparisons (p. 10): counted (m,n,comparisons,m(n-m-1)) [(2, 6, 14, 6), (3, 9, 27, 15), (4, 10, 34, 20)]; the count equals (m+1)(n-m)+m for all 1<=m<=6, m<n<=15: True
+PASS SearchFactor decides factor (p. 11)
+FAIL EXPECT-REFUTE overlap(x,y) = final i of SearchFactor(y,x) when |x|<|y| (p. 11): counterexamples (x, y, final i, overlap) [('a', 'aa', 1, 0), ('a', 'ab', 1, 0), ('a', 'aaa', 1, 0)]
+PASS repair: final i of SearchFactor(y,x) is the longest suffix of x that is a prefix of y, proper or not
+PASS IsSubword (p. 11)
+PASS LCS array of abba/abab (p. 12): [[0, 0, 0, 0, 0], [0, 1, 1, 1, 1], [0, 1, 2, 2, 2], [0, 1, 2, 2, 3], [0, 1, 2, 3, 3]]
+PASS LcsLengthArray and Lcs return a longest common subword (pp. 12-13), binary |x|+|y|<=11
+PASS conjugate iff |x|=|y| and x factor of yy (p. 13)
+FAIL CircularMin returns a start of the least conjugate (p. 14): [('aa', None), ('bb', None), ('aaa', None)]
+PASS existence and uniqueness of the Lyndon factorisation (p. 14), binary<=10, ternary<=6
+PASS LyndonFactorization returns (|l1|, n1) (p. 15)
+PASS least conjugate = the unique Lyndon factor of length |x| in the factorisation of xx (p. 15), primitive binary <= 9
+== sec 1.8.5 Ziv-Lempel ==
+PASS Fibonacci word Ziv-Lempel factorisation (p. 82): computed ['a', 'b', 'aa', 'ba', 'baa', 'baab', 'ab', 'aab', 'aba']
+PASS ZLencoding/ZLdecoding round trip and agreement with the definition (pp. 82-83)
+== sec 1.9.2 longest repeated factor ==
+FAIL EXPECT-REFUTE every word of length n over q letters has a repeated factor of length floor(log_q n) (p. 90): (q, n, min over words of longest repeated factor, floor(log_q n)) [(2, 2, 0, 1), (2, 4, 1, 2), (2, 5, 1, 2), (2, 8, 2, 3), (2, 9, 2, 3), (2, 10, 2, 3)]
+PASS repair: floor(log_q n) - 1 is always attained (q=2 n<=14, q=3 n<=8)
+== Problems ==
+PASS Problem 1.1.1 count of words with a given subword (p. 91), q=2 n<=8, q=3 n<=5
+PASS Problem 1.1.2 special cases: Hamming and subword distance (p. 91), binary <= 5
+PASS Problem 1.2.1 sharp border array of abaababa (p. 92): [-1, 0, -1, 1, 0, -1, 3, -1, 3]
+FAIL EXPECT-REFUTE BorderSharp as printed (with line 11, b = Border(x)) computes sb (p. 92): [('abaa', [-1, 0, -1, 1, 0], [-1, 0, -1, 1, 1]), ('babb', [-1, 0, -1, 1, 0], [-1, 0, -1, 1, 1])]
+PASS BorderSharp without line 11 computes sb
+PASS Problem 1.2.1 SearchFactor with sb in place of b decides factor (p. 92)
+PASS Problem 1.8.3 T(abracadabra) = rdarcaaaabb (p. 95): rdarcaaaabb
+FAIL EXPECT-REFUTE Problem 1.8.3: w -> T(w) is a bijection (p. 95): collision ('ab', 'ba', 'ba'); image of the 16 binary words of length 4 has 6 elements
+PASS repair: T is constant on conjugacy classes and injective on classes (binary n<=10)
+== 4 unexpected failures ==
+  Fig 1.3: Hamming 3, subword distance 2 (p. 6)
+  Fig 1.4: Hamming 32, subword distance 6 (p. 7)
+  overlap recursion overlap(xa,y) (p. 8)
+  CircularMin returns a start of the least conjugate (p. 14)
