@@ -44,3 +44,38 @@ Budget: 90 min single-core CPU in total; any family not completed in budget is r
 Standing: finite checks are computational evidence over the stated ranges, not proof. Where the source proves a statement and the proof is re-traced here step by step, the standing says so.
 
 ## Run notes (appended after measurement; the frozen rule above is unchanged)
+
+1. Scripts: `qcalc.py` (exact Laurent polynomials in q, Gaussian binomials by exact division of (q;q)_n, words and statistics), `check.py` (H1-H6, output `results.txt`, about 11 s), `check_problems.py` (H7-H12, output `results_problems.txt`, about 6 s). Total CPU well under the 90-minute budget. Python 3 standard library only.
+2. Further renders read after freezing: pp. 316 (400 dpi, second recurrence of Problem 10.3.1, sign confirmed), 318-319 (Problem 10.5.1 in full).
+3. Harness error, fixed before any record was written: the first run of H12 counted imv in (10.11.3) as weak *non*-inversions. (10.11.2), as rendered and as implemented in `biword-commutation-algorithm/biword.py`, counts weak inversions x_i >= x_j. With the fix, (exc, den) and (des, maj) are jointly equidistributed on S_r for r <= 7, agreeing with `library/laws/maj-den-equidistribution.md`.
+4. H3 rule outcome: the stated rearrangement rule does not determine the matrix. The bottom-nondecreasing tie-break is the only one under which a is nonincreasing, and with it the bijection holds.
+5. H12: the printed (exc, den) insertion map of question 4) was implemented exactly as worded; it reproduces both worked examples. Two rescue readings were then tried (insert the displaced value at the end instead of at place i_j; cycle insertion of r after the chosen letter), plus 8 order/offset variants of the printed rule. None satisfies (**). Recorded as an obstruction; Han 1990b, which the problem cites, was not consulted (not among the pinned free sources).
+
+## Results
+
+| H | verdict | range |
+|---|---|---|
+| H1 | (10.1.2)-(10.1.5), Prop 10.1.1 both sums, the proof's recurrence, (10.1.7)-(10.1.9): all hold | k, n <= 14 / 9 / 6 as frozen |
+| H2 | Theorem 10.2.1: the bold-face map lands in the swapped class, is an involution and preserves the descent *set*; A_c is symmetric in the parts | 282,336 word-transposition pairs, r <= 4, |c| <= 8; symmetry |c| <= 9 |
+| H3 | Example 10.2.2 reproduces. The Verfahren is a weight-preserving bijection onto {(s', a, w) : s' + des w = s, s' >= a_1}; (10.2.1) holds exactly. **Underdetermined description**: "keep the order of equal-bottom columns, make the top row nonincreasing" leaves the order of equal tops with different bottoms open in 169,309 of 245,889 inputs; (10.2.4), which the proof says follows from the rule, is exactly the extra convention "equal tops, bottoms nondecreasing", and every other tie order makes a fail to be nonincreasing on all those inputs | r <= 3, |c| <= 6, s <= 5; (10.2.1) r <= 4, |c| <= 9, t-degree <= 8 |
+| H4 | (10.2.9) holds coefficientwise | r <= 3, |c| <= 7, s <= 6 |
+| H5 | (10.3.2), (10.3.3), (10.3.4); the marking argument (slot counts 1+s+c_1 / m-s-c_1, (10.3.5), (10.3.6), bijection onto 1-marked words); Example 10.3.2's labels and its whole table reproduce. **Prose slip**: p. 299 says the example has "eight green slots and two red slots"; it has 6 and 4, as the general count and the printed labels show | r <= 4 (r <= 3 for marking), |c| <= 7 |
+| H6 | (10.4.3) for each i and F_s = G_s (u;q)_{s+1} = 1 | r <= 3, t-degree <= 6, |c| <= 6 |
+| H7 | q-binomial theorem in Z[a][[u, q]] and its four specialisations (signs as rendered), both coefficient extractions | u-degree <= 7, q-degree <= 24; k, n <= 9 |
+| H8 | Problem 10.2.1 block swap (Bender-Knuth): semistandard, content swapped, involution | |lambda| <= 7, r <= 4 |
+| H9 | Problem 10.2.2 holds with the sequence counts of its own proof sketch, 10.2.3 and 10.2.4 hold. **Boundary defect**: read with (10.1.1), the L< factor q^{c_i}[c_i+s-1, c_i] is [-1, 0] = 0 at c_i = 0, s = 0, and the identity fails in exactly those 105 of 21,364 cases (e.g. r = 1, L< = {1}, c = 0: both sides should be 1). With [-1, 0] = 1 (one empty sequence) it holds everywhere; 10.2.3, which sums over all c including zeros, is unaffected | r <= 3, all U, |c| <= 6, s <= 6 |
+| H10 | 10.3.1 first recurrence holds. **Sign error**: the second recurrence as printed fails (826 cases, first at h = 1, c = (0, 0)); with the last term +q^{-c_r}(1-t)A_c(tq, q) it holds in every case. The corrected form follows from the factor (-q u_r; q)_s of 10.4.1 (derivation in the law record). 10.4.1 and 10.4.2 (with its exponential generating function) hold | r <= 4, |c| <= 6; 10.4.2 r <= 7 |
+| H11 | With i a descent of a standard tableau when i+1 lies in a strictly lower row (English), RSK gives Des w = Des Q, Problem 10.4.3 holds, and the chain of 10.4.4 closes through Cauchy | words |c| <= 7; |lambda| <= 6 |
+| H12 | Table, recurrence (*), (eul, sum) on SE_r, the (des, maj) slot insertion of 3), the (des, maj)-coding: all hold. **Role swaps**: (**) makes f the Eulerian and g the Mahonian statistic, but 2) says "(sum, eul)" (230 violations of (**) read literally, r <= 5), 1) indexes A_{r,s} by g and the q-exponent by f (the literal reading does not give the table), and 5) says f = sum, g = eul. All three are consistent once f and g are swapped there. Also the initial values "f_1 = g_1 = 1" contradict the table's A^1 = 1 at s = 0 (the single element has f = g = 0), and (**) writes f_{r-1}(w) for f_{r-1}(w') in its second case. **Refuted construction**: the (exc, den) insertion of 4), read exactly as worded and reproducing both worked examples, violates (**) (already psi_6(32541, 1) = 325641 raises exc from 2 to 3 with j = 1 <= s) and is not injective (psi_4(123, 1) = psi_4(213, 3) = 4123; 3,167 distinct images of 5,040 at r = 7). The conclusion survives: (exc, den) and (des, maj) are jointly equidistributed (r <= 7), so some psi with (**) exists; the printed one is not it, and Theta of 5) is undefined until it is repaired | r <= 7 to 9 |
+
+All slips are in the 2001 manuscript; whether the printed 2002 edition repeats them is unknown (the author's errata file has no chapter 10 entry).
+
+## Collision and rescoping (appended at integration)
+
+When PR #83 came to merge, master had gained #81 (claim `word-structures--acow10-q-calculus-statistics`, merged during this investigation). It covers sections 10.1-10.4 and Problems 10.1.1-10.4.2 with its own records, `library/laws/acow10-q-counting-and-equidistribution.md` and `library/constructions/acow10-macmahon-verfahren-and-insertion.md`. The two claims sit in different programmes with different mechanism IDs, so neither acquisition refused the other. At claim time (23:07 UTC) `brief` showed no live hold. The two code bases were written independently; neither read the other's records before finishing. Rather than land a duplicate record set, the planned records were withdrawn (they stay in this PR's first head, b267abd, as evidence) and the work was integrated as:
+
+- a **second reading** of #81's two records, appended to each. It agrees on everything #81 states, including the Problem 10.3.1 sign error, and adds three source points #81 did not record: the Verfahren's underdetermined wording, the slot count slip on p. 299, and the [-1, 0] boundary of Problem 10.2.2;
+- a new record, `library/laws/acow10-euler-mahonian-statistics.md`, for Problems 10.4.3, 10.4.4 and 10.5.1, which #81 did not examine;
+- the acow-10 surface row, 29 → 31 of 32 pages.
+
+The frozen hypotheses and verdicts above are unchanged.

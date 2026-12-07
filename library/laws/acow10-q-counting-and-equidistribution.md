@@ -101,3 +101,11 @@ Checked for every U, on r ≤ 3 with ‖c‖ ≤ 6 and on r = 4 with ‖c‖ ≤
 ## Relation to the rest of the chapter
 
 L2 gives A^{des,maj}_c in closed form. The chapter's second half builds the bijection Ψ with (exc, den) w = (des, maj) Ψ(w), so (exc, den) has the same closed form. The source stresses that no direct derivation of A^{exc,den} is known, which is why Ψ is needed; see [maj-den-equidistribution](maj-den-equidistribution.md).
+
+## Second reading (independent, 7 December 2026)
+
+Separately written code in `research/transformations-and-realisations/acow10-q-calculus/` (`check.py`, `check_problems.py`; results in `results.txt`, `results_problems.txt`) re-checked sections 10.1-10.4 and Problems 10.1.1-10.4.2 from the manuscript without reading this record. It reproduces every result above, including the refutation of Problem 10.3.1's large-letter recurrence and its sign correction (826 failing cases in its range, the repaired form holding in all). It also re-derives the correction from the factor (−q u_r; q)_s: (1 − q^{k+1}) g_{k+1} = (q^{k+1} − q^{s+1}) g_k for g_k = q^{C(k+1,2)}[s, k]. Beyond those, it checked the q-difference derivation of section 10.4 directly ((10.4.3) for each i, and F_s = G_s (u;q)_{s+1} = 1 to t-degree 6) and the q-binomial theorem of Problem 10.1.1 in Z[a][[u, q]].
+
+**A boundary point in Problem 10.2.2.** The L< factor is q^{c_i}[c_i + s − 1, c_i]. At c_i = 0, s = 0 it is [−1, 0], which is 0 under the chapter's own definition (10.1.1), though the sequence count it stands for is 1 (the empty sequence). Read with (10.1.1), the closed identity fails in exactly the 105 of 21,364 checked cases with s = 0 and some L< letter absent; the simplest is r = 1, letter 1 of kind L<, c = 0, where both sides should be 1. It holds everywhere once [−1, 0] is read as 1. The factorial form of 10.2.3 is unaffected.
+
+Problems 10.4.3, 10.4.4 and 10.5.1, not examined above, are recorded in [acow10-euler-mahonian-statistics](acow10-euler-mahonian-statistics.md).

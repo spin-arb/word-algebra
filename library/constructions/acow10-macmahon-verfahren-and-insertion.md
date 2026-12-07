@@ -77,3 +77,12 @@ All of these are reproduced by `check.py`.
 | U-Verfahren (Problem 10.2.2) as a bijection | source-stated, not constructed here | — |
 
 No second reader has checked P1-P3.
+
+## Second reading (independent, 7 December 2026)
+
+A concurrent investigation, `research/transformations-and-realisations/acow10-q-calculus/` (separately written code, `check.py`, results in `results.txt`), re-derived all three devices from the manuscript without reading this record. It agrees: the swap preserves the descent set and is an involution (282,336 word-transposition pairs, r <= 4, |c| <= 8); the Verfahren is a weight-preserving bijection with inverse (245,889 inputs, r <= 3, |c| <= 6, s <= 5); the slot lemma and the bijection onto 1-marked words hold (26,433 insertions), and Examples 10.2.2 and 10.3.2 reproduce. Two source points it adds:
+
+- **The Verfahren as worded is underdetermined.** The source says only that columns with the same bottom keep their order and that the top row becomes nonincreasing, then derives (10.2.4) from this. The order of equal tops with *different* bottoms is left free in 169,309 of those 245,889 inputs. The stable sort used above, from the order by letter, is exactly the extra convention "equal tops, bottoms nondecreasing" that (10.2.4) needs. Every other order of a tied block puts a descent under equal tops and makes a fail to be nonincreasing.
+- **Prose slip, p. 299.** The text introducing Example 10.3.2 says its word has "eight green slots and two red slots". It has 6 and 4, which is 1 + s + c_1 and m − s − c_1 with c_1 = 2, s = 3, m = 9. The printed labels 5 6 4 3 2 1 0 7 8 9 agree with 6 and 4.
+
+Standing of the second reading: computational evidence over the ranges given, not proof.

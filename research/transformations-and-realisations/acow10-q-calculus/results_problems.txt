@@ -1,0 +1,28 @@
+H7 q-binomial theorem in Z[a][[u,q]], u-degree<=7, q-degree<=24: ok []
+H7 the four special cases (e_q, E_q to q-degree 24; a=q^{k+1}, a=q^{-k} exactly for k,n<=9) and both extractions: ok []
+H8 Problem 10.2.1 block-swap map on SSYT: semistandard, content swapped, involution; |lambda|<=7, r<=4 (7263 tableau-transposition pairs): ok []
+H9 Problem 10.2.2 identity with the sequence counts of its proof sketch; r<=3, every U, |c|<=6, s<=6 (21364 cases): ok []
+H9 Problem 10.2.2 identity as printed with (10.1.1) (Gaussian binomial 0 outside 0<=k<=n): 105 failures of 21364: FAIL all failures have s = 0 and c_i = 0 for some i in L< : True; first [(0, ('L<',), (0,), 0), (0, ('L<', 'L<'), (0, 0), 0)]
+H9 Problem 10.2.2 identity with [-1, 0] read as 1 (empty sequence counted once): ok []
+H9 Problem 10.2.3 (factorial q-series form), r<=3, every U, |c|<=6, s<=5: ok []
+H9 Problem 10.2.4 (t = 1 limit), r<=2, every U, |c|<=6, q-degree<=24: ok []
+H10 Problem 10.3.1 first recurrence (letter h), 2<=r<=4, 1<=h<r, |c|<=6: ok []
+H10 Problem 10.3.1 second recurrence as printed (letter r, negative powers), 2<=r<=4, 1<=h<r, |c|<=6: FAIL [(1, (0, 0)), (1, (0, 1)), (1, (0, 2))]
+H10 Problem 10.3.1 second recurrence as printed fails in 826 cases; with the last term's sign changed to +q^(-c_r)(1-t)A(tq,q) it holds in all cases: ok []
+H10 Problem 10.4.1, 2<=r<=4, 1<=h<r, |c|<=6, s<=5: ok []
+H10 Problem 10.4.2 for r<=7 (all h), A^r_r = q-Eulerian (des, maj), and the exponential generating function to u-degree 7: ok []
+H11 RSK: Des(w) = Des(Q) with i a descent of Q iff i+1 lies in a strictly lower row (English); all words r<=3, |c|<=7 (3543): ok []
+H11 Problem 10.4.3 (t-extension) with that descent convention, all lambda with |lambda|<=6, every t-degree: ok []
+H11 Problem 10.4.4 chain: sum_lambda K_{lambda,c} s_lambda(1,...,q^s) = prod_i [c_i+s, s] (Cauchy), r<=3, |c|<=5, s<=4: ok []
+H12 Problem 10.5.1 table of A^r_{r,s}(q), r<=4: ok
+H12 recurrence (*) and its initial conditions, r<=9: ok []
+H12 (eul as Eulerian f, sum as Mahonian g) on SE_r has the (des, maj) distribution, r<=8: ok []
+H12 question 2): (**) for f = eul, g = sum, psi = append j; bijection; r<=8: ok []
+H12 question 2) read literally as (f, g) = (sum, eul): 230 violations of (**) for r<=5: FAIL
+H12 question 1) read literally (f indexes the q-exponent l, g the index s) reproduces the table: FAIL
+H12 question 4) worked examples psi_6(32541, 1) = 325641 and psi_6(32541, 3) = 526431: ok (3, 2, 5, 6, 4, 1) (5, 2, 6, 4, 3, 1)
+H12 question 3): (**) for (des, maj) with the slot labelling; bijection; r<=7: ok []
+H12 question 4): (**) for (exc, den) with the printed insertion map (which reproduces both worked examples): 8348 violations for r<=7; first [('g', 3, (2, 1), 1, (2, 3, 1))]: FAIL
+H12 question 4) printed map is not injective: images [(2, 2, 2), (3, 6, 6), (4, 21, 24), (5, 90, 120), (6, 485, 720), (7, 3167, 5040)] (distinct images, |S_r|); witness psi_4((1, 2, 3), 1) = psi_4((2, 1, 3), 3) = (4, 1, 2, 3): FAIL
+H12 question 4) conclusion: (exc, den) and (des, maj) have the same joint distribution on S_r, r<=7, so some psi with (**) exists (match statistic classes through the (des, maj) psi); the printed psi is not one: ok
+H12 question 5) the (des, maj)-coding is a bijection S_r -> SE_r with des = eul, maj = sum (f = eul, g = sum; printed 'f = sum, g = eul' is the swap); r<=7. Theta needs the (exc, den)-coding, which the printed psi does not provide: ok []
