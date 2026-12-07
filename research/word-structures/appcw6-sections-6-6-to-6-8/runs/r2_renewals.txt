@@ -1,0 +1,40 @@
+(a) p. 302 example: {'tat': [3, 14], 'tta': [7], 'aa': [10, 12]}
+    all occurrences: {'tat': [3, 5, 14], 'tta': [7, 16], 'aa': [9, 10, 11, 12]}
+
+(b) stationary competing-renewal rates: exact chain vs printed Lambda K vs derived system
+  M0 binary (1/3,2/3): 175 reduced families (q = 1..3, word lengths 1..3)
+    derived system = exact rate: 175/175
+    variant (delta on diagonal, printed index p) = exact rate: 119/175; among equal-length families: 109/109
+    printed Lambda K = exact rate: 14/175; printed Delta singular: 46
+    e.g. ['a', 'bb']: exact ['1/3', '4/15'], printed ['1/6', '1/6']
+    e.g. ['a', 'bbb']: exact ['1/3', '8/57'], printed ['11/30', '-1/30']
+    e.g. ['b', 'aa']: exact ['2/3', '1/12'], printed ['7/3', '-5/3']
+    q = 1 families where printed = exact: 14/14
+  M1 binary [[1,2],[3,1]]: 175 reduced families (q = 1..3, word lengths 1..3)
+    derived system = exact rate: 175/175
+    variant (delta on diagonal, printed index p) = exact rate: 119/175; among equal-length families: 109/109
+    printed Lambda K = exact rate: 14/175; printed Delta singular: 45
+    e.g. ['a', 'bb']: exact ['9/17', '8/85'], printed ['37/17', '-28/17']
+    e.g. ['a', 'bbb']: exact ['9/17', '8/357'], printed ['181/85', '-8/5']
+    e.g. ['b', 'aa']: exact ['8/17', '9/68'], printed ['23/17', '-15/17']
+    q = 1 families where printed = exact: 14/14
+  M1 ternary [[1,1,2],[2,1,1],[1,3,1]]: 6370 reduced families (q = 1..3, word lengths 1..3)
+    derived system = exact rate: 6370/6370
+    variant (delta on diagonal, printed index p) = exact rate: 4141/6370; among equal-length families: 3439/3439
+    printed Lambda K = exact rate: 39/6370; printed Delta singular: 2975
+    e.g. ['a', 'bb']: exact ['12/37', '8/111'], printed ['140/111', '-104/111']
+    e.g. ['a', 'cc']: exact ['12/37', '35/666'], printed ['181/111', '-145/111']
+    e.g. ['a', 'bbb']: exact ['12/37', '40/2331'], printed ['716/555', '-536/555']
+    q = 1 families where printed = exact: 39/39
+
+(c) mixed clumps (6.6.6) against brute force, M0 binary and M1 binary
+  M0 binary (1/3,2/3): 64 families; (n-l+1) sum y = E N^c exactly at n=11: 0; increment E N^c_(12) - E N^c_(11) = sum y: 0
+     (['aa', 'ab'], '7/3', None, '2/9', None)
+     (['aa', 'ba'], '7/3', None, '2/9', None)
+     (['aa', 'bb'], '23/9', '10', '2/9', '1')
+     (['aa', 'aba'], '275/243', None, '26/243', None)
+  M1 binary [[1,2],[3,1]]: 64 families; (n-l+1) sum y = E N^c exactly at n=11: 0; increment E N^c_(12) - E N^c_(11) = sum y: 0
+     (['aa', 'ab'], '63/17', None, '6/17', None)
+     (['aa', 'ba'], '63/17', None, '6/17', None)
+     (['aa', 'bb'], '73/34', '10', '7/34', '1')
+     (['aa', 'aba'], '135/68', None, '11/68', None)
