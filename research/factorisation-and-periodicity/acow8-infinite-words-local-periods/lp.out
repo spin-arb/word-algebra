@@ -1,0 +1,44 @@
+K0 Ex8.2.2 rho2 row	PASS	[2, 3, 1, 5, 2, 2, 8, 1, 3, 3, 1, 3, 2]
+K0 Ex8.2.2 rho1.6 row	PASS	[2, 3, 1, 5, 2, 2, 5, 1, 3, 3, 1, 3, 2]
+K0 Ex8.2.2 P,C	PASS	(8, [7], 5, [4, 7])
+K0 Ex8.2.10 l2 row	PASS	[1, 2, 2, 1, 3, 3, 2, 2, 1, 5, 3, 1, 3, 3]
+K0 Ex8.2.10 l2.65 row	PASS	[1, 2, 2, 3, 3, 3, 5, 5, 5, 5, 5, 8, 3, 3]
+K0 period(w)=8	PASS	
+K1 Prop8.3.2 Fibonacci external iff j=F_n-2, rho2=F_n	PASS	positions 0..196415 determined in prefix of length 317811; first bad []
+K2 Thm8.3.4/8.3.5/8.3.9/Cor8.3.10/Thm8.3.11 periodic: M2=U=P (one- and two-sided)	PASS	3007 primitive u; first bad []
+K3a eventually periodic non-periodic: a position without central square	PASS	3276 words; first bad []
+K3b unbordered factors of every length 1..40	FAIL	first bad [('a', 'ab', 4), ('a', 'aab', 5), ('a', 'abb', 5)]
+K3b' (supplement) an unbordered factor of length >= 40 in the prefix of length 200	PASS	3276 words; first bad []
+K3c least k (internal central square for all j>=k) <= |w|+|u|	PASS	max (k - |w| - |u|) = 0; first bad []
+K3d P <= L_phi2 and least h (left rep. order > phi^2 internal, points >= h) <= |w|+3|u|+1	PASS	max (h - |w| - 3|u|) = 0 (1-indexed points); first bad []
+K4 rows (n, period of (ba^n)^omega, least k with internal central square at all j>=k): [(1, 2, 1), (2, 3, 1), (3, 4, 1), (4, 5, 1), (5, 6, 1), (6, 7, 1), (7, 8, 1), (8, 9, 1), (9, 10, 1), (10, 11, 1), (11, 12, 1), (12, 13, 1)]
+K4 Rem8.3.15 printed 'period n'	FAIL	observed period n+1 for every n
+K4 Rem8.3.15 printed 'k is 2'	FAIL	[1]
+K5 rows (n, L_phi2, least 1-indexed point h, same 0-indexed, shortest w): [(1, 4, 7, 6, 4), (2, 4, 11, 10, 8), (3, 4, 11, 10, 12), (4, 4, 11, 10, 16), (5, 4, 11, 10, 20), (6, 4, 11, 10, 24), (7, 4, 11, 10, 28), (8, 4, 11, 10, 32), (9, 4, 11, 10, 36), (10, 4, 11, 10, 40), (11, 4, 11, 10, 44), (12, 4, 11, 10, 48)]
+K5 Rem8.3.19 L_phi2(x_n)=4 and |w|=4n	PASS	
+K5 Rem8.3.19 k=14 suffices (1-indexed points)	PASS	least h by n: [7, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11]
+K6 Ex8.3.6 order >= 2-2/(n+1) at every position (one- and two-sided)	PASS	first bad []
+K6 rho_{2-eps}(y_m, junction after v_n): m, eps, [(n, rho)] (1, '1/2', [(1, 4), (2, 8), (3, 12), (4, 16), (5, 20), (6, 24), (7, 28), (8, 32)])
+K6 rho_{2-eps}(y_m, junction after v_n): m, eps, [(n, rho)] (1, '1/5', [(1, 5), (2, 64), (3, None), (4, None), (5, None), (6, None), (7, 'unknown'), (8, 80)])
+K6 rho_{2-eps}(y_m, junction after v_n): m, eps, [(n, rho)] (2, '1/2', [(2, 8), (3, 12), (4, 16), (5, 20), (6, 24), (7, 28), (8, 32), (9, 36)])
+K6 rho_{2-eps}(y_m, junction after v_n): m, eps, [(n, rho)] (2, '1/5', [(2, 11), (3, None), (4, None), (5, None), (6, None), (7, None), (8, 80), (9, 90)])
+K6 rho_{2-eps}(y_m, junction after v_n): m, eps, [(n, rho)] (3, '1/2', [(3, 12), (4, 16), (5, 20), (6, 24), (7, 28), (8, 32), (9, 36), (10, 40)])
+K6 rho_{2-eps}(y_m, junction after v_n): m, eps, [(n, rho)] (3, '1/5', [(3, 19), (4, None), (5, None), (6, None), (7, None), (8, 80), (9, 90), (10, 100)])
+K6 rho_{2-eps}(y_m, junction after v_n): m, eps, [(n, rho)] (4, '1/2', [(4, 16), (5, 20), (6, 24), (7, 28), (8, 32), (9, 36), (10, 40), (11, 44)])
+K6 rho_{2-eps}(y_m, junction after v_n): m, eps, [(n, rho)] (4, '1/5', [(4, 29), (5, None), (6, None), (7, None), (8, 80), (9, 90), (10, 100), (11, 110)])
+K6b y_1: last position without internal order >= 2-2/(n+1): -1; least internal period at the junction after v_n: [(1, 2), (2, 6), (3, 12), (4, 20), (5, 30), (6, 42), (7, 56), (8, 72)]
+K6b y_2: last position without internal order >= 2-2/(n+1): -1; least internal period at the junction after v_n: [(2, 6), (3, 12), (4, 20), (5, 30), (6, 42), (7, 56), (8, 72), (9, 90)]
+K7 one-sided abbb..., position 0: (alpha, rho_alpha) [('11/10', 3), ('3/2', 4), ('19/10', 20), ('2', None), ('5/2', None)]
+K7 'abbb... has no central repetition of any order alpha>1 at position 0'	FAIL	[('11/10', 3), ('3/2', 4), ('19/10', 20), ('2', None), ('5/2', None)]
+K7 two-sided ...bbabb..., cuts adjacent to a: (cut, alpha, rho_alpha) [('cut before a', '11/10', 3), ('cut before a', '3/2', 4), ('cut before a', '19/10', 20), ('cut before a', '2', None), ('cut before a', '5/2', None), ('cut after a', '11/10', 3), ('cut after a', '3/2', 4), ('cut after a', '19/10', 20), ('cut after a', '2', None), ('cut after a', '5/2', None)]
+K7 '...bbabb... has no central repetition of any order alpha>1 at the two cuts beside a'	FAIL	
+K7 statements hold for alpha >= 2	PASS	
+K8 Thm8.3.7 tightness a^m b a^omega: order >= 2-1/m at every checked position	PASS	first bad []; not recurrent since b occurs once
+K8b any one-sided word: a central repetition of every order alpha<2 at every position	PASS	300 random ternary prefixes, j<30, alpha in 3/2,19/10,39/20; first bad []
+K9 Prob8.3.3 Fibonacci: (eps, last j < J without internal central rep. of order >= 2-eps, max internal rho after it, J) [('1/2', 3, 5, 20000), ('1/5', 11, 13, 20000), ('1/10', 19, 21, 20000)]
+K9 Prob8.3.4 Fibonacci: (eps, last 1-indexed point <= J without internal left rep. of order >= phi^2-eps, J) [('1/2', 15, 20000), ('1/5', 130, 20000), ('1/10', 355, 20000)]
+K9 Fibonacci: points <= 3000 without internal left rep. of order > phi^2: 164, last 2584
+K10 Thm8.3.7 forward: square at every determined position (Fibonacci, Thue-Morse)	PASS	Fibonacci 196416 positions, Thue-Morse 8192 positions
+K11 (P, longest factor of a binary P-periodic word with smaller period): [(2, 1), (3, 3), (4, 5), (5, 7), (6, 9), (7, 11), (8, 13), (9, 15), (10, 17)]
+K11 Prob8.3.1 no factor of length 2P-1 with period < P; sharp value 2P-3	PASS	
+FAILED: ['K3b unbordered factors of every length 1..40', "K4 Rem8.3.15 printed 'period n'", "K4 Rem8.3.15 printed 'k is 2'", "K7 'abbb... has no central repetition of any order alpha>1 at position 0'", "K7 '...bbabb... has no central repetition of any order alpha>1 at the two cuts beside a'"]
