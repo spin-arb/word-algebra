@@ -1,0 +1,12 @@
+claim: transformations-and-realisations--appcw5-network-expressions
+by: claude-code
+outcome: done
+evidence: research/transformations-and-realisations/appcw5-network-expressions/ (LOG.md, findings.tsv, netexpr.py, netexpr.out, tiling_meets.py, tiling_meets.out); library/constructions/star-expression-occurrence-extension.md; library/laws/star-and-clique-models.md; library/constructions/substring-parsimony-table.md; frontier/surface.tsv (appcw-5)
+
+**What was asked:** A preference-swarm take on Lothaire II.3, II.12 or III.5. III.5 (inference of network expressions) had no record at all, so it got a first pass.
+**What I found:** Star-model motif inference (Speller, Mitra-count) is one local construction: carry the occurrence positions layered by Hamming distance and update them letter by letter. The update rule and the soundness of quorum pruning are proved, and the repaired recursion agrees with brute force on about 3.7 million instances. As printed, the rule has two defects. Line 8 (p. 236) also counts occurrences that end at the end of the word; the shortest failure is w = aa, d = 1, which reports aa twice. The occurrence union on p. 235 starts at distance 1 and so drops exact matches. Star solutions embed in clique solutions at twice the distance, and 2d is tight. The converse fails: {ACAC, AGAG, ATAT} has no centre within distance 1. The book's remark that AAAA is not a solution in its Steiner example is false, since AAAA has 5 one-occurrences. In the tiling-motif example on p. 245, the three printed basis motifs each occur only once in the printed word. Footprinter's table recursion is proved and checked exhaustively on small trees.
+**What changed:** Three library records, the investigation directory, and surface row appcw-5: documented 67% (16 of 24 pages), with the verified set and its basis in the LOG.
+**What's next:** Satellite (pp. 245-247) checked against the (P1)-(P3) train definitions; Smile's first version as Speller restricted to a spacer window; the spacer and basis definitions (pp. 240-245); a check of the 2005 printing and of the cited tiling-motif paper for the p. 245 example.
+**Caveats:** Checks are finite. Proofs here have no second reader. Printed locators are unknown. The intended reading of "d/2" on p. 233 is unknown; the record gives the computed table at explicit distances instead.
+**Incidents:** none
+**Utility:** 3 | A chapter with no records becomes two-thirds located, with a proved reusable inference construction and four located defects in the printed text.
