@@ -1,0 +1,48 @@
+PASS 10.1.4.1 Fibonacci prefix
+PASS 10.1.4.2 Tribonacci prefix
+PASS 10.1.4.3 Thue-Morse prefix
+PASS 10.1.4.4 Rudin-Shapiro letters prefix
+PASS 10.1.4.4 Rudin-Shapiro +-1 prefix
+PASS 10.1.4.5 paperfolding letters prefix
+PASS 10.1.4.5 paperfolding prefix
+PASS Prop 10.1.5 on TM
+PASS Prop 10.1.5 on RS
+PASS Prop 10.1.5 on PF
+PASS TM = parity of binary digit sum
+PASS RS = (-1)^(# overlapping 11 blocks)
+PASS PF: z_4n=0, z_4n+2=1, z_2n+1=z_n
+PASS PF = lim P^j(0), P(w) = w 0 complement(reverse w) (left to the reader, p. 487)
+PASS 10.2.3 2-kernel of TM has 2 members (k<=6, 256 terms)  got 2
+PASS 10.2.3 2-kernel of RS has 4 members (k<=6, 256 terms)  got 4
+PASS 10.2.3 2-kernel of PF has 4 members (k<=6, 256 terms)  got 4
+PASS 10.2.3 RS kernel = {v, v_2n+1, -v, -v_2n+1}
+PASS 10.2.3 PF kernel = {0, 1, z, z_2n}
+INFO 2-kernel sizes of the Fibonacci word for k <= 0..6 (first 128 terms): [1, 3, 7, 15, 31, 63, 127]
+INFO 2-kernel sizes of the Tribonacci word for k <= 0..6 (first 128 terms): [1, 3, 7, 15, 31, 63, 127]
+INFO TM at 2^n: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] ; at 2^n-1: [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+INFO RS at 2^n: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] ; at 2^n-1: [1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1]
+INFO PF at 2^n: [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] ; at 2^n-1: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+PASS TM*PF via FFT agrees with the direct sum on 2000 terms
+PASS Prop 10.2.12(iii) TM*PF over F_2: kernel sizes stabilise by k <= 10 (48 terms)  [1, 3, 7, 13, 22, 31, 34, 36, 36, 36, 36]
+PASS Lemma 10.2.13 counterexample: [[0,1],[1,0]] is non-negative column-stochastic and its powers alternate
+PASS Prop 10.2.15 proof step: (1/2^n) #b in prefix 2^n need not converge (a->ab, b->cc, c->bb)  last values 0.6667 0.3333
+INFO a->ab,b->cc,c->bb: #b/2^n for n=16..20: ['21845/65536', '87381/131072', '87381/262144', '349525/524288', '349525/1048576']
+INFO frequency of 1 in first 16384 terms of TM: 0.50000
+INFO frequency of 1 in first 16384 terms of PF: 0.49994
+INFO frequency of 1 in first 16384 terms of RS: 0.50391
+PASS 10.3.2 (1+X)^3 F^2 + (1+X)^2 F + X = 0 over F_2 (to X^4096)
+PASS PF series satisfies (1+X)^4 F + X(1+X)^4 F^2 + X^2 = 0 over F_2 (derived here, to X^4096)
+PASS Lemma 10.3.2 over F_2 (A = sum X^r lambda_r(A)^q; lambda_r(A^q B) = A lambda_r(B))
+PASS Lemma 10.3.2 over F_3 (A = sum X^r lambda_r(A)^q; lambda_r(A^q B) = A lambda_r(B))
+PASS Lemma 10.3.2 over F_5 (A = sum X^r lambda_r(A)^q; lambda_r(A^q B) = A lambda_r(B))
+PASS Catalan series mod 2 = [n+1 is a power of 2] (C = 1 + X C^2 over F_2)
+PASS its 2-kernel is finite on the tested range (Christol, algebraic => automatic)  [1, 2, 3, 3, 3, 3, 3]
+FAIL Problem 10.4.1 as printed: gcd(q^m-1, q^n-1) = gcd(m, n)  the true identity is gcd = q^gcd(m,n) - 1 (verified q<=5, m,n<=24): True; printed form fails e.g. q=2,m=n=2: gcd(3,3)=3 != 2
+PASS Thm 10.4.2: c(q^n - 1) = d(n) for q in 2..5, n <= 15
+PASS Problem 10.5.1h: psi_k(n) = sum_{d|n} mu(d) k^(n/d) (brute force, k=2 n<=10, k=3 n<=7)
+PASS Prop 10.5.1: psi_k(n)/k = mu(n) mod p for every prime p | k (n < 60)
+PASS Problem 10.5.1f-g: squarefree density near 6/pi^2 (x = 10^6)  0.607926 vs 0.607927
+PASS Thue-Morse has no overlap starting before 256 of period < 128 (so Thm 10.6.3 does not apply to it)
+PASS Thm 10.6.3 hypothesis holds for the Rudin-Shapiro (0/1) word (an overlap occurs)  position, |w| = (0, 1)
+PASS Thm 10.6.3 hypothesis holds for the paperfolding word (an overlap occurs)  position, |w| = (7, 1)
+SUMMARY fails: ['Problem 10.4.1 as printed: gcd(q^m-1, q^n-1) = gcd(m, n)']

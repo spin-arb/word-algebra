@@ -1,0 +1,34 @@
+== Examples 1.5.6-1.5.12 ==
+PASS Example 1.5.6: both transducers of Fig. 1.29 realise the Fibonacci morphism (p. 41)
+PASS Example 1.5.7: abbaba -> aabbab (p. 41)
+PASS Fig. 1.30 left realises the right shift on words ending with a (and eps)
+PASS Fig. 1.30 right realises the left shift on words beginning with a (and eps)
+PASS right shift composed with left shift = identity on words ending with a plus eps (p. 42)
+REFUTED Example 1.5.8: the right shift composed with itself is the right 2-shift on words ending with aa (p. 42): its domain also contains the word a (a -> a), which does not end with aa
+PASS repair: domain = words ending with aa, plus a and eps
+INFO the composed transducer has 4 states; Fig. 1.31 shows 4
+PASS Example 1.5.9: the output automaton of Compose({(eps,ab)}, F) recognises {aba} (p. 43)
+PASS Example 1.5.10: Fig. 1.33 realises the left shift on words beginning with a (p. 44)
+PASS Example 1.5.12: ToSequentialTransducer on Fig. 1.30 right terminates with the 2 states {(eps,0)}, {(a,0),(b,1)} of Fig. 1.35 and realises the left shift (pp. 47-48): states [[('', 0)], [('a', 0), ('b', 1)]]
+== twinning property (p. 45) ==
+PASS counterexample transducer realises a function and that function is sequential
+PASS standard twinning (equal delays) holds on it
+REFUTED the twinning property as printed (v', v'' conjugate and u'v'v'... = u''v''v''...) holds on it: twin paths (u, v, q, q', u', v', u'', v'') = ('a', 'b', 'q2', 'q1', '', '', 'a', ''): v' = v'' = eps but u' != u''
+PASS ToSequentialTransducer terminates on it and realises the function: 3 states
+PASS Fig. 1.34 with initial and terminal states {0, 3} realises the circular right shift on all words (p. 46)
+PASS Example 1.5.11: the circular right shift violates the twinning property (both forms): standard violation ('a', 'a', 2, 0, 'b', 'a', 'a', 'a')
+PASS ToSequentialTransducer does not terminate within 60 states on Fig. 1.34 (p. 46)
+== composition of sequential transducers (p. 45) ==
+REFUTED composite with initial state (i', i) and initial prefix lam'(i'*lam) realises the composition (p. 45): S has initial prefix b; counterexamples (x, printed, true) [('a', 'yx', 'yz'), ('b', 'yy', 'yw'), ('aa', 'yxx', 'yzz')]
+PASS repair: initial state (i'.lam, i)
+PASS repaired composition on 600 random sequential pairs, inputs <= 6
+== normalisation and minimisation (pp. 48-50) ==
+PASS left of Fig. 1.36 (read from Y0, Y1 of p. 49) realises the Fibonacci morphism
+PASS Example 1.5.13: successive P are (0,0), (eps,b), (eps,b) (p. 49): [(None, None), ('', 'b'), ('', 'b')]
+PASS normalised transducer: 0 -a|ab-> 1, 0 -b|a-> 0, 1 -a|ab-> 1, 1 -b|a-> 0, T = eps, realising the same function (right of Fig. 1.36): {(0, 'a'): ('ab', 1), (0, 'b'): ('a', 0), (1, 'a'): ('ab', 1), (1, 'b'): ('a', 0)}
+PASS Example 1.5.14: states 0 and 1 have equal outputs and terminal values, so minimisation merges them into Fig. 1.29 left
+REFUTED greatest fixed point of X = MX + N, with M[p,q] the lcp of parallel edge outputs, equals the lcp of X_p (random trim sequential transducers; lcp over outputs of inputs <= 2n+4) (p. 49): wrong on 86 states over 428 transducers; e.g. (delta, T, p, fixed point, lcp) ({(0, 'a'): ('', 0), (0, 'b'): ('ba', 0)}, {0: 'a'}, 0, 'a', '')
+REFUTED minimal case: p -a|ab-> q, p -b|a-> q, T(q) = a has X_p = {aba, aa}, lcp a: printed fixed point gives P[p] = aa
+PASS repair: Y_p = lcp over edges (p, a, v, q) of v X_q, and N_p, equals the lcp of X_p
+PASS NormalizeTransducer with the repaired P preserves the realised function
+== 0 unexpected failures ==

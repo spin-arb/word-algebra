@@ -1,0 +1,51 @@
+== (a) epsilon-free composition, pseudo-code p. 202 vs definition 4.2.1
+Figure 4.1(c): computed edges == rendered edges: True | final True | states 7
+Figure 4.1: composite relation == 4.2.1 on all inputs of length <= 7 : True
+random cyclic epsilon-free transducers, counting semiring, |x| <= 5: 0 disagreements in 3000 instances
+== (b) composition with epsilons: naive, filter as printed, filter with self-loops
+Figure 4.2 machines (fourth/fifth states of the upper machine read as 3, 4):
+  definition 4.2.1: {('abcd', 'dea'): 1}
+  naive generalisation: {('abcd', 'dea'): 5}
+  filter, printed relabelling only: {}
+  filter with epsilon self-loops: {('abcd', 'dea'): 1}
+  naive epsilon paths (1,1)->(3,2): 5
+random acyclic transducers with epsilons, counting semiring, 4000 instances; instances whose relation differs from 4.2.1: {'naive': 620, 'printed': 2043, 'loops': 0}
+  smallest naive failure (2 edges): T1=[(0, '', '', 2, 2)] I={0: 3} F={2: 3, 1: 2}; T2=[(0, '', 'b', 3, 1)] I={0: 1} F={1: 2}
+  smallest printed failure (2 edges): T1=[(0, '', '', 3, 1)] I={0: 2} F={0: 3, 1: 1}; T2=[(0, '', '', 2, 1)] I={0: 3} F={0: 2}
+  T1 = one edge a:eps, T2 = identity on the empty word: definition {('a', ''): 1} | printed {} | with loops {('a', ''): 1}
+== (c) Proposition 4.2.1 as an interchange (Eckmann-Hilton) law
+  |K|=2: 4 unital operations, 4 ordered pairs satisfy 4.2.4; equal with equal units 4, commutative 4, associative 4
+  |K|=3: 243 unital operations, 27 ordered pairs satisfy 4.2.4; equal with equal units 27, commutative 27, associative 27
+== (d) weighted determinization over the tropical semiring
+Figure 4.4(a)->(b): subsets {0: [(0, 0)], 1: [(1, 0), (2, 1)], 2: [(3, 0)]}
+  edges [(0, 'a', 'a', 1, 1), (1, 'b', 'b', 3, 1), (1, 'c', 'c', 5, 2), (1, 'd', 'd', 7, 2)] final {2: 0}
+Figure 4.4(c): twins False unambiguous True | determinization with cap 40 halted: False
+random trim unambiguous automata (<=4 states, {a,b}, weights 0..3), cap 80 subsets:
+  twins=False halted=False: 4
+  twins=True  halted=True : 3228
+  halted outputs not equivalent to input on strings of length <= 6: 0
+  example twins=False halted=False: [(0, 'a', 'a', 1, 1), (0, 'a', 'a', 3, 3), (0, 'b', 'b', 2, 1), (1, 'a', 'a', 3, 3), (1, 'b', 'b', 0, 1), (3, 'a', 'a', 1, 1), (3, 'b', 'b', 2, 3)] final={0: 1, 1: 3}
+  example twins=True halted=True: [(0, 'a', 'a', 0, 0)] final={0: 1}
+== (e) weight pushing
+Figure 4.5(a)->(b) tropical: d = {0: 0, 1: 0, 2: 4, 3: 0} | edges [(0, 'a', 0, 1), (0, 'b', 1, 1), (0, 'c', 5, 1), (0, 'd', 4, 2), (0, 'e', 5, 2), (1, 'e', 0, 3), (1, 'f', 1, 3), (2, 'e', 0, 3), (2, 'f', 1, 3)] | init {0: 0} final {3: 0}
+Figure 4.5(a)->(c) probability: d = {0: '15', 1: '1', 2: '9', 3: '1'} | edges [(0, 'a', '0', 1), (0, 'b', '1/15', 1), (0, 'c', '1/3', 1), (0, 'd', '0', 2), (0, 'e', '3/5', 2), (1, 'e', '0', 3), (1, 'f', '1', 3), (2, 'e', '4/9', 3), (2, 'f', '5/9', 3)] | init {0: '15'} final {3: '1'}
+  Figure 4.5(c): states whose outgoing weights do not sum to 1 / with final weight included: (1, 0)
+Figure 4.6(a) pushed in probability: init {0: '459/5'} edges [(0, 'a', '1/51', 1), (0, 'b', '2/51', 1), (0, 'c', '1/17', 1), (0, 'd', '20/51', 2), (0, 'e', '25/51', 2), (1, 'e', '4/9', 3), (1, 'f', '5/9', 3), (2, 'e', '4/9', 3), (2, 'f', '5/9', 3)]
+Figure 4.6(a) pushed in max-times: init {0: '25'} edges [(0, 'a', '1/25', 1), (0, 'b', '2/25', 1), (0, 'c', '3/25', 1), (0, 'd', '4/5', 2), (0, 'e', '1', 2), (1, 'e', '4/5', 3), (1, 'f', '1', 3), (2, 'e', '4/5', 3), (2, 'f', '1', 3)]
+one state, final weight 1, loop a/(1/2): d = 2; pushed loop weight = 1/2, pushed final weight = 1/2; outgoing sum = 1/2
+random trim automata (trop; cyclic): 2599 instances; path weight changed 0; some state with outgoing sum != 1: 2219; some state with outgoing (+) final != 1: 0
+random trim automata (prob; acyclic): 2565 instances; path weight changed 0; some state with outgoing sum != 1: 2565; some state with outgoing (+) final != 1: 0
+== (f) weighted minimization
+Figure 4.5(a) minimized (tropical): 3 states; [(0, 'a', 'a', 0, 1), (0, 'b', 'b', 1, 1), (0, 'c', 'c', 5, 1), (0, 'd', 'd', 4, 1), (0, 'e', 'e', 5, 1), (1, 'e', 'e', 0, 2), (1, 'f', 'f', 1, 2)] init {0: 0} final {2: 0}
+  without pushing: 4 states
+  Figure 4.5(d) as rendered equivalent to 4.5(a): False | strings of A missing from the rendered (d): ['de', 'df', 'ee', 'ef']
+Figure 4.6(a) minimized via pushing in probability: 3 states, 7 edges; equivalent over probability on |x|<=3: True
+Figure 4.6(a) minimized via pushing in max-times: 3 states, 7 edges; equivalent over probability on |x|<=3: True
+random trim deterministic tropical automata: 2747; minimized not equivalent (|x|<=6): 0; minimal size changed by a random redistribution of weights: 0; pushing strictly reduced the minimal size: 8
+Proposition 4.2.6 proof, merging two equivalent final sinks: 3 states/2 edges -> 2 states/2 edges
+== (g) context-dependency transducer (pp. 218-219), P = {p, q}
+  states 7 transitions 18
+  phone strings of length 0..7: 255; inverse image differs from the unique expected triphone sequence (none for the empty string): 0
+  inverse at the initial state: transitions per input phone {'p': 3, 'q': 3}
+== Figure 4.7(b), back-off state 2
+  -ln(2/4), -ln(1/4): 0.693 1.386 | sum of exp(-w) including the final weight: 1.0002
