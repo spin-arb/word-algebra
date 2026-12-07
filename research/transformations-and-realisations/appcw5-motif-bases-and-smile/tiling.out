@@ -1,0 +1,20 @@
+self-test FABCXFADCYZEADCEADC: basis ['ADC', 'EADC', 'FA.C'] (paper: ADC, EADC, FA.C); L(A.C) = [1, 6, 12, 16] (paper {1,6,12,16}); A.C irredundant: True (paper: yes); merges 4,5,6,10,11,15 = ['EADC', 'FA.C', 'ADC', 'ADC', 'A.C', 'A.C']
+self-test ATATATATA: basis ['ATATATA'] (paper: ATATATA); irredundant ['A', 'ATA', 'ATATA', 'ATATATA'] (paper: A, ATA, ATATA, ATATATA)
+self-test COMMITTEE: M..T.E maximal True (paper: yes); M....E maximal False ; T.E maximal False (paper: neither); L(T.E) = [5, 6] (paper {5,6})
+p. 245 example, w = ATATACTATCAT
+  maximal motifs: 8
+  tiling basis: [('A....C', [0, 4]), ('ATA...T', [0, 2]), ('TA..AT', [3, 6]), ('TAT..T', [1, 6])]
+  irredundant basis: ['A....C', 'AT', 'ATA...T', 'T', 'TA..AT', 'TAT..T']
+  x1 = ATA...TAT: occurrences [0]; maximal False
+  x2 = ATAT..T: occurrences [0]; maximal False
+  x3 = TATA..AT: occurrences [1]; maximal False
+  ATA...T = ATA...T: occurrences [0, 2]; maximal True
+  printed generation: meet of x1 and x2 aligned at 0 = ATA...T
+  checks: {'merges_not_maximal': [], 'basis_not_in_merges': [], 'size_ge_n': False, 'occ_total_ge_2n': False, 'basis_not_in_irredundant': [], 'size_gt_period': False}
+  one-edit neighbours (alphabet ACGT) in which all three printed motifs repeat and form the basis: []
+  one-edit neighbours in which all three printed motifs repeat: []
+words over ACT of length 12 with basis exactly x1, x2, x3: 0 []
+words over ACT of length 13 with basis exactly x1, x2, x3: 0 []
+offset consequence violations, {a,b} lengths 1..9: 0
+alphabet ab, all lengths 1..14: {'words': 32766, 'max_size_at_N': 10, 'max_occ_at_N': 21, 'max_maximal_at_N': 97}
+alphabet abc, all lengths 1..9: {'words': 29523, 'max_size_at_N': 6, 'max_occ_at_N': 12, 'max_maximal_at_N': 16}
