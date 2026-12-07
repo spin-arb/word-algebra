@@ -1,0 +1,45 @@
+== p. 231: Steiner example, w = AAAAAACAC, k = 4, d = 1, q = 4
+  ACAA: positions [0, 1, 2, 5] (4 occurrences); solution at q=4: True
+  AAAC: positions [0, 1, 2, 3, 5] (5 occurrences); solution at q=4: True
+  AAAA: positions [0, 1, 2, 3, 4] (5 occurrences); solution at q=4: True
+  all solutions at q=4: ['AAAA', 'AAAC', 'AACA', 'ACAA']
+  occurrences of ACAA: ['AAAA', 'AAAA', 'AAAA', 'ACAC']; Steiner strings (over A,C): ['AAAA'] with total 2; ACAA total 4
+  occurrences of AAAC: ['AAAA', 'AAAA', 'AAAA', 'AAAC', 'ACAC']; Steiner strings (over A,C): ['AAAA'] with total 3; AAAC total 4
+== p. 233: clique versus star
+  pairwise distances: {('ACAC', 'AGAG'): 2, ('ACAC', 'ATAT'): 2, ('AGAG', 'ATAT'): 2}
+  clique at edge threshold 1 (Winnower d = 0.5): all three pairwise <= 1: False
+  clique at edge threshold 2 (Winnower d = 1.0): all three pairwise <= 2: True
+  star centres Y in A^4 within distance 0 of all three: 0 []
+  star centres Y in A^4 within distance 1 of all three: 0 []
+  star centres Y in A^4 within distance 2 of all three: 16 ['AAAA', 'AAAC', 'AAAG', 'AAAT', 'ACAA', 'ACAC']
+  four words, star distance 1, q = 3: 0 solutions; max occurrences None; ACAG -> None; AbAc (b != c) solutions 0 of 12, counts []
+  four words, star distance 2, q = 3: 26 solutions; max occurrences 4; ACAG -> 4; AbAc (b != c) solutions 12 of 12, counts [3, 4]
+== Law: a star solution's occurrences are pairwise within 2d (clique at Winnower parameter d); converse fails
+  star expressions checked: 11694 with an occurrence pair beyond 2d: 0
+== Quorum pruning is sound: count(xa) <= count(x) for positional counting
+pairs checked: 948699 violations of occ(xa) subset occ(x): 0
+== V_H(d,k) bound: words at Hamming distance <= d from a fixed word, vs k^d |A|^d
+  exact ball size sum_{i<=d} C(k,i)(|A|-1)^i never exceeds k^d |A|^d for |A|<=4, k<=6, d<=3 (no failures printed above)
+== Speller recursion vs brute force (single word, positions)
+instances (w,k,d,q): 233388
+repaired recursion disagreements: 0
+printed line 8 (literal) output-set disagreements: 41794
+  shortest witness (w,k,d,q, false outputs, missed outputs): ('aa', 2, 1, 2, ['aa'], [])
+printed occ_x = union_{i=1..d} disagreements: 181868
+  shortest witness (w,k,d,q, false outputs, missed outputs): ('a', 1, 0, 1, [], ['a'])
+== Speller on a set of words (quorum counts words) vs brute force
+instances: 3473907 disagreements: 0
+== Footprinter table recursion (p. 238) vs brute-force minimum over all labellings
+  instances: 240 disagreements: 0
+== p. 245: tiling-motif example w = ATATACTATCAT ('.' is the don't care)
+  x1 = ATA...TAT: occurrence positions [0]
+  x2 = ATAT..T: occurrence positions [0]
+  x3 = TATA..AT: occurrence positions [1]
+  TAT: occurrence positions [1, 6]
+  TA: occurrence positions [1, 3, 6]
+  AT: occurrence positions [0, 2, 7, 10]
+  ATA...T: occurrence positions [0, 2]
+  letterwise meet of x1 and x2 aligned at 0 (trailing don't cares stripped): ATA...T
+  x1 maximal (no specialisation or one-symbol/gapped extension keeps its occurrence list): False
+  x2 maximal (no specialisation or one-symbol/gapped extension keeps its occurrence list): False
+  x3 maximal (no specialisation or one-symbol/gapped extension keeps its occurrence list): False
