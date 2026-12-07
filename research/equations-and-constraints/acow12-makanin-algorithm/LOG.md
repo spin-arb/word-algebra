@@ -52,3 +52,20 @@ Family for H7-H10: equations over variables {x, y, z} and constants {a, b} (each
 ## Results
 
 (appended after the runs; the frozen text above is unchanged)
+
+Runs: `python3 check.py` (H1-H6, H10 in `runs/h1-h6-h10.txt`; H7 in `runs/h7.txt`; H8 and H9 in `runs/h8-h9.txt`), `python3 mutants.py` (`runs/mutants.txt`). Total CPU about 7 minutes, inside the 20-minute budget.
+
+- **Implementation correction before the recorded runs.** The first H8 run read convexity as a comparison of left(x_p) with left(x_{p+1}), as the text layer prints it (the overbar is lost). It failed Lemma 12.3.25 at xxx = yyxy, v = a^9. The page image of p. 368 shows left(xbar_p) ≥ left(x_{p+1}). The implementation was corrected to the printed definition and every recorded run uses it. The failure was a misreading, not a source defect. It is kept as a mutant: the misreading is caught on that witness and not caught at d <= 4.
+- H1 passes. The printed 32-letter word is sigma(x_5). Exp is 1 for n = 0, 1.
+- H2 passes.
+- H3 passes in all parts: a concrete 4-element model with zero ab, the relations holding and preserved, t(S) = 2, q(S) = 1, c(S) = 2, the constraints unions of classes, the sample and the family, the normal forms, and the linear system.
+- **H4 fails.** v = ababaabbabab has exp(v) = 2 and exp(vv) = 5, with (ba)^5 across the midpoint. Diagnostic: exp(vv) - 2 exp(v) <= 1 over binary words of length <= 14. Repair, proved in library/laws/makanin-exponent-of-periodicity.md: exp(vv) <= 2 exp(v) + 1, which is sharp. The printed exp(B) <= 2 e(c(S), d) of Example 12.3.30 (p. 380) is thereby unjustified as argued. Whether it holds is `unknown`; 2 e + 1 is proved.
+- H5 passes on all 4,224 sequences, 1,832 of which have an extension.
+- **H6: printed defect.** The left values agree exactly. The brick (x_6, 11, xbar_6, 12) should be (x_6, 11, xbar_6, 13); confirmed on a 220-dpi image of p. 366. The corrected system is solved by vv.
+- H7 passes. Property 1 was checked on 44,422 (equation, solution) pairs for d <= 6. Property 2 was checked on 1,270 models of length <= 9 for d <= 4 only. Property 2 for d = 5, 6 is `unknown` (budget).
+- H8 passes on 17,640 equations (d <= 7) and 69,208 runs. Every run reached a terminal node within 13 steps. There were 22,340 x_o ties; the first candidate was always taken, so other tie choices are unchecked. In the clean-chain checks (Proposition 12.3.15, Lemma 12.3.14), 312,407 systems were checked and 653 exceeded the 300,000-step DFS budget (`unknown`).
+- **H9 holds except |I*| <= d + g - 1.** That bound fails in 5,384 of the 69,208 first Rule 4 steps; the first witness is x = y, v = a (|I*| = 3 = d + g). |I*| <= d + g held always. |I'| <= d held always and was attained in those 5,384 runs. The claim on p. 384 that "by Example 12.3.30, |I_0| <= d - 1" fails in exactly those runs, so the corrected value is d. Rule 1 always applied to x_nu, and |Gamma''| = |B''| <= 2(d - 1) always held. Rules 1-3 never applied before the first Rule 4.
+- H10 passes. It covered 3,105 systems from the 820 constant-free equations with d <= 6, all 4,434 admissible Step 1 choices and 8,572 generic solutions of length <= 8. This deviates from the frozen wording ("systems reached in H8"): the systems came from constant-free equations over the trivial semigroup, because the Step 1 enumerator handles only the trivial semigroup.
+- Mutants (non-vacuity): Step 4 without starred final indices, Step 3 starring only first indices, and Rule 4 without x_nu are all caught at d <= 4.
+
+Proposition 12.3.15, Lemma 12.3.14 and every rule lemma hold on all inputs checked. This is computational evidence over finite ranges, not proof, and has no second reader.

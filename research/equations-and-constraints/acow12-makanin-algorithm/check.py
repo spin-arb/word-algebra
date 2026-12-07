@@ -687,7 +687,7 @@ def H8(max_d=7, maxv=10, per_eq=6, budget=480):
 
 
 # ---------------------------------------------------------------- H10
-def H10(max_d=5, maxsol=7, maxI=8):
+def H10(max_d=6, maxsol=8, maxI=9):
     """Upward correctness of Rule 4 for every abstract Step 1 choice, on
     constant-free equations, trivial S."""
     S = trivial_semigroup()
