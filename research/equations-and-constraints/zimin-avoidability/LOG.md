@@ -1,0 +1,39 @@
+# Zimin reduction and avoidability (acow ch. 3, section 3.2)
+
+Investigation `equations-and-constraints--zimin-avoidability`. Source: acow, representation `acow-ms` (sha256 24d07369…, registered in sources/representations.tsv), manuscript pp. 98–118, chapter 3, sections 3.1–3.2. Manuscript page numbers only; printed locators unknown.
+
+## Question and frozen rule (written before any measurement)
+
+Question. The manuscript (p. 102, Theorem 3.2.1) states: a pattern is avoidable iff it is irreducible, where reduction deletes a free set of variables, free relative to the adjacency graph AG(p). Is the construction implementable as stated, and does a brute-force avoidance search over small alphabets agree with it on a frozen pattern family?
+
+Hypotheses. H1: for every pattern in the family, "reducible" (Zimin algorithm) agrees with the search evidence below. H2: a reducible pattern on n variables has length at most 2^n − 1, with equality for Zimin words. H3: deleting only singleton free sets is not enough in general.
+
+Family. All patterns in normal form (variables numbered by first occurrence) with at most 4 variables and length at most 7, including the empty pattern. Pattern p is *avoided* by word w when no non-erasing morphism h from variables to nonempty words has h(p) a factor of w.
+
+Decision rules, frozen:
+- Reducible: the recursive search over free-set deletions reaches the empty pattern.
+- Evidence "avoidable on k letters": a depth-first search finds an avoiding word of length 60 over k letters (a finite witness, not a proof of avoidability).
+- Evidence "unavoidable on k letters": exhaustive extension search terminates with every branch dying before length 60; the maximum avoiding length is recorded. This proves k-unavoidability for that k.
+- Alphabets tried: k = 2, 3, 4, 5 in order for irreducible patterns; k = 2, 3 (and 4 where within budget) for reducible ones.
+- Budget: 40 min CPU in total; a search exceeding 20 s on one alphabet is recorded `unknown` for it and counted neither way.
+- H1 fails on a pattern if a reducible one has a length-60 avoider (would refute Lemma 3.2.2 as implemented). An irreducible pattern with no length-60 avoider on any completed k ≤ 5 is recorded as an obstruction/unknown, not a refutation.
+
+## Deviations and run notes (appended; the frozen rule above is unchanged)
+
+1. Search method. The depth-first search of the frozen rule stalled (backtracking blow-up) on avoidable patterns whose avoiders are sparse, e.g. `aaba` on 3–5 letters. Evidence "avoidable on k letters" therefore uses a randomised-order depth-first search with restarts (`random_search`, node cap 30000 per restart, wall budget 3 s per alphabet for irreducible patterns and 1.5 s for reducible ones). The exhaustive complete search (`search`, no randomness, letters introduced in order, which is exact because avoidance is invariant under letter permutation) is run only when the randomised one finds nothing, and it alone certifies "unavoidable on k". Per-alphabet cap for it: 8 s.
+2. Budget. The first launch (patterns up to 4 variables and length 7) was too slow for the 40-minute CPU budget (about 15 minutes of 4-core time covered all patterns up to length 5 and part of length 6). It was stopped. The partial output is kept as `runs/vars4_len6_partial.tsv`; the rows are valid, the family beyond them is `unknown`/not run. The family actually run to completion for the avoidance cross-check is: at most 3 variables and length at most 7 (`runs/v3_*.tsv`). H2 and H3 do not use the avoidance search and run on the larger range (`h2h3.txt`); the reducible-pattern enumeration is exact for up to 5 variables (`enumerate_reducible.py`).
+3. A pattern of 4+ variables beyond the stated completed rows is not claimed.
+
+## Results (appended after the runs; the frozen rules above are unchanged)
+
+Coverage actually achieved. Avoidance search (`runs/`): all binary patterns with at most 2 variables and length at most 7 (127 normal forms); all patterns with at most 3 variables and length at most 5 (complete: 1, 2, 5, 14, 41 normal forms of lengths 1 to 5); 60 of the 122 three-variable patterns of length 6, in lexicographic order of a split run (stopped for budget; the rest not run, so `unknown`). Four-variable avoidance rows exist only in `runs/vars4_len6_partial.tsv` (partial, patterns up to length 5 and part of length 6). Summary: `runs/analysis.txt`. Reducibility only (no search): H2 and H3 over the ranges in `h2h3.txt`; exact enumeration for up to 5 variables in `enumerate_results.txt`.
+
+H1 verdict. One frozen-rule trigger: `abcac` (reducible) has a length-60 avoider on 4 letters. The rule was ill-posed for k >= 4, and the verdict stands as recorded: the rule fires, and it is not a refutation of Lemma 3.2.2. Lemma 3.2.2 says the pattern is encountered by every sufficiently long word, with a threshold L(p, k) that grows with k (for abc... the exhaustive search over 3 letters terminates at length 23, and Proposition 3.1.2 gives L = 2k for the pattern `aba`); 60 does not separate "unavoidable" from "avoidable" once L(p, k) can exceed 60. The informative cases are exhaustive: every reducible pattern tried on k = 2 is certified unavoidable by terminating search (13 of 13 reducible patterns in the search family; the k = 3 and k = 4 rows are certified for 8 of them and `unknown` for 5: abacb, abcab, abcba, abaca, abcac). No reducible pattern has a counterexample to unavoidability on a completed search. The converse direction: 176 of 182 irreducible patterns in the search family have a length-60 avoider on some k <= 5; the other six (aaba, aabac, aabaca, aabca, ababcb, abbcb) are unresolved by this search, not refutations. `aaba` is resolved by the reversal argument below.
+
+Binary patterns against Theorem 3.3.3 (acow-ms manuscript pp. 110–111): the search finds the three unavoidable normal forms a, ab, aba (with eps and the renamings: 7 patterns), ten normal forms of index 3 (aa, aab, aabaa, aabab, aabb, abaa, abab, ababb, abb, abba; each certified unavoidable on 2 letters by exhaustion and avoided by a length-60 word on 3 letters), and `aaba`, certified unavoidable on 2 letters and not found avoidable on 3 by the search. Reversal preserves avoidance and aaba is the reversal of abaa, so the reversal of the 3-letter length-60 avoider found for abaa avoids aaba (checked). Counting renamings (2 words per normal form), the index-3 patterns are 2 × 11 = 22, equal to the source's 22; all binary patterns of length 6 and 7 have an avoider on 2 letters, as the source states for length >= 6.
+
+H2: confirmed by proof, `library/laws/reducible-pattern-length-bound.md`; checked by exhaustive filtering (n <= 3 to length 12, n = 4 to length 10) and the exact enumeration to n = 5 (maximum length 1, 3, 7, 15, 31, attained by exactly one pattern each). H3: the source's 15-letter, 5-variable example is reducible only through a non-singleton free set, as stated; no smaller example exists with at most 4 variables and length at most 10 (none in `h2h3.txt`), and the enumeration to n = 5 (see below) was not asked to find the smallest one.
+
+### Addendum: H3 settled by the enumeration (supersedes the last sentence of the H2/H3 paragraph above, which said the enumeration was not asked about it)
+
+`enumerate_reducible.py` was then queried (same exact enumeration, run once more with `reducible_singletons`): every reducible pattern with at most 4 variables is reducible by singleton deletions alone (0 exceptions among 1, 1, 2, 14, 438 patterns). With 5 variables 814 of the 55572 reducible patterns are not; the shortest have length 10 (12 of them, e.g. abacbdebec, whose free sets are {a}, {b}, {e}, {a,e} and only {a,e} leads to a reducible pattern). So the source's 15-letter example is not minimal in length, and 5 variables is minimal in number of variables. Output: `h3_minimal.txt`.

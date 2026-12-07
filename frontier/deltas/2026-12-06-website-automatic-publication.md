@@ -1,0 +1,16 @@
+claim: website-automatic-publication
+by: claude-code
+outcome: done
+evidence: website/build.py; website/tests/check_site.py; website/tests/check_discovery.py; website/README.md
+
+**What was asked:** Replace manual admission in website/public.toml with automatic discovery of every eligible public library record, keeping established URLs and version relationships, generating indexes, backlinks, provenance and evidence links, with tests that every record is reachable and searchable and that a new record needs no website edit (owner preference, swarm run 20261206T155718Z-39b719).
+**What I found:** On master at 2cbfee4 the site published 15 routes (20 record pages) from 56 records with complete metadata. Three records (Schur first return, module rigidity, Singer transvection code) use YAML front matter, which the generator could not read. Python Markdown read wrapped lines beginning `#32` as headings, which would have split one discovered page into several titles.
+**What changed:**
+- Discovery: every committed `library/**/*.md` with complete TOML or YAML metadata, a title and no raw HTML is published: 56 records under 54 routes, 0 withheld, 3 folder READMEs recognised as non-records. Incomplete metadata is withheld with the reason, reported by the build and in `_stage/publication.json`.
+- Routes: the 15 established concepts stay frozen in public.toml with their labels, versions, related links and comparisons; every earlier route resolves to the same record (tested). New records route by file name (prefixed by record folder); records sharing an identifier become versions, with provenance from the introducing commit and its integration number.
+- Generated: navigation grouped by library folder, a catalogue page (record, identifier, leading term of standing), "Used by" backlinks, other versions, integration links, metadata TeX rendering, pinned links to research files and folders a record names. Vendored sources are never linked; unreviewed outbound links and images keep only their text; `[exclude]` withholds a record or evidence path for publication safety.
+**Validation:** build, check_site (62 routes; reachability from home, catalogue and search-index membership by identifier for every record; established routes), check_discovery, run by check_site (a synthetic committed record in a temporary clone is published, navigable, catalogued, searchable, backlinked and provenance-linked with no website/ change; an `[exclude]` entry withholds it) and the Chromium check (61 pages at 1440, 390 and 320 px, 10,935 MathML expressions, no KaTeX errors or overflow) all pass locally. Frontier check passes.
+**What's next:** none required. A second reading listed in `[review]` still needs a manual entry; discovered records otherwise state review through their own `standing`.
+**Caveats:** Navigation labels strip TeX from titles. Two records with distinct identifiers and near-identical subjects (multi-letter local cyclic compatibility) are published separately, as the library has them.
+**Incidents:** none. The website workflow is unchanged (protected); the discovery test runs inside check_site. Direct push of the claim registration to master was refused by the session's permission policy; registered through PR #40 instead.
+**Utility:** 3 | the whole canonical library is public and new records appear with no website maintenance

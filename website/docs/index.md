@@ -47,4 +47,6 @@ Reverse adjacent commutations to obtain bijections that [transport excedance and
 </section>
 </div>
 
+Browse [every record in the library](catalogue.md), with its identifier and standing.
+
 Read the [source editions, manuscript locators and standing of the arguments](sources.md).

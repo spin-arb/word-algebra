@@ -1,0 +1,25 @@
+id = "website-automatic-publication"
+title = "Automatic publication of the canonical mathematical library"
+kind = "build"
+zone = "striated"
+needs = ["shell"]
+priority = 2
+status = "done"
+pr = 43
+owned_paths = ["website/", "zensical.toml", ".github/workflows/word-algebra-website.yml"]
+mechanisms = ["website:record-discovery-and-publication"]
+needs_louis = ""
+question = """
+Replace manual admission in website/public.toml with automatic discovery of every eligible public mathematical record under library/, using the records' own metadata, identifiers, dependencies and standing. Preserve every established route and concept/version relationship; generate indexes, backlinks, related constructions, provenance and public evidence links; keep only explicit publication-safety exceptions.
+"""
+why = """
+Owner preference (swarm run 20261206T155718Z-39b719): the website should expose the canonical library in its entirety without a separate website-maintenance effort. On master at 2cbfee4, 15 concepts are published from 52 records with complete metadata; recent assembly, period-history, polynomial-lift, dendric, coherence, free-hull and numeration records are absent.
+"""
+stop_test = """
+Frozen before implementation: (1) every library record with complete metadata (TOML or YAML front matter), a title and no raw HTML is published or listed with an explicit safety reason; (2) every established route on master 2cbfee4 still resolves to the same record; (3) a test adds a new synthetic record and the build publishes, indexes and searches it with no website/ edit; (4) the existing check_site and Chromium checks pass. If a record cannot be published safely without editorial change, it is reported as excluded with its reason, never rewritten.
+"""
+done_when = """
+A merged PR implementing (1)-(4) with its tests, and a delta.
+"""
+premises = ["website/build.py", "website/public.toml", "website/tests/check_site.py"]
+links = []

@@ -4,12 +4,12 @@
 id = "construction:free-hull-flattening"
 kind = "construction"
 notation = "A alphabet; A* free monoid, 1 empty word; X ⊆ A⁺ finite; H(X) the free hull (smallest free submonoid of A* containing X); base(M) minimal generating set; Lg(X) = Σ|x|; Alph(X) letters used; Y ∘_φ Z composition of codes (acow §6.2.4); r(X) = Card base H(X)"
-standing = "mixed: hull definition, stability criterion, defect theorem, First_Y(X) = Y and composition source-stated; flattening algorithm, certificates, step bound, hull factorisation with uniqueness, transport laws and conjugacy hull independently-proved; all corroborated by computational-evidence"
+standing = "mixed: hull definition, stability criterion, defect theorem, First_Y(X) = Y and composition source-stated; flattening algorithm, certificates, step bound, hull factorisation with uniqueness, transport laws and conjugacy hull independently-proved and second-reader checked (research/equations-and-constraints/free-hull-second-reading/log.md); all corroborated by computational-evidence"
 statement = "Flattening (replace y' = yw by w whenever w Y* ∩ Y* ≠ ∅) terminates after at most Lg(X) − Card Alph(X) steps, whatever the choices, at the base Y of H(X); each step carries a finite relation as certificate. Every finite X ⊆ A⁺ factors uniquely (up to renaming B) as X = Y ∘_φ Z with Y a code and Z ⊆ B⁺ hull-full (H(Z) = B*). For every morphism θ, H(θX) = H(θ(H X)); for injective θ, H(θX) = θ(H X)."
 hypotheses = "X finite, 1 ∉ X (for a morphic image the empty word is discarded)"
 sources = ["cow / cow-ch1-ms (sha256 8b0490eb…4cb076), manuscript pp. 5–7, §1.2: Prop 1.2.1, Example 1.2.2, Prop 1.2.3 (stability), Cor 1.2.4, free-hull definition, Theorem 1.2.5 (defect) and proof, Cor 1.2.6; p. 14 Problem 1.2.4; printed pages unknown", "acow / acow-ms (gzip sha256 24d07369…abd8e), manuscript pp. 179–183, §6.2: Theorem 6.2.1, Prop 6.2.2, Prop 6.2.3, Example 6.1.1 (continued), Example 6.2.8, §6.2.4, Props 6.2.10–6.2.11; printed pages unknown"]
 dependencies = ["cow Prop 1.2.3 (a submonoid is free iff stable)", "acow Prop 6.2.2 (First_Y(X) = Y)", "acow Prop 6.2.11 (X = Y ∘ Z when Alph_Y(X) = Y)", "law:conjugacy-equation-canonical-parametrisation (library/laws/conjugacy-equation.md)", "law:defect-graph-bound-refinement (library/laws/defect-theorem-graph-bound.md)"]
-evidence = ["research/equations-and-constraints/defect-theorem-free-hull/README.md", "research/equations-and-constraints/defect-theorem-free-hull/hull.py", "research/equations-and-constraints/defect-theorem-free-hull/check.py", "research/equations-and-constraints/defect-theorem-free-hull/results.txt"]
+evidence = ["research/equations-and-constraints/defect-theorem-free-hull/README.md", "research/equations-and-constraints/defect-theorem-free-hull/hull.py", "research/equations-and-constraints/defect-theorem-free-hull/check.py", "research/equations-and-constraints/defect-theorem-free-hull/results.txt", "research/equations-and-constraints/free-hull-second-reading/log.md"]
 ```
 
 ## What the sources state
@@ -50,8 +50,10 @@ of H(X), whichever steps were chosen.
 
 *Proof.* (i) *X ⊆ Y_k\* for all k:* y' = y·w ∈ Y_{k+1}\*, so Y_k ⊆ Y_{k+1}\*. (ii) *Y_k ⊆ H(X):*
 by induction with the step lemma applied to P = H(X), which is free and contains Y_k.
-(iii) *Termination:* Lg drops by at least |y| ≥ 1 per step. Alph(Y_k) = Alph(X), because words of
-Y_k are factors of words of X by (ii) and the definition of H, and X ⊆ Y_k\* by (i). Every Y_k
+(iii) *Termination:* Lg drops by at least |y| ≥ 1 per step. Alph(Y_k) = Alph(X): "⊆" because
+Y_k ⊆ H(X) by (ii) and H(X) ⊆ Alph(X)\* (a free submonoid containing X), and "⊇" because
+X ⊆ Y_k\* by (i). (Second-reader repair: the first version justified "⊆" by calling the words of
+Y_k factors of X "by (ii)", which (ii) does not give; the conclusion is unchanged.) Every Y_k
 has Lg ≥ Card Alph(X). (iv) At the end Y is a code, so Y\* is free. It contains X by (i), so
 H(X) ⊆ Y\*. By (ii), Y\* ⊆ H(X). A free monoid has a unique base, so Y = base H(X). ∎
 
