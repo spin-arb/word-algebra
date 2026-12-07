@@ -1,0 +1,22 @@
+PASS Lemma 9.1.1 factorisation exists, factors Dyck, letters d^l u^(j+l), rebuild all words length <= 14
+PASS Lemma 9.1.1 non-ambiguity: words with (depth l, end j) equinumerous with (2l+j+1)-tuples of Dyck words length <= 14
+PASS Prop 9.1.2 Dyck prefixes of length m = C(m, floor(m/2)) m <= 16
+PASS Prop 9.1.2 proof map: even Dyck prefixes -> loops is a bijection (image = all loops, injective) 2n <= 16
+PASS Prop 9.1.3 Dyck words of length 2n = C_n n <= 8
+PASS Prop 9.1.3 second proof: (n+1) C_n pairs (v,v') biject with loops of length 2n n <= 6
+PASS Prop 9.1.4 Dyck prefixes of length 2n+j ending at j = (j+1)/(n+j+1) C(2n+j, n) n, j <= 6
+PASS p. 449 half-plane loops of length 2n = sum_k C(2n,2k) C(2k,k) C_{n-k} n <= 10
+PASS Cor 9.1.6 bicoloured Motzkin words of length n = C_{n+1} n <= 14
+PASS Prop 9.1.7 diagonal-quadrant loops of length 2n = C_n^2 n <= 10
+PASS Prop 9.1.8 diagonal-quadrant walks with length 2n+|i|+j ending at (i,j) (closed form) n <= 5, |i| <= 5, j <= 5
+PASS Prop 9.1.8 diagonal-quadrant walks of length n = C(n, floor(n/2))^2 n <= 16
+FAIL Prop 9.1.9 first-quadrant loops of length 2n = sum C(2n,2k) C_k C_{n-k} = C(2n+2,n+1)^2/((2n+1)(2n+2)) n <= 10
+PASS Prop 9.1.13 slitplane walks (0,0)->(0,1) of length 2n+1 = C_{2n+1} n <= 8
+PASS Prop 9.1.5 equation M = 1 + t(x+1/x)M + t^2 z^2 M^2 matches DP coefficients by (length, abscissa, vertical steps) length <= 12
+PASS Cor 9.1.12 / Prop 9.1.13 first proof: [y^-1] log 1/(1-C(t;y)) = slitplane walks (0,1)->(0,0) length <= 13
+PASS Prop 9.1.13 second proof: phi (slitplane walks (0,1)->(0,0), length 2n+1) <-> bicoloured Motzkin words of length 2n, psi inverse both ways n <= 5
+INFO Problem 9.1.3 reading 'closed': equals 4^n for all n <= 10: True; values [4, 16, 64, 256, 1024, 4096]
+INFO Problem 9.1.3 reading 'y>0,y<=h': equals 4^n for all n <= 10: False; values [1, 6, 29, 130, 562, 2380]
+INFO Problem 9.1.3 reading 'strict': equals 4^n for all n <= 10: False; values [0, 1, 8, 46, 232, 1093]
+INFO Problem 9.1.3 reading 'geometric': equals 4^n for all n <= 10: False; values [1, 6, 29, 130, 562, 2380]
+FAILURES: ['Prop 9.1.9 first-quadrant loops of length 2n = sum C(2n,2k) C_k C_{n-k} = C(2n+2,n+1)^2/((2n+1)(2n+2))']
