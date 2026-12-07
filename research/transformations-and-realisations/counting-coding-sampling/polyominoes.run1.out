@@ -1,0 +1,11 @@
+PASS Lemma 9.2.1 RandPerm: every rearrangement equally likely (exact, all choice sequences) words of length <= 6
+PASS Prop 9.2.2 Staircase: each parallelogram polyomino of box (p+1,q+1) is output by exactly p+q+1 of the |S(p,q)| inputs; count = C(p+q+1,q)C(p+q+1,p)/(p+q+1) p+q <= 6
+PASS Prop 9.2.4 / Lemma 9.2.3 Unimodal: bijection S(h^p v^q)^2 -> codes with nonnegative prefixes and 2p h, 2q v; decoded = directed convex polyominoes of box (p+1,q+1); count C(p+q,p)^2 p+q <= 6
+PASS Prop 9.2.6 Convex: accepted (k, w) <-> convex polyominoes of box (p+1,q+1), one each (uniform rejection); superset size (q+1)C(2p+2q,2p) p+q <= 5
+FAIL Lemma 9.2.5 CheckSimple as printed agrees with a direct self-avoidance and bounding-box test on the codes 1152/1394 codes
+INFO Problem 9.2.2 formula vs brute force, reading 'box (p, q) = p columns, q rows': 0/25 agree for 1 <= p, q <= 5
+INFO Problem 9.2.2 formula vs brute force, reading 'box (p+1, q+1)': 25/25 agree for 1 <= p, q <= 5
+INFO Prop 9.2.7 success probability Card(P)/Card(S) for (p, q) with p+q = 5: (0,5) 1/6=0.167, (1,4) 41/225=0.182, (2,3) 37/140=0.264, (3,2) 37/105=0.352, (4,1) 41/90=0.456, (5,0) 1=1.000
+PASS p. 464 / Cor 9.2.9: directed animals of size n = prefixes of (1-coloured) Motzkin words of length n-1 n <= 11; counts [1, 2, 5, 13, 35, 96, 267, 750, 2123, 6046, 17303]
+INFO Lemma 9.2.10 expected letters / n for FlorentineRejection(n, 0): n=10: 1.6937, n=100: 1.8844, n=1000: 1.9614, n=4000: 1.9804
+FAILURES: ['Lemma 9.2.5 CheckSimple as printed agrees with a direct self-avoidance and bounding-box test on the codes']
