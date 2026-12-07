@@ -1,0 +1,19 @@
+Q1 (10.1.1)-(10.1.5): PASS - 66 pairs 0<=k<=n<=10; (10.1.3) is the construction, (10.1.4) and the quotient definition checked
+Q2 Prop 10.1.1 (10.1.6) + Problem 10.1.1 strict form: PASS - 121 pairs 0<=k,n<=10
+Q3 (10.1.7)-(10.1.9): PASS - n<=8, s<=8; series of 1/(t;q)_{1+n} expanded by direct product
+V1 Thm 10.2.1 symmetry + swap bijection (involutive, descent-set preserving): PASS - 360460 word-instances over range RC
+V2 (10.2.1): PASS - 11448 (c, s) instances, s <= ||c||+3, over range RC
+V3 Verfahren bijection, (10.2.2), (10.2.4), Example 10.2.2: PASS - 91805 domain elements (r<=3, ||c||<=6, s<=4) mapped onto the codomain and inverted; example reproduced
+I1a (10.3.2): PASS - 4070 (c, j) instances, ||c + 1_j|| <= 8
+I1b (10.3.3): PASS - all s; the bracket [1+||c||-s-c_j] was negative with nonzero A_(c,s-1) in 0 instances
+I1c slot lemma (10.3.5)-(10.3.6) with maj*, bijection onto marked words, Example 10.3.2: PASS - 325750 (word, slot) instances with ||c|| <= 7; example labels and table reproduced
+U1 Problem 10.2.2 (U-Verfahren identity): PASS - 13132 (c, U) instances over range RU, all s <= ||c||+2
+U2 Problem 10.2.4 at t = 1 (coefficient form): PASS - 13132 (c, U) instances
+U3a Problem 10.3.1 first recurrence (j = h), as printed: PASS - range RU, 1 <= h < r
+U3a' refinement: the first recurrence for every small j <= h: PASS - 2072 (c, h, j) instances
+U3b Problem 10.3.1 second recurrence (j = r), as printed: REFUTED in 574 of 574 instances (finding, LOG.md section 2); minimal counterexample c = (0, 0), h = 1, r = 2
+U3b' corrected second recurrence (sign of the last term reversed), j = r: PASS - 574 instances
+U3b'' refinement: corrected second recurrence for every large j > h: PASS - 2072 (c, h, j) instances
+U4 Problem 10.4.2 (q-Eulerian specialisation; h = r is (des, maj) on S_r): PASS - r <= 7, every h, s <= r+3
+U5 Problem 10.2.1 tableau swap bijection (involutive): PASS - 7269 tableau instances, <= 7 boxes, r <= 4
+ALL PASS

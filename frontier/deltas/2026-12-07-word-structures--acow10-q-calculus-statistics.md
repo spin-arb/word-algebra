@@ -1,0 +1,13 @@
+claim: word-structures--acow10-q-calculus-statistics
+by: claude-code
+outcome: done
+evidence: library/constructions/acow10-macmahon-verfahren-and-insertion.md; library/laws/acow10-q-counting-and-equidistribution.md; research/word-structures/acow10-q-calculus-statistics/ (LOG.md, check.py, qpoly.py, results.txt); frontier/surface.tsv
+
+**What was asked:** The 7 December preference swarm asked for thin or uncited Lothaire sections. Lothaire II ch. 10, sections 10.1-10.4 and 10.11, were uncited in the regenerated census, and appcw-2's remaining sections were already held. The chapter's first half covers q-binomials, the MacMahon Verfahren, the insertion technique and (t,q)-factorial generating functions.
+**What I found:** Three bijections compute the (des, maj) polynomial of a rearrangement class, and each now has a written proof. Theorem 10.2.1's swap preserves the whole descent set and is an involution. The Verfahren is weight-preserving and invertible (the source says only "completely reversible"). The slot-labelling lemma behind Proposition 10.3.1 holds for maj* (the source says "it may be verified"). Section 10.4's argument that the recurrence alone forces the closed form checks out step by step. One printed defect: the large-letter recurrence of Problem 10.3.1 (p. 316) has the wrong sign on its last term. It fails already for c = (0,0), h = 1, r = 2, and in every one of the 574 instances checked. The corrected form holds for every large letter.
+**What changed:** A construction record (swap, Verfahren, marked insertion), a law record (the Gaussian identities, the closed form, the recurrence, the four-kind-letter exercises with the correction), the investigation directory and the acow-10 surface row (29 of 32 pages).
+**Validation:** `check.py` is exhaustive and exact over frozen ranges and every check passes. The Verfahren was inverted on 91 805 domain elements. The swap and (10.2.1) were checked on every class with r ≤ 4 and ‖c‖ ≤ 8. The four-letter-kind identity was checked on 13 132 (c, U) pairs. The tableau swap was checked on 7 269 tableaux.
+**What's next:** Construct the four-kind Verfahren that Problem 10.2.2 calls "almost verbatim", which would turn the corrected recurrence into a proved law. Problems 10.4.3-10.4.4 need chapter 6's tableau statistics. Pages 318-319 (Problems 10.5.x, Euler-Mahonian codings) remain unread. No second reader has checked P1-P5.
+**Caveats:** Manuscript locators only; printed pages unknown, including whether the 2002 printing keeps the sign error. Exercise identities are checked, not proved. The finite checks are not proofs.
+**Incidents:** none
+**Utility:** 3 | gives the chapter's first half proved constructions and corrects a printed exercise
