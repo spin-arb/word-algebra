@@ -6,6 +6,7 @@ standing = "source-stated (acow ch. 2, sec. 2.1 and 2.2.3, pp. 41-56, 72-73; Pro
 statement = "For an infinite binary word s the following are equivalent: P(s,n) = n+1 for all n (Sturmian); s balanced and aperiodic; s = s_{a,r} or s'_{a,r} with a irrational. A finite word is a factor of a Sturmian word iff it is balanced, and there are 1 + sum_{i=1}^{n} (n+1-i) phi(i) balanced words of length n. The factor set of a Sturmian word depends only on its slope, is closed under reversal, generates a minimal system, and its right special factors are the reversed prefixes of the characteristic word of that slope; for each n the length-n factors have at most three frequencies, one the sum of the others when three occur."
 hypotheses = ["binary alphabet {0,1}", "infinite words are one-sided (two-sided versions need restrictions: Problem 2.1.1)", "Theorem 2.2.37 (frequencies) uses uniform distribution of {n a + r}, a irrational", "the computational checks cover the finite ranges stated in research/word-structures/acow2-sturmian-words/LOG.md only"]
 sources = [
+  "acow; acow-ms; manuscript p. 40; ch. 2, sec. 2.0; introduction: the three definitions, the plan of the chapter and its combinatorial style",
   "acow; acow-ms; manuscript pp. 41-43; ch. 2, sec. 2.1.1; definition by complexity n+1, right special factors, Example 2.1.1 (Fibonacci word Sturmian, relations (2.1.1)-(2.1.2)), balance, Propositions 2.1.2, 2.1.3",
   "acow; acow-ms; manuscript pp. 43-46; ch. 2, sec. 2.1.1; Theorem 2.1.5, Example 2.1.6, Proposition 2.1.7 ((2.1.3)), Corollary 2.1.8, Example 2.1.9, Propositions 2.1.10 ((2.1.4)-(2.1.6)), 2.1.11",
   "acow; acow-ms; manuscript pp. 47-53; ch. 2, sec. 2.1.2; mechanical words, characteristic word, Remark 2.1.12, cutting sequences ((2.1.7)-(2.1.9)), rotations ((2.1.10)-(2.1.11)), Theorem 2.1.13, Lemmas 2.1.14-2.1.15, Example 2.1.16, Christoffel words and (2.1.14), Proposition 2.1.17",
@@ -36,7 +37,7 @@ Manuscript pages of `acow-ms` (2001 pre-publication manuscript); printed-edition
 4. **Lemma 2.1.14** (p. 51): a mechanical word of slope α is balanced of slope α; purely periodic of period q if α = p/q; aperiodic if α is irrational. **Lemma 2.1.15** (pp. 51-52, argument credited to Tijdeman 1996 in the Notes): a balanced aperiodic word is irrational mechanical; a balanced purely periodic word is rational mechanical. The intercept is recovered as ρ = inf{ρ′ : h_n ≤ ⌊αn+ρ′⌋ for all n}, and h_n ≤ αn + ρ ≤ h_n + 1 (2.1.13).
 5. **Example 2.1.16** (p. 52): 01^ω is balanced, of slope 1, and not mechanical, so "balanced ⇒ mechanical" needs aperiodicity or pure periodicity.
 
-Checked: Props 2.1.2, 2.1.3 and Problem 2.1.4 (w unbalanced ⇔ w = x a u a y b ũ b z, a ≠ b) on every binary word of length ≤ 12 (8 191 words) and Prop 2.1.7 on every word of length ≤ 10 (runs/s1.txt); Lemma 2.1.14 on 8 748 rational mechanical words (q ≤ 24, 3q intercepts each); Example 2.1.16 (runs/s2.txt). 0 failures.
+Checked: Prop 2.1.3 and Problem 2.1.4 (w unbalanced ⇔ w = x a u a y b ũ b z, a ≠ b) on the factor sets of all 8 191 binary words of length ≤ 12, Prop 2.1.7 on all words of length ≤ 10 and Prop 2.1.2 on all 1 489 balanced words of length ≤ 14 (runs/s1.txt); Lemma 2.1.14 on 8 748 rational mechanical words (q ≤ 24, 3q intercepts each); Example 2.1.16 (runs/s2.txt). 0 failures.
 
 ## Finite factors and their count (source-stated, pp. 53, 70-72; checked)
 
@@ -69,7 +70,7 @@ Checked (exact Q(√D) arithmetic, runs/s2.txt): c_α = s′_{α,α} and s_{α,0
 - **Problem 2.2.13**: 0c_α is lexicographically smaller, and 1c_α larger, than all their proper suffixes.
 - **Problem 2.2.12** (Beatty): with α = 1/r, the positions k ≥ 1 with c_α[k] = 1 are exactly {⌊rn⌋ : n ≥ 1}.
 
-Checked on exact 20 000-letter prefixes of s_{α,ρ}, s′_{α,ρ} for seven quadratic slopes and five intercepts, factor lengths n ≤ 40 (runs/s2.txt): complexity n+1 (2 800 cases), equal factor sets across intercepts, closure under reversal, right special = reversed prefix of c_α (2 730), lexicographic order = intercept order (28), 0c_α and 1c_α balanced; Problem 2.2.17(1) for n < 30, Problems 2.2.12(1), 2.2.13 (runs/s3.txt). Example 2.1.1's identity f_{n+2} = g_n f̃_n f̃_n t_n ((2.1.1); g_n = f_{n−3}⋯f_1f_0, t_n = 01 or 10 by parity) for 2 ≤ n < 20 and (2.1.2) φ(ũ)0 = 0·(φ(u))~ for all |u| ≤ 12. 0 failures.
+Checked on exact 20 000-letter prefixes of s_{α,ρ}, s′_{α,ρ} for seven quadratic slopes and five intercepts, factor lengths n ≤ 40 (runs/s2.txt): complexity n+1 (2 800 cases), equal factor sets across intercepts, closure under reversal, right special = reversed prefix of c_α (2 730), lexicographic order = intercept order (28), 0c_α and 1c_α balanced; Problem 2.2.17(1) for n < 30 and Problem 2.2.12(1) (runs/s3.txt); Problem 2.2.13 for the first 2 999 proper suffixes of 0c_α and 1c_α, compared to their first difference inside 40 000-letter prefixes (41 986 cases, none undecided; runs/s3c.txt). Example 2.1.1's identity f_{n+2} = g_n f̃_n f̃_n t_n ((2.1.1); g_n = f_{n−3}⋯f_1f_0, t_n = 01 or 10 by parity) for 2 ≤ n < 20 and (2.1.2) φ(ũ)0 = 0·(φ(u))~ for all |u| ≤ 12. 0 failures.
 
 ## Frequencies: the three-distance theorem (source-stated, pp. 72-73; checked)
 
