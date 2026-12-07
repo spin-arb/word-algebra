@@ -1,0 +1,37 @@
+(a) Theorem 6.8.2, count form, W = N(w) under M0 binary (1/3, 2/3), B_alpha = |beta-alpha| <= l-1
+  118 (w, n) cases, n <= 14: inequality violated in 0; largest d_TV/bound = 1.0000 (w=aaaa, n=4, d_TV=0.00015, bound=0.00015)
+
+(b) Sec. 6.8.4 recurrence on the waiting-time generating function, M0 binary (1/3, 2/3)
+  w=aa: recurrence coefficients f(0..12) = brute-force P(T = d): True
+  w=aba: recurrence coefficients f(0..12) = brute-force P(T = d): True
+  w=aab: recurrence coefficients f(0..12) = brute-force P(T = d): True
+  w=aaa: recurrence coefficients f(0..12) = brute-force P(T = d): True
+
+(c) Tables 6.1 and 6.2 (p. 310): score vs (N - Nhat)/sigma within printed rounding
+  6.1 M1 ctag: (N-Nhat)/sigma = -9.242, printed -9.21, within rounding: True
+  6.1 M2 ctag: (N-Nhat)/sigma = -3.128, printed -3.1, within rounding: True
+  6.1 M1 tagt: (N-Nhat)/sigma = -3.438, printed -3.42, within rounding: True
+  6.1 M2 tagt: (N-Nhat)/sigma = 4.086, printed 4.07, within rounding: True
+  6.1 M1 ccat: (N-Nhat)/sigma = 2.135, printed 2.12, within rounding: True
+  6.1 M2 ccat: (N-Nhat)/sigma = 4.940, printed 4.94, within rounding: True
+  6.1 M1 gctg: (N-Nhat)/sigma = 10.545, printed 10.52, within rounding: True
+  6.1 M2 gctg: (N-Nhat)/sigma = 0.958, printed 0.96, within rounding: True
+  6.1 M1 ccgg: (N-Nhat)/sigma = 13.192, printed 13.16, within rounding: True
+  6.1 M2 ccgg: (N-Nhat)/sigma = 4.698, printed 4.68, within rounding: True
+  6.2 M1 tag: (N-Nhat)/sigma = -15.011, printed -15.04, within rounding: True
+  6.2 M1 cat: (N-Nhat)/sigma = -3.074, printed -3.07, within rounding: True
+  6.2 M1 cca: (N-Nhat)/sigma = -1.583, printed -1.58, within rounding: True
+  6.2 M1 agt: (N-Nhat)/sigma = 0.251, printed 0.25, within rounding: True
+  6.2 M1 gct: (N-Nhat)/sigma = 2.386, printed 2.39, within rounding: True
+  6.2 M1 cgg: (N-Nhat)/sigma = 9.090, printed 9.1, within rounding: True
+  6.2 M1 ccg: (N-Nhat)/sigma = 10.137, printed 10.15, within rounding: True
+  6.2 M1 ctg: (N-Nhat)/sigma = 17.625, printed 17.63, within rounding: True
+  rank order agrees with score order: 6.1 M1 True 6.1 M2 True 6.2 True
+  text p. 309: "406 occurrences of gctg", "expected 394 times under M2", "expected only 255 times" (M1): True True True
+  text p. 309: "ctg occurs 1169 times": True
+  text p. 309: "ccat is expected only 191 times under M2" vs Table 6.1: M1 Nhat = 191.1 , M2 Nhat = 168.6
+
+(d) Canonical compound Poisson parameters, (6.8.4) vs (6.8.6), declumped representation of N(w)
+  w=aa, n=10: lambda (6.8.6) = 0.703704; sum nu_k = 1; lambda * sum k nu_k = 1.000000 = E N(w) = 1.000000; printed (6.8.4) lambda = sum k nu_k = 1.421053
+  w=aba, n=10: lambda (6.8.6) = 0.493827; sum nu_k = 1; lambda * sum k nu_k = 0.592593 = E N(w) = 0.592593; printed (6.8.4) lambda = sum k nu_k = 1.200000
+  w=aaa, n=11: lambda (6.8.6) = 0.234568; sum nu_k = 1; lambda * sum k nu_k = 0.333333 = E N(w) = 0.333333; printed (6.8.4) lambda = sum k nu_k = 1.421053
