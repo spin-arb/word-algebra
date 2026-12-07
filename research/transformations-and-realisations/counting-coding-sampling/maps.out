@@ -1,0 +1,14 @@
+PASS Lemma 9.3.2 / 9.3.3: blossoming trees planted on a leaf, n nodes = 3^n C_n; border words have n+2 leaves, n buds n <= 6
+PASS Lemma 9.3.4: balanced blossoming trees with n nodes = 2 3^n C_n/(n+2) n <= 6; counts [2, 9, 54, 378, 2916, 24057]
+PASS Lemma 9.3.4 (bis): every blossoming tree has exactly 2 balanced leaf rerootings (positions) n <= 6
+PASS Lemma 9.3.5 / Closure (printed algorithm): balanced tree -> root among the 2 remaining leaves; complete closure is a transitive genus-0 4-valent map n <= 6
+PASS Theorem 9.3.7 (injectivity): complete closure is injective on balanced blossoming trees (distinct rooted maps) n <= 6; images [2, 9, 54, 378, 2916, 24057]
+PASS Lemma 9.3.3: planted on a leaf 3^n C_n and planted on a bud 3^n C(2n,n-1)/(n+2) (independent recursive count) n <= 12
+PASS Theorem 9.3.7 (count): rooted 4-valent planar maps with n vertices, brute force over all alpha = 2 3^n C_n/(n+2) = closure images n <= 4; (n, valid alpha for fixed sigma, rooted count, canonical reps) [(1, 2, Fraction(2, 1), 2), (2, 36, Fraction(9, 1), 9), (3, 1728, Fraction(54, 1), 54), (4, 145152, Fraction(378, 1), None)]
+PASS Cor 9.3.8 RandMap: over all choices every rooted 4-valent map is output exactly n+2 times (uniform) n <= 4; (n, maps hit, multiplicities) [(1, 2, [3]), (2, 9, [4]), (3, 54, [5]), (4, 378, [6])]
+PASS Prop 9.3.14: rooted planar maps with m edges (brute force over all sigma) = 2 3^m C_m/(m+2); edge-map injective into rooted 4-valent maps with m vertices, image of full size m <= 4; (m, valid sigma, rooted by formula, canonical reps, edge-map images) [(1, 2, Fraction(2, 1), 2, 2), (2, 18, Fraction(9, 1), 9, 9), (3, 432, Fraction(54, 1), 54, 54), (4, 18144, Fraction(378, 1), 378, 378)]
+PASS Theorem 9.3.15 bookkeeping: code length minus log2(number of maps) is between 0 and 2.5 log2(m+1) + 1 (m, excess bits, bound) [(1, 2.585, 3.5), (10, 8.549, 9.649), (100, 16.48, 17.646), (1000, 24.745, 25.918)]
+PASS Lemma 9.3.9 instance: for closures of balanced trees, E1 spans M and E2* spans the dual n <= 5
+PASS Prop 9.3.11 (breadth-first part): E2* is a geodesic spanning tree of M* from a face at the root edge n <= 5; source face found on: {'right of root dart': 3359, 'left of root dart': 3359}
+PASS Lemma 9.3.12: a tree with n buds, n+2 leaves and n nodes of degree 4 is blossoming iff each inner edge splits it into two parts with one more leaf than buds n <= 4; 7383 labelled trees, 1290 blossoming
+FAILURES: none
