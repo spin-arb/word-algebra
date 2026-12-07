@@ -1,0 +1,16 @@
+PASS p408 example LP of 101101011011
+PASS Longest-Prefix-Extension (p.410) as printed equals LP_v on 241486 words (binary<=16, ternary<=10, 4-ary<=7)
+PASS Thm 8.4.1 (8.4.1) holds iff a p-periodic maximal run of length >= 2p contains the frontier with a root in y (244200 splits)
+PASS Thm 8.4.1 the interval [m-LS+1 .. m+p+LP] is that run :: 54890 reported intervals have minimal period a proper divisor of p (period p, not minimal period)
+PASS Right- plus Left-Repetitions return exactly the maximal repetitions containing the frontier (as intervals)
+PASS Thm 8.4.2 prefix of r in f1..f_{i-1} <= |f_i| + 2|f_{i-1}| (180480 cases) :: max(prefix - bound) = 0
+PASS Thm 8.4.2 strict form (< as stated)
+FAIL Maximal-Repetitions as printed (j from b_{i-1}+1, no last-letter filter) equals brute force on u# (26222 words) :: 3342 words differ; first 001000# extra=[(4, 5)] missing=[]
+FAIL Maximal-Repetitions stage 1 filtered to repetitions not reaching the end of f_i equals brute force on u# (26222 words) :: 1024 words differ; first 00100001# extra=[(6, 7)] missing=[]
+PASS Maximal-Repetitions filtered, and stage 2 from j = b_{i-1}+2 equals brute force on u# (26222 words)
+FAIL d_k(i) counting (p.416), primitively-rooted k-powers, recurrence as printed d(i+1)=d(i)+b(i)-c(i-1) :: first: 00 k=2 got [1, 2] want [1, 0]
+PASS d_k(i) counting (p.416), primitively-rooted k-powers, recurrence d(i+1)=d(i)+b(i+1)-c(i)
+FAIL d_k(i) counting (p.416), all k-powers, recurrence as printed d(i+1)=d(i)+b(i)-c(i-1) :: first: 00 k=2 got [1, 2] want [1, 0]
+PASS d_k(i) counting (p.416), all k-powers, recurrence d(i+1)=d(i)+b(i+1)-c(i)
+FAILS 4
+exit 1

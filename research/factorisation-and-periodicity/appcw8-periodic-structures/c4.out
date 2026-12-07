@@ -1,0 +1,21 @@
+PASS p428 h(baaacb, bcabcb) = 2
+PASS p428 abaaabbacbbacb is a 2-repetition of period 4
+PASS p428 abcabcabcabdabdabdabdabd is a 1-repetition of period 3
+PASS p428 abcabcabcabbabcabcabcabb is not a 1-repetition of period 3 :: mismatches = 3; it is a 1-run of period 3: True
+INFO Example 8.8.1 word (length 34) is a Fibonacci prefix: True
+INFO maximal 3-runs of period 6: [(2, 18, '10010100100101001'), (15, 31, '10010100100101001'), (23, 34, '100101001001')]
+INFO maximal 3-repetitions of period 6: [(2, 14, '1001010010010'), (3, 15, '0010100100101'), (5, 17, '1010010010100'), (6, 18, '0100100101001'), (15, 27, '1001010010010'), (16, 28, '0010100100101'), (18, 30, '1010010010100'), (19, 31, '0100100101001'), (23, 34, '100101001001')]
+INFO   run (2, 18) contains [(2, 14), (3, 15), (5, 17), (6, 18)]
+INFO   run (15, 31) contains [(15, 27), (16, 28), (18, 30), (19, 31)]
+INFO   run (23, 34) contains [(23, 34)]
+PASS Example 8.8.1: exactly three maximal 3-runs of period 6, two of them equal words
+PASS Example 8.8.1: each of the two equal runs contains four maximal 3-repetitions; the third run is itself one :: counts [4, 4, 1]
+PASS Lemma 8.8.2: a K-run of period p with s >= K mismatches contains s-K+1 maximal K-repetitions (77032 cases)
+PASS p430 (000100)^n is a 1-run of period 3 containing 2n-1 1-repetitions, n = 1..7
+FAIL Thm 8.8.3, theorem as printed: end l+p+LP^(k)(p) (95090 (w, l, K) cases) :: extra 449538 (of which 65308 not touching an end of w) missing 339112; first ('001', 2, 1, [(1, 4, 1)], [(1, 3, 1)])
+FAIL Thm 8.8.3, end l+p+LP^(k)(p+1) (95090 (w, l, K) cases) :: extra 125886 (of which 0 not touching an end of w) missing 0; first ('010', 2, 2, [(2, 3, 1)], [])
+FAIL Thm 8.8.3, Mismatch-Right-Repetitions line 9 test with LS^(k) and end LP^(k)(p+1) (95090 (w, l, K) cases) :: extra 199950 (of which 13600 not touching an end of w) missing 113316; first ('001', 2, 1, [(3, 3, 1)], [(1, 3, 1)])
+FAIL Lemma 8.8.4: the period-length suffix of a maximal K-repetition contains at most K whole LZ-factors, words u (last factor may be cut by the end) (329166 cases) :: ('001101', 1, 3, (1, 6), ['0', '01', '10', '1'])
+PASS Lemma 8.8.4: the period-length suffix of a maximal K-repetition contains at most K whole LZ-factors, words u# (unique last letter) (411980 cases)
+FAILS 4
+exit 1
