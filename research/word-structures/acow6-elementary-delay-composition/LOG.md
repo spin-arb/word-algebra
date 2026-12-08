@@ -34,3 +34,16 @@ Which of Problems 6.1.2, 6.1.3(b), 6.1.4, 6.2.6, 6.2.7, 6.2.8, 6.2.9, 6.2.10, 6.
 ## Attempts
 
 (appended below)
+
+### 2026-12-08, attempt 1 (about 02:20-03:40Z, interrupted once by a usage limit and resumed)
+
+- `lib.py` implements the frozen procedures. Code and ω-code come from the imported `codes.py`, unchanged.
+- S1 (`sweep.py S1`): D1 = D2 on every code with bounded delay, and D1 finite ⇔ ω-code (Prop. 6.1.9). The domains were binary Card 2 Lg ≤ 14, Card 3 Lg ≤ 12, Card 4 Lg ≤ 10, and ternary Card 3 Lg ≤ 8. 0 failures.
+- S0 (`examples.py`): Example 6.1.8 for d ≤ 6, Examples 6.1.2 and 6.2.8, the sharp composition example, the ternary extremals for L6, and the L2 families. 0 failures.
+- S2 and S4: the Problem 6.2.8 bound and two-element codes. 0 failures, and the bound is attained at every Lg. The binary Card 3 and 4 S2 sweeps are vacuous because no such set is elementary (L8); this was noticed from their empty tables, not frozen in advance.
+- S3 (`compose_delay.py 7 6`): Problem 6.2.9. 0 failures.
+- S5: m(X) on the frozen domains, then extended within the caps to binary Card 3 Lg ≤ 13 and Card 4 Lg ≤ 12 (137.9 s and 2.5 s). 0 failures.
+- S6 (`max_elementary.py`): Problem 6.4.2. An extension was always found. The proof route changed from letter erasure, which was observed but unproved, to the density argument now in the record.
+- S7 (`maximal_completion.py`): the first run (W = 8, 30 tries, seed 1) and the recorded runs (W = 6, 7, 8, 400 tries, seed 7) found completions only at W = 8, all of the same 11-word code.
+- S8 (`tight4.py`): searched for a 4-word code with m = 5. The first two runs (`runs/S8-18-1.txt`, `runs/S8-20-1-1.txt`) produced nothing. Their pools held no prefix code increasing the cardinality, because such a code needs Lg ≥ card + 2. The defect was found, an EXTRA argument was added, and the run was repeated with EXTRA = 2 and Lg ≤ 22. That run was cut at the frozen 20-minute cap after 50 778 samples (727 distinct codes) with best m = 3. The tightness of 2n − 3 for n ≥ 4 is unknown here.
+- Out of scope, as frozen: 6.1.5, 6.2.3, 6.3.1, 6.3.3, 6.3.4, 6.3.6. They remain pointers.
