@@ -833,6 +833,55 @@ def conflicts(cid, owned_paths, mechanisms, all_holds):
     return found
 
 
+def _registry_ids(ref="origin/master"):
+    """Ids of the pinned source registry (sources/registry.tsv's first column), longest first."""
+    rc, body = git("show", f"{ref}:sources/registry.tsv")
+    if rc != 0:
+        path = ROOT.parent / "sources" / "registry.tsv"
+        if not path.exists():
+            return []
+        body = path.read_text(encoding="utf-8", errors="replace")
+    ids = [line.split("\t", 1)[0].strip() for line in body.splitlines()[1:]]
+    return sorted({i for i in ids if _MECHANISM_RE.fullmatch(i)}, key=lambda i: (-len(i), i))
+
+
+def source_ranges(mechanisms, registry):
+    """Source ranges (`<registry id>-<chapter>`) heading mechanism ids: acow-4-x, acow3-x, acow:ch7:x.
+
+    Advisory only. Exclusion compares exact mechanism ids, so two investigations reading one
+    chapter under different names both stand (incidents 380bfe, 9ca6d3, de7ecd, f8e4db).
+    """
+    found = {}
+    for m in mechanisms or []:
+        if not isinstance(m, str):
+            continue
+        for rid in registry:
+            hit = re.match(rf"{re.escape(rid)}[-:_.]?(?:ch)?[-:_.]?([0-9]+)(?![0-9])", m)
+            if hit:
+                found.setdefault(f"{rid}-{int(hit.group(1))}", m)
+                break
+    return found
+
+
+def overlap_notes(cid, mechanisms, checkpoint, all_holds, registry):
+    """Advisory lines naming live holds on the same source range or checkpoint branch."""
+    mine = source_ranges(mechanisms, registry)
+    notes = []
+    for k, (_, v) in sorted(all_holds.items()):
+        if k == cid or not live(v) or v.get("_malformed"):
+            continue
+        held = v.get("mechanisms") if isinstance(v.get("mechanisms"), list) else []
+        shared = sorted(set(mine) & set(source_ranges(held, registry)))
+        if shared:
+            notes.append(f"note: live hold {k} also reads {', '.join(shared)} (its mechanisms: "
+                         f"{', '.join(held)}); read its question and make yours distinct, draw on "
+                         "it, or declare a replication (frontier/CAPABILITIES.md)")
+        if checkpoint and v.get("checkpoint") == checkpoint:
+            notes.append(f"note: live hold {k} checkpoints to the same branch {checkpoint}; "
+                         "push yours elsewhere so neither is rejected")
+    return notes
+
+
 def _damaged_scope(cid, lease):
     """The scope a malformed lease must still be taken to reserve (fail closed).
 
@@ -6006,6 +6055,8 @@ def claim_investigation(prog_id, slug, by, hours, *, mechanisms, paths=(), acros
     else:
         sys.exit(f"not acquired after {INVESTIGATION_ATTEMPTS} admission races; refresh and retry:\n{out}")
     print(f"acquired investigation {cid} until {new['expires']}; your session is {new['session']}")
+    for note in overlap_notes(cid, mechanisms, checkpoint, all_holds, _registry_ids()):
+        print(note)
     if words:
         print(words)
     print(f"keep it: `verify`, `renew` and `release` need --session {new['session']}")

@@ -1,0 +1,24 @@
+id = "source-range-overlap-advisory"
+title = "Name same-chapter live investigations at claim time"
+kind = "ops"
+zone = "striated"
+needs = ["shell"]
+priority = 2
+status = "done"
+owned_paths = ["frontier/tools/frontier.py", "tests/test_frontier.py", "frontier/CAPABILITIES.md"]
+mechanisms = ["frontier:claim-source-range-advisory"]
+needs_louis = ""
+question = """
+Can `frontier.py claim` tell a new investigation, as an advisory and without changing what is refused, which live investigations already name the same source range (a pinned registry id and chapter at the head of a mechanism id) or the same checkpoint branch?
+"""
+why = """
+Four independent incident reports in two days show the same shape. Two or three peers enter one Lothaire chapter under different programmes with free-text mechanism ids, every claim is granted because exclusion compares exact strings, and the overlap shows only at a surface.tsv merge conflict or a rejected checkpoint push: 2026-12-06T154500Z-380bfe (acow ch. 7), 2026-12-06T224800Z-9ca6d3 (acow ch. 4, three claims within 66 s, one shared checkpoint branch), 2026-12-07T233055Z-de7ecd (acow ch. 10) and 2026-12-08T011302Z-f8e4db (acow ch. 3). Each cost roughly one investigation's work before it was converted into a second reading. Every mechanism involved began with its source range (acow:ch7:, acow-4-, acow10-, acow3-), so the later claimant could have been told at acquisition.
+"""
+stop_test = """
+Frozen before implementation: (1) a claim whose mechanism heads with a registry id and chapter shared by a live investigation's mechanism is still acquired, and its output names that hold and the range; (2) a claim sharing a live lease's checkpoint branch is still acquired and the output names it; (3) different chapters, different registries (cow vs acow) and multi-digit chapters (acow1 vs acow10) do not trigger the note; (4) nothing that was refused before is acquired now, and nothing acquired before is refused; (5) the frontier regression suites pass. Without sources/registry.tsv no range note is printed.
+"""
+done_when = """
+A merged PR implementing (1)-(5) with tests and a delta.
+"""
+premises = ["frontier/tools/frontier.py", "sources/registry.tsv", "frontier/CAPABILITIES.md"]
+links = []
