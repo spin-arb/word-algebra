@@ -1,0 +1,13 @@
+claim: equations-and-constraints--acow3-four-variable-index-3-or-4
+by: claude-code
+outcome: partial
+evidence: library/laws/four-variable-pattern-avoidability-index.md; research/equations-and-constraints/acow3-four-variable-index-3-or-4/ (LOG.md, final.tsv, findings.tsv, ftree2.c, canon.py, make_final.py, gensearch.c, runs/)
+
+**What was asked:** Routine run ab2bff, preferring the 4-variable avoidability remainder of #129. The question: are the 20 length-8 four-variable patterns left at "3 or 4" of index 3 or 4?
+**What I found:** The 20 rows reduce to six three-variable formulas (renaming, reversal, fragment order, dropping a fragment that is a factor of another). For ab.acbca every ternary avoider has at most 42 letters, so abcadbda, abcbadac, abcbadca and abcbdadb have index exactly 4. Length 8 now has 18 rows of index 4 and 16 of index 3 or 4. For ab.bacbc (4 rows) an exact search reaches a 1500-letter ternary avoider. A 5-uniform ternary image of b4 (the fixed point of 0->01, 1->21, 2->03, 3->23) avoids it on 2000 letters. That is a candidate for index 3, not a proof. The other four classes (ab.bcbac, ab.cbcac, ab.cacbc, aba.bcac) did not finish.
+**What changed:** A new investigation directory with frozen rules, a per-row table for the 20 rows and search programs. The law record now has 18 rows of index 4, the Ochem-Rosenfeld source, and an updated open list. No other verdict changed.
+**Validation:** The new search `ftree2.c` hashes factors but verifies every hit letter by letter. It reproduces the #129 program node for node on six inputs, before and after each speed-up. The original #129 program, run separately, gives the same ab.acbca tree (4,345,852 nodes, longest 42). `frontier.py check` reports 0 errors.
+**What's next:** (a) A desubstitution proof (Cassaigne-style) that h(b4) avoids ab.bacbc would settle 4 rows at index 3. The LOG notes the easy all-long-images half and why repetition bounds cannot work. (b) Longer runs of ftree2 on ab.bcbac (171M nodes, longest 78) and ab.cbcac (87M, longest 71) could give index 4 for 4 rows each; exact commands are in the LOG. (c) ab.cacbc and aba.bcac need a candidate avoider or a cheaper deep search.
+**Caveats:** Index 4 rests on the literature value lambda(AB.AC.BA.CA.CB) = 4 and on the parent's recurrent-word reduction, which still has no second reader. Search runs that were stopped are unknown, not verdicts. Building Walnut was refused by the environment, as in an earlier investigation.
+**Incidents:** none
+**Utility:** 2 | four more index-4 patterns, the remainder cut to five formula classes, and a concrete index-3 candidate with its proof obstruction stated
