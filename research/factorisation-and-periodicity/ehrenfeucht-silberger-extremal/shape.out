@@ -1,0 +1,59 @@
+# witness block structure (runs of the majority letter between single other letters)
+6 10 abaabbaaba [1, 2, 0, 2, 1]
+7 12 abaaabbaaaba [1, 3, 0, 3, 1]
+8 14 aabaaabbaaabaa [2, 3, 0, 3, 2]
+9 17 abaababaaababaaba [1, 2, 1, 3, 1, 2, 1]
+10 18 aaabaaaabbaaaabaaa [3, 4, 0, 4, 3]
+11 21 abaabababaaabababaaba [1, 2, 1, 1, 3, 1, 1, 2, 1]
+12 24 aabaaabaabaaaabaabaaabaa [2, 3, 2, 4, 2, 3, 2]
+13 25 aabaaabaabaaaaabaabaaabaa [2, 3, 2, 5, 2, 3, 2]
+14 27 aabaaaabaabaaaaabaabaaaabaa [2, 4, 2, 5, 2, 4, 2]
+15 31 aaabaaaabaaabaaaaabaaabaaaabaaa [3, 4, 3, 5, 3, 4, 3]
+16 32 aaabaaaabaaabaaaaaabaaabaaaabaaa [3, 4, 3, 6, 3, 4, 3]
+17 34 aaabaaaaabaaabaaaaaabaaabaaaaabaaa [3, 5, 3, 6, 3, 5, 3]
+18 38 aaaabaaaaabaaaabaaaaaabaaaabaaaaabaaaa [4, 5, 4, 6, 4, 5, 4]
+19 39 aaaabaaaaabaaaabaaaaaaabaaaabaaaaabaaaa [4, 5, 4, 7, 4, 5, 4]
+20 41 aaaabaaaaaabaaaabaaaaaaabaaaabaaaaaabaaaa [4, 6, 4, 7, 4, 6, 4]
+21 45 aaaaabaaaaaabaaaaabaaaaaaabaaaaabaaaaaabaaaaa [5, 6, 5, 7, 5, 6, 5]
+22 46 aaaaabaaaaaabaaaaabaaaaaaaabaaaaabaaaaaabaaaaa [5, 6, 5, 8, 5, 6, 5]
+23 48 aaaaabaaaaaaabaaaaabaaaaaaaabaaaaabaaaaaaabaaaaa [5, 7, 5, 8, 5, 7, 5]
+24 52 aaaaaabaaaaaaabaaaaaabaaaaaaaabaaaaaabaaaaaaabaaaaaa [6, 7, 6, 8, 6, 7, 6]
+25 53 aaaaaabaaaaaaabaaaaaabaaaaaaaaabaaaaaabaaaaaaabaaaaaa [6, 7, 6, 9, 6, 7, 6]
+# family W(x,y,z), x<=11, y<=15, z<=17, |w|<=80: longest with tau < pi
+tau	E_2	family_best	(x,y,z)	pi	matches
+6	10	10	(0, 1, 2)	7	True
+7	12	11	(0, 1, 3)	8	False
+8	14	13	(0, 2, 3)	9	False
+9	17	17	(1, 2, 3)	11	True
+10	18	18	(1, 2, 4)	12	True
+11	21	20	(1, 3, 4)	13	False
+12	24	24	(2, 3, 4)	15	True
+13	25	25	(2, 3, 5)	16	True
+14	27	27	(2, 4, 5)	17	True
+15	31	31	(3, 4, 5)	19	True
+16	32	32	(3, 4, 6)	20	True
+17	34	34	(3, 5, 6)	21	True
+18	38	38	(4, 5, 6)	23	True
+19	39	39	(4, 5, 7)	24	True
+20	41	41	(4, 6, 7)	25	True
+21	45	45	(5, 6, 7)	27	True
+22	46	46	(5, 6, 8)	28	True
+23	48	48	(5, 7, 8)	29	True
+24	52	52	(6, 7, 8)	31	True
+25	53	53	(6, 7, 9)	32	True
+26	-	55	(6, 8, 9)	33	False
+27	-	59	(7, 8, 9)	35	False
+28	-	60	(7, 8, 10)	36	False
+29	-	62	(7, 9, 10)	37	False
+30	-	66	(8, 9, 10)	39	False
+31	-	67	(8, 9, 11)	40	False
+32	-	69	(8, 10, 11)	41	False
+33	-	73	(9, 10, 11)	43	False
+34	-	74	(9, 10, 12)	44	False
+35	-	76	(9, 11, 12)	45	False
+36	-	80	(10, 11, 12)	47	False
+37	-	79	(9, 12, 13)	47	False
+38	-	80	(9, 12, 14)	48	False
+39	-	80	(9, 11, 16)	49	False
+40	-	80	(8, 13, 16)	49	False
+41	-	80	(7, 15, 16)	49	False
