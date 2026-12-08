@@ -1133,6 +1133,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../cow1-border-and-delay-algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Borders, periods and the KMP delay (cow Problems 1.1.3, 1.3.4, 1.3.5)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../makanin-generalized-equations/" class="md-nav__link">
         
   
@@ -4051,6 +4078,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../omega-code-reversal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  One-sided ambiguity of finite codes: the word σ_X, the ζ-defect of two and three-element codes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../local-cyclic-overlap-compatibility/" class="md-nav__link">
         
   
@@ -4329,6 +4383,33 @@
     
   
   Return-Word Derivation Functoriality, Context Branching, eBWT Run Monotonicity, and Dendric-vs-BWT Separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bounded-delay-maximal-code-prefix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Schützenberger's theorem: a finite maximal code of bounded deciphering delay is prefix
 
     
   </span>
@@ -5050,6 +5131,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../forbidden-word-automaton-minimality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  When the trie of minimal forbidden words is a minimal automaton
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../single-variable-word-equations/" class="md-nav__link">
         
   
@@ -5348,7 +5456,7 @@
 <h1 id="from-a-word-to-its-forbidden-words-and-back">From a word to its forbidden words and back<a class="headerlink" href="#from-a-word-to-its-forbidden-words-and-back" title="Permanent link">&para;</a></h1>
 <div class="record-statement">
 <p>A factorial language is determined by its minimal forbidden words. ForbiddenWords reads the trie of I(y) off A(y) and its suffix link in one breadth-first pass. Conversely, for any finite I, completing Trie(I) with failure transitions and deleting the states whose word has a suffix in I gives a deterministic automaton with at most ||I|| + 1 states accepting Av(I) (Problem 2.7.3). Applied to I = I(y) it accepts exactly Fact(y) (Problem 2.7.4), and on every word of the computed range its trimmed form has exactly as many states as F(y).</p>
-<p class="record-standing"><strong>Standing</strong> ForbiddenWords and Prop. 2.7.3 are source-stated (appcw-ms ch. 2, section 2.7.2) and computationally verified; the solutions of Problems 2.7.3 and 2.7.4 are ours: the avoidance automaton and the identity Av(I(y)) = Fact(y) are independently proved; minimality of the trimmed avoidance automaton of I(y) is computational evidence only</p>
+<p class="record-standing"><strong>Standing</strong> ForbiddenWords and Prop. 2.7.3 are source-stated (appcw-ms ch. 2, section 2.7.2) and computationally verified; the solutions of Problems 2.7.3 and 2.7.4 are ours: the avoidance automaton and the identity Av(I(y)) = Fact(y) are independently proved; minimality of the trimmed avoidance automaton of I(y) is computational evidence only (superseded 2026-12-08: it is Crochemore-Mignosi-Restivo 1998 Theorem 7, re-derived in <a href="/word-algebra/forbidden-word-automaton-minimality/">library/laws/forbidden-word-automaton-minimality.md</a>)</p>
 </div>
 
 <p>Source: Lothaire, <em>Applied Combinatorics on Words</em>, chapter 2 (Crochemore,
@@ -5473,6 +5581,16 @@ ambient alphabet one letter larger: the language of the trimmed automaton,
 enumerated to length <span class="arithmatex">\(n+1\)</span>, equals <span class="arithmatex">\(\mathrm{Fact}(y)\)</span>, and its state count
 equals that of <span class="arithmatex">\(F(y)\)</span> (<code>check.py</code>, tags H8; summary line
 "H8 trimmed avoidance automaton of I(y) vs F(y)").</p>
+<p><strong>Update (2026-12-08; the Observation above and its verdict are kept as
+recorded).</strong> The minimality is a published theorem: Crochemore, Mignosi and
+Restivo, <em>Automata and forbidden words</em>, IPL 67 (1998), Theorem 7, whose
+case (i) settles the non-suffix case by first-occurrence end positions. It
+is re-derived, with a general criterion (the states are the
+future-shrinking words, and minimality is injectivity of the right language
+on them), its extension to circular words and aperiodic minimal subshifts,
+and the cases where it fails, in
+<a href="../forbidden-word-automaton-minimality/">forbidden-word-automaton-minimality</a>.
+The pruned trie of <span class="arithmatex">\(I(y)\)</span> therefore has exactly <span class="arithmatex">\(|F(y)|\)</span> internal nodes.</p>
 <h2 id="boundaries-and-what-is-forgotten">Boundaries and what is forgotten<a class="headerlink" href="#boundaries-and-what-is-forgotten" title="Permanent link">&para;</a></h2>
 <ul>
 <li>
@@ -5501,7 +5619,7 @@ equals that of <span class="arithmatex">\(F(y)\)</span> (<code>check.py</code>, 
 <dt>Evidence locators</dt><dd><ul><li><a href="https://github.com/spin-arb/word-algebra/blob/1d0be9ecea5e027eb93b438335874bab52e2fe82/research/transformations-and-realisations/appcw2-index-operations/LOG.md">research/transformations-and-realisations/appcw2-index-operations/LOG.md</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/1d0be9ecea5e027eb93b438335874bab52e2fe82/research/transformations-and-realisations/appcw2-index-operations/ops.py">research/transformations-and-realisations/appcw2-index-operations/ops.py</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/1d0be9ecea5e027eb93b438335874bab52e2fe82/research/transformations-and-realisations/appcw2-index-operations/check.py">research/transformations-and-realisations/appcw2-index-operations/check.py</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/1d0be9ecea5e027eb93b438335874bab52e2fe82/research/transformations-and-realisations/appcw2-index-operations/check_avoid.py">research/transformations-and-realisations/appcw2-index-operations/check_avoid.py</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/1d0be9ecea5e027eb93b438335874bab52e2fe82/research/transformations-and-realisations/appcw2-index-operations/check_figures.py">research/transformations-and-realisations/appcw2-index-operations/check_figures.py</a></li><li><a href="https://github.com/spin-arb/word-algebra/tree/1d0be9ecea5e027eb93b438335874bab52e2fe82/research/transformations-and-realisations/appcw2-index-operations/runs">research/transformations-and-realisations/appcw2-index-operations/runs/</a></li></ul></dd>
 </dl>
 
-<p><a href="https://github.com/spin-arb/word-algebra/blob/1d0be9ecea5e027eb93b438335874bab52e2fe82/library/constructions/avoidance-automaton-from-forbidden-words.md">Library file at its recorded revision</a> · <a href="https://github.com/spin-arb/word-algebra/pull/80">Integration #80</a> · <a href="../sources/">Sources and standing</a></p>
+<p><a href="https://github.com/spin-arb/word-algebra/blob/788bce9ed1bcf5637dc936af77981c7c898be300/library/constructions/avoidance-automaton-from-forbidden-words.md">Library file at its recorded revision</a> · <a href="https://github.com/spin-arb/word-algebra/pull/80">Integration #80</a> · <a href="../sources/">Sources and standing</a></p>
 <h2 id="computational-realisations-and-evidence">Computational realisations and evidence<a class="headerlink" href="#computational-realisations-and-evidence" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="https://github.com/spin-arb/word-algebra/blob/1d0be9ecea5e027eb93b438335874bab52e2fe82/research/transformations-and-realisations/appcw2-index-operations/LOG.md">LOG.md</a></li>
@@ -5517,6 +5635,7 @@ equals that of <span class="arithmatex">\(F(y)\)</span> (<code>check.py</code>, 
 <li><a href="../suffix-index-structures/">Suffix index structures: trie, tree, automaton and their compact forms</a></li>
 <li><a href="../suffix-automaton-size-bounds/">Size laws for suffix structures</a></li>
 <li><a href="../suffix-index-operations/">Index operations on suffix structures</a></li>
+<li><a href="../forbidden-word-automaton-minimality/">When the trie of minimal forbidden words is a minimal automaton</a></li>
 </ul>
 
 
