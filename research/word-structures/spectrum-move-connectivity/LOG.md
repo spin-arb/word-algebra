@@ -38,3 +38,24 @@ D2. Q2 verified iff, for each spectrum class, the graph on the class with an edg
 D3. Q3 verified iff the formula equals the brute-force class size for every class in range.
 D4. Finite checks are verification of the written proof, not a proof; the proof's standing stays
     "independently-proved, not second-read".
+
+## Run 1 (2026-12-08, before results beyond binary l = 2, n <= 13)
+
+The first implementation steered every ordered pair and ran BFS from every word; binary l = 2, n = 14 did not finish in
+~5 min (classes of thousands of words). Implementation change, rules D1-D3 unchanged: connectivity by one BFS per class;
+diameter reported only over classes of <= 300 words; the proof's procedure run on every ordered pair in classes of
+<= 60 words and otherwise from every word to the class's first word and back. Output of the aborted run (binary l = 2,
+n = 2..13) was all-zero failures and is superseded by runs/smc.out of the rerun.
+
+## Results (rerun, runs/smc.out; 4 min 11 s CPU, runs/smc.time)
+
+Full frozen range completed: binary n <= 16, ternary n <= 10, quaternary n <= 8, l = 2..5; 1 227 414 words, 103 018
+non-unique classes. D1: 0 disagreements, 0 moves changing the spectrum. D2: every class connected; max diameter (classes
+<= 300 words) 4 / 4 / 3 by alphabet size; the proof's steering procedure reached every target with every intermediate
+spectrum equal, at most 13 moves against the bound 2m - 1. D3: BEST count equals the class size for every class.
+TOTAL failures 0. Verdict under D4: the written proofs (Theorems 1-3 in library/laws/appcw6-spectrum-recoverability.md)
+are verified on the range; standing independently-proved, not second-read.
+
+Proof-writing note: a first draft of Theorem 1 reached a single move only via a two-move composite in case 2 with
+k >= 2; corrected before commit to the direct interleaved exchange at p_{k-1} < q1 < p_r < q2 (the edge at p_{k-1}
+starts L_k, which is not beta), which smc.py does not exercise separately (it checks D1 by enumerating all moves).
