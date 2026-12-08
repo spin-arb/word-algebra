@@ -1,0 +1,11 @@
+FAIL C1 local lemma: Knuth pairs of length 3 over {1..8}, all i 2352 (pair, i) instances; 252 exceptions [('rs', (1, 2, 1), (2, 1, 1), 1), ('e_wrong', 'nullity', (1, 2, 1), (2, 1, 1), 1), ('f_wrong', (1, 2, 1), (2, 1, 1), 1)]
+FAIL C7 max cocharge = n(mu), attained among tableaux only by y_mu; round lengths = mu' 70 partitions, n<=4, m<=9; 61 exceptions [('argmax', (1, 1), [((1, 2),)]), ('argmax', (2, 1), [((1, 1, 2),)]), ('argmax', (1, 1, 1), [((1, 2, 3),)])]
+FAIL C5a braid proof: kappa^k puts letters <= k+1 in the bottom row; kappa^(n-1) is a row n=5, |t|<=8, 18171 tableaux; 33770 exceptions [('bottom', ((1,), (2,)), 1), ('not-row', ((1,), (2,))), ('bottom', ((1,), (3,)), 2)]
+PASS C5b Lemma 5.6.2 in word form, for xi = (sigma_i sigma_(i+1))^3 n=4, m<=7, 334960 (w, i, j); 0 exceptions []
+PASS C5c (sigma_i sigma_(i+1))^3 = 1 on words n=4, m<=7; 0 exceptions
+FAIL C8 Theorem 5.6.7(ii): f_1 commutes with gamma and with cyclage on non-row tableaux, mu_1 > mu_2 n<=4, m<=8, 1483 tableaux; 1070 exceptions; smallest word with f_1 gamma != gamma f_1: 22
+
+DISCRIMINATES: C1 with brackets i(i+1)
+DISCRIMINATES: C7 with rightward scan
+DISCRIMINATES: C5 with the top row moved
+DISCRIMINATES: C8 with f_2 in place of f_1

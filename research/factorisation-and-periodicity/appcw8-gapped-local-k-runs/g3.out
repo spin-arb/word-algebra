@@ -1,0 +1,34 @@
+PASS G7 Lemma 8.8.5 (K = 1): prefix of r inside B_1..B_{i-1} has length <= |B_i| + 2|B_{i-1}| (29496 cases; max pre - bound = -5)
+PASS G7 Lemma 8.8.5 (K = 2): prefix of r inside B_1..B_{i-1} has length <= |B_i| + 2|B_{i-1}| (15448 cases; max pre - bound = -7)
+FAIL G7 K-Repetitions (K = 1, Process-Block discarding outputs that touch a processed head) three stages = maximal K-repetitions (7373 words) :: 7373 words fail (missing 29178, extra 0); smallest ('0#', ['0', '#'], 'missing', [(1, 2, 1)], 'extra', [])
+INFO K = 1: Process-Block recursion depth (levels) max 2; ceil(log2 K) = 0; ceil(log2 (K+2)) = 2
+FAIL G7 K-Repetitions (K = 2, Process-Block discarding outputs that touch a processed head) three stages = maximal K-repetitions (7373 words) :: 7330 words fail (missing 45102, extra 0); smallest ('01#', ['0', '1', '#'], 'missing', [(1, 3, 1)], 'extra', [])
+INFO K = 2: Process-Block recursion depth (levels) max 2; ceil(log2 K) = 1; ceil(log2 (K+2)) = 2
+FAIL G7 K-Repetitions (K = 1, Process-Block literal, no discarding) three stages = maximal K-repetitions (7373 words) :: 6996 words fail (missing 16648, extra 11286); smallest ('011#', ['0', '1', '1#'], 'missing', [], 'extra', [(1, 2, 1)])
+INFO K = 1: Process-Block recursion depth (levels) max 2; ceil(log2 K) = 0; ceil(log2 (K+2)) = 2
+FAIL G7 K-Repetitions (K = 2, Process-Block literal, no discarding) three stages = maximal K-repetitions (7373 words) :: 6348 words fail (missing 23412, extra 10314); smallest ('0110#', ['0', '1', '10', '#'], 'missing', [], 'extra', [(3, 5, 1)])
+INFO K = 2: Process-Block recursion depth (levels) max 2; ceil(log2 K) = 1; ceil(log2 (K+2)) = 2
+PASS G7 K-Repetitions (K = 1, Process-Block discarding outputs that touch a processed head; first stage also run at the last block head (repair)) three stages = maximal K-repetitions (7373 words)
+INFO K = 1: Process-Block recursion depth (levels) max 2; ceil(log2 K) = 0; ceil(log2 (K+2)) = 2
+PASS G7 K-Repetitions (K = 2, Process-Block discarding outputs that touch a processed head; first stage also run at the last block head (repair)) three stages = maximal K-repetitions (7373 words)
+INFO K = 2: Process-Block recursion depth (levels) max 2; ceil(log2 K) = 1; ceil(log2 (K+2)) = 2
+PASS G7 (K = 1) every repetition missed by the printed stages (with discarding) touches the last position n, the head of the last block (29178 missed, 29178 touch n)
+PASS G7 (K = 2) every repetition missed by the printed stages (with discarding) touches the last position n, the head of the last block (45102 missed, 45102 touch n)
+PASS G7 K-Repetitions (discarding, last-head repair), Fibonacci prefix of length 120 + #, K = 1
+PASS G7 K-Repetitions (discarding, last-head repair), Fibonacci prefix of length 120 + #, K = 2
+PASS G7 K-Repetitions (discarding, last-head repair), Fibonacci prefix of length 120 + #, K = 3
+FAIL G8 Mismatch-Right-Subruns as printed (K = 1): union of subruns = K-squares with end in [l+p..l+2p] (54913 (w, l)) :: 51512 failures, smallest (w, l, K, missing, extra) ('00', 1, 1, [], [(3, 1)])
+FAIL G8 Mismatch-Right-Subruns as printed (K = 1): the list holds pairwise non-adjacent subruns per period :: 298 overlapping or adjacent pairs, first ('0001001', 1, 1, 3, [(6, 6), (7, 4)])
+FAIL G8 Mismatch-Right-Subruns as printed (K = 2): union of subruns = K-squares with end in [l+p..l+2p] (54913 (w, l)) :: 52968 failures, smallest (w, l, K, missing, extra) ('00', 1, 2, [], [(3, 1)])
+FAIL G8 Mismatch-Right-Subruns as printed (K = 2): the list holds pairwise non-adjacent subruns per period :: 670 overlapping or adjacent pairs, first ('0001001', 1, 2, 3, [(6, 7), (7, 4)])
+PASS G8 Mismatch-Right-Subruns repaired (LS^(K-k), LP^(k)(p+1)) (K = 1): union of subruns = K-squares with end in [l+p..l+2p] (54913 (w, l))
+PASS G8 Mismatch-Right-Subruns repaired (K = 1): the list holds pairwise non-adjacent subruns per period
+PASS G8 Mismatch-Right-Subruns repaired (LS^(K-k), LP^(k)(p+1)) (K = 2): union of subruns = K-squares with end in [l+p..l+2p] (54913 (w, l))
+PASS G8 Mismatch-Right-Subruns repaired (K = 2): the list holds pairwise non-adjacent subruns per period
+PASS G8 K-runs pipeline (K = 1): K-squares touching LZ heads + copies inside factors = all K-squares (7373 words)
+PASS G8 (K = 1) maximal runs of consecutive K-square end positions = brute-force maximal K-runs
+PASS G8 Corollary 8.8.8 (K = 1): the K-squares are exactly those read off the K-runs
+PASS G8 K-runs pipeline (K = 2): K-squares touching LZ heads + copies inside factors = all K-squares (7373 words)
+PASS G8 (K = 2) maximal runs of consecutive K-square end positions = brute-force maximal K-runs
+PASS G8 Corollary 8.8.8 (K = 2): the K-squares are exactly those read off the K-runs
+FAILS 8
