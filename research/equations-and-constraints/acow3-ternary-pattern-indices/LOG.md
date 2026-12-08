@@ -34,3 +34,9 @@ R3 (extension: every 3-variable pattern of length <= 7). Family: all normal-form
 R4 (literature). After R3's table is frozen, compare with freely available later literature on the ternary classification and on binary formulas (arXiv only). A disagreement is recorded as a finding, the table is not altered.
 
 Budget: 90 minutes single-core CPU in total; C allowed for the searches. Cut runs are reported as cut.
+
+## Deviations (appended; frozen rules above unchanged)
+
+1. avoid.c as first written did not stop when one branch reached the depth cap; it went on exploring sibling branches, so R3's first launch stalled on `aaabc` and was killed before any length-5 row was written (the partial file was overwritten). Fixed so that reaching the depth cap ends the search with status `depthcap` (unknown). R2 was re-run with the fixed binary and its output is identical (R2's searches all terminate, so the cap never fires there).
+2. R3 runs the binary searches four at a time in threads (4 cores); results are collected per length before rows are written. No rule changes.
+3. R3's second launch stalled for over 15 minutes on `aaabac` and `aaabca`: both are divisible by aaa (mu = 2 by Theorem 3.3.3), so the binary tree is infinite, and the depth-first search was trapped in a large finite subtree below depth 400 where every node costs a deep suffix match. The launch was killed (no length-6 row written). Each search now carries a wall limit: 20 s when a mu = 2 binary divisor already decides the index (the search is then only a consistency check), 300 s otherwise. A search cut by the wall limit is `timeout` and counts as unknown, never as termination.
