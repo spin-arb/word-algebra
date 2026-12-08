@@ -40,3 +40,7 @@ The longest avoiders under SYM=1 are the longest of all ternary avoiders (letter
 ## Handoff
 
 The law record needs: statement (ii) 24 rows of index 4 in twelve reversal classes (adding abacbdca/abcdbada, abcacdcb/abcbdbad and abacadcb/abcdbdad), (iii) counts 24 index 4 and 6 index 3 or 4, (v) the 6 rows in two classes, and the "other four classes" paragraph and open list updated, with this investigation's final.tsv added to the standing chain. Whoever holds the law path writes it; the cacbc-bcac-law claim is the current holder.
+
+## Integration handoff (12:40Z)
+
+Opening the pull request for this branch was refused by the session's permission check, twice, after the custody deadline of run 049552 (12:16Z) had passed. The record is complete and pushed on `claude/project-thread-bcxgwq`; the claim is released. Next action for whoever integrates: open a PR from that branch with first line `Claim: equations-and-constraints--acow3-bcbac-cbcac-trees`, then merge under the gates in frontier/OPERATIONS.md.
