@@ -50,5 +50,6 @@ Budget: 90 minutes CPU single core, Python 3 (C allowed for C4(c) if Python is t
 - C3 (runs/c3.txt): no instance in any prefix. Square claims and synchronisation hold (with y possibly empty) and are sharp at lengths 6 and 4.
 - C4 (runs/c4.txt): formula aab·baba has 719 avoiders, max 18. Formula ab·bc·ca·ba·ac on 3 letters has 112, max 7. R_n argued from Prop. 3.1.3. Three searches were cut, as listed above.
 - C5 (runs/c4.txt, runs/aabbcc_avoider.txt): a 2000-letter binary avoider of aabbcc.
+- C6 (added after the results above, outside the frozen set): the 500-letter prefix of w(1), built as in research/equations-and-constraints/acow3-universal-avoider/avoider.py (merged in #91), has no instance of the Problem 3.3.4 pattern (runs/c6.txt, check_c6.py). Prefix 1000 was cut at 10 minutes.
 
 Library: library/laws/binary-pattern-avoidability.md. No second reader.

@@ -14,7 +14,7 @@ sources = [
   "acow; acow-ms; manuscript pp. 115-117; ch. 3, Problems 3.1.2, 3.3.1, 3.3.2, 3.3.4, 3.3.5",
   "acow; acow-ms; manuscript p. 118; ch. 3, Notes; attribution of the binary classification (Schmidt, Roth, Cassaigne, Vanicek)",
 ]
-dependencies = ["library/constructions/zimin-reduction.md", "library/laws/reducible-pattern-length-bound.md"]
+dependencies = ["library/constructions/zimin-reduction.md", "library/laws/reducible-pattern-length-bound.md", "library/laws/avoidability-index-bounds.md", "library/constructions/universal-pattern-avoider.md"]
 evidence = ["research/word-structures/acow3-binary-patterns/LOG.md", "research/word-structures/acow3-binary-patterns/findings.tsv", "research/word-structures/acow3-binary-patterns/runs/"]
 +++
 
@@ -52,7 +52,7 @@ For each of aa, aab, aaba, abba, aabb, abab, aabaa, aabab, the binary avoiders f
 
 ## The family R_n and the lower bound for l_{n2} (Problem 3.3.1, independently proved)
 
-Let R_1 = aa and R_{n+1} = R_n x_{n+1} R_n with x_{n+1} a new variable. Then |R_n| = 3·2^{n−1} − 1 (from |R_{n+1}| = 2|R_n| + 1). R_1 is 2-unavoidable (above), and Prop. 3.1.3 (p. 101: p unavoidable on A and x not in p imply p x p unavoidable on A) gives every R_n 2-unavoidable by induction. Since R_n is a 2-unavoidable pattern on n variables of length 3·2^{n−1} − 1, l_{n2} ≥ 3·2^{n−1}, as the Problem asks. R_2 = aabaa is the Lemma 3.3.1 row with 1699 avoiders and maximal length 18. The proof of Prop. 3.1.3 gives a bound of k^l(l+1) + l = 84 from l = 4, so it is far from tight. Equality l_{n2} = 3·2^{n−1} is Problem **3.3.2 (marked hard; not attempted). An exhaustive search for R_3 (length 11) did not finish in 300 s.
+Let R_1 = aa and R_{n+1} = R_n x_{n+1} R_n with x_{n+1} a new variable. Then |R_n| = 3·2^{n−1} − 1 (from |R_{n+1}| = 2|R_n| + 1). R_1 is 2-unavoidable (above), and Prop. 3.1.3 (p. 101: p unavoidable on A and x not in p imply p x p unavoidable on A) gives every R_n 2-unavoidable by induction. Since R_n is a 2-unavoidable pattern on n variables of length 3·2^{n−1} − 1, l_{n2} ≥ 3·2^{n−1}, as the Problem asks. R_2 = aabaa is the Lemma 3.3.1 row with 1699 avoiders and maximal length 18. The proof of Prop. 3.1.3 gives a bound of k^l(l+1) + l = 84 from l = 4, so it is far from tight. Equality l_{n2} = 3·2^{n−1} is Problem **3.3.2 (marked hard; not attempted). `law.avoidability-index-bounds` points to Ochem and Pinlou (arXiv:1301.1873), who state it; that pointer was not re-read here. An exhaustive search for R_3 (length 11) did not finish in 300 s.
 
 ## Formulas: transfer and two exact instances
 
@@ -61,7 +61,7 @@ A *simple formula* p_1·…·p_m is encountered by u when one non-erasing h make
 **Transfer (independently proved, one direction).** If the formula f is k-unavoidable, so is the pattern P = p_1 z_1 p_2 … z_{m−1} p_m with new variables z_i. Proof: any infinite word x over k letters has a uniformly recurrent word y in its orbit closure, so Fact(y) ⊆ Fact(x). A prefix of y encounters f through some h. By uniform recurrence, occurrences of h(p_1), h(p_2), … can be chosen in order with nonempty gaps, and sending z_i to the i-th gap gives an instance of P in y, hence in x. The converse (P avoidable implies f avoidable) is immediate, since an instance of P contains every h(p_i).
 
 - **Problem 3.1.2's comparison.** The formula aab·baba has exactly 719 binary avoiders (longest 18, e.g. abaabbaaabbbaaabaa), so it is 2-unavoidable, and by transfer so is the pattern aabcbaba. An exhaustive count of the pattern's own avoiders did not finish in 300 s, which illustrates the point of the Problem: the formula is much cheaper to check.
-- **Problem 3.3.4's hint.** The formula ab·bc·ca·ba·ac has exactly 112 ternary avoiders, of maximal length 7 (e.g. abacaba), so it is 3-unavoidable. By transfer, the locked pattern ab z_1 bc z_2 ca z_3 ba z_4 ac is 3-unavoidable, so its index is at least 4. Index exactly 4 needs 4-avoidability (Problem 3.2.2, locked patterns), which was not established here. A 4-letter search of depth 300 did not finish in 300 s.
+- **Problem 3.3.4's hint.** The formula ab·bc·ca·ba·ac has exactly 112 ternary avoiders, of maximal length 7 (e.g. abacaba), so it is 3-unavoidable. By transfer, the locked pattern ab z_1 bc z_2 ca z_3 ba z_4 ac is 3-unavoidable, so its index is at least 4. Index exactly 4 needs 4-avoidability, which Problem 3.2.2 (locked patterns are 4-avoidable via w(1); source-stated, with prefix evidence in `construction.universal-pattern-avoider`) would supply. As evidence for this pattern specifically, the 500-letter prefix of the 4-letter word w(1) contains no instance of it (runs/c6.txt; prefix 1000 was cut at 10 minutes). A plain 4-letter backtracking search of depth 300 did not finish in 300 s.
 
 ## Open at the time of writing: μ(aabbcc) (p. 109)
 
@@ -71,4 +71,4 @@ The source reports μ(aabbcc) ∈ {2, 3} as open, with experimental evidence for
 
 - The source's 27-case proof for u and the synchronisation-lemma proofs are not reproduced. Lemma 3.3.2 therefore stands as source-stated with finite evidence.
 - Ternary patterns: the Notes (p. 118) state that their classification was incomplete.
-- Secs. 3.2.3 and 3.3.3-3.3.5 and Props. 3.1.1-3.1.3 are being read by a separate investigation (`equations-and-constraints--acow3-universal-avoider`).
+- Secs. 3.2.3 and 3.3.3-3.3.5 and Props. 3.1.1-3.1.3 are recorded in `law.avoidability-index-bounds` and `construction.universal-pattern-avoider` (investigation `equations-and-constraints--acow3-universal-avoider`).
