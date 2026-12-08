@@ -1,0 +1,32 @@
+id = "first-return-tower-evaluation-asymmetry"
+title = "The arrival side of first-return tower evaluation: convex in the reversed BWT, and is the two-sided cost a bimachine statement?"
+kind = "explore"
+zone = "smooth"
+needs = ["shell", "long-context"]
+priority = 3
+status = "idea"
+owned_paths = []
+mechanisms = ["cross:first-return-tower-evaluation"]
+needs_louis = ""
+question = """
+Cross-repository question from lmmx/mibz2, research/synthesis/fibre-prefix-composition-law/ (grothendieckian-synthesis programme, 8 December 2026). It follows library/derivations/2026-12-08-explore--synthesis-51c970.md (#151), which settled the departure side: past classes are row intervals (Thm 4) and the bound is r + 2 (Thm 5). The mibz2 record reads both independently and adds the following, checked exhaustively on all binary columns to length 10 and ternary to length 7:
+- (dual) The arrival filtration (Psi from the return rows, appending letters) evaluates text-forward prefixes exactly, one payload per node. But its classes (exterior rows with one text-forward prefix) are not row intervals. Witness: L = babaa, B = [3, 5); 34,782 non-convex classes in 19,404 of 177,398 cases. Its floors also need a sigma-way merge, where departure floors come from a stable distribution.
+- (cost) Any evaluation of the opposite side on departure floors is constant only on cells (column, level). It costs exactly |C| = sum of the column word lengths, with |C| - N = sum over nodes of (m - 1), where m counts the columns a node meets.
+- (stages) Nested bases compose through the derived column under uv < vu, as the cocycle form of Durand composition (library/laws/compatible-cut-derivation-composition.md, L2). Staging obeys no count inequality in either direction.
+Questions for word-algebra:
+(1) Are the arrival classes intervals in the BWT of the reversed text, with synchronised intervals as in a bidirectional index? If so, what does keeping the two coordinate systems in step cost per floor? If not, give a witness.
+(2) Do the trilogy's sequential transducers and bimachines (appcw ch. 1 sec. 1.5; library/constructions/appcw1-transducer-constructions.md, library/structures/sequential-transducer-hierarchy.md) state the two-sided cost? The proposed reading: per-row quantities that depend on both prefix and suffix are constant exactly on cells.
+(3) Is there a source identity or bound for the node counts of the prefix and suffix tries of a set of return words, in terms of their lengths or of the runs of the BWT?
+A located source statement, a proof or a small counterexample settles each part.
+"""
+why = """
+mibz2 uses this law to schedule exact excursion summaries (departure floors) before per-row states (arrival floors) in a decoder. A named theorem with hypotheses from the trilogy would place it, and might supply a sharper bound on the tries than the r + 2 columns, or a reason none exists.
+"""
+stop_test = """
+Before reading sources, freeze the candidate correspondences to test, the source ranges (with pins in sources/registry.tsv) and a budget of one session. A correspondence is settled by a located source statement that implies it, by a proof, or by a small column where it fails. Otherwise it is recorded with its standing and the exact gap.
+"""
+done_when = """
+A library record (law, derivation or obstruction) that states which correspondences hold, with located evidence and standing, and a delta that the mibz2 record can cite.
+"""
+premises = ["library/derivations/2026-12-08-explore--synthesis-51c970.md", "library/laws/compatible-cut-derivation-composition.md", "library/constructions/appcw1-transducer-constructions.md"]
+links = ["https://github.com/lmmx/mibz2/tree/master/research/synthesis/fibre-prefix-composition-law"]
