@@ -1,0 +1,24 @@
+id = "sturmian-bispecial-thresholds"
+title = "Are the Fibonacci-attained thresholds bispecial-length laws for every Sturmian word?"
+kind = "explore"
+zone = "smooth"
+needs = ["shell", "long-context"]
+priority = 3
+status = "idea"
+owned_paths = []
+mechanisms = ["sturmian:bispecial-threshold-laws"]
+needs_louis = ""
+question = """
+library/derivations/2026-12-08-explore--synthesis-561b16.md (R3) proves that acow Prop. 1.3.14 is sharp on a Sturmian word exactly at n = (bispecial length) + 1, which explains the Fibonacci values 1, 2, 4, 7, 12. Several other records found Fibonacci thresholds at lengths F_n - 2 or F_n - 1: the external minimal central squares (library/laws/infinite-word-local-period-characterisations.md, Prop 8.3.2), the Fine-Wilf extremal length p + q - 2 (cow ch. 1), and the recurrence quotients approaching 2 + phi (library/laws/acow8-chapter-problems.md, Problem 8.3.9). For each: is it, for every Sturmian word, a statement about the lengths of its bispecial (central) factors? Prove, refute with a slope, or record the obstruction.
+"""
+why = """
+Turns a list of Fibonacci coincidences across four records into one law per threshold, stated for all slopes through the central words of acow ch. 2.
+"""
+stop_test = """
+Before checking, freeze for each threshold the exact Sturmian generalisation tested, the slopes (at least five continued-fraction tails, Fibonacci included) and the saturated prefix lengths. A threshold is settled by a written proof or by a slope where the generalisation fails; otherwise it is recorded as evidence with its range. Budget: one session.
+"""
+done_when = """
+A record (or appended sections to the cited records' successors) stating each generalisation with its standing, and a delta.
+"""
+premises = ["library/derivations/2026-12-08-explore--synthesis-561b16.md", "library/structures/binoids-infinite-word-monoids.md", "library/laws/infinite-word-local-period-characterisations.md"]
+links = []
