@@ -21,3 +21,15 @@ Investigation `word-structures--sturmian-forced-copy-phrases` (across `factorisa
 - V4 Fibonacci-slope and other slopes with nonzero intercept: all shifts T^k c, 0 <= k < 2000, of the Fibonacci word and of three other characteristic words, prefix length 5000; record which have forced phrases and the forced count.
 
 **Budget.** About 2.5 hours wall time; no single computation over 10 minutes. Stop on budget with an exact handoff.
+
+## Results (2026-12-08T08:05Z)
+
+`sfc.py` (about 2 min): X0 the binary-search s-factorisation equals a quadratic brute force on 16 542 cases (all binary words of length <= 12 and 81 standard-word prefixes of length 300, both variants), 0 failures. V1-V3 on 2 x 15 625 directive prefixes, length 20 000: 0 failures each; 184 516 forced phrases seen. V2 also checks the least copy distance of every forced phrase and Lemma A (the prefix c[0, end) has period p and breaks at its end) for every phrase from Phi_1 on; a deliberately wrong distance makes V2 fail (sanity check run by hand, not committed as output).
+
+`shifts.py` (about 20 s): V4 as frozen, plus a Fibonacci-only pass over the same shifts at prefix length 60 000. Only k = 0 and k = 1 avoid forced phrases; every other shift has 4-13, the last ending by position 27 059.
+
+The predictions came from the Berstel-Savelli slide formula and from T5's doubling construction. Proofs were then written from the standard-word facts: the decisive step is Lemma A, that the prefix c[0, i_{n+1}) has period |s_n| exactly up to the end of the phrase Phi_n, so that every copy of Phi_n is synchronised modulo |s_n| (primitivity) and the earliest possible source is position i_n - |s_n| = |s_{n-1}| - 2. This gives Theorem 1 independently of the literature, the forced phrases (Theorem 2), and the exact non-overlapping factorisation (Theorem 3). Records: library/laws/sturmian-copy-factorisations.md.
+
+A first unfrozen exploratory script with acow's d_1 >= 0 convention (`/tmp`, not committed) showed the same pattern; the committed scripts use d_1 >= 1 only, which loses nothing up to exchanging letters.
+
+Handoff (not done): a second reader for Lemma A and Theorems 1-3; Conjecture 6 (finitely many forced phrases for every Sturmian word of Fibonacci slope; infinitely many iff d_n >= 2 infinitely often), whose natural route is the Ostrowski expansion of the intercept; the same question for standard episturmian words, where arXiv:1011.5971 gives the c-factorisation; cross-link from library/laws/copy-and-factor-complexity.md "Open", which this claim did not declare. Wall time about 1 h 10 min of the 2.5 h budget.
