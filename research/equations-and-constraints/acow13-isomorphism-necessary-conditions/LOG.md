@@ -49,3 +49,31 @@ Can a fixed morphism be certified a solution, or a non-solution, of a rational s
 ## Results
 
 (appended below after the runs; the rules above stay unchanged)
+### Addendum before any run (2026-12-08T02:55Z)
+
+H3 names a family F1 that the frozen text did not define. Fixed now, before any code was run: F1 = every base of two or three distinct words over {a, b} with total length at most 8. For H3 the brute force compares, for each X in F1, the set of pairs (u, v) of nonempty unknown-words with |u|, |v| ≤ 6 and ρ_X(u) = ρ_X(v) against the pairs the automaton accepts within the same bound (enumerated by bounded path search).
+
+### Runs
+
+- `runs/rational.txt` (run_rational.py, 135 s): H3 and H1/H2 on F1.
+- `runs/sec135.txt` (run_sec135.py, 5 s): H6-H11.
+- `runs/census.txt`, `runs/census-classes.tsv` (run_census.py): H4/H5. The script's last part (H1/H2 in the free group) was stopped by me at about 9 minutes, before it printed: it would have exceeded the frozen 10-minute CPU budget. The census part had completed and printed.
+- `runs/group.txt` (run_group.py, 5 s): the free-group part rerun on a reduced family (deviation 1).
+
+### Deviation 1 (budget)
+
+The free-group cross-check inside run_census.py (every base of total length ≤ 7, 4096 assignments each, brute force to length 5) was too large for the frozen budget and was stopped without output. It was rerun as run_group.py on the 42 non-code bases of total length ≤ 7 (codes have only trivial kernel pairs and test nothing), with the brute force cut to |u|, |v| ≤ 4. The reduction was chosen after the stopped run, not before; it is labelled here as such.
+
+### Verdicts
+
+- **H1 holds** (proof in library/constructions/rational-system-solution-potentials.md). Finite agreement: on 206,604 assignments (every base in F1, unknowns to all words of length ≤ 2 over {a, b}), the potential verdict, the R₀ verdict and the independent edge-by-edge re-check agree; every negative verdict produced an accepted pair that fails by concatenation; brute force to length 6 found no violation that the potentials missed. In F(a, b): 172,032 assignments of reduced words of length ≤ 2 (with inverses) to 42 non-code bases, potential and R₀ verdicts agree in every case, and no potential-certified solution violates a kernel pair of length ≤ 4.
+- **H2 holds** (proof in the same record). Every R₀ pair is accepted (asserted for all 2,209 bases). Largest R₀ on F1: 15 pairs; largest |Q| + |edges|: 38.
+- **H3 holds on F1**: 2,209 bases, accepted pairs = brute-force kernel pairs with |u|, |v| ≤ 6 for every one.
+- **H4 holds on the census**: 7,235 isomorphism tests, 6,729 positive (both potential tables re-checked by check_potentials), 506 negative (for each of the 6 bijections, a kernel pair that fails under the bijection, re-checked by concatenation).
+- **H5**: 6,832 three-word bases over {a, b} with total length ≤ 10 fall into exactly 103 isomorphism classes. The 6,242 codes form one class (free of rank 3). Class sizes: 78 classes of size 2, one of 4, two of 6, nine of 8, five of 10, two of 22, one of 28, two of 30, one of 50, one of 114, one of 6,242. 24 non-code classes contain two bases not related by the letter swap. X⁺ is isomorphic to the semigroup of the reversed set for 6,544 bases and not for 288; the least example is X = {a, ab, baa} (relation xz = yxx) against {a, ba, aab} (relation xxy = zx): the two semigroups are anti-isomorphic, not isomorphic. A three-word base has a non-trivial kernel in only 590 of 6,832 cases here.
+- **H6 holds for k ≥ 1** on T_3 and T_4 (k ≤ 4, m ≤ 4, j ≤ 12; 0 failures), and a proof is now written (the set {i : x^i = y^i} is closed under addition; see library/laws/acow13-compactness-necessary-conditions.md). **Printed boundary defect:** the problem allows k = 0, where the stated subsystem is empty and the claim is false (in T_3, 660-702 failing pairs for each m ≤ 4; x^0 is also undefined in a semigroup).
+- **H7 holds**: φ is well defined; φ([a, b⁻¹]) = b; g = [a⁻¹ba, b] is Britton-reduced with four stable letters, so g ≠ 1, and φ(g) = 1; φ^i α ψ^j(u) = 1 iff j < i for 0 ≤ j ≤ i ≤ 5. Extra (beyond the frozen range): for j > i ≤ 5 none equals 1.
+- **H8 holds** in the Munn-interval model for m, n, i, j ≤ 12 (relations of the presentation, idempotency, the order a^n b^n ≤ a^m b^m iff n ≥ m, and the solutions σ_j). That the interval model is the free monogenic inverse semigroup is external (Gluskin, Munn), not re-proved.
+- **H9**: θ_k is a congruence on the family for k ≤ 3. **Printed slip** in the proof of Theorem 13.5.1(ii) (p. 406): with A^[k) the words of length at least k (as printed), the index k = max{|X|, |Y|} does not separate X ≠ Y under either reading of |X|: as largest word length, 954 unseparated pairs in the family, e.g. {ε} and {ε, a}; as cardinality, 84, e.g. {ε} and {ε, aa}. The index 1 + (largest word length of X ∪ Y) separates all pairs, and the embedding and the theorem stand.
+- **H10 holds**: every commutation relation on 2, 3, 4 letters (2 + 8 + 64 relations), traces of length ≤ 7 (≤ 6 for 4 letters): the vectors τ_i commute exactly for commuting letters and the induced map is injective. Finite evidence; the general injectivity is source-stated (and follows from the projection lemma for traces, external).
+- **H11**: for each of the three two-element subsets of {1, 2, 3}, all 16,296 binary solutions (lengths ≤ 6) of both equations also solve the third. Evidence for Problem 13.1.2, not proof.
