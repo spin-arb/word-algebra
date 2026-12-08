@@ -1,11 +1,12 @@
 /* Every labelled monoid table on {0..n-1} with 0 the identity; sp of each.
    Written for investigation sp-monoid-maximisers, independent of enum2.c / complete.c.
-   Usage: menum n thr  -> prints tables with sp >= thr (n*n digits, then sp) on stdout;
+   Usage: menum n thr [job njobs]  -> prints tables with sp >= thr (n*n digits, then sp) on stdout;
    on stderr the labelled count, the sp histogram and the maximum. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-static int n, thr, t[8][8];
+static int n, thr, t[8][8], job = 0, njobs = 1;
+static long long split;
 static long long count, hist[4096];
 static int memo[256];
 static unsigned idem;
@@ -47,12 +48,14 @@ static void leaf(void) {
 static void rec(int c) {
   int m = n - 1;
   if (c == m * m) { leaf(); return; }
+  if (c == 3 && njobs > 1 && (split++ % njobs) != job) return; /* job split on the first three cells */
   int i = 1 + c / m, j = 1 + c % m;
   for (int v = 0; v < n; v++) { t[i][j] = v; if (ok(i, j)) rec(c + 1); }
   t[i][j] = -1;
 }
 int main(int argc, char **argv) {
   n = atoi(argv[1]); thr = argc > 2 ? atoi(argv[2]) : 1 << 30;
+  if (argc > 4) { job = atoi(argv[3]); njobs = atoi(argv[4]); }
   memset(t, -1, sizeof t);
   for (int x = 0; x < n; x++) { t[0][x] = x; t[x][0] = x; }
   if (n == 1) { leaf(); }
