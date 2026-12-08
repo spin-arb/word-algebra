@@ -1,0 +1,10 @@
+id	kind	statement	standing	evidence
+B1	construction	BBWT(w) = eBWT (omega-order last column) of the Lyndon factors of w; inverse from the cycles of the standard permutation; bijection A^n -> A^n preserving Parikh vector; type of w = cycle type of std(BBWT w)	independently-proved (from acow Thm 11.6.1 via B2) + computational-evidence	check.out C0-C2 (84,136 words)
+B2	relation	std(BBWT w) = r sigma(w) r with sigma the Gessel normalisation of acow sec. 11.5 and r(i) = n+1-i; BBWT is Theorem 11.6.1 recoded	independently-proved; computational-evidence	check.out C3
+B3	repair	appcw Problem 1.8.3: T(w) = BBWT(min conjugate(w)) for every nonempty w; T is the bijection composed with conjugacy canonisation	independently-proved; computational-evidence	check.out C4
+B4	law	peeling: BBWT(u a^k) = a^k BBWT(u), a least letter, u not ending in a; BBWT(z^k u) = BBWT(u) z^k, z greatest letter, u not starting with z	independently-proved; computational-evidence	check.out C5
+B5	law	BBWT(w) begins with the last letter of w; hence every fixed point has w_1 = w_n	independently-proved; computational-evidence	check.out C8, C11
+B6	law	binary: BBWT(a^i b a^j) = a^j b a^i; BBWT(a^i b a^j b a^k) = a^k b a^g b a^f with (g,f) = (i-j-1,2j+1) if i>j else (j-i,2i); dual with a,b exchanged	independently-proved; computational-evidence	check.out C6, C9 (n <= 60)
+B7	law	binary fixed points with one minority letter: exactly a^i b a^i; with two: exactly b a^m b and a^(2t+1) b a^t b a^(2t+1) (and the a/b-exchanged words)	independently-proved; computational-evidence	check.out C7, C10 (n <= 60)
+B8	counterexample	BBWT commutes or anti-commutes with none of reversal, complement, reverse-complement: smallest witnesses aabb, baaba, aaabb, aababb, babbaa	computational-evidence (witnesses exact)	census.out
+B9	observation	fixed-point counts (binary n <= 16, ternary n <= 9), orbit-length spectra, longest orbit 2,966 at binary n = 15; max r(BBWT w)/r(BBWT rev w) = 4 at n = 13 and 16	computational-evidence	census.out

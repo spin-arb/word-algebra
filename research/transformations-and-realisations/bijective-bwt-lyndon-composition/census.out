@@ -1,0 +1,71 @@
+n q | fixed | BBWT(w)=rev(w) | orbits | longest orbit | orbit-length multiset (first 10)
+1 2 | 2 | 2 | 2 | 1 | [(1, 2)]
+2 2 | 2 | 4 | 3 | 2 | [(1, 2), (2, 1)]
+3 2 | 4 | 8 | 6 | 2 | [(1, 4), (2, 2)]
+4 2 | 4 | 14 | 9 | 4 | [(1, 4), (2, 4), (4, 1)]
+5 2 | 6 | 22 | 14 | 6 | [(1, 6), (2, 4), (3, 2), (6, 2)]
+6 2 | 6 | 34 | 23 | 6 | [(1, 6), (2, 9), (3, 2), (4, 1), (6, 5)]
+7 2 | 6 | 50 | 30 | 16 | [(1, 6), (2, 11), (3, 1), (4, 2), (5, 2), (7, 1), (8, 2), (10, 4), (16, 1)]
+8 2 | 6 | 70 | 36 | 30 | [(1, 6), (2, 9), (3, 3), (6, 6), (8, 2), (12, 4), (15, 1), (19, 2), (20, 2), (30, 1)]
+9 2 | 12 | 94 | 68 | 60 | [(1, 12), (2, 17), (3, 3), (4, 11), (5, 1), (6, 3), (8, 7), (9, 1), (11, 1), (12, 1)]
+10 2 | 10 | 121 | 84 | 78 | [(1, 10), (2, 13), (3, 4), (4, 14), (6, 6), (7, 1), (8, 10), (10, 1), (11, 2), (14, 1)]
+11 2 | 13 | 152 | 100 | 156 | [(1, 13), (2, 17), (3, 3), (4, 3), (5, 1), (6, 3), (7, 2), (8, 3), (9, 5), (10, 2)]
+12 2 | 7 | 191 | 140 | 484 | [(1, 7), (2, 26), (3, 9), (4, 6), (5, 4), (6, 12), (7, 5), (8, 2), (9, 3), (10, 4)]
+13 2 | 9 | 236 | 136 | 546 | [(1, 9), (2, 22), (3, 4), (4, 7), (5, 3), (6, 3), (7, 2), (8, 1), (10, 6), (11, 5)]
+14 2 | 19 | 285 | 195 | 1094 | [(1, 19), (2, 29), (3, 4), (4, 14), (5, 6), (6, 6), (8, 1), (9, 5), (10, 7), (12, 7)]
+15 2 | 16 | 344 | 228 | 2966 | [(1, 16), (2, 32), (3, 12), (4, 14), (5, 4), (6, 19), (7, 1), (8, 4), (9, 5), (10, 3)]
+16 2 | 10 | 410 | 278 | 2876 | [(1, 10), (2, 40), (3, 6), (4, 13), (5, 4), (6, 10), (7, 5), (8, 10), (9, 1), (10, 3)]
+1 3 | 3 | 3 | 3 | 1 | [(1, 3)]
+2 3 | 3 | 9 | 6 | 2 | [(1, 3), (2, 3)]
+3 3 | 9 | 25 | 17 | 4 | [(1, 9), (2, 7), (4, 1)]
+4 3 | 11 | 58 | 34 | 8 | [(1, 11), (2, 15), (4, 5), (6, 2), (8, 1)]
+5 3 | 19 | 118 | 68 | 18 | [(1, 19), (2, 19), (3, 6), (4, 5), (5, 1), (6, 12), (7, 1), (9, 1), (12, 2), (13, 1)]
+6 3 | 25 | 229 | 141 | 34 | [(1, 25), (2, 41), (3, 11), (4, 17), (5, 1), (6, 20), (8, 1), (9, 2), (10, 4), (11, 1)]
+7 3 | 28 | 416 | 232 | 83 | [(1, 28), (2, 51), (3, 9), (4, 31), (5, 13), (6, 11), (7, 6), (8, 10), (9, 4), (10, 19)]
+8 3 | 32 | 713 | 364 | 256 | [(1, 32), (2, 68), (3, 19), (4, 28), (5, 8), (6, 28), (7, 2), (8, 23), (9, 3), (10, 8)]
+9 3 | 67 | 1163 | 620 | 614 | [(1, 67), (2, 110), (3, 23), (4, 85), (5, 12), (6, 26), (7, 11), (8, 46), (9, 11), (10, 7)]
+
+binary fixed points with Lyndon factorisation, n <= 12
+1 a=a b=b
+2 aa=a|a bb=b|b
+3 aaa=a|a|a aba=ab|a bab=b|ab bbb=b|b|b
+4 aaaa=a|a|a|a abba=abb|a baab=b|aab bbbb=b|b|b|b
+5 aaaaa=a|a|a|a|a aabaa=aab|a|a abbba=abbb|a baaab=b|aaab bbabb=b|b|abb bbbbb=b|b|b|b|b
+6 aaaaaa=a|a|a|a|a|a abbaba=abb|ab|a abbbba=abbbb|a baaaab=b|aaaab babaab=b|ab|aab bbbbbb=b|b|b|b|b|b
+7 aaaaaaa=a|a|a|a|a|a|a aaabaaa=aaab|a|a|a abbbbba=abbbbb|a baaaaab=b|aaaaab bbbabbb=b|b|b|abbb bbbbbbb=b|b|b|b|b|b|b
+8 aaaaaaaa=a|a|a|a|a|a|a|a aababbaa=aababb|a|a abbbbbba=abbbbbb|a baaaaaab=b|aaaaaab bbabaabb=b|b|ab|aabb bbbbbbbb=b|b|b|b|b|b|b|b
+9 aaaaaaaaa=a|a|a|a|a|a|a|a|a aaaabaaaa=aaaab|a|a|a|a aaababaaa=aaabab|a|a|a aabbabbaa=aabbabb|a|a abbbbabba=abbbb|abb|a abbbbbbba=abbbbbbb|a baaaaaaab=b|aaaaaaab baabaaaab=b|aab|aaaab bbaabaabb=b|b|aabaabb bbbababbb=b|b|b|ababbb bbbbabbbb=b|b|b|b|abbbb bbbbbbbbb=b|b|b|b|b|b|b|b|b
+10 aaaaaaaaaa=a|a|a|a|a|a|a|a|a|a aabbaabbaa=aabb|aabb|a|a abbaabaaba=abb|aab|aab|a abbbabbaba=abbb|abb|ab|a abbbbbbbba=abbbbbbbb|a baaaaaaaab=b|aaaaaaaab babaabaaab=b|ab|aab|aaab babbabbaab=b|abb|abb|aab bbaabbaabb=b|b|aabb|aabb bbbbbbbbbb=b|b|b|b|b|b|b|b|b|b
+11 aaaaaaaaaaa=a|a|a|a|a|a|a|a|a|a|a aaaaabaaaaa=aaaaab|a|a|a|a|a aabbaabbbaa=aabbaabbb|a|a abbaaabaaba=abb|aaabaab|a abbbbababba=abbbb|ababb|a abbbbbbbbba=abbbbbbbbb|a baaaaaaaaab=b|aaaaaaaaab baababaaaab=b|aabab|aaaab babbabbbaab=b|abbabbb|aab bbaaabbaabb=b|b|aaabbaabb bbabbabaabb=b|b|abb|ab|aabb bbbbbabbbbb=b|b|b|b|b|abbbbb bbbbbbbbbbb=b|b|b|b|b|b|b|b|b|b|b
+12 aaaaaaaaaaaa=a|a|a|a|a|a|a|a|a|a|a|a aabbaaabbbaa=aabb|aaabbb|a|a abbbbbbabbba=abbbbbb|abbb|a abbbbbbbbbba=abbbbbbbbbb|a baaaaaaaaaab=b|aaaaaaaaaab baaabaaaaaab=b|aaab|aaaaaab bbbbbbbbbbbb=b|b|b|b|b|b|b|b|b|b|b|b
+
+symmetries: smallest n (and a witness) at which each identity fails; rev, comp (order-reversing letter map), rc = rev o comp
+B o rev = rev o B: first failure (4, 'aabb')
+B o rev = rev o Binv: first failure (5, 'baaba')
+Binv o rev = rev o B: first failure (5, 'aaabb')
+Binv o rev = rev o Binv: first failure (4, 'aabb')
+B o comp = comp o B: first failure (4, 'aabb')
+B o comp = comp o Binv: first failure (5, 'baaba')
+Binv o comp = comp o B: first failure (5, 'aaabb')
+Binv o comp = comp o Binv: first failure (4, 'aabb')
+B o rc = rc o B: first failure (6, 'aababb')
+B o rc = rc o Binv: first failure (4, 'aabb')
+Binv o rc = rc o B: first failure (4, 'aabb')
+Binv o rc = rc o Binv: first failure (6, 'babbaa')
+
+run counts, binary: max over w of r(BBWT(w)) - r(T(w)) and of r(T(w)) - r(BBWT(w)); max ratio r(BBWT(w))/r(BBWT(rev w))
+2 0 0 1.0 aa
+3 1 0 1.0 aaa
+4 2 2 2.0 aabb
+5 2 2 2.0 aaabb
+6 3 2 2.0 aaaabb
+7 4 3 2.0 aaaaabb
+8 4 3 3.0 babaabaa
+9 5 5 2.333 aaaabbaba
+10 5 5 3.0 aaabbbabba
+11 6 5 3.0 aaaabbbabba
+12 7 6 3.0 aaaaabbbabba
+13 7 6 4.0 babaababaabaa
+14 7 7 3.0 aaaaaaabbbabba
+15 8 8 3.0 aaaaaaaabbbabba
+16 8 8 4.0 babaabaababaabaa
