@@ -91,6 +91,6 @@ In T = mu_x(w), the cyclic return words to the factor x are exactly the blocks m
 
 ## Open
 
-1. A closed form for r(BWT(sigma_delta z)) as a function of delta and the order, generalising L4b's run count (the shell gives it algorithmically; a pattern-count formula is not attempted here).
+1. A closed form for r(BWT(sigma_delta z)) as a function of delta and the order, generalising L4b's run count. Answered for letter seeds in [episturmian-bwt-run-count](episturmian-bwt-run-count.md) (erase-extreme formula, periodic increments, extremal growth).
 2. Derivation by factors that are not palindromic prefixes of a standard episturmian word, where S5 does not apply.
 3. Whether FZ section 4 (episturmian languages, larger alphabets) already contains S4.
