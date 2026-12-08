@@ -1,0 +1,24 @@
+id = "multipattern-correlation-repair"
+title = "One multi-pattern correlation matrix for the Lothaire III ch. 6 and ch. 7 repairs?"
+kind = "explore"
+zone = "smooth"
+needs = ["shell", "long-context"]
+priority = 3
+status = "idea"
+owned_paths = []
+mechanisms = ["statistics:multipattern-correlation-repair"]
+needs_louis = ""
+question = """
+Two chapters' multi-pattern formulas failed tonight only in their interaction terms, while every single-pattern case is exact: in appcw ch. 6 the competing-renewal rates need a Kronecker delta and the index l_s - l_r + p (two independent readings, library/laws/appcw6-s6-multiple-patterns.md and the appcw6 statistics-remainder investigation), and in appcw ch. 7 the variance of Theorem 7.5.1(ii) needs containment of one pattern in another counted among the overlaps (appcw7 generating-operators and operators-suffix-depth investigations). Does a single corrected correlation matrix (overlaps plus containments, with length shifts) give both repairs, and the still-missing mixed-clump rate of (6.6.6)?
+"""
+why = """
+The two repairs were found independently; if they are one correction, the mixed-clump formula that neither chapter's readers could derive may follow from it.
+"""
+stop_test = """
+Freeze the candidate matrix definition before testing. Oracles: the brute-force rates of research/word-structures/appcw6-sections-6-6-to-6-8/ (r2_renewals and r2b_renewals_bruteforce) and the Markov transfer-matrix variance of the appcw7 investigation. Exact rational agreement on every family those oracles already cover, or the first family where it fails. Budget: one session.
+"""
+done_when = """
+A record stating the common matrix with proof or the failing family, and a delta.
+"""
+premises = ["library/laws/appcw6-s6-multiple-patterns.md", "library/derivations/2026-12-08-explore--synthesis-561b16.md"]
+links = []
