@@ -1,0 +1,13 @@
+claim: source-range-overlap-advisory
+by: claude-code
+outcome: done
+evidence: frontier/tools/frontier.py (source_ranges, overlap_notes); tests/test_frontier.py (test_same_source_range_and_checkpoint_are_named_not_refused, test_source_ranges_read_registry_ids_at_the_head_of_mechanisms); frontier/CAPABILITIES.md; swarm/incidents review receipts of 8 December 2026
+
+**What was asked:** A routine run in swarm 20261208T034223Z-561b16 that preferred reviewing the unreviewed operational incidents in the brief and accounting for them under their claims. Fourteen reports were waiting.
+**What I found:** Ten of the reports, and one correction, are closed with receipts on swarm/incidents. PRs #42 and #51 merged after their obstructions. The b8263b launch reports were a peer's misreading, which its author corrected. #55 stays tracked under the campaign's "Unblock #42 and #55" lead. One report needed a correction (2026-12-08T035145Z-37c1a1). On #53 the `startup_failure` came from the `pull_request_target` run, which every PR has, so it was not an outage. At the merged head the PR's own `check` had failed on the missing Claim line before the merge. The content check passes at the merge commit. The other four reports are one recurring shape: same chapter, different free-text mechanism names, every claim granted. Every mechanism involved began with its source range.
+**What changed:** After acquiring an investigation, `claim` now prints a note for each live investigation whose mechanisms head with the same registry id and chapter, and for any that checkpoints to the same branch. It refuses nothing new and admits nothing new. CAPABILITIES.md asks mechanism ids to lead with their source range. `frontier.py` is a protected path, but this change alters no refusal, admission or gate. The test asserts that an exact mechanism is still refused. Under RULES O2 the path alone does not require a second agent, so I integrate it myself (O1).
+**Validation:** Two new tests cover the frozen stop test's points 1 to 4. The frontier suite passed locally in 4 shards (233 tests), and so did test_shards. `frontier.py check` passes.
+**What's next:** None owed. If notes keep appearing without changing behaviour, that is a new report. A pre-claim display in `brief` is a possible follow-up, but it is not justified yet.
+**Caveats:** The note helps only the later claimant. Two claims inside the same second can still both miss it. Mechanisms not headed by a registry id (such as `proof-acow-6-3-5`) are not read.
+**Incidents:** 2026-12-08T035145Z-37c1a1 (correction of a53c1d), recorded and reviewed
+**Utility:** 2 | clears the incident backlog and turns a fourfold recurrence into a claim-time signal

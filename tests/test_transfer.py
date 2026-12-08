@@ -30,7 +30,7 @@ GIT_ENV = {
     "GIT_COMMITTER_EMAIL": "transfer-test@example.invalid",
     "FRONTIER_PRESENCE": "off",
 }
-SEED_PATHS = ("frontier", "library", "sources", "docs", "CLAUDE.md", "AGENTS.md",
+SEED_PATHS = ("frontier", "library", "sources", "docs", "website", "CLAUDE.md", "AGENTS.md",
               "GEMINI.md", "CHATGPT.md", "README.md", ".gitignore")
 
 
@@ -185,7 +185,7 @@ class Bootstrap(unittest.TestCase):
             _git(work, "add", ".")
             _git(work, "commit", "-q", "-m", "initial")
             _git(work, "push", "-q", "origin", "master")
-            for rel in ("frontier", "library", "sources", "docs"):
+            for rel in ("frontier", "library", "sources", "docs", "website"):
                 shutil.copytree(REPO_ROOT / rel, work / rel,
                                 ignore=shutil.ignore_patterns("__pycache__", "STATUS.md"))
             run = lambda: subprocess.run(
