@@ -1,0 +1,11 @@
+# Morphism searches (R2; provenance only). gen PATTERN Q NUM DEN N ELL SEED NODECAP, seed = q.
+# Sweep order: n in (3,4,5), beta in (19/10, 15/8, 9/5), q = 6,8,...,40, ELL = 7, cap 3e6, 60 s each; first FOUND kept.
+#  ababcbc  ELL=7 found q=8 (failed cert step b at word 01020120210120102012); re-run ELL=12: found q=8 (certified)
+#  abacbbc  ELL=7 found q=12 (certified)
+#  abbacbc  ELL=7 found q=12 (certified)
+#  abbccab  ELL=7 found q=26 (failed cert step b, same word); re-run ELL=12, cap 5e6: found q=26 (certified)
+#  abccaab  ELL=7 and ELL=12: NONE/CAP up to q=22, stopped: reversal of abbccab's morphism used instead (certified)
+#  abbcabc, abcabbc  bounds infinite for beta >= 3/2 (k >= 1); SRC="4 7 5", n in (5,...), beta 29/20, q = 6,8,...,
+#           ELL=8, cap 5e6, 120 s: abbcabc found q=42 n=5 (certified); abcabbc sweep CAP to q=34, stopped,
+#           reversal of abbcabc's morphism used (certified). SRC="5 5 4" sweep (ELL=6) CAP to q=29, stopped.
+# Feasibility probe: (29/20+, n)-free binary DFS reached length 1500 for n = 5..12, died at 48 for n = 4.
