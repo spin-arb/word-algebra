@@ -1,0 +1,29 @@
+PASS B1 (7.6.7) exact by enumeration and the bound P_k(k-i in P(w)) <= p^(k-i), k <= 14
+PASS U2 (7.6.7) exact by enumeration and the bound P_k(k-i in P(w)) <= p^(k-i), k <= 14
+PASS B1 (7.6.6) with delta=sqrt(p_max), theta=1/(1-p_max), rho=1.1, k <= 16 (min slack 0.1155)
+PASS U2 (7.6.6) with delta=sqrt(p_max), theta=1/(1-p_max), rho=1.1, k <= 16 (min slack 0.007019)
+FAIL B1 p. 384 chain as printed: P(D_n >= k) = 1 - (1/n) sum_w P(N_n(w) = 1), 1 <= k <= n <= 8
+PASS B1 p. 384 chain with the window count: P(D_n >= k) = (n-k+1)/n - (1/n) sum_w P(N_n(w) = 1)
+  B1 (7.6.2) [z^n] RHS = n D_n(u)? [False, False, False, False, False, False]; = D_n(u)? [False, False, False, False, False, False]
+PASS B1 (7.6.2) corrected: [z^n] RHS = n D_n(u) - (u + u^2 + ... + u^n), n <= 6
+PASS B1 p. 384 sum_n P(N_n(w)=1) z^n = z^|w| P(w)/D_w(z)^2, five words, n <= 9
+PASS B1 Lemma 7.6.3 tail formula by enumeration of n <= 4 independent prefixes, k <= 4
+FAIL U2 p. 384 chain as printed: P(D_n >= k) = 1 - (1/n) sum_w P(N_n(w) = 1), 1 <= k <= n <= 8
+PASS U2 p. 384 chain with the window count: P(D_n >= k) = (n-k+1)/n - (1/n) sum_w P(N_n(w) = 1)
+  U2 (7.6.2) [z^n] RHS = n D_n(u)? [False, False, False, False, False, False]; = D_n(u)? [False, False, False, False, False, False]
+PASS U2 (7.6.2) corrected: [z^n] RHS = n D_n(u) - (u + u^2 + ... + u^n), n <= 6
+PASS U2 p. 384 sum_n P(N_n(w)=1) z^n = z^|w| P(w)/D_w(z)^2, five words, n <= 9
+PASS U2 Lemma 7.6.3 tail formula by enumeration of n <= 4 independent prefixes, k <= 4
+PASS Lemma 7.6.7 expansions of A_w, C_w, E_w to first order in P(w), |w| = 3
+PASS Lemma 7.6.7 expansions of A_w, C_w, E_w to first order in P(w), |w| = 5
+PASS Lemma 7.6.7 expansions of A_w, C_w, E_w to first order in P(w), |w| = 8
+PASS Lemma 7.6.8 residue at A_w equals -A^(|w|-n-1)((n+1-|w|)/(C^2 A) + E/C^3), w=aab, n=10
+PASS Lemma 7.6.8 residue at A_w equals -A^(|w|-n-1)((n+1-|w|)/(C^2 A) + E/C^3), w=aab, n=25
+PASS Lemma 7.6.8 residue at A_w equals -A^(|w|-n-1)((n+1-|w|)/(C^2 A) + E/C^3), w=abab, n=10
+PASS Lemma 7.6.8 residue at A_w equals -A^(|w|-n-1)((n+1-|w|)/(C^2 A) + E/C^3), w=abab, n=25
+PASS Lemma 7.6.8 residue at A_w equals -A^(|w|-n-1)((n+1-|w|)/(C^2 A) + E/C^3), w=bbbab, n=10
+PASS Lemma 7.6.8 residue at A_w equals -A^(|w|-n-1)((n+1-|w|)/(C^2 A) + E/C^3), w=bbbab, n=25
+  Lemma 7.6.11, u = 0.8: kappa(u) from u sum p^(1-kappa) = 1 is 0.34060259; log10 D^T_(1e5)/D^T_(1e4) = -0.34060698 (printed n^kappa predicts 0.340603, n^-kappa predicts -0.340603)
+  Lemma 7.6.11, u = 0.95: kappa(u) from u sum p^(1-kappa) = 1 is 0.080044068; log10 D^T_(1e5)/D^T_(1e4) = -0.080045508 (printed n^kappa predicts 0.0800441, n^-kappa predicts -0.0800441)
+  (7.6.10) t = 0.01: kappa(e^t)/t = -1.5731299; printed c1 = 1/h = 1.5710569
+  (7.6.10) t = -0.01: kappa(e^t)/t = -1.5689898; printed c1 = 1/h = 1.5710569

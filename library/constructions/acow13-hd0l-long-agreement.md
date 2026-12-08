@@ -121,7 +121,7 @@ So no binary instance in range agrees at i = 0, 1, 2 and then fails. The 2n = 4 
 
 ## What is not done here
 
-- Problem 13.2.4 (deciding test sets via Makanin) and Lemma 13.2.3 (effective finite subsystems of rational relations) have no record.
+- Problem 13.2.4 (deciding test sets via Makanin) is not recorded here. Lemma 13.2.3 and Problem 13.2.3 are treated in library/constructions/rational-system-solution-potentials.md, and Thm 13.2.7 and Cor 13.2.8 as statements in library/laws/acow13-compactness-necessary-conditions.md.
 - No upper bound for HD0L agreement in n is known from this work.
 - The ternary survey is small. Problem 13.3.1 (test sets of size three over binary alphabets, open as printed) is untouched.
 - The proofs above have no second reader.

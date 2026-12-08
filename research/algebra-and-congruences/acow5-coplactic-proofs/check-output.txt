@@ -1,0 +1,45 @@
+PASS C1 local lemma: Knuth pairs of length 3 over {1..8}, all i 2352 (pair, i) instances; 0 exceptions []
+  (C1 0.0s)
+PASS C2 tensor rule for f_i, e_i and (r,s) on concatenations n<=3, |uv|<=8, 167306 splits; 0 exceptions []
+  (C2 0.7s)
+PASS C3 tableau lemma: e_i, f_i send tableau words to tableau words of the same shape n<=5, |t|<=8, 85536 nonzero applications; 0 exceptions []
+  (C3 0.4s)
+PASS C4 Theorem 5.5.1 (i) and (ii) rechecked n<=3, m<=8, 59046 applications; 0 exceptions []
+  (C4 0.5s)
+PASS C5a braid proof: kappa^k puts letters <= k+1 in the bottom row; kappa^(n-1) is a row n=5, |t|<=8, 18171 tableaux; 0 exceptions []
+PASS C5b Lemma 5.6.2 in word form, for xi = (sigma_i sigma_(i+1))^3 n=4, m<=7, 334960 (w, i, j); 0 exceptions []
+PASS C5c (sigma_i sigma_(i+1))^3 = 1 on words n=4, m<=7; 0 exceptions
+  (C5 3.2s)
+PASS C6 cocharge labels under Knuth moves (partition evaluations) n<=4, m<=9, 103974 far swaps, 51172 adjacent-value moves; 0 exceptions []
+  (C6 2.4s)
+PASS C7 max cocharge = n(mu), attained among tableaux only by y_mu; round lengths = mu' 70 partitions, n<=4, m<=9; 0 exceptions []
+  (C7 0.9s)
+PASS C8 Theorem 5.6.7(ii): f_1 commutes with gamma and with cyclage on non-row tableaux, mu_1 > mu_2 n<=4, m<=8, 1483 tableaux; 0 exceptions; smallest word with f_1 gamma != gamma f_1: 11
+  (C8 0.0s)
+PASS C9 Problem 5.5.1(2a): R_I is the sum of S_t over Rec(t) = Des(I) n=3, m<=7, 127 compositions; 0 exceptions []
+  (C9 0.3s)
+PASS C10 Problem 5.5.1(2c): <r_I, s_lambda> = #Yamanouchi words of ev lambda with descent composition I m<=6, 521 (I, lambda); 0 exceptions []
+  (C10 0.3s)
+INFO C11 Problem 5.5.1(3): printed order (k increasing left to right) matches the maj series: False | n=3, m<=5, q-degree<=12 | k increasing, i increasing: maj !=, comaj =; k increasing, i decreasing: maj !=, comaj !=; k decreasing, i increasing: maj =, comaj !=; k decreasing, i decreasing: maj !=, comaj !=
+  witness w=213: maj=1, comaj=2
+  (C11 0.3s)
+PASS C12a Problem 5.4.3(1)-(2): sum p_k t^(k-1) = H'(t)E(-t) and p_m = sum (-1)^k s_(m-k,1^k) n<=6 variables, degree<=8; 0 exceptions []
+PASS C12b Problem 5.4.3(3): character tables of S_n, n<=6, hooks + tableau LR = Frobenius 0 mismatching n []
+PASS C12c column orthogonality of the computed tables n<=6; 0 exceptions
+  (C12 1.6s)
+PASS C13 Lemma 5.3.4: P(v') and P(u'') have the same shape {1..3}^m x {1..3}^m, m<=6, 597871 biwords; 0 exceptions []
+  (C13 1.8s)
+  S_6 character table (rows lambda, columns rho in the order listed):
+  rho: 6 51 42 411 33 321 3111 222 2211 21111 111111
+  6        1   1   1   1   1   1   1   1   1   1   1
+  51      -1   0  -1   1  -1   0   2  -1   1   3   5
+  42       0  -1   1  -1   0   0   0   3   1   3   9
+  411      1   0   0   0   1  -1   1  -2  -2   2  10
+  33       0   0  -1  -1   2   1  -1  -3   1   1   5
+  321      0   1   0   0  -2   0  -2   0   0   0  16
+  3111    -1   0   0   0   1   1   1   2  -2  -2  10
+  222      0   0  -1   1   2  -1  -1   3   1  -1   5
+  2211     0  -1   1   1   0   0   0  -3   1  -3   9
+  21111    1   0  -1  -1  -1   0   2   1   1  -3   5
+  111111  -1   1   1  -1   1  -1   1  -1   1  -1   1
+ALL PASS

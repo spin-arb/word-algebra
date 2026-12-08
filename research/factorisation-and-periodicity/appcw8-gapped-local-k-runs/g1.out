@@ -1,0 +1,78 @@
+PASS G0 calibration: two brute forces for GR agree; QS(u,u) = square occurrences
+INFO reading F2: 93297 delta-repeats classified; 2699 case-(a) repeats also satisfy the literal (d)
+PASS G1 [F2] (a) p <= l_{i+1}-1-delta :: max excess 0
+PASS G1 [F2] (b) p <= l_i + l_{i+1} - 2 :: max excess 0
+PASS G1 [F2] (b) right copy starts strictly after the start of f_i :: max excess 0
+FAIL G1 [F2] (c) p <= l_{i+1}-2 :: 2132 violations, max excess 1, smallest witness (w, delta, s, p, i, factor lengths) ('00100#', 1, 1, 2, 2, [1, 2, 3])
+FAIL G1 [F2] (c) right copy inside w[b_i+2..b_i+l_{i+1}-1] :: 4268 violations, max excess 1, smallest witness (w, delta, s, p, i, factor lengths) ('00100#', 1, 1, 2, 2, [1, 2, 3])
+FAIL G1 [F2] (d) left copy inside w[b_i-delta-m_i+4..b_i+m_i-2-delta] :: 54938 violations, max excess 0, smallest witness (w, delta, s, p, i, factor lengths) ('000#', 1, 1, 1, 1, [1, 3])
+FAIL G1 [F2] (d) p <= m_i - 2 :: 41469 violations, max excess 5, smallest witness (w, delta, s, p, i, factor lengths) ('000#', 1, 1, 1, 1, [1, 3])
+FAIL G1 [F2] (d) right copy inside f_{i+1}[2..m_i-1] :: 56590 violations, max excess 5, smallest witness (w, delta, s, p, i, factor lengths) ('000#', 1, 1, 1, 1, [1, 3])
+FAIL G1 [F2] GR2 not inside v (contains the head of its factor) :: 2568 violations, max excess -1000000000, smallest witness (w, delta, s, p, i, factor lengths) ('001000#', 1, 4, 1)
+INFO reading F1: 93297 delta-repeats classified; 16687 case-(a) repeats also satisfy the literal (d)
+PASS G1 [F1] (a) p <= l_{i+1}-1-delta :: max excess 0
+PASS G1 [F1] (b) p <= l_i + l_{i+1} - 2 :: max excess 0
+PASS G1 [F1] (b) right copy starts strictly after the start of f_i :: max excess 0
+FAIL G1 [F1] (c) p <= l_{i+1}-2 :: 4938 violations, max excess 1, smallest witness (w, delta, s, p, i, factor lengths) ('010#', 1, 1, 1, 2, [1, 1, 2])
+FAIL G1 [F1] (c) right copy inside w[b_i+2..b_i+l_{i+1}-1] :: 12398 violations, max excess 0, smallest witness (w, delta, s, p, i, factor lengths) ('010#', 1, 1, 1, 2, [1, 1, 2])
+FAIL G1 [F1] (d) left copy inside w[b_i-delta-m_i+4..b_i+m_i-2-delta] :: 13956 violations, max excess 0, smallest witness (w, delta, s, p, i, factor lengths) ('0010#', 2, 1, 1, 2, [1, 2, 2])
+FAIL G1 [F1] (d) p <= m_i - 2 :: 9318 violations, max excess 1, smallest witness (w, delta, s, p, i, factor lengths) ('0010#', 2, 1, 1, 2, [1, 2, 2])
+FAIL G1 [F1] (d) right copy inside f_{i+1}[2..m_i-1] :: 15032 violations, max excess 0, smallest witness (w, delta, s, p, i, factor lengths) ('0010#', 2, 1, 1, 2, [1, 2, 2])
+INFO reading F0: 93297 delta-repeats classified; 10474 case-(a) repeats also satisfy the literal (d)
+PASS G1 [F0] (a) p <= l_{i+1}-1-delta :: max excess 0
+PASS G1 [F0] (b) p <= l_i + l_{i+1} - 2 :: max excess 0
+PASS G1 [F0] (b) right copy starts strictly after the start of f_i :: max excess 0
+FAIL G1 [F0] (c) p <= l_{i+1}-2 :: 994 violations, max excess 1, smallest witness (w, delta, s, p, i, factor lengths) ('01202#', 1, 3, 1, 3, [1, 1, 1, 2, 1])
+FAIL G1 [F0] (c) right copy inside w[b_i+2..b_i+l_{i+1}-1] :: 3512 violations, max excess 1, smallest witness (w, delta, s, p, i, factor lengths) ('01011#', 2, 2, 1, 2, [1, 1, 3, 1])
+FAIL G1 [F0] (d) left copy inside w[b_i-delta-m_i+4..b_i+m_i-2-delta] :: 15290 violations, max excess 0, smallest witness (w, delta, s, p, i, factor lengths) ('0100#', 2, 1, 1, 2, [1, 1, 2, 1])
+FAIL G1 [F0] (d) p <= m_i - 2 :: 9114 violations, max excess 1, smallest witness (w, delta, s, p, i, factor lengths) ('0100#', 2, 1, 1, 2, [1, 1, 2, 1])
+FAIL G1 [F0] (d) right copy inside f_{i+1}[2..m_i-1] :: 15866 violations, max excess 1, smallest witness (w, delta, s, p, i, factor lengths) ('0100#', 2, 1, 1, 2, [1, 1, 2, 1])
+FAIL G1 [F0] GR2 not inside v (contains the head of its factor) :: 1004 violations, max excess -1000000000, smallest witness (w, delta, s, p, i, factor lengths) ('0101011#', 2, 4, 1)
+INFO reading FT: 93297 delta-repeats classified; 8848 case-(a) repeats also satisfy the literal (d)
+PASS G1 [FT] (a) p <= l_{i+1}-1-delta :: max excess 0
+PASS G1 [FT] (b) p <= l_i + l_{i+1} - 2 :: max excess 0
+PASS G1 [FT] (b) right copy starts strictly after the start of f_i :: max excess 0
+PASS G1 [FT] (c) p <= l_{i+1}-2 :: max excess 0
+PASS G1 [FT] (c) right copy inside w[b_i+2..b_i+l_{i+1}-1] :: max excess 0
+PASS G1 [FT] (d) left copy inside w[b_i-delta-m_i+4..b_i+m_i-2-delta] :: max excess 0
+PASS G1 [FT] (d) p <= m_i - 2 :: max excess 0
+PASS G1 [FT] (d) right copy inside f_{i+1}[2..m_i-1] :: max excess 0
+FAIL G2 [F2] Lemma 8.6.1 iff ((8.6.1) <=> some repeat), 29450 (i,p) :: 13996 failures, first ('000#', 1, 1, 1, [], [1])
+FAIL G2 [F2] Lemma 8.6.1 interval (8.6.2) = exact start set, 29450 (i,p) :: 15445 failures, smallest (w, delta, i, p, true starts, printed interval) ('000#', 1, 1, 1, [], [1])
+FAIL G2 [F1] Lemma 8.6.1 iff ((8.6.1) <=> some repeat), 29450 (i,p) :: 732 failures, first ('0001000#', 1, 2, 1, [], [5])
+FAIL G2 [F1] Lemma 8.6.1 interval (8.6.2) = exact start set, 29450 (i,p) :: 6211 failures, smallest (w, delta, i, p, true starts, printed interval) ('0000#', 1, 1, 1, [1], [1, 2])
+FAIL G2 [F0] Lemma 8.6.1 iff ((8.6.1) <=> some repeat), 29450 (i,p) :: 9890 failures, first ('000#', 1, 1, 1, [], [1])
+FAIL G2 [F0] Lemma 8.6.1 interval (8.6.2) = exact start set, 29450 (i,p) :: 15510 failures, smallest (w, delta, i, p, true starts, printed interval) ('000#', 1, 1, 1, [], [1])
+PASS G2 [FT] Lemma 8.6.1 iff ((8.6.1) <=> some repeat), 29450 (i,p)
+PASS G2 [FT] Lemma 8.6.1 interval (8.6.2) = exact start set, 29450 (i,p)
+FAIL G3 [F1] forward map: each GR^mid repeat gives a quasi-square at j = l+delta-b_i+m_i-3 with right root at j+p (18852) :: ('000100#', 3, 2, 1, 1, 0, 1)
+FAIL G3 [F1] printed inverse (right copy at b_i-m_i+j+3) is a delta-repeat :: 4836 failures, first ('010001#', 3, 3, 1, 1, '1', '0')
+PASS G3 [F1] repaired inverse (right copy at b_i-m_i+j+p+3) is a delta-repeat
+FAIL G3 [F1] GR^mid_i = image of QS(w', w'') (bijection) :: 13084 failures, first ('00010#', 3, 2, [(1, 1)], 'w1 undefined')
+PASS G3 [FT] forward map: each GR^mid repeat gives a quasi-square at j = l+delta-b_i+m_i-3 with right root at j+p (9528)
+FAIL G3 [FT] printed inverse (right copy at b_i-m_i+j+3) is a delta-repeat :: 4836 failures, first ('010001#', 3, 3, 1, 1, '1', '0')
+PASS G3 [FT] repaired inverse (right copy at b_i-m_i+j+p+3) is a delta-repeat
+FAIL G3 [FT] GR^mid_i = image of QS(w', w'') (bijection) :: 1992 failures, first ('001010#', 4, 2, [(1, 1)], 'w1 undefined')
+FAIL G3 [F2] forward map: each GR^mid repeat gives a quasi-square at j = l+delta-b_i+m_i-3 with right root at j+p (27580) :: ('000100#', 3, 2, 1, 1, 0, 1)
+FAIL G3 [F2] printed inverse (right copy at b_i-m_i+j+3) is a delta-repeat :: 4836 failures, first ('010001#', 3, 3, 1, 1, '1', '0')
+PASS G3 [F2] repaired inverse (right copy at b_i-m_i+j+p+3) is a delta-repeat
+FAIL G3 [F2] GR^mid_i = image of QS(w', w'') (bijection) :: 22200 failures, first ('00000#', 3, 1, [(1, 1)], 'w1 undefined')
+FAIL G3 [F0] forward map: each GR^mid repeat gives a quasi-square at j = l+delta-b_i+m_i-3 with right root at j+p (16316) :: ('001000#', 3, 2, 2, 1, 2, 3)
+FAIL G3 [F0] printed inverse (right copy at b_i-m_i+j+3) is a delta-repeat :: 4836 failures, first ('010001#', 3, 3, 1, 1, '1', '0')
+PASS G3 [F0] repaired inverse (right copy at b_i-m_i+j+p+3) is a delta-repeat
+FAIL G3 [F0] GR^mid_i = image of QS(w', w'') (bijection) :: 12522 failures, first ('00110#', 3, 2, [(1, 1)], 'w1 undefined')
+PASS G4 Theorem 8.5.2 divide and conquer (Lemma 8.5.1 + mirror + halves) = QS(u,v) (14874 pairs, all binary pairs n <= 6)
+FAIL G5 [F1, (a) by Lemma 8.6.1 as printed] Theorem 8.6.3 pipeline = GR (12552 (w,delta)) :: 4682 failures, smallest ('0010#', 2, 'missing', [(1, 1)], 'extra', [])
+FAIL G5 [F1, (a) by direct extension at the frontier letters] Theorem 8.6.3 pipeline = GR (12552 (w,delta)) :: 4682 failures, smallest ('0010#', 2, 'missing', [(1, 1)], 'extra', [])
+FAIL G5 [FT, (a) by Lemma 8.6.1 as printed] Theorem 8.6.3 pipeline = GR (12552 (w,delta)) :: 308 failures, smallest ('001010#', 4, 'missing', [(1, 1)], 'extra', [])
+FAIL G5 [FT, (a) by direct extension at the frontier letters] Theorem 8.6.3 pipeline = GR (12552 (w,delta)) :: 308 failures, smallest ('001010#', 4, 'missing', [(1, 1)], 'extra', [])
+FAIL G5 [F2, (a) by Lemma 8.6.1 as printed] Theorem 8.6.3 pipeline = GR (12552 (w,delta)) :: 9842 failures, smallest ('000#', 1, 'missing', [(1, 1)], 'extra', [])
+FAIL G5 [F2, (a) by direct extension at the frontier letters] Theorem 8.6.3 pipeline = GR (12552 (w,delta)) :: 9842 failures, smallest ('000#', 1, 'missing', [(1, 1)], 'extra', [])
+FAIL G5 [F0, (a) by Lemma 8.6.1 as printed] Theorem 8.6.3 pipeline = GR (12552 (w,delta)) :: 5326 failures, smallest ('0100#', 2, 'missing', [(1, 1)], 'extra', [])
+FAIL G5 [F0, (a) by direct extension at the frontier letters] Theorem 8.6.3 pipeline = GR (12552 (w,delta)) :: 4950 failures, smallest ('0100#', 2, 'missing', [(1, 1)], 'extra', [])
+PASS G5 [FT, direct] Fibonacci prefix of length 200, delta = 1: pipeline = GR (753 repeats)
+PASS G5 [FT, direct] Fibonacci prefix of length 200, delta = 2: pipeline = GR (723 repeats)
+PASS G5 [FT, direct] Fibonacci prefix of length 200, delta = 3: pipeline = GR (692 repeats)
+PASS G5 [FT, direct] Fibonacci prefix of length 200, delta = 4: pipeline = GR (729 repeats)
+PASS G5 GR_v (sec. 8.6.2): gap-start filtering by occurrences of v = brute force (27116 (w, delta, v))
+FAILS 42

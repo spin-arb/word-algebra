@@ -15,12 +15,12 @@ evidence: research/construction-discovery/acow13-hd0l-agreement/LOG.md; research
 **What changed:**
 - New record `library/constructions/acow13-hd0l-long-agreement.md`.
 - New investigation directory with scripts and outputs.
-- Surface row acow-13 goes from 17 to 19 of 26 pages: pp. 397 and 399, sec. 13.2.2 on test sets and DT0L.
+- Surface row acow-13: no new pages, because a concurrent investigation (acow13-isomorphism-necessary-conditions) had already cited pp. 397 and 399. The row now names Problems 13.2.5-13.2.6 and this evidence.
 **What's next:**
 - Depth-4 families cheaper than cost 11: the (2,2,2,1) search did not finish.
 - Depth 5.
 - Whether the binary D0L threshold is 3 rather than 4.
-- Lemma 13.2.3 and Problem 13.2.4, the effective test sets.
+- Problem 13.2.4, deciding test sets via Makanin.
 - Problem 13.3.1.
 **Caveats:**
 - The proofs have no second reader.

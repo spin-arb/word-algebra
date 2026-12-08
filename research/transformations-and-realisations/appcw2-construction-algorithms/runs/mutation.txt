@@ -1,0 +1,5 @@
+s/if M.L\[p\] + 1 == M.L\[q\]:             # 10/if True:  # MUTANT 10/ => failures: 90   fail-tag H4 90 
+s/                l = l - 1                        # 10/                pass  # MUTANT 10/ => failures: 124   fail-tag H3 121   fail-tag H3-output 2   fail-tag H3-sl 1 
+s/                sl\[f\] = M.initial                # 8/                pass  # MUTANT 8/ => failures: 125   fail-tag H2-coverage 3   fail-tag H2-undefined 122 
+s/            set_edge(p, a, clone, first)         # 8/            set_edge(p, a, clone, True)  # MUTANT/ => failures: 13   fail-tag H5 13 
+s/            M.add_edge(p, (jp + k - j, l - k + j), q)   # 11/            M.add_edge(p, (jp + k - j + 1, l - k + j - 1), q)  # MUTANT/ => Traceback (most recent call last):     raise AssertionError('bad label %r' % ((j, l),)) AssertionError: bad label (2, 0) 
