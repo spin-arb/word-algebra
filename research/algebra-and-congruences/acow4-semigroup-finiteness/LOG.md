@@ -43,3 +43,26 @@ Definitions used by the code (`finiteness.py`). S¹ is S with an adjoined identi
   - T8 (Problem 4.5.7, third part) on F1: S is a group iff S has no proper bi-ideal iff S has no proper quasi-ideal. Also every quasi-ideal is a bi-ideal, and a subset is a quasi-ideal iff it is the intersection of a right and a left ideal.
   - T9 (Lemma 4.5.1) for T_3 with its standard generators and for every semigroup in F1 with its full generating set in radix order: the canonical representatives of every factorial subset of the form S ∖ I (I an ideal or empty) are closed under factors.
 - Infinite necessity examples (bicyclic monoid, ℤ, ℕ) are argued by hand. A bounded numerical check is only a sanity check of the hand argument.
+
+## Addendum to the computation rule (8 December 2026, after the first order 1-4 run and before any order-5 run)
+
+The first run of T1-T4 on orders 1-4 took under a second and had no failures. Family F1 is extended to order 5 with the same tests. The enumerator is accepted at order 5 only if it gives 183732 labelled tables (A023814) and 1915 isomorphism classes (A027851). Isomorphism classes are found by adding all relabellings of each new table to a seen set, which is equivalent to the lexicographic canonical form used for orders 1-4. The run also prints, for each order, the maximum of each invariant and one table attaining it. Rule T1-T4 is unchanged.
+
+## Addendum 2 (8 December 2026, after the order 1-5 run, before these runs)
+
+Orders 1-5 had no failures in T1-T4 (runs/order1-5.txt). The maximum of sp per order was 1, 2, 4, 6, 9 for orders 1-5. The extremal tables at orders 4 and 5 are a cyclic group Z_q together with a nilpotent chain a, …, a^r whose overflow a^{r+1} is the group identity, with a acting as the identity on the group. I name this family K(q, r), of order q + r, and the run adds it for q + r ≤ 8 to the named family. Hand prediction, frozen before the run: sp(K(q,r)) = q(r+1). T_3 is too large for the memoised search of c_n and d_n within the budget, because the first attempt did not finish in 10 minutes. For T_3, each of sp, d2 and c2 is therefore run under a 300 s limit, and a limit hit is recorded as unknown.
+
+## Results (8 December 2026)
+
+All frozen tests T1-T9 pass with no failures (runs/order1-4.txt, runs/order1-5.txt, runs/named.txt, runs/groups-band.txt, runs/green-ideals-canon-bicyclic.txt, runs/extremal.txt). The order 1-5 enumerator met its acceptance counts: labelled 1, 8, 113, 3492, 183732 and classes 1, 5, 24, 188, 1915.
+
+- **Iteration.** The maxima per order of c_2, c_3, d_2 and d_3 equal the order, never order + 1. This prompted a short proof that D(n,|S|), and hence C(n,|S|), hold for every n ≥ 1: either two prefix products coincide, or the prefix products exhaust S and one of them is idempotent. The nilpotent monogenic semigroups make the bound sharp. For n = 0 the source's |S| + 1 is attained by the same semigroups.
+- **Strong periodicity.** The maxima per order are 1, 2, 4, 6, 9. The extremal tables suggested the family K(q,r), with the prediction sp = q(r+1) frozen before its run. It was confirmed for q + r ≤ 8 and then proved by hand (record). The conjecture that max sp at order N is ⌊(N+1)²/4⌋ rests on orders ≤ 5 only. T_3: sp = c_2 = d_2 = 6.
+- **Permutability.** π_seq < π occurs for 1, 6, 62 and 782 classes at orders 2-5. Groups: S_3 has π = 4, attaining Problem 4.5.2's 2m; D_4 and Q_8 have 3; A_4 has 4.
+- **Free bands.** Sizes 1, 6, 159, matching the recalled formula.
+- **Problems.** Solutions of 4.5.1, 4.5.6 and 4.5.7 are written out in the record; in 4.5.6, t ∈ tS¹t is not automatic, and the argument uses the chain element itself. Problem 4.5.3 was not attempted. Problem 4.5.2 is checked on four groups but not proved. Problem 4.5.5 is checked on finite instances only.
+- **Necessity examples.** These are the bicyclic monoid and ℤ (Theorem 4.5.10), (ℕ_{>0}, +) (periodicity in 4.5.4) and an infinite left-zero semigroup (finite generation in 4.5.9).
+
+Deviation from the plan: the first named run computed every invariant of T_3. Its c_0, c_3 and π searches were too slow, and it was stopped after 10 minutes with no output recorded. Addendum 2 limited T_3 to sp, d_2 and c_2, which finished.
+
+Stop: within budget. The frozen reading range is fully inventoried in items.tsv (33 rows).
