@@ -52,3 +52,7 @@ Budget: 60 CPU-minutes in total; one library record (`library/constructions/acow
 | R3 | Proved: at most one coordinate has a single slot, so the cost is at least 2d − 1. The bound is attained at d = 2 by (2,1) and at d = 3 by (2,2,1), the latter a nested, non-layered pattern. Commutation families: depth 2 has cost 3; for depth 3 there is none with cost ≤ 6 (length ≤ 3) and none for the cost-7 and cost-8 profiles listed in `comm_search.out` (length ≤ 2). |
 | R4 | No depth-5 candidate. The depth-4 cost search did not complete. Bounded negative or unknown only. |
 | R5 | Binary: largest first-failure index 2 (both ranges). Ternary: 3, attained by the chain a→b→c→ε versus a→b→c→a. That chain generalises to agreement length n over n letters, proved in the record. Nothing contradicts Problem 13.2.6, but N = 3 is not attained in binary within range. |
+
+## Addendum: independent re-implementation
+
+`verify_independent.py` re-implements the Problem 13.2.5 instance without importing `hd0l.py`. It uses named-string letters and computes the terms directly. It reproduces the agreement lengths 209 (44 letters, p = (2,3,5,7)), 419 (50 letters, p = (3,4,5,7)) and 1 (13 letters, p = (1,1,1,2)); output in `verify_independent.out`.
