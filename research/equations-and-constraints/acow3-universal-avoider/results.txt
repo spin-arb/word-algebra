@@ -1,0 +1,70 @@
+## selftest: regex matcher vs brute matcher
+agreement on 3726 (word, pattern) pairs: pass
+compiled matcher agrees with regex matcher on 3780 pairs: pass
+(selftest 1.0s)
+## R1 Lemma 3.2.6
+k=1 prefix=32768 distinct2=8 (8k^2=8) multi-residue=0 multi-preimage=0 rule-mismatch=0 even-positions-cycle=True
+k=2 prefix=65536 distinct2=32 (8k^2=32) multi-residue=0 multi-preimage=0 rule-mismatch=0 even-positions-cycle=True
+k=3 prefix=46656 distinct2=72 (8k^2=72) multi-residue=0 multi-preimage=0 rule-mismatch=0 even-positions-cycle=True
+k=4 prefix=32768 distinct2=128 (8k^2=128) multi-residue=0 multi-preimage=0 rule-mismatch=0 even-positions-cycle=True
+R1 verdict: pass
+(r1 0.1s)
+## R2 Corollary 3.2.9
+k=1 powers a^2..a^7 vs w(1) prefix 4096: 6 patterns, encountered 0, not encountered 6, unknown (node cap) 0
+k=2 irreducible <=3 vars len<=7 vs w(2) prefix 256: 533 patterns, encountered 0, not encountered 533, unknown (node cap) 0
+  (14.6s)
+k=2 irreducible <=3 vars len<=7 vs w(2) prefix 1024: 533 patterns, encountered 0, not encountered 416, unknown (node cap) 117
+  unknown: abcc abacc abcaa abcbb abcbc abcca abccb abccc abacaa abaccc abcaaa abcaab abcaac abcabb abcabc abcaca abcacb abcacc abcbaa abcbac abcbba abcbbb abcbbc abcbca abcbcb abcbcc abccaa abccab abccac abccba abccbb abccbc abccca abcccb abcccc abacccc abcaaaa abcaaab abcaaac abcaaba abcaabb abcaabc abcaaca abcaacb abcaacc abcabaa abcabab abcabac abcabba abcabbb abcabbc abcabca abcabcb abcabcc abcacaa abcacab abcacac abcacba abcacbb abcacbc abcacca abcaccb abcaccc abcbaaa abcbaab abcbaac abcbaba abcbabb abcbabc abcbaca abcbacb abcbacc abcbbaa abcbbab abcbbac abcbbba abcbbbb abcbbbc abcbbca abcbbcb abcbbcc abcbcaa abcbcab abcbcac abcbcba abcbcbb abcbcbc abcbcca abcbccb abcbccc abccaaa abccaab abccaac abccaba abccabb abccabc abccaca abccacb abccacc abccbaa abccbab abccbac abccbba abccbbb abccbbc abccbca abccbcb abccbcc abcccaa abcccab abcccac abcccba abcccbb abcccbc abcccca abccccb abccccc
+  (95.4s)
+  open five reducible? [False, False, False, False, False]
+k=2 open five vs w(2) prefix 4096: 5 patterns, encountered 0, not encountered 5, unknown (node cap) 0
+(r2 136.3s)
+## R3 reducible patterns are encountered by w(2) prefix 1024
+k=2 reducible <=3 vars len 1..7 vs w(2) prefix 1024: 17 patterns, encountered 17, not encountered 0, unknown (node cap) 0
+(r3 0.0s)
+## R4 Theorem 3.3.4 arithmetic
+4 ceil((n+1)/2) <= 2n+4 for n=1..40: pass; equality exactly at n = [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40]
+frozen prediction "equality exactly for odd n" (mine, not the source): refuted; equality holds exactly for even n
+N_1..N_6 = [4, 8, 8, 12, 12, 16]
+(r4 0.0s)
+## R5 Theorem 3.3.5 arithmetic
+S_1..S_8 = [3, 66, 362, 1851, 9039, 43977, 213263, 1033991]
+T_1..T_8 = [16, 54, 89, 193, 270, 472, 607, 939]
+max S_n/5^n over n<=200: n=4 value=2.961600; all < 200: True
+S_n/5^n at n=10,50,100,200: [2.487916, 0.719634, 0.152653, 0.006869]
+S_n/4^n at n=50,100,200: [50421.09074497251, 749387829.2222419, 1.655371346502296e+17]
+S_n/5^n at n=50,100,200: [0.7196338542947985, 0.15265299683529104, 0.0068689891745907705]
+n=2 M=66 max|g(a_i)|+B_{n-1}+1=66 diff M-rhs=0
+n=3 M=362 max|g(a_i)|+B_{n-1}+1=362 diff M-rhs=0
+n=4 M=1851 max|g(a_i)|+B_{n-1}+1=1851 diff M-rhs=0
+n=5 M=9039 max|g(a_i)|+B_{n-1}+1=9039 diff M-rhs=0
+n=6 M=43977 max|g(a_i)|+B_{n-1}+1=43977 diff M-rhs=0
+n=7 M=213263 max|g(a_i)|+B_{n-1}+1=213263 diff M-rhs=0
+n=8 M=1033991 max|g(a_i)|+B_{n-1}+1=1033991 diff M-rhs=0
+n=9 M=5012199 max|g(a_i)|+B_{n-1}+1=5012199 diff M-rhs=0
+n=10 M=24296059 max|g(a_i)|+B_{n-1}+1=24296059 diff M-rhs=0
+n=11 M=117770947 max|g(a_i)|+B_{n-1}+1=117770947 diff M-rhs=0
+n=12 M=570874115 max|g(a_i)|+B_{n-1}+1=570874115 diff M-rhs=0
+growth: S_400/S_399 = 4.847322101863; 1/(1-2^(-1/3)) = 4.847322101863
+theta=5: K (sum truncated at i=399) = 0.962500; C = max(3/theta, max_n T_n/((1-K) theta^n)) = 85.3333 (< 200: True)
+(r5 40.6s)
+## R6 Propositions 3.1.1-3.1.3
+Thue-Morse 8192: encounters aaa=0 (1 yes, 0 no, -1 unknown)
+Thue-Morse 8192: factor of length 2p+1 with period p (i.e. encounters ababa): none
+u 4096: encounters aa (square)=0
+sigma(u) is a prefix of Thue-Morse: True (len 8193)
+Prop 3.1.2 k=1 longest aba-avoider=2 (2k=2) nodes=3
+Prop 3.1.2 k=2 longest aba-avoider=4 (2k=4) nodes=7
+Prop 3.1.2 k=3 longest aba-avoider=6 (2k=6) nodes=15
+Prop 3.1.2 k=4 longest aba-avoider=8 (2k=8) nodes=31
+Prop 3.1.3 p=aba k=2 l=5 printed N=197; exact longest abacaba-avoider=28 (threshold 29) nodes=38691
+Prop 3.1.3 p=aba k=3 l=7 printed N=17503; exact longest abacaba-avoider=None (threshold None) nodes=11000
+(r6 62.8s)
+## R7 Problem 3.2.2 hint: w(1) avoids locked patterns
+locked <=3 vars len<=7 vs w(1) prefix 256: 329 patterns, encountered 0, not encountered 329, unknown (node cap) 0
+locked <=3 vars len<=7 vs w(1) prefix 1024: 329 patterns, encountered 0, not encountered 264, unknown (node cap) 65
+  unknown: abacaa abacbb abacca abcaac abcacb abcacc abcbaa abcbac abcbba abccaa abccac abccba abacaaa abacaab abacaac abacacc abacbaa abaccaa abaccac abaccca abcaaac abcaaba abcaabb abcaaca abcaacb abcaacc abcabaa abcabac abcabba abcacaa abcacba abcacbb abcacbc abcacca abcaccb abcaccc abcbaaa abcbaab abcbaac abcbabb abcbaca abcbacb abcbacc abcbbaa abcbbab abcbbac abcbbba abcbbca abcbcac abcbcca abccaaa abccaab abccaac abccabb abccaca abccacb abccacc abccbaa abccbab abccbac abccbba abccbca abcccaa abcccac abcccba
+(r7 58.0s)
+## R8 sharpness of 2k-1 at k=1 (exploratory)
+irreducible 2-variable len<=6 vs w(1) prefix 1024: 55 patterns, encountered 0, not encountered 55, unknown (node cap) 0
+(r8 5.1s)

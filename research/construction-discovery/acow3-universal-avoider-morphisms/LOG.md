@@ -57,3 +57,14 @@ C6. On 160 parameter cases: marker uniqueness, M = max|g(a_i)| + B_{n-1} + 1, M 
 C7. One index slip located in the proof of Lemma 3.3.6, case 1 <= r <= n - 1 (p. 113): B_{n-r-1} (four times) must read B_{n-r}; as printed the step does not follow and for r = n - 1 names an undefined B_0. Repair proved in the law record, section 4, consistent with the exponent B_{n-r} - 1 in the definition of z_r (p. 112). Also a harmless omission of + i in the displayed tail a b^{n+(r-1)N_n}.
 
 Pages cited as read here: 104-108 and 111-118. Problems 3.1.1-3.1.5, 3.2.3, 3.3.1, 3.3.3-3.3.5 and the Notes are located only, without checks, except where named above. With the drawn-on records (pp. 101-103, 108) and its LOG (pp. 110-111), the chapter has pp. 98-100 and 109 uncited.
+
+## Reconciliation with a concurrent reading (appended after the first PR attempt; verdicts above unchanged)
+
+While this investigation ran, `equations-and-constraints--acow3-universal-avoider` covered the same pages under a different mechanism name. Neither lease blocked the other. It merged first, as #91, with `library/constructions/universal-pattern-avoider.md` and `library/laws/avoidability-index-bounds.md`. This record was not seen before the results above were frozen. The two readings are therefore independent.
+
+- **Agreement:** the Lemma 3.2.6 table; Corollary 3.2.9 on w(2) for the same 533 irreducible patterns (here on a longer prefix); Problem 3.2.2 on the 329 locked 3-variable patterns; equality in Theorem 3.3.4; the M identity; the exact growth rate of S_n; C = 256/3; S_1..S_8.
+- **Only here:** the Toeplitz and paperfolding description of w(k); w(1) meets abcbabc; locked 4-variable patterns; the proof of Problem 3.2.1 sharpened to Z_n; marker uniqueness and M >= 4 B_{n-1}; S_n < 3 * 5^n; pp. 104-105 located.
+- **Only there:** Propositions 3.1.1-3.1.3, the five patterns left unknown by the zimin-avoidability investigation, and the pointer to Ochem and Pinlou on Problem 3.3.2.
+- **Disagreement:** #91 records "no printed defect found". This reading finds the index slip in the proof of Lemma 3.3.6 (C7). Both verdicts stay as recorded. The slip and its repair are argued in `library/laws/acow3-avoidability-index-bounds.md`, section 3. A second reader of that page would settle it.
+
+The two library records were rewritten as complements of #91's records: duplicated statements were removed and replaced by pointers. The surface row combines both readings.
