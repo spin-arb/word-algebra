@@ -1,0 +1,7 @@
+id	finding	standing	evidence
+F1	For N >= 3, sp(S) = g(N) iff S is a trivial-action stack of optimal pairs (1,2), (1,3), (2,2), (2,3) whose costs form an optimal composition of N	independently-proved (no second reader)	LOG.md Proof, Steps 0-6
+F2	Number of isomorphism classes of maximisers: 1, 2k, k + 2k(k-1) at N = 3k, 3k+1, 3k+2 (N >= 3); 1 and 2 at N = 1, 2	independently-proved; computational-evidence N <= 13	LOG.md; runs/classify-13.txt
+F3	Constrained exhaustive completion finds exactly the predicted stacks for N = 3..13 (1, 2, 1, 1, 4, 6, 1, 6, 15, 1, 8 classes), order-6 count agrees with the first reading's unrestricted search	computational-evidence	complete.c; classify.py; runs/classify-13.txt
+F4	Lemma H: chain a..a^r over Z_s with a acting by alpha of order o has sp <= s(floor(r/o)+1)	independently-proved; checked r <= 7, r+s <= 9	LOG.md Step 5; monoids.py; runs/monoids.txt
+F5	Every maximiser (N >= 3) is commutative and not a monoid	independently-proved; exhaustive N <= 5	LOG.md Corollaries; runs/monoids.txt
+F6	Max sp over monoids of order N is max_u u g(N-u) = 1, 2, 3, 4, 8, 12, 18, 32, ...	independently-proved (formula); computational-evidence (closed form to N = 1000; exhaustive N <= 5)	LOG.md Corollaries; runs/monoids.txt; runs/monoid-closed-form.txt
