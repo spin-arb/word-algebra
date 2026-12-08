@@ -99,6 +99,6 @@ Derivation by the first directive letter (S5) deletes x_1. By R1 this removes at
 
 ## Open
 
-1. A closed form for the eventually periodic increment at N = 1 (the junction defect seen in R3's witness).
-2. The maximum of r for k >= 4 within the Arnoux-Rauzy regime at finite m (R5's extremal family leaves the extreme letters to the end).
-3. R1 for seeds of length > 1, where BWT(s) is not a single run and the junction terms depend on its first and last letters.
+1. A closed form for the eventually periodic increment at N = 1 (the junction defect seen in R3's witness). Answered in [episturmian-bwt-run-count-closure](episturmian-bwt-run-count-closure.md) C1: a defect D in {-1, 0, 1}, nonzero only when u begins with an extreme letter absent from the rest of u, p and the seed.
+2. The maximum of r for k >= 4 within the Arnoux-Rauzy regime at finite m (R5's extremal family leaves the extreme letters to the end). Answered there, C2: 2m - 1 for k >= 4; floor(4(m+1)/3) unchanged for k = 3.
+3. R1 for seeds of length > 1, where BWT(s) is not a single run and the junction terms depend on its first and last letters. Answered there, C3: r = r(Lw . BWT(s) . Rw) for every primitive seed.
