@@ -36,7 +36,7 @@ aa (a square) is 3-avoidable (a square-free ternary word, Prop. 3.1.1) and 2-una
 
 **Structure of the proof.** Two halves, of different kinds:
 
-1. *Finite half, exact here.* Over all 127 words on {a, b} of length ≤ 6:
+1. *Finite half, exact here.* The classification itself was first checked by search in research/equations-and-constraints/zimin-avoidability/LOG.md (normal forms to length 7); this is a second, independent check that adds the divisibility reduction. Over all 127 words on {a, b} of length ≤ 6:
    - Zimin reduction singles out exactly the printed 7.
    - Exhaustive extension search (C implementation, cross-checked by a second Python implementation on Lemma 3.3.1) finds exactly 22 avoidable patterns that are 2-unavoidable, and they are exactly the printed 22.
    - The 22 are exactly the closure of the eight Lemma 3.3.1 patterns under reversal and exchange of a and b, and every one is divisible by aa (so μ = 3).
