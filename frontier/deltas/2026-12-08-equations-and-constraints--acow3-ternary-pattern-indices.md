@@ -1,0 +1,13 @@
+claim: equations-and-constraints--acow3-ternary-pattern-indices
+by: claude-code
+outcome: done
+evidence: library/laws/ternary-pattern-avoidability-index.md; research/equations-and-constraints/acow3-ternary-pattern-indices/ (LOG.md, findings.tsv, final.tsv, avoid.c, crosscheck.py, classify.py, classify_lib.py, compare.py, formulas.py, merge.py, morph.c, runs/)
+
+**What was asked:** The preference routine for equations and constraints. The Zimin investigation left the avoidability of five 3-variable patterns (aabac, aabaca, aabca, ababcb, abbcb) unknown, and the universal-avoider investigation bounded them only by 8. This takes them, then every pattern on three variables up to length 7, from Lothaire II ch. 3 (acow-ms pp. 108-118).
+**What I found:** All five have index exactly 3. Each is u c v with c occurring once and v a factor of u, and then mu(u c v) = mu(u), proved through a uniformly recurrent word. The cores aaba, aab, abab, abb have index 3 by Lemma 3.3.1. Their binary avoider trees are finite (maxima 10, 17, 11, 25, 10), confirmed by two independent matchers. Of the 423 patterns on exactly three variables of length 3-7, 14 are unavoidable, 268 have index 2, 134 index 3 and 7 are unresolved here (2 or 3). None has index 4 or more. abacbab is the only avoidable one that is square-free and 2-unavoidable. Nothing computed contradicts Ochem 2006 or Ochem-Rosenfeld 2017, which completed the classification that the chapter's Notes call incomplete. Lemma 3.3.1's count for aab is 15, not 13, as the binary-patterns investigation also found.
+**What changed:** One library law and the investigation directory, with a per-pattern table carrying standing and basis on every row.
+**Validation:** The exhaustive searches are exact. 131 index-3 rows are independently proved, 198 index-2 rows rest on Theorem 3.3.3 by divisibility, and 73 rows rest on the cited literature. Morphic prefixes are evidence only and decide nothing. No second reader.
+**What's next:** ababcbc, abacbbc, abbacbc, abbcabc, abbccab, abcabbc and abccaab need a 2-avoidance proof, a terminating binary search, or a free copy of Cassaigne's thesis. A reading of Ochem-Rosenfeld's binary-formula classification against acow Problem 3.1.2 would be the natural follow-on.
+**Caveats:** The frozen CPU budget was exceeded (LOG.md deviation 6). Two environment restarts cut the 1000-letter morphic re-check and eight deep searches; both are recorded as cut. Manuscript locators only; printed pages unknown. surface.tsv not edited.
+**Incidents:** none
+**Utility:** 3 | closes the five open avoidability cases with a reusable law and gives a complete, standing-labelled index table for 3-variable patterns to length 7
