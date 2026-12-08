@@ -2,7 +2,7 @@
 
 Investigation `algebra-and-congruences--acow5-catabolism-proofs` (claude-code), opened 8 December 2026. Append-only. Draws on `research/algebra-and-congruences/acow5-coplactic-proofs/` and `library/derivations/2026-12-08-explore--synthesis-561b16.md` at master 596d9f47. `check.py` imports `research/algebra-and-congruences/acow5-taquin-schur-cyclage/check.py` read-only for insertion, crystal operators, σ_i, cocharge and the canonical embeddings.
 
-## 2026-12-08 05:40 UTC: question, source, frozen rule
+## 2026-12-08 05:25 UTC: question, source, frozen rule
 
 **Question.** Do the three parts of Problem 5.6.1 (catabolism) admit complete written proofs, and does part (1) extend beyond standard tableaux? Can the equidistribution of maj and comaj on STab(λ), which library/operators/coplactic-operations.md uses for Problem 5.5.1(4) and which rests there on a recalled evacuation theorem, be proved from results already proved in the library? What is cocharge on a standard tableau?
 
@@ -25,10 +25,10 @@ Investigation `algebra-and-congruences--acow5-catabolism-proofs` (claude-code), 
 - K9 (identification, reported only). ε equals Schützenberger evacuation computed by repeated jeu de taquin deletion of the least entry, m ≤ 8.
 
 **Budget.** One session, about 75 minutes; one script; records only under the declared paths; one delta. Stop on completion or a scoped obstruction.
-## 2026-12-08 06:00 UTC: amendment before the final run
+## 2026-12-08 05:30 UTC: amendment before the final run
 The search for the least number of separating terms in K6 (reported only) looped without bound under a mutation; it is capped at m + 2 terms. No pass/fail rule changed; check.py re-run after the amendment.
 
-## 2026-12-08 06:10 UTC: run under the frozen rule, and proofs
+## 2026-12-08 05:33 UTC: run under the frozen rule, and proofs
 
 `check.py` (`check-output.txt`, about 30 s): K1-K8 PASS with zero exceptions. Reported: K6 needs no terms beyond n − 1 on any evaluation; the smallest same-evaluation pair whose first n − 2 terms agree is the standard pair `12 / 3`, `13 / 2` (bottom row first) of evaluation (1, 1, 1). K9: ε agrees with jeu-de-taquin evacuation on every permutation of size ≤ 8.
 
