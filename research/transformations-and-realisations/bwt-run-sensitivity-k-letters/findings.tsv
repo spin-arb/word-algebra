@@ -1,0 +1,10 @@
+id	kind	statement	standing	evidence
+A1	law	r_>(w) = r_<(w) for the reverse order (BWT_> is BWT_< reversed)	independently-proved	ord.out (cba column 0 for n <= 12)
+A2	law	for k >= 3 and an order <' not in {<, >}: sup_w r_<'(w) - r_<(w) = infinity; witness sigma_{(xz)^q}(y), r_< = 3, r_<' = 2q + 2 (q >= 2)	independently-proved	thmA.out (3,672 naive cases, k = 3, 4, q = 2..7)
+A3	counterexample	a letter bijection has bounded BWT-run sensitivity iff it is id or the order reversal; so FRSU Theorem 38 (bounded iff primitivity-preserving) fails for k >= 3	independently-proved	A2; screen-n10.out (all 4 other ternary bijections grow)
+A4	observation	exhaustive max of r_<'(w) - r_<(w) over ternary primitive words, <' with another middle: 0,0,1,2,2,3,3,4,5,6,6 for n = 2..12	computational-evidence	ord.out; ord2.py
+B1	law	episturmian phi = psi o pi (psi of l elementary factors): bounded iff pi in {id, rho}, then 0 <= Delta <= 2l	independently-proved	A2 + episturmian-bwt-shells S2; mono.out, screen-n10.out (14 members of <mu, tau, rho> flat, 28 other episturmian morphisms growing)
+C1	law	block-sorting criterion (C1-C3 with lookahead K): block rows read lambda(BWT w); Delta <= 2N; closed under conjugation and rho	independently-proved	verifyC.out (222 morphisms, Lyndon |w| <= 8, 0 failures)
+C2	construction	examples: (a, b, bc): BWT(phi w) = BWT(w) b^{|w|_c}; (a, ac, b): BWT(phi w) = lambda(BWT w) a^{|w|_b}, lambda = (b c)	independently-proved	LOG attempt 4 (3,502 Lyndon words, 0 failures)
+D1	observation	ternary census, total image length <= 6: 5,856 injective; 188 flat after rescreen; 222 certified by C (182 flat + 40 transient growers); 6 flat uncovered	computational-evidence	census-summary.out; robust.out; criterionC-covered.txt; plateau.out
+D2	conjecture	ternary bounded sensitivity implies order-preserving or order-reversing on infinite words (all 228 bounded or bounded-looking pass; 1,288 others pass and grow)	conjecture	order-test.out; census-summary.out
