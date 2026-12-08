@@ -1,0 +1,76 @@
+G0 Example 8.2.10	PASS	l2=[1, 2, 2, 1, 3, 3, 2, 2, 1, 5, 3, 1, 3, 3] l2.65=[1, 2, 2, 3, 3, 3, 5, 5, 5, 5, 5, 8, 3, 3] Q2=5 K2=[10] Q2.65=8 K2.65=[12]
+G0 w' = a w table (ms p. 256)	FAIL	l2=[1, 1, 3, 3, 1, 3, 3, 2, 2, 1, 5, 3, 1, 3, 3] Q=5 R=11 p(prefix R)=8
+G0 Example 8.2.11 left row as printed	FAIL	first mismatch (alpha, t, computed, printed) [('2', 3, [1, 2, 1, 1], [1, 1, 1, 1])]
+G0+ Example 8.2.11 left row 1..k then 1 (added after diagnosis)	PASS	[]
+G0 Example 8.2.11 Q = R = k-1 as printed (ms p. 256)	FAIL	first mismatch (alpha, t, Q, K) [('2', 3, 2, [2])]
+G0+ Example 8.2.11 Q = R = k, p(b a^(k-1)) = k < p(w) = t+1 (added)	PASS	[]
+G0+ info central row of Example 8.2.11 (alpha, k, first point with c = 1, ceil(alpha/2)+1): [('2', 2, 2, 2), ('5/2', 3, 3, 3), ('3', 3, 3, 3), ('4', 4, 3, 3), ('5', 5, 4, 4)]
+G0 s_3(abaababaababa) = 1 (ms p. 248)	PASS	s = [1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0]
+G2 Remark 8.1.13: v_{n+2} has periods F_n, F_{n+1}; alpha'_n < phi (n=1..20)	PASS	[]
+G2 info: (n, |v|, F_n, F_n+1, alpha'_n>phi, alpha_n>phi) (2, 1, 1, 2, False, False) (3, 3, 2, 3, False, False) (4, 6, 3, 5, False, True) (5, 11, 5, 8, False, True) (6, 19, 8, 13, False, True) (7, 32, 13, 21, False, True) (8, 53, 21, 34, False, True) (9, 87, 34, 55, False, True)
+G2 info: alpha_n > phi for n in [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]; hypothesis phi < alpha' < alpha of Thm 8.1.12 holds for v_(n+2) only if alpha'_n > phi
+G2 Problem 8.2.6: no prefix/suffix of order >= phi+1 in f_n, v_(n+2)	FAIL	witnesses (word, n, prefix?, suffix?) [('f', 7, False, True), ('f', 9, False, True), ('f', 11, False, True), ('f', 13, False, True), ('f', 15, False, True), ('f', 17, False, True), ('f', 19, False, True), ('f', 21, False, True), ('f', 23, False, True)]
+G2 info: f_7 = abaababaabaab: suffix of length 8 = abaabaab, period 3
+G2 info: f_9 = abaababaabaababaababaabaababaabaab: suffix of length 21 = abaababaabaababaabaab, period 8
+G2 sharpness a^6ba^6 (ms p. 247)	PASS	periods=[7, 8, 9, 10, 11, 12, 13] p(w)=7
+G1 Theorem 8.1.12 on |A|=2, length <= 18	PASS	127 words with two periods q < p, |w| > phi p; first failure None
+G1 Theorem 8.1.12 on |A|=3, length <= 11	PASS	34 words with two periods q < p, |w| > phi p; first failure None
+G3 Lemma 8.1.14 [|A|=2, length <= 20, first letter fixed]	PASS	first witness None
+G4 s_i <= 2 [|A|=2, length <= 20, first letter fixed]	PASS	first witness None
+G4 SQ <= 2n-2 [|A|=2, length <= 20, first letter fixed]	PASS	first witness None
+G5 Thm 8.2.13(i) [|A|=2, length <= 20, first letter fixed]	PASS	first witness None
+G5 Thm 8.2.13(ii) [|A|=2, length <= 20, first letter fixed]	PASS	first witness None
+G5 Thm 8.2.13(iii) [|A|=2, length <= 20, first letter fixed]	PASS	first witness None
+G5 Lemma 8.2.12 [|A|=2, length <= 20, first letter fixed]	PASS	first witness None
+G5 Problem 8.2.10 gap <= max(1,Q-2) [|A|=2, length <= 20, first letter fixed]	PASS	first witness None
+G6 Problem 8.2.5 alpha=phi2 [|A|=2, length <= 20, first letter fixed]	FAIL	first witness aab
+G6 Problem 8.2.5 alpha=2 [|A|=2, length <= 20, first letter fixed]	FAIL	first witness ab
+G6 Problem 8.2.5 alpha=5/2 [|A|=2, length <= 20, first letter fixed]	FAIL	first witness aab
+G6 Problem 8.2.5 alpha=3 [|A|=2, length <= 20, first letter fixed]	FAIL	first witness aab
+G6 Problem 8.2.8 alpha=phi2 [|A|=2, length <= 20, first letter fixed]	PASS	first witness None
+G6 Problem 8.2.8 alpha=2 [|A|=2, length <= 20, first letter fixed]	PASS	first witness None
+G6 Problem 8.2.8 alpha=5/2 [|A|=2, length <= 20, first letter fixed]	PASS	first witness None
+G6 Problem 8.2.8 alpha=3 [|A|=2, length <= 20, first letter fixed]	PASS	first witness None
+G6+ Problem 8.2.5 variant K = [p(w), n] alpha=phi2 [|A|=2, length <= 20, first letter fixed]	FAIL	first witness ('abaa', [4])
+G6+ Problem 8.2.5 variant K = [p(w), n] alpha=2 [|A|=2, length <= 20, first letter fixed]	PASS	first witness None
+G6+ Problem 8.2.5 variant K = [p(w), n] alpha=5/2 [|A|=2, length <= 20, first letter fixed]	FAIL	first witness ('abaa', [4])
+G6+ Problem 8.2.5 variant K = [p(w), n] alpha=3 [|A|=2, length <= 20, first letter fixed]	FAIL	first witness ('abaa', [4])
+G6++ exploratory: p(w) <= k implies Q = p(w) and n critical, alpha=phi2 [|A|=2, length <= 20, first letter fixed]	PASS	first witness None
+G6++ exploratory: p(w) <= k implies Q = p(w) and n critical, alpha=2 [|A|=2, length <= 20, first letter fixed]	PASS	first witness None
+G6++ exploratory: p(w) <= k implies Q = p(w) and n critical, alpha=5/2 [|A|=2, length <= 20, first letter fixed]	PASS	first witness None
+G6++ exploratory: p(w) <= k implies Q = p(w) and n critical, alpha=3 [|A|=2, length <= 20, first letter fixed]	PASS	first witness None
+info |A|=2 N=20: nodes=1048575 G3 triples=1483 equality=168 max new squares per step=2 max(SQ-n) by n={1: -1, 2: -1, 3: -2, 4: -2, 5: -3, 6: -3, 7: -4, 8: -4, 9: -4, 10: -4, 11: -4, 12: -5, 13: -5, 14: -5, 15: -5, 16: -5, 17: -5, 18: -6, 19: -6, 20: -7}
+G3 Lemma 8.1.14 [|A|=3, length <= 12, first letter fixed]	PASS	first witness None
+G4 s_i <= 2 [|A|=3, length <= 12, first letter fixed]	PASS	first witness None
+G4 SQ <= 2n-2 [|A|=3, length <= 12, first letter fixed]	PASS	first witness None
+G5 Thm 8.2.13(i) [|A|=3, length <= 12, first letter fixed]	PASS	first witness None
+G5 Thm 8.2.13(ii) [|A|=3, length <= 12, first letter fixed]	PASS	first witness None
+G5 Thm 8.2.13(iii) [|A|=3, length <= 12, first letter fixed]	PASS	first witness None
+G5 Lemma 8.2.12 [|A|=3, length <= 12, first letter fixed]	PASS	first witness None
+G5 Problem 8.2.10 gap <= max(1,Q-2) [|A|=3, length <= 12, first letter fixed]	PASS	first witness None
+G6 Problem 8.2.5 alpha=phi2 [|A|=3, length <= 12, first letter fixed]	FAIL	first witness aab
+G6 Problem 8.2.5 alpha=2 [|A|=3, length <= 12, first letter fixed]	FAIL	first witness ab
+G6 Problem 8.2.5 alpha=5/2 [|A|=3, length <= 12, first letter fixed]	FAIL	first witness aab
+G6 Problem 8.2.5 alpha=3 [|A|=3, length <= 12, first letter fixed]	FAIL	first witness aab
+G6 Problem 8.2.8 alpha=phi2 [|A|=3, length <= 12, first letter fixed]	PASS	first witness None
+G6 Problem 8.2.8 alpha=2 [|A|=3, length <= 12, first letter fixed]	PASS	first witness None
+G6 Problem 8.2.8 alpha=5/2 [|A|=3, length <= 12, first letter fixed]	PASS	first witness None
+G6 Problem 8.2.8 alpha=3 [|A|=3, length <= 12, first letter fixed]	PASS	first witness None
+G6+ Problem 8.2.5 variant K = [p(w), n] alpha=phi2 [|A|=3, length <= 12, first letter fixed]	FAIL	first witness ('abaa', [4])
+G6+ Problem 8.2.5 variant K = [p(w), n] alpha=2 [|A|=3, length <= 12, first letter fixed]	PASS	first witness None
+G6+ Problem 8.2.5 variant K = [p(w), n] alpha=5/2 [|A|=3, length <= 12, first letter fixed]	FAIL	first witness ('abaa', [4])
+G6+ Problem 8.2.5 variant K = [p(w), n] alpha=3 [|A|=3, length <= 12, first letter fixed]	FAIL	first witness ('abaa', [4])
+G6++ exploratory: p(w) <= k implies Q = p(w) and n critical, alpha=phi2 [|A|=3, length <= 12, first letter fixed]	PASS	first witness None
+G6++ exploratory: p(w) <= k implies Q = p(w) and n critical, alpha=2 [|A|=3, length <= 12, first letter fixed]	PASS	first witness None
+G6++ exploratory: p(w) <= k implies Q = p(w) and n critical, alpha=5/2 [|A|=3, length <= 12, first letter fixed]	PASS	first witness None
+G6++ exploratory: p(w) <= k implies Q = p(w) and n critical, alpha=3 [|A|=3, length <= 12, first letter fixed]	PASS	first witness None
+info |A|=3 N=12: nodes=265720 G3 triples=2 equality=0 max new squares per step=2 max(SQ-n) by n={1: -1, 2: -1, 3: -2, 4: -2, 5: -3, 6: -3, 7: -4, 8: -4, 9: -4, 10: -4, 11: -4, 12: -5}
+G3 Remark 8.1.15 example	PASS	
+G3 info: scheme u=pr, v=prp, w=prppr (r proper prefix of p, |p|<=6, binary): 472 of 516 instances valid equality triples
+G5 Remark 8.2.14 a^(m-1)ba^mba^mb, m=4..30	PASS	first mismatch (m, Q, K) []
+G5 info m=4: K = [9, 10, 11, 14], Q = 5
+G7 info eps=1/10: (n, |f_n|, Q, R, p(prefix R)) [(6, 8, 5, 8, 5), (7, 13, 8, 12, 8), (8, 21, 13, 20, 13), (9, 34, 21, 33, 21), (10, 55, 21, 53, 21), (11, 89, 34, 86, 34), (12, 144, 55, 140, 55), (13, 233, 89, 228, 89), (14, 377, 144, 371, 144), (15, 610, 233, 601, 233), (16, 987, 377, 978, 377), (17, 1597, 610, 1583, 610), (18, 2584, 987, 2562, 987), (19, 4181, 1597, 4159, 1597)]; statement (i) holds on all: True
+G7 info eps=1/20: (n, |f_n|, Q, R, p(prefix R)) [(6, 8, 5, 8, 5), (7, 13, 8, 12, 8), (8, 21, 13, 20, 13), (9, 34, 21, 33, 21), (10, 55, 34, 54, 34), (11, 89, 34, 87, 34), (12, 144, 55, 142, 55), (13, 233, 89, 230, 89), (14, 377, 144, 372, 144), (15, 610, 233, 601, 233), (16, 987, 377, 978, 377), (17, 1597, 610, 1583, 610), (18, 2584, 987, 2562, 987), (19, 4181, 1597, 4159, 1597)]; statement (i) holds on all: True
+G8 Problem 8.2.13 [|A|=2, n <= 12, first letter fixed]	PASS	1138 words v satisfy the hypotheses; non-squares []
+G8 Problem 8.2.13 [|A|=3, n <= 7, first letter fixed]	PASS	625 words v satisfy the hypotheses; non-squares []
+SUMMARY FAILURES: G0 w' = a w table (ms p. 256), G0 Example 8.2.11 left row as printed, G0 Example 8.2.11 Q = R = k-1 as printed (ms p. 256), G2 Problem 8.2.6: no prefix/suffix of order >= phi+1 in f_n, v_(n+2), G6 Problem 8.2.5 alpha=phi2 [|A|=2, length <= 20, first letter fixed], G6 Problem 8.2.5 alpha=2 [|A|=2, length <= 20, first letter fixed], G6 Problem 8.2.5 alpha=5/2 [|A|=2, length <= 20, first letter fixed], G6 Problem 8.2.5 alpha=3 [|A|=2, length <= 20, first letter fixed], G6+ Problem 8.2.5 variant K = [p(w), n] alpha=phi2 [|A|=2, length <= 20, first letter fixed], G6+ Problem 8.2.5 variant K = [p(w), n] alpha=5/2 [|A|=2, length <= 20, first letter fixed], G6+ Problem 8.2.5 variant K = [p(w), n] alpha=3 [|A|=2, length <= 20, first letter fixed], G6 Problem 8.2.5 alpha=phi2 [|A|=3, length <= 12, first letter fixed], G6 Problem 8.2.5 alpha=2 [|A|=3, length <= 12, first letter fixed], G6 Problem 8.2.5 alpha=5/2 [|A|=3, length <= 12, first letter fixed], G6 Problem 8.2.5 alpha=3 [|A|=3, length <= 12, first letter fixed], G6+ Problem 8.2.5 variant K = [p(w), n] alpha=phi2 [|A|=3, length <= 12, first letter fixed], G6+ Problem 8.2.5 variant K = [p(w), n] alpha=5/2 [|A|=3, length <= 12, first letter fixed], G6+ Problem 8.2.5 variant K = [p(w), n] alpha=3 [|A|=3, length <= 12, first letter fixed]
