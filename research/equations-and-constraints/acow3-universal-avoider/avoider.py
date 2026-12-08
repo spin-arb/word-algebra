@@ -183,11 +183,11 @@ def r2():
     irr = [p for p, red in irreducible_family(3, 7) if not red]
     for L in (256, 1024):
         t0 = time.time()
-        summarise('k=2 irreducible <=3 vars len<=7 vs w(2) prefix %d' % L, encounters_c(w_prefix(2, L), irr, cap=2 * 10 ** 9), 0)
+        summarise('k=2 irreducible <=3 vars len<=7 vs w(2) prefix %d' % L, encounters_c(w_prefix(2, L), irr, cap=10 ** 8), 0)
         print('  (%.1fs)' % (time.time() - t0))
     open5 = [tuple('abc'.index(c) for c in s) for s in OPEN5]
     print('  open five reducible?', [reducible(p) for p in open5])
-    summarise('k=2 open five vs w(2) prefix 4096', encounters_c(w_prefix(2, 4096), open5, cap=2 * 10 ** 10), 0)
+    summarise('k=2 open five vs w(2) prefix 4096', encounters_c(w_prefix(2, 4096), open5, cap=10 ** 10), 0)
 
 
 def r3():
@@ -306,12 +306,32 @@ def longest_avoider(p, k, cap=10 ** 7):
     return best[0], nodes[0]
 
 
+def overlap_period(t):
+    """least p such that t has a factor of length 2p+1 with period p, else None."""
+    import numpy as np
+    a = np.frombuffer(t.encode(), dtype=np.uint8)
+    for p in range(1, len(a) // 2 + 1):
+        eq = (a[:-p] == a[p:]).astype(np.int8)
+        # longest run of equalities >= p+1 means a factor of length 2p+1 with period p
+        d = np.diff(np.concatenate(([0], eq, [0])))
+        runs = np.flatnonzero(d == -1) - np.flatnonzero(d == 1)
+        if runs.size and runs.max() >= p + 1:
+            return p
+    return None
+
+
 def r6():
     print('## R6 Propositions 3.1.1-3.1.3')
     t = thue_morse(8192)
-    print('Thue-Morse 8192: encounters aaa=%s ababa=%s' % (encounters(t, (0, 0, 0)), encounters(t, (0, 1, 0, 1, 0))))
+    r = encounters_c(t, [(0, 0, 0)])
+    print('Thue-Morse 8192: encounters aaa=%s (1 yes, 0 no, -1 unknown)' % r['aaa'])
+    # w encounters ababa iff w has a factor of length 2p+1 with period p (u = its first letter,
+    # v = the next p-1 letters; conversely uvuvu has period |uv| and length >= 2|uv|+1).
+    found = overlap_period(t)
+    assert overlap_period('abbabaabaab') == 3 and overlap_period('abbabaab') is None  # controls
+    print('Thue-Morse 8192: factor of length 2p+1 with period p (i.e. encounters ababa): %s' % ('none' if found is None else 'p=%d' % found))
     u = fixed_point({'a': 'abc', 'b': 'ac', 'c': 'b'}, 'a', 4096)
-    print('u 4096: encounters aa (square)=%s' % encounters(u, (0, 0)))
+    print('u 4096: encounters aa (square)=%s' % encounters_c(u, [(0, 0)])['aa'])
     sig = {'a': 'abb', 'b': 'ab', 'c': 'a'}
     su = ''.join(sig[c] for c in u)
     print('sigma(u) is a prefix of Thue-Morse: %s (len %d)' % (su == thue_morse(len(su)), len(su)))
@@ -336,7 +356,8 @@ def r7():
         n, comp = adjacency_components(p)
         if len(set(comp)) == 1:
             locked.append(p)
-    summarise('locked <=3 vars len<=7 vs w(1) prefix 1024', encounters_c(w_prefix(1, 1024), locked, cap=2 * 10 ** 9), 0)
+    summarise('locked <=3 vars len<=7 vs w(1) prefix 256', encounters_c(w_prefix(1, 256), locked, cap=2 * 10 ** 9), 0)
+    summarise('locked <=3 vars len<=7 vs w(1) prefix 1024', encounters_c(w_prefix(1, 1024), locked, cap=10 ** 8), 0)
 
 
 def r8():
