@@ -1,0 +1,9 @@
+id	kind	statement	standing	evidence
+E1	law	trail_z(BBWT w) = lead_z(w) for the greatest letter z; BBWT(w) ends in z iff w starts with z	independently-proved; computational-evidence	library/laws/bbwt-ends-and-fixed-points.md Q1; check.out E1 (84,133 words)
+E2	law	binary: BBWT(w) ends with the first letter of w (and begins with the last, P2)	independently-proved; computational-evidence	Q2; check.out E2
+E3	law	every binary fixed point has equal leading and trailing runs (closes the b-side of P6); same for extreme end letters over any alphabet	independently-proved; computational-evidence	Q3; check.out E3
+E4	counterexample	middle end letter: bbabcbbab (a<b<c) is a BBWT fixed point with end b-runs 2 and 1; only failure among 148 ternary fixed points n <= 9 ending in b	computational-evidence (witness exact)	check.out E3x, E4
+E5	law	binary rank laws R1 (b-gaps) and R2 (a-gaps): explicit positions of the minority-letter rows; staircase form x_t = t(G_t - G_(t+1)) + error in [-r, r-2]	independently-proved; computational-evidence	Q4; check.out E5, E9 (all binary n <= 14)
+E6	law	for fixed r the BBWT gap vector is affine on each weak-order cone of the gap vector; fixed points with exactly r minority letters = lattice points of finitely many polyhedral pieces	independently-proved; computational-evidence	Q5; check.out E6 (4,600 points, r <= 4)
+E7	classification	three b's: (0,s,2s), (3s+1,s,4s+1), (3s+1,s,2s), (6s+2,3s+1,2s) as a^g1 b a^g2 b a^g3 b a^g1; three a's: (2s,s,0), (2s,3s,6s+1), (4s+1,s,3s+1), (2s+1,s,3s+2) as b^g3 a b^g1 a b^g2 a b^g3	computer-assisted proof (Q5 + exact cone solve); computational-evidence	Q6; check.out E6-E8 (brute force n <= 40); families.out
+E8	computation	four minority letters: 21 (b) and 22 (a) nonempty cones, every piece a point or a 1-parameter arithmetic family	computer-assisted proof; computational-evidence	families.out; check.out E7 (n <= 28)

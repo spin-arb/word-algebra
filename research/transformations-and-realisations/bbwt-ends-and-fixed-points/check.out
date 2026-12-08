@@ -1,0 +1,66 @@
+Cone data, r <= 3 (classes listed from smallest gap to largest; F = const + sum_k p_k col_k; fixed-point solution set in p over Q)
+  b r=1 [[1]]: const [0] cols [[1]] | p = ['0'] + span[['1']]
+  b r=2 [[1], [2]]: const [0, 0] cols [[0, 2], [1, 0]] | p = ['0', '0'] + span[['0', '1']]
+  b r=2 [[2], [1]]: const [-1, 1] cols [[0, 2], [1, 0]] | p = ['-1', '0'] + span[['1', '1']]
+  b r=2 [[1, 2]]: const [0, 0] cols [[0, 2]] | p = ['0'] + span[]
+  b r=3 [[1], [2], [3]]: const [0, 0, 0] cols [[0, 0, 3], [0, 2, 0], [1, 0, 0]] | p = ['0', '0', '0'] + span[['0', '1', '1']]
+  b r=3 [[1], [3], [2]]: const [-1, 1, 0] cols [[0, 0, 3], [0, 2, 0], [1, 0, 0]] | p = ['0', '-1', '0'] + span[['0', '0', '1']]
+  b r=3 [[1], [2, 3]]: const [0, 0, 0] cols [[0, 0, 3], [0, 2, 0]] | p = ['0', '0'] + span[]
+  b r=3 [[2], [1], [3]]: const [0, -1, 1] cols [[0, 0, 3], [0, 2, 0], [1, 0, 0]] | p = ['0', '1', '0'] + span[['1', '2', '1']]
+  b r=3 [[2], [3], [1]]: const [-1, 0, 1] cols [[0, 0, 3], [0, 2, 0], [1, 0, 0]] | p = ['-1', '-1', '0'] + span[['1', '1', '1']]
+  b r=3 [[2], [1, 3]]: const [0, -1, 1] cols [[0, 0, 3], [0, 2, 0]] | p = ['0', '1'] + span[]
+  b r=3 [[3], [1], [2]]: const [-1, -1, 2] cols [[0, 0, 3], [0, 2, 0], [1, 0, 0]] | p = ['-1', '0', '0'] + span[['0', '0', '1']]
+  b r=3 [[3], [2], [1]]: const [0, -2, 2] cols [[0, 0, 3], [0, 2, 0], [1, 0, 0]] | p = ['-2/3', '2/3', '0'] + span[['2/3', '1/3', '1']]
+  b r=3 [[3], [1, 2]]: const [0, -2, 2] cols [[0, 0, 3], [0, 2, 0]] | p = ['-2/3', '2/3'] + span[]
+  b r=3 [[1, 2], [3]]: const [0, 0, 0] cols [[0, 0, 3], [1, 0, 0]] | p = ['0', '0'] + span[]
+  b r=3 [[1, 3], [2]]: const [-1, 1, 0] cols [[0, 0, 3], [1, 0, 0]] | none
+  b r=3 [[2, 3], [1]]: const [-1, 0, 1] cols [[0, 0, 3], [1, 0, 0]] | p = ['0', '1'] + span[]
+  b r=3 [[1, 2, 3]]: const [0, 0, 0] cols [[0, 0, 3]] | p = ['0'] + span[]
+  a r=1 [[1]]: const [0] cols [[1]] | p = ['0'] + span[['1']]
+  a r=2 [[1], [2]]: const [1, -1] cols [[2, 0], [0, 1]] | p = ['-1', '0'] + span[['1', '1']]
+  a r=2 [[2], [1]]: const [0, 0] cols [[2, 0], [0, 1]] | p = ['0', '0'] + span[['0', '1']]
+  a r=2 [[1, 2]]: const [0, 0] cols [[2, 0]] | p = ['0'] + span[]
+  a r=3 [[1], [2], [3]]: const [1, 0, -1] cols [[3, 0, 0], [0, 2, 0], [0, 0, 1]] | p = ['-2/3', '-1/3', '0'] + span[['2/3', '1/3', '1']]
+  a r=3 [[1], [3], [2]]: const [2, -2, 0] cols [[3, 0, 0], [0, 2, 0], [0, 0, 1]] | p = ['-2/3', '2/3', '0'] + span[['0', '0', '1']]
+  a r=3 [[1], [2, 3]]: const [2, -2, 0] cols [[3, 0, 0], [0, 2, 0]] | p = ['-2/3', '2/3'] + span[]
+  a r=3 [[2], [1], [3]]: const [2, -1, -1] cols [[3, 0, 0], [0, 2, 0], [0, 0, 1]] | p = ['-1', '0', '0'] + span[['1', '1', '1']]
+  a r=3 [[2], [3], [1]]: const [1, -1, 0] cols [[3, 0, 0], [0, 2, 0], [0, 0, 1]] | p = ['0', '1', '0'] + span[['1', '2', '1']]
+  a r=3 [[2], [1, 3]]: const [1, -1, 0] cols [[3, 0, 0], [0, 2, 0]] | p = ['0', '1'] + span[]
+  a r=3 [[3], [1], [2]]: const [0, 1, -1] cols [[3, 0, 0], [0, 2, 0], [0, 0, 1]] | p = ['0', '-1', '0'] + span[['0', '0', '1']]
+  a r=3 [[3], [2], [1]]: const [0, 0, 0] cols [[3, 0, 0], [0, 2, 0], [0, 0, 1]] | p = ['0', '0', '0'] + span[['0', '1', '1']]
+  a r=3 [[3], [1, 2]]: const [0, 0, 0] cols [[3, 0, 0], [0, 2, 0]] | p = ['0', '0'] + span[]
+  a r=3 [[1, 2], [3]]: const [1, 0, -1] cols [[3, 0, 0], [0, 0, 1]] | p = ['0', '1'] + span[]
+  a r=3 [[1, 3], [2]]: const [0, 1, -1] cols [[3, 0, 0], [0, 0, 1]] | none
+  a r=3 [[2, 3], [1]]: const [0, 0, 0] cols [[3, 0, 0], [0, 0, 1]] | p = ['0', '0'] + span[]
+  a r=3 [[1, 2, 3]]: const [0, 0, 0] cols [[3, 0, 0]] | p = ['0'] + span[]
+
+Fixed points by length (brute force):
+  ('b', 3) [(3, 1), (5, 1), (6, 2), (8, 1), (9, 1), (12, 1), (14, 1), (15, 1), (17, 1), (18, 1), (21, 1), (23, 1), (24, 1), (25, 1), (27, 1), (28, 1), (30, 1), (32, 1), (33, 1), (36, 1), (39, 2)]
+  ('b', 4) [(4, 1), (5, 1), (6, 1), (9, 1), (10, 3), (11, 2), (13, 1), (14, 1), (16, 1), (20, 1), (21, 1), (22, 2), (24, 1), (28, 1)]
+  ('a', 3) [(3, 1), (5, 1), (6, 2), (8, 1), (9, 1), (12, 1), (15, 1), (17, 2), (18, 1), (21, 1), (22, 1), (24, 1), (26, 1), (27, 1), (28, 1), (30, 1), (33, 1), (35, 1), (36, 1), (39, 3)]
+  ('a', 4) [(4, 1), (5, 1), (6, 1), (9, 1), (10, 3), (11, 3), (13, 1), (14, 1), (16, 1), (21, 1), (22, 2), (26, 1), (28, 2)]
+
+E1a trail_z(BBWT w) = lead_z(w): 84133 cases, 0 failures
+E1b lead_a(BBWT w) = trail_a(w): 84133 cases, 0 failures
+E2 binary: BBWT(w)[-1] = w[0]: 32766 cases, 0 failures
+E3 fixed point, end letter extreme: equal end runs: 431 cases, 0 failures
+E3x fixed point, middle end letter: equal end runs (observation; may fail): 148 cases, 1 failures  first: (1, 1, 0, 1, 2, 1, 1, 0, 1)
+E4 bbabcbbab is a fixed point with end runs 2 and 1: 1 cases, 0 failures
+E5a b-side rank law: 32766 cases, 0 failures
+E5b a-side rank law: 32766 cases, 0 failures
+E6 F_a affine on each weak-order cone (r=1): 25 cases, 0 failures
+E6 F_a affine on each weak-order cone (r=2): 75 cases, 0 failures
+E6 F_a affine on each weak-order cone (r=3): 325 cases, 0 failures
+E6 F_a affine on each weak-order cone (r=4): 1875 cases, 0 failures
+E6 F_b affine on each weak-order cone (r=1): 25 cases, 0 failures
+E6 F_b affine on each weak-order cone (r=2): 75 cases, 0 failures
+E6 F_b affine on each weak-order cone (r=3): 325 cases, 0 failures
+E6 F_b affine on each weak-order cone (r=4): 1875 cases, 0 failures
+E7 fixed points with exactly 3 as, n <= 40: brute force = cone solutions: 1 cases, 0 failures
+E7 fixed points with exactly 3 bs, n <= 40: brute force = cone solutions: 1 cases, 0 failures
+E7 fixed points with exactly 4 as, n <= 28: brute force = cone solutions: 1 cases, 0 failures
+E7 fixed points with exactly 4 bs, n <= 28: brute force = cone solutions: 1 cases, 0 failures
+E8 r = 3 a-families = cone solutions, n <= 40: 1 cases, 0 failures
+E8 r = 3 b-families = cone solutions, n <= 40: 1 cases, 0 failures
+E9 staircase bounds: 16383 cases, 0 failures
+TOTAL failures (excluding E3x observation) 0
