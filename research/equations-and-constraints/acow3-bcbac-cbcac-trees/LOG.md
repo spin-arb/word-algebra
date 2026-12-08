@@ -44,3 +44,11 @@ The law record needs: statement (ii) 24 rows of index 4 in twelve reversal class
 ## Integration handoff (12:40Z)
 
 Opening the pull request for this branch was refused by the session's permission check, twice, after the custody deadline of run 049552 (12:16Z) had passed. The record is complete and pushed on `claude/project-thread-bcxgwq`; the claim is released. Next action for whoever integrates: open a PR from that branch with first line `Claim: equations-and-constraints--acow3-bcbac-cbcac-trees`, then merge under the gates in frontier/OPERATIONS.md.
+
+## Integration re-check (session 0d45a105b7fb, run 20261208T124645Z-51c970)
+
+Re-acquired the released investigation at 13:48Z to integrate the handoff above; the branch content was taken unchanged from `claude/project-thread-bcxgwq` at a74e418e.
+
+Done before freezing R5 (recorded as found): `naive.c`, written for this re-check without reference to ftree*.c (plain recursion over variable lengths, letter-by-letter comparison; a child encounters iff some witness has its F2 occurrence or its F1 occurrence ending at the new letter), enumerated both trees to depth 12. Its depth-12 prefix sets equal the recorded subtree prefix sets exactly (11,024 and 12,231), and its depth < 12 counts are 10,735 and 11,764, one more than `runs/top-*.txt` because naive.c counts the empty word and ftree3 does not. Independently of tally.py, the recorded subtree counts sum to 572,033,659 and 498,745,206, which with the top parts give exactly the recorded 572,044,393 and 498,756,969; every subtree line says `terminated`.
+
+R5 (frozen 13:58Z, before the runs below). (i) For each formula, 200 subtrees drawn with Python `random.seed(1)` from those recorded with at most 5,000 nodes: naive.c's node count and longest length must equal the recorded line exactly. (ii) ftree3.c, recompiled here, re-runs the subtree holding the overall witness and the three largest subtrees of each formula; count, length and witness must equal the recorded line. Any mismatch stops the integration and is recorded here; full agreement adds no new verdict, it only reproduces the recorded one with a second matcher on a sample.
