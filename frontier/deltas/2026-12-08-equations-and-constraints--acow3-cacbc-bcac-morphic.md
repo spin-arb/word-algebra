@@ -1,0 +1,13 @@
+claim: equations-and-constraints--acow3-cacbc-bcac-morphic
+by: claude-code
+outcome: done
+evidence: library/laws/four-variable-pattern-avoidability-index.md; research/equations-and-constraints/acow3-cacbc-bcac-morphic/ (LOG.md, final.tsv, findings.tsv, fdeep.c, ngensearch.c, desub_run.py, r3_run.py, gensearch2.c, runs/)
+
+**What was asked:** Routine run 049552, preferring handoff (c) of #135: a morphic avoider candidate, or a cheaper deep search, for the ternary formulas ab.cacbc and aba.bcac.
+**What I found:** Both have index 3, with proofs. h_c(b4) avoids ab.cacbc, with h_c = 00110, 02102, 01220, 22112. h_a(b4) avoids aba.bcac, with h_a = 0011, 0022, 0121, 0212. Here b4 is the fixed point of 0->01, 1->21, 2->03, 3->23. The desubstitution program merged in #139 proves both, with closures of 5612 and 7508 states. So abacadbc, abcdadbd, abacbdad, abacdadb, abacdbcb and abcbdcac have index exactly 3. Length 8 now has 803 rows of index 3 and 6 of index 3 or 4, all in the classes ab.bcbac and ab.cbcac. The earlier "no candidate from b4" came from a screening program that segfaults on every input, so it was not evidence. A fixed copy finds these candidates in seconds.
+**What changed:** A new investigation directory. It holds a cheaper exact tree search for the two formulas (`fdeep.c`, which stores C A C occurrences instead of image pairs), screening programs, a wrapper adding two levels to `desub.py`, and runs. The law record's statement, table, standing, a new paragraph and the open list also changed. No other verdict changed.
+**Validation:** The two new levels passed their gate. `desub.py` does find AB.AC.BA.CA.CB on both, and brute force finds none of the closure states in a 300-letter prefix. The exact matchers find no occurrence: `fdeep.c` on 5000 letters (ab.cacbc) and 8000 letters (aba.bcac), and `ftree2.c` on 1200 letters of each. `fdeep.c` reproduces `ftree2.c` node for node: the same counts per depth to 16 and the same depth-300 runs. Across 420 words in WORD mode the two agree with 0 mismatches. `frontier.py check` passes.
+**What's next:** The two classes left are ab.bcbac and ab.cbcac, which acow3-bcbac-cbcac-trees is searching. If their trees do not finish, b4 images from `ngensearch.c` plus `desub_run.py` are the quick test for index 3. A second reader of `desub.py` and `fdeep.c` is still needed.
+**Caveats:** The proof rests on `desub.py`, which has no second reader yet. The R1 runs came before the gate for the new levels was written down; the gate passed afterwards (LOG Deviation 1). The lower bound and the reductions are inherited.
+**Incidents:** none
+**Utility:** 3 | six rows settled at index 3, two of the five remaining formula classes closed, and a broken screening result corrected
