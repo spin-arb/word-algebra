@@ -2,7 +2,7 @@
 id = "avoidance-automaton-from-forbidden-words"
 kind = "construction"
 notation = "A a finite alphabet; Fact(y) the factors of y in A^*; I(y) = (A Fact(y)) ∩ (Fact(y) A) \\ Fact(y), the minimal forbidden words of y over A; for a finite I ⊆ A^+, Av(I) the words with no factor in I; Trie(I) the trie of I (its states are the prefixes of words of I); A(y) the suffix automaton with suffix link f; F(y) the minimal deterministic (non-completed) automaton of Fact(y)"
-standing = "ForbiddenWords and Prop. 2.7.3 are source-stated (appcw-ms ch. 2, section 2.7.2) and computationally verified; the solutions of Problems 2.7.3 and 2.7.4 are ours: the avoidance automaton and the identity Av(I(y)) = Fact(y) are independently proved; minimality of the trimmed avoidance automaton of I(y) is computational evidence only"
+standing = "ForbiddenWords and Prop. 2.7.3 are source-stated (appcw-ms ch. 2, section 2.7.2) and computationally verified; the solutions of Problems 2.7.3 and 2.7.4 are ours: the avoidance automaton and the identity Av(I(y)) = Fact(y) are independently proved; minimality of the trimmed avoidance automaton of I(y) is computational evidence only (superseded 2026-12-08: it is Crochemore-Mignosi-Restivo 1998 Theorem 7, re-derived in library/laws/forbidden-word-automaton-minimality.md)"
 statement = "A factorial language is determined by its minimal forbidden words. ForbiddenWords reads the trie of I(y) off A(y) and its suffix link in one breadth-first pass. Conversely, for any finite I, completing Trie(I) with failure transitions and deleting the states whose word has a suffix in I gives a deterministic automaton with at most ||I|| + 1 states accepting Av(I) (Problem 2.7.3). Applied to I = I(y) it accepts exactly Fact(y) (Problem 2.7.4), and on every word of the computed range its trimmed form has exactly as many states as F(y)."
 hypotheses = ["finite word y; the ambient alphabet A may contain letters absent from y", "I finite and not containing the empty word (if it did, Av(I) would be empty)", "automata are not completed: transitions into a forbidden state are deleted"]
 sources = ["appcw, appcw-ms (sha256 a9303114c7ce5dd810d7d0af8c039856d4ba6ed63d037e1e629f57b010f10825), ch. 2, manuscript pp. 144-146 (definition of I(y), its characterisation, algorithm ForbiddenWords, Figure 2.22, Prop. 2.7.3), 146-147 (Prop. 2.7.4), 151 (notes: forbidden words in the DCA compression method), 153 (Problems 2.7.3 and 2.7.4, statements only). Printed locators unknown.", "Solutions of Problems 2.7.3 and 2.7.4 and the minimality observation: this record; exhaustive computation research/transformations-and-realisations/appcw2-index-operations/"]
@@ -143,6 +143,17 @@ ambient alphabet one letter larger: the language of the trimmed automaton,
 enumerated to length $n+1$, equals $\mathrm{Fact}(y)$, and its state count
 equals that of $F(y)$ (`check.py`, tags H8; summary line
 "H8 trimmed avoidance automaton of I(y) vs F(y)").
+
+**Update (2026-12-08; the Observation above and its verdict are kept as
+recorded).** The minimality is a published theorem: Crochemore, Mignosi and
+Restivo, *Automata and forbidden words*, IPL 67 (1998), Theorem 7, whose
+case (i) settles the non-suffix case by first-occurrence end positions. It
+is re-derived, with a general criterion (the states are the
+future-shrinking words, and minimality is injectivity of the right language
+on them), its extension to circular words and aperiodic minimal subshifts,
+and the cases where it fails, in
+[forbidden-word-automaton-minimality](../laws/forbidden-word-automaton-minimality.md).
+The pruned trie of $I(y)$ therefore has exactly $|F(y)|$ internal nodes.
 
 ## Boundaries and what is forgotten
 
