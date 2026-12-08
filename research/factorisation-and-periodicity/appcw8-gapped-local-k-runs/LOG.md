@@ -43,3 +43,7 @@ Do the gapped-repeat case analysis and index arithmetic of sec. 8.6 (the split (
 ## Budget
 
 About three hours of wall time, no single computation over 10 minutes; stop with an exact handoff of what is not done.
+
+### Amendment before any run (2026-12-08T03:05Z)
+
+Reading the printed interval (8.6.2) against the definitions before coding shows it admits left copies that end at b_i or start at b_i + 1, which neither F1 nor F2 does. Two further readings of "X contains the frontier after b" are therefore added to G1-G3 before any run: **F0** (the letter after): X ∋ b + 1; **FT** (touches): X ∋ b or X ∋ b + 1. All four readings are run and reported; the decision rules are otherwise unchanged. Case (d) is printed as "the right copy contains neither frontier", which literally also includes case (a) repeats; it is run both literally ((d) as printed) and as the text's next sentence intends (neither copy contains frontier i, so the frontier lies in the gap), and the overlap is reported.
