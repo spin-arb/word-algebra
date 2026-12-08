@@ -31,3 +31,60 @@ Do Problems 8.2.4, 8.2.9, 8.2.12 and 8.3.4 hold as printed under the chapter's d
 - R4 Problem 8.3.4 (Fibonacci word f, a → ab, b → a). As printed "there exists a left repetition of order φ² − ε at position n". First, record whether external left repetitions make the printed statement trivial on any one-sided word (a proof, checked on f for n ≤ 2000 by direct search). Then the intended internal form (the tightness of Theorem 8.3.18 that Example 8.3.1 continued cites): e(n) = max over suffixes z of f_1…f_n of |z|/p(z) (exact rationals), for n ≤ 20 000. Report: whether e(n) ≥ φ² holds for infinitely many n in range and the positions where e(n) < φ² (Theorem 8.3.18 forces infinitely many, as f is not eventually periodic); for ε in {0.5, 0.2, 0.1, 0.05, 0.02} the least n̄(ε) such that e(n) ≥ φ² − ε for all n̄ ≤ n ≤ 20 000; and the subsequence of the n with e(n) < φ² with their e(n), to see whether it tends to φ². Evidence, not proof; the proof is MRS 1998 (external).
 
 Budget: 30 minutes CPU in total; no re-run with widened ranges without a new frozen rule.
+
+## Results R0-R1 (2026-12-08)
+
+- R0: calibration exact (Example 8.2.2 ρ_2 row, P_2 = 8, C_2 = {7}; Example 8.2.10 ℓ_2 and ℓ_2.65 rows, Q, K; the w' table gives ℓ_2(w', 2) = 1 as already recorded by the golden-ratio investigation; ⌈φ²q⌉ formula agrees with floating point for q < 2000).
+- R1: Theorem 8.2.5's run bound g(w) ≤ max(0, p(w) − 2) has no violation (binary n ≤ 18, ternary n ≤ 11). Tight words (p ≥ 3, g = p − 2) are plentiful and trivial: a^m b (p = m + 1, the run 1..m − 1 before the only critical point m) is tight for every m ≥ 2, and the smallest tight words are aab, abb. Every tight word in range uses exactly two letters (ternary counts equal binary counts at every n ≤ 11). Every binary central word of length ≤ 40 with p(w) ≥ 3 is tight (211 of 230; the other 19 are (ab)^k a with p = 2, where p − 2 = 0); the 230 generated words were checked to be palindromes. So the hint is confirmed under the literal reading, but in these examples the long run is the boundary run before Z_2 (Corollary 8.2.6 gives Z_2 ≤ p − 1, so Z_2 = p − 1 alone makes a word tight), not a gap between critical points.
+
+## Post-hoc reading R1b (added after R1, before running it; not a frozen-before-data rule)
+
+The literal reading makes Problem 8.2.4 trivial, while the printed example a^m b a^m b a^m (critical {m, m+1, 2m+1, 2m+2}) attains p − 2 = m − 1 at an interior gap (m+2..2m), between two critical points. R1b: same ranges; g_int(w) = longest run of non-critical points with a critical point on both sides. Report: violations of g_int ≤ p − 2 (none can exist by R1); the words with p ≥ 3 and g_int = p − 2 ("interior-tight"), with the smallest ones not of the printed form; interior-tightness of the central words of length ≤ 40. Evidence only.
+
+## Results R1b and follow-ups (2026-12-08)
+
+- R1b (r1b.out): no violation of the interior bound. Interior-tight words (p ≥ 3, an interior gap of exactly p − 2) exist at every length 4..18; the smallest is abba (p = 3, critical {1, 3}); smallest of length 5: abaab, abbab, abbba. None uses three letters (ternary n ≤ 11). Of the 230 binary central words of length ≤ 40, 88 are interior-tight (the printed a^m b a^m b a^m is central with (p, q) = (m+1, 2m+3)).
+- r1c.py (post-hoc guess, refuted): "a central word is interior-tight iff q ≥ 2p − 1" fails on 155 of 506 central words of length ≤ 60 (first ababaababaababa, (p, q) = (5, 12)).
+- r1d.py (post-hoc conjecture H2, formed from the r1b/r1c listings, then tested): a binary word with p = p(w) ≥ 3 is interior-tight iff some letter occurs exactly once in the root a_1…a_p and at least twice in w. Agrees on every binary word of length 3..18 (all 262 128 with p ≥ 3 at n = 18 summed over lengths: zero disagreements) and on all 506 central words of length ≤ 60 with p ≥ 3. It is false over three letters (abca: a once in the root abc, twice in w, critical {1, 2, 3}, not interior-tight), where in range no word is interior-tight at all. Standing: conjecture with exhaustive finite evidence; no proof here.
+
+## Results R2 (2026-12-08)
+
+- Reading L (literal point T(v) of w) fails from aab on, as for 8.2.3; it is not the meaning.
+- Reading T **fails**: smallest witness w = aabbb, h = 2, v = abbb (p(v) = 4, p(a·abbb) = 5 > 4). In v: ℓ = (1, 2, 3, 1), Q(v) = 3, T(v) = 3; in w at point 1 + 3 = 4 (prefix aabb) ℓ(w, 4) = 4 = p(v), not > p(v). Checked by hand. Failures in range: 20 458 of 274 431 binary instances at n = 14; ternary similar. In every failure ℓ(w, h−1+T(v)) ≥ Q(v) and p(v) ≠ Q(v); with the extra hypothesis p(v) = Q(v) the printed statement has no failure.
+- Cause: in the central case P_2(v) = p(v) (Theorem 8.2.5), so 8.2.3's bound "> p(v)" is "> P_2(v)"; in the left case Q(v) = p(a_1…a_{R(v)}) (Theorem 8.2.13 (i)), which can be smaller than p(v) (Example 8.2.11). The faithful left analogue replaces p(v) by Q_{φ²}(v).
+
+## Post-hoc rule R2b (added after R2, before running it)
+
+Same ranges and instances as R2, reading T: test (a) ℓ_{φ²}(w, h−1+T(v)) > Q_{φ²}(v) (repair by replacing p(v) with Q(v)); (b) ℓ ≥ p(v) in the failures of the printed form (how far the printed form misses). Report first failures.
+
+## Results R2b (2026-12-08)
+
+- (a) The Q-repair "ℓ(w, h−1+T(v)) > Q(v)" also **fails**: smallest w = abbabbb, h = 2, v = bbabbb (p(v) = 4, p(abbabbb) = 7 > 4). In v: ℓ = (1, 1, 3, 3, 3, 1), Q(v) = 3, K(v) = {3, 4, 5}, T(v) = 3; in w at point 4 (prefix abba) ℓ = 3 (abba has period 3 and length 4 ≥ ⌈φ²·3⌉ = 8 is not needed: the repetition is external). Checked by hand. 2 703 failures of 274 431 at binary n = 14.
+- (b) Failures of the printed form with ℓ < p(v) exist (first at binary n = 6), so "≥ p(v)" is no repair either.
+- Note: ℓ(w, h−1+i) ≥ ℓ(v, i) for every i (a left repetition of (w, h−1+i) restricts to one of (v, i) with the same period), so ℓ(w, h−1+T(v)) ≥ Q(v) always; strictness is the content.
+
+## Repair R2c (proved before computing; computation is confirmation)
+
+Statement: let v = a_h…a_k, h ≥ 2, T = T_{φ²}(v), Q = Q_{φ²}(v). If a_{h−1}a_h…a_{h−1+T} does not have period Q, then ℓ_{φ²}(w, h−1+T) > Q.
+Proof. ℓ(w, h−1+T) ≥ Q by the restriction remark. Suppose a left repetition z of (w, h−1+T) of order ≥ φ² has period Q. By Theorem 8.2.13 (iii) applied to v, T < φ²Q ≤ |z|, so z (internal or external) covers a_{h−1}…a_{h−1+T} as its suffix (or that word is a suffix of z), and that word would have period Q. Contradiction.
+The printed hypothesis p(a_{h−1}v) > p(v) controls the whole of v at its period p(v), while the left critical position only sees the prefix of v of length T at period Q; the repair makes the hypothesis local to what the conclusion is about. R2c computation: same ranges, every factor v with h ≥ 2 satisfying the repaired hypothesis; failure would mean an implementation error.
+
+## Results R3 (2026-12-08)
+
+- Readings W ("at most one word") and Z ("none") are **false**: on a^n every point i ≥ 4 (W) or i ≥ 3 (Z) carries internal left repetitions a^3, a^4, … of order ≥ φ² (all of period 1), so the only admissible cuts have |v| ≤ 3 (W) or ≤ 2 (Z) with p(v) = 1, and C(a^n) = n − 3 (W), n − 2 (Z): unbounded. So the Problem can hold only if repetitions are counted by period.
+- Reading P ("at most one period among the internal left repetitions of order ≥ φ² at the cut") holds in range with a much smaller constant: C*(n) = 0 for n ≤ 10, 1/4 for n = 11..14 (first aaabaaabaaa), 2/5 for n = 15..17, 1/2 at n = 18 (abbbbbabbbbbabbbbb); binary n ≤ 18, ternary n ≤ 11 (ternary maxima equal binary ones). 11 s CPU.
+- The ranges are too short to locate the supremum; the maximisers are prefixes of (a b^k)^ω-type words.
+
+## Post-hoc rule R3b (added after R3, before running it)
+
+Reading P only. C_P(w) for: every prefix of length ≤ 120 of x^ω for every binary primitive x with |x| ≤ 10; prefixes of the Fibonacci and Thue-Morse words of length ≤ 300; 20 000 uniformly random binary words of length 60 (Python random, seed 1). Report max C_P, the maximisers, and whether any value exceeds 2. Evidence only: these are chosen families, not exhaustive.
+
+## Results R3b (2026-12-08; r3b.out, 34 s CPU)
+
+- Reading P on the chosen families: maximum C_P = 7/10, at w = (a^9 b)^3 a^9 (length 39). The family x = a^{k−1}b gives exactly (k−3)/k for k = 7..10 (4/7, 5/8, 2/3, 7/10) and, with the exhaustive maxima at n = 11, 15, 18 (1/4, 2/5, 1/2: k = 4, 5, 6), for every k = 4..10. Reason, by inspection of the cuts: inside the last block a^{k−1} a cut with three or more trailing a's sees periods 1 and k, so the last admissible cut leaves k − 3 letters while p(v) = k. This suggests sup C* ≥ 1 (approached, not attained in range), not proved here.
+- Fibonacci prefixes ≤ 300: max 5/36; Thue-Morse prefixes ≤ 300: 0; 20 000 random binary words of length 60: max 1/28. No value exceeds 1 anywhere, so C ≤ 2 holds with room on every tested word. Whether the optimal constant is 1 is unknown.
+
+## Results R4 (2026-12-08; r4.out, 4 s CPU)
+
+- (a) As printed, Problem 8.3.4 is trivial: on any one-sided word, at every position n the prefix a_1…a_n has period q = p(a_1…a_n) ≤ n, and extending it to the left with period q gives an external left repetition of any order. Checked on the Fibonacci word for n ≤ 2000 at order 100. The Problem only has content with "internal" (a suffix of a_1…a_n), which is how Example 8.3.1 continued (p. 268) uses it, as the tightness witness for Theorem 8.3.18. Same pattern as the order-below-2 remark of the sec. 8.3 investigation.
+- (b) Internal reading, e(n) = largest order of a suffix of f_1…f_n, n ≤ 20 000: e(n) ≥ φ² − ε for all n ≥ n̄(ε) with n̄ = 16, 131, 356, 1563, 10857 for ε = 0.5, 0.2, 0.1, 0.05, 0.02. There are 264 n ≤ 20 000 with e(n) < φ² (as Theorem 8.3.18 forces infinitely many, since f is not eventually periodic); they cluster just below Fibonacci numbers, and min e(n) over n ≥ 100, 1000, 5000, 10000 is 12/5, 781/305, 44/17, 10856/4181 (2.4, 2.5607, 2.5882, 2.5965), increasing towards φ² = 2.6180. At n = 17711 = F_22 (indexing F_1 = F_2 = 1), e = 10946/4181 < φ². Consistent with the Mignosi-Restivo-Salemi theorem as restated by Shallit (arXiv:2302.04640); evidence, not a proof.
