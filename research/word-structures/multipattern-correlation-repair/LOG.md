@@ -34,3 +34,24 @@ where a placement is principal if no family word occurs in the merged word start
 **Verdict rule.** "One matrix" is affirmed if H1, H3, H4 and H5 all hold: then the single symmetric placement sum K and its strata give the ch. 6 covariance (all strata), the ch. 6 renewal system (D + F), the ch. 6 clump rate (principal F) and the ch. 7 variance (all strata). Any failure is recorded as the failing family and the verdict narrowed to the parts that hold.
 
 **Budget.** One session; each script capped at about 20 minutes single-core. A cut run is reported as cut.
+
+## Results (appended after the runs; nothing above was edited)
+
+Run outputs are in `runs/`. Every script imports the oracles unchanged from the investigations named under Inputs and its own definitions from `placement.py`.
+
+- H1 (runs/h1_h2.txt): the K^+ system equals the exact stationary competing-renewal rate on 175 + 175 + 6 370 = 6 720 of 6 720 reduced families (the r2_renewals panel). Every equal-length cross-overlap (694, 694, 18 591) has printed P_s(p) equal to the F-weight ratio; no reduced family has an I or O placement.
+- H2 (runs/h1_h2.txt): δ_{rs} + e_{r,s} equals K^+(w^r, w^s)/μ(w^r) entrywise on 6 720 of 6 720 families. So (6.6.6) with δ added is literally the renewal system; this explains the statistics-remainder C4 observation (δ + e gives the competing-renewal rates on 13 186 of 13 186).
+- H3 (runs/h3.txt): principal-F clump rates equal the exact per-word clump-start rates of the verbal definition on 175 + 169 + 175 + 169 = 688 of 688 reduced families over the four chains.
+- H4 (runs/h4.txt): the all-strata finite-n covariance equals brute force on 945 + 945 + 4 680 = 6 570 of 6 570 (pair, n) cases, of which 1 836 have a factor relation or u = v.
+- H5 (runs/h5.txt): K over all strata gives the leading variance coefficient on 80 of 80 random patterns (memoryless, exact), 80 of 80 (Markov, 1e-9 relative, as in the oracle's investigation) and 287 of 287 pair patterns (memoryless, exact). The appcw7 record's reading R2 ('ordered', gsub.d_coef) equals D + F + B for every block pair of every pattern. D + F + B alone fails on 29, 29 and 24 patterns, which are exactly the patterns with an I/O placement (D + F + B = K when there is none, and the counts are equal).
+
+Deviations, all recorded here:
+- The first H5 run skipped Markov patterns whose total maximal length exceeded 9 (a speed guard not in the frozen rule). It ran in seconds, so the guard was removed and the full frozen panel was rerun; runs/h5.txt is the full run. The skipped-run tallies (59 of 59, 16 with I/O) were consistent with it.
+- Post-freeze additions, computational evidence only: H3b (runs/h3b.txt), the exact finite-n E(N^c_n) = Σ_s (n − l_s + 1)μ(w^s) − Σ_{principal F} (n − span + 1)^+ μ(merged), equal to brute force with the verbal definition on 1 750 + 1 750 + 1 014 = 4 514 of 4 514 (family, n) cases (binary n ≤ 10, ternary n ≤ 6); and mutants.py (runs/mutants.txt): dropping the principal condition is caught on 96 of 175 families per binary chain, taking principal with respect to the pair (w^r, w^s) instead of the whole family on 25 of 175, renewal with F only on 175 of 175, renewal with D + F + B on 166 of 175, covariance without I/O on 8 of 8 I/O pairs (M1 binary, n = 7). For q = 1, principal F-placements are the principal periods P'(w) of the clumps record on 2 046 of 2 046 binary words of length ≤ 10.
+- h4_covariance.py was refactored after its run (a `main` guard, so mutants.py can import it); the rerun output is byte-identical to runs/h4.txt.
+
+## Verdict
+
+Affirmed under the frozen rule (H1, H3, H4, H5 all hold; H2 holds). The proofs are in library/derivations/multipattern-correlation-matrix.md. One symmetric placement sum K, split into five strata, carries all four statistics. The two chapters' printed formulas are wrong in different strata. Ch. 6 mishandles the offset-0 stratum (an off-diagonal 1 that weights an impossible placement) and the weights (P_{r'}(p) is the merged-word ratio only for equal lengths). Ch. 7 omits the I/O strata. Under (A1) those strata are empty, which is why ch. 6 never meets the ch. 7 error. Once (A1) is dropped, ch. 6's own p. 296 covariance needs them (H4). The missing mixed-clump rate is not a linear system. It is μ(w^s) minus the principal-F weights, and its finite-n form has the same (n − span + 1) counts as the covariance.
+
+No second reader.
