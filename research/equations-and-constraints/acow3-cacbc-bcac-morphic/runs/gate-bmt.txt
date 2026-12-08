@@ -1,0 +1,28 @@
+# R2(a): desub_run.py LEVEL ab.ac.ba.ca.cb must report surviving terminal states (every infinite ternary word encounters AB.AC.BA.CA.CB)
+## hb4a
+formula ab.ac.ba.ca.cb level hb4a
+level b4 q 2 sync length 1 L 3
+level hb4a q 4 sync length 3 L 7
+closure states 309698 edges 645212
+TERMINAL states passing the factor test: 2
+   b4:
+   hb4a:
+
+real	4m25.052s
+user	4m21.221s
+sys	0m0.606s
+## hb4c
+formula ab.ac.ba.ca.cb level hb4c
+level b4 q 2 sync length 1 L 3
+level hb4c q 5 sync length 4 L 9
+closure states 309879 edges 590491
+TERMINAL states passing the factor test: 2
+   b4:
+   hb4c:
+
+real	4m22.110s
+user	4m19.617s
+sys	0m0.468s
+## brute-force confirmation (bf.search, 300-letter prefix, images up to 3)
+hb4a ab.ac.ba.ca.cb {'a': '0', 'b': '0', 'c': '0'}
+hb4c ab.ac.ba.ca.cb {'a': '0', 'b': '0', 'c': '0'}

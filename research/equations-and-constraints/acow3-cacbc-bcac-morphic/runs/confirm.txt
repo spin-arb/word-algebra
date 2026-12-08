@@ -3,3 +3,11 @@ fdeep (conf.fdeep.3000.txt): ab.cacbc prefix 3000 of 3000 avoids
 fdeep (conf5k.cacbc.txt): ab.cacbc prefix 5000 of 5000 avoids
 fdeep (conf.bcac.fdeep.4000.txt): aba.bcac prefix 4000 of 4000 avoids
 fdeep (conf8k.bcac.txt): aba.bcac prefix 8000 of 8000 avoids
+ftree2 (the parent's matcher), TBITS=24:
+ab.cacbc prefix 800 of 800 avoids
+ab.cacbc exit 0   (800 letters)
+aba.bcac exit 124   (800 letters, timeout 900 s: not finished)
+aba.bcac prefix 300 of 300 avoids
+n=300 exit 0
+n=500 exit 124
+# ftree2 in WORD mode is slow on these words (it records O(n^3) image pairs): ab.cacbc at 1000 letters and aba.bcac at 500 letters did not finish within 250 s and 280 s; earlier 2000-letter runs were stopped after about 30 min on a loaded machine.
