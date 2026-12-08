@@ -36,3 +36,19 @@ C4 (Problems with finite content). (a) Problem 3.1.2: exhaustive counts of binar
 C5 (p. 109 open question μ(aabbcc)). Randomised backtracking for a binary word avoiding aabbcc, lengths up to 2000, 5 minutes; a long avoider is evidence for μ = 2, never proof. A terminating exhaustive search would refute 2-avoidability; recorded either way.
 
 Budget: 90 minutes CPU single core, Python 3 (C allowed for C4(c) if Python is too slow). Cut runs are reported as cut, never as passes.
+
+## Deviations (appended; frozen rules above unchanged)
+
+1. C2's 2-unavoidability search was first run with the Python matcher and was too slow for the 2-avoidable patterns at cap 200 000. It was replaced by the C program `avoid.c`, which uses the same definitions and is cross-checked against the Python matcher on all eight C1 rows (identical counts and maximal lengths). A depth cap of 200 was added: a branch reaching depth 200 marks the search `unknown`. The cap affects only patterns already shown 2-avoidable via divisibility, and none of them is counted 2-unavoidable.
+2. C3 synchronisation: the source's triple (s, y, p) must allow y = ε. With |y| ≥ 1 imposed, four length-7 factors of ψ(μ^ω(a)) have no decomposition. The first run (|y| >= 1: 4 of 321 length 7-14 factors fail, 2 of 215 for chi) was observed and not kept as a file; runs/c3.txt is the y-possibly-empty run, which the record uses.
+3. C4 budgets: each exhaustive or deep search ran with a 300 s wall limit in place of the 10^7-node cap. Problem 3.1.2's pattern aabcbaba, R_3 and the 4-letter formula search were cut by the wall limit (TIMEOUT in runs/c4.txt) and are `unknown`. C5 ran as a plain depth-first search (not randomised), which reached length 2000 in 14 s.
+
+## Results (2026-12-08)
+
+- C1 (runs/c1.txt): 7 of 8 rows pass. aab has N = 15, not the printed 13 (findings.tsv row 1).
+- C2 (runs/c2.txt): all four pass conditions hold. l_{1,2} = 3, l_{2,2} = 6, l_{2,3} = 4.
+- C3 (runs/c3.txt): no instance in any prefix. Square claims and synchronisation hold (with y possibly empty) and are sharp at lengths 6 and 4.
+- C4 (runs/c4.txt): formula aab·baba has 719 avoiders, max 18. Formula ab·bc·ca·ba·ac on 3 letters has 112, max 7. R_n argued from Prop. 3.1.3. Three searches were cut, as listed above.
+- C5 (runs/c4.txt, runs/aabbcc_avoider.txt): a 2000-letter binary avoider of aabbcc.
+
+Library: library/laws/binary-pattern-avoidability.md. No second reader.
