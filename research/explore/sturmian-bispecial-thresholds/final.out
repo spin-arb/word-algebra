@@ -1,0 +1,85 @@
+== S1 [1,1,1,...]
+  PASS saturation n <= 603
+  PASS brute-force B = palindromic prefix lengths n <= 602
+  PASS E + 2 = standard lengths |s_k|, k >= 1 E = [0, 1, 3, 6, 11, 19, 32, 53, 87, 142, 231, 375, 608, 985, 1595, 2582]
+  PASS bispecial returns {p,q}, p+q=n+2, each 1 or shorter-bispecial+2 
+  PASS F1 c: external iff j in E, rho2 = j + 2 j < 600; externals [0, 1, 3, 6, 11, 19, 32, 53, 87, 142, 231, 375]
+  n/a  mutant (externals at all of B): E = B below the range on this slope
+  PASS F1 shifts 0..40: every external rho2 = first return of prefix, rho2 - 2 in B (any failure printed above)
+  PASS F3 R(n) = n + e_k + e_{k+1} + 3 on [e_k + 2, e_{k+1} + 2) n <= 250; []
+  PASS F3 jumps of R(n) - n at E + 2 exactly [2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233]
+  n/a  mutant (jumps at all of B + 2): E = B below the range on this slope
+   [6.6s]
+== S2 [2,1,1,...]
+  PASS saturation n <= 603
+  PASS brute-force B = palindromic prefix lengths n <= 602
+  PASS E + 2 = standard lengths |s_k|, k >= 1 E = [1, 2, 5, 9, 16, 27, 45, 74, 121, 197, 320, 519, 841, 1362, 2205]
+  PASS bispecial returns {p,q}, p+q=n+2, each 1 or shorter-bispecial+2 
+  PASS F1 c: external iff j in E, rho2 = j + 2 j < 600; externals [1, 2, 5, 9, 16, 27, 45, 74, 121, 197, 320, 519]
+  PASS mutant (externals at all of B) caught 
+  PASS F1 shifts 0..40: every external rho2 = first return of prefix, rho2 - 2 in B (any failure printed above)
+  PASS F3 R(n) = n + e_k + e_{k+1} + 3 on [e_k + 2, e_{k+1} + 2) n <= 250; []
+  PASS F3 jumps of R(n) - n at E + 2 exactly [3, 4, 7, 11, 18, 29, 47, 76, 123, 199]
+  PASS mutant (jumps at all of B + 2) caught 
+   [7.3s]
+== S3 [1,2,1,2,...]
+  PASS saturation n <= 603
+  PASS brute-force B = palindromic prefix lengths n <= 602
+  PASS E + 2 = standard lengths |s_k|, k >= 1 E = [0, 3, 5, 17, 24, 69, 95, 263, 360, 987, 1349]
+  PASS bispecial returns {p,q}, p+q=n+2, each 1 or shorter-bispecial+2 
+  PASS F1 c: external iff j in E, rho2 = j + 2 j < 600; externals [0, 3, 5, 17, 24, 69, 95, 263, 360]
+  PASS mutant (externals at all of B) caught 
+  PASS F1 shifts 0..40: every external rho2 = first return of prefix, rho2 - 2 in B (any failure printed above)
+  PASS F3 R(n) = n + e_k + e_{k+1} + 3 on [e_k + 2, e_{k+1} + 2) n <= 250; []
+  PASS F3 jumps of R(n) - n at E + 2 exactly [2, 5, 7, 19, 26, 71, 97]
+  PASS mutant (jumps at all of B + 2) caught 
+   [7.3s]
+== S4 [3,3,3,...]
+  PASS saturation n <= 603
+  PASS brute-force B = palindromic prefix lengths n <= 602
+  PASS E + 2 = standard lengths |s_k|, k >= 1 E = [2, 11, 41, 140, 467, 1547]
+  PASS bispecial returns {p,q}, p+q=n+2, each 1 or shorter-bispecial+2 
+  PASS F1 c: external iff j in E, rho2 = j + 2 j < 600; externals [2, 11, 41, 140, 467]
+  PASS mutant (externals at all of B) caught 
+  PASS F1 shifts 0..40: every external rho2 = first return of prefix, rho2 - 2 in B (any failure printed above)
+  PASS F3 R(n) = n + e_k + e_{k+1} + 3 on [e_k + 2, e_{k+1} + 2) n <= 250; []
+  PASS F3 jumps of R(n) - n at E + 2 exactly [4, 13, 43, 142]
+  PASS mutant (jumps at all of B + 2) caught 
+   [7.7s]
+== S5 [1,1,2,3,1,4,1,1,...]
+  PASS saturation n <= 603
+  PASS brute-force B = palindromic prefix lengths n <= 602
+  PASS E + 2 = standard lengths |s_k|, k >= 1 E = [0, 1, 6, 25, 33, 165, 200, 367, 569, 938, 1509, 2449]
+  PASS bispecial returns {p,q}, p+q=n+2, each 1 or shorter-bispecial+2 
+  PASS F1 c: external iff j in E, rho2 = j + 2 j < 600; externals [0, 1, 6, 25, 33, 165, 200, 367, 569]
+  PASS mutant (externals at all of B) caught 
+  PASS F1 shifts 0..40: every external rho2 = first return of prefix, rho2 - 2 in B (any failure printed above)
+  PASS F3 R(n) = n + e_k + e_{k+1} + 3 on [e_k + 2, e_{k+1} + 2) n <= 250; []
+  PASS F3 jumps of R(n) - n at E + 2 exactly [2, 3, 8, 27, 35, 167, 202]
+  PASS mutant (jumps at all of B + 2) caught 
+   [7.4s]
+== S6 [2,2,2,...]
+  PASS saturation n <= 603
+  PASS brute-force B = palindromic prefix lengths n <= 602
+  PASS E + 2 = standard lengths |s_k|, k >= 1 E = [1, 5, 15, 39, 97, 237, 575, 1391]
+  PASS bispecial returns {p,q}, p+q=n+2, each 1 or shorter-bispecial+2 
+  PASS F1 c: external iff j in E, rho2 = j + 2 j < 600; externals [1, 5, 15, 39, 97, 237, 575]
+  PASS mutant (externals at all of B) caught 
+  PASS F1 shifts 0..40: every external rho2 = first return of prefix, rho2 - 2 in B (any failure printed above)
+  PASS F3 R(n) = n + e_k + e_{k+1} + 3 on [e_k + 2, e_{k+1} + 2) n <= 250; []
+  PASS F3 jumps of R(n) - n at E + 2 exactly [3, 7, 17, 41, 99, 239]
+  PASS mutant (jumps at all of B + 2) caught 
+   [7.0s]
+== S7 [5,1,5,1,...]
+  PASS saturation n <= 603
+  PASS brute-force B = palindromic prefix lengths n <= 602
+  PASS E + 2 = standard lengths |s_k|, k >= 1 E = [4, 5, 39, 46, 279, 327, 1924, 2253]
+  PASS bispecial returns {p,q}, p+q=n+2, each 1 or shorter-bispecial+2 
+  PASS F1 c: external iff j in E, rho2 = j + 2 j < 600; externals [4, 5, 39, 46, 279, 327]
+  PASS mutant (externals at all of B) caught 
+  PASS F1 shifts 0..40: every external rho2 = first return of prefix, rho2 - 2 in B (any failure printed above)
+  PASS F3 R(n) = n + e_k + e_{k+1} + 3 on [e_k + 2, e_{k+1} + 2) n <= 250; []
+  PASS F3 jumps of R(n) - n at E + 2 exactly [6, 7, 41, 48]
+  PASS mutant (jumps at all of B + 2) caught 
+   [7.1s]
+TOTAL FAILS 0
