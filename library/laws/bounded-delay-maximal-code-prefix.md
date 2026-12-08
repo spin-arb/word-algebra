@@ -15,7 +15,7 @@ sources = [
   "Printed (2002) page numbers unknown throughout"
 ]
 dependencies = ["law:omega-code-reversal (library/laws/omega-code-reversal.md): Corollary 6.3.14 for the three-element corollary", "acow Prop. 6.1.9 (p. 177)"]
-evidence = ["research/factorisation-and-periodicity/acow6-omega-codes-schutzenberger/LOG.md", "research/factorisation-and-periodicity/acow6-omega-codes-schutzenberger/schutz.py", "research/factorisation-and-periodicity/acow6-omega-codes-schutzenberger/runs/s4-schutzenberger.txt", "research/factorisation-and-periodicity/acow6-omega-codes-schutzenberger/runs/s4-schutzenberger-ab5.txt", "research/factorisation-and-periodicity/acow6-omega-codes-schutzenberger/runs/s4-schutzenberger-abc3.txt", "research/factorisation-and-periodicity/acow6-omega-codes-schutzenberger/runs/s1-examples.txt"]
+evidence = ["research/factorisation-and-periodicity/acow6-omega-codes-schutzenberger/LOG.md", "research/factorisation-and-periodicity/acow6-omega-codes-schutzenberger/schutz.py", "research/factorisation-and-periodicity/acow6-omega-codes-schutzenberger/runs/s4-schutzenberger.txt", "research/factorisation-and-periodicity/acow6-omega-codes-schutzenberger/runs/s4-schutzenberger-abc3.txt", "research/factorisation-and-periodicity/acow6-omega-codes-schutzenberger/runs/s1-examples.txt"]
 ```
 
 ## Statement and reading (source-stated, p. 195)
@@ -46,11 +46,10 @@ A finite maximal code X shows one of two extremes: either X is not an ω-code, o
 | {a,b}, 4 | 1 384 | 676 | 708 | 38 (cardinalities 5, 7, 9, 11) |
 | {a,b,c}, 2 | 14 | 8 | 6 | 0 |
 | {a,b,c}, 3 | 1 467 | 729 | 738 | 12 (cardinalities 9, 13) |
-| {a,b}, 5 | see `runs/s4-schutzenberger-ab5.txt` | | | |
 
 In every domain: no complete ω-code that is not prefix (Theorem 6.4.1); "X̃ is an ω-code iff X is suffix" and "ζ-code iff bifix" hold on every set; every three-element complete code is prefix or suffix. The unbordered-extension step of part 1 holds for every binary w of length ≤ 10 and ternary w of length ≤ 6.
 
-The first maximal binary codes with **both** directions of unbounded delay (neither prefix nor suffix) in search order are {a, ab, bba, bbab, bbbb} and {a, ba, abb, babb, bbbb}. No such code with 3 or 4 elements exists within ℓ ≤ 4. For three elements this is forced by the corollary; for four elements it is observed only.
+The first maximal binary codes with **both** directions of unbounded delay (neither prefix nor suffix) in search order are {a, ab, bba, bbab, bbbb} and {a, ba, abb, babb, bbbb}. No such code with 3 or 4 elements exists within these domains. (A binary ℓ ≤ 5 run was cut at the frozen 20-minute cap without output.) For three elements this is forced by the corollary; for four elements it is observed only.
 
 ## Located only
 

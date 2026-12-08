@@ -39,3 +39,4 @@ Question: which of these statements carry over as reusable laws with exact hypot
 - s5 `prob611.py` → `runs/s5-problem-6-1-1.txt`.
 - s6 `devolder.py` → `runs/s6-devolder.txt`. The reduction (θ purely periodic ⇔ some p^ω doubly factorised, for non-ω three-element codes) is proved in the record and cross-checked per code. One web search (standard mode) for the conjecture's later status found Devolder, Latteux, Litovsky and Staiger 1994 ("Codes and infinite words") and Karhumäki's three-element results, but no statement of resolution. Status: unknown.
 - Verdict: rule satisfied. Every numbered item of the range is inventoried with a treatment; no failures; caveats in findings.tsv.
+- s4 binary ℓ ≤ 5 was cut at the frozen 20-minute cap with no output; the recorded domain is reduced to binary ℓ ≤ 4 and ternary ℓ ≤ 3 (runs/s4-schutzenberger-ab5.txt states this).
