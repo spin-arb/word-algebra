@@ -31,3 +31,29 @@ Hypotheses and decision rules:
 Accuracy rule: no transcription; statements paraphrased in our notation with manuscript page and item. A formula garbled in extraction and not settled by a render is `unknown`. Finite checks are computational evidence, not proof; asymptotic statements are source-stated unless a finite check bears on them.
 
 Budget: about 2.5 h wall clock in this session, single core Python standard library; each run capped at 10 min CPU. Records: one library file, `library/laws/appcw7-generating-operators-and-suffix-depth.md`.
+
+## Run notes (appended after measurement; the frozen section above is unchanged)
+
+1. Scripts: `gsub.py` (occurrence automaton, exact transfer moments over pairs of paths, text-enumeration oracle, printed coefficients), `check_gsub.py` (H1-H3, `runs/check_gsub.out`), `check_gsub_random.py` (post-freeze extension, `runs/check_gsub_random.out`), `check_suffix.py` (H4-H8, `runs/check_suffix.out`, about 4 min), `check_kappa.py` (H10, `runs/check_kappa.out`), `check_depth.py` (H9, `runs/check_depth.out`). Standard library plus numpy (H9 only). Total CPU about 10 min.
+2. Deviations from the frozen rule, all labelled in the code. (a) H2: the two frozen readings of B ↑ C ("set" and the triple-once "union") both failed. Two readings were added after measurement: "ordered" (prefix-suffix overlaps counted once per order, full coincidence once) and "placements" (every consistent relative placement whose intervals meet, containment included). They are reported beside the frozen ones, and the frozen verdicts stand. (b) H2: a seeded panel of 60 random patterns (seed 20261208) was added after the frozen panel, to test the "placements" reading on cases it was not designed from. (c) H6: the printed identity failed under both frozen readings of i. A third, repaired form (exponent q − 1) was added and proved. (d) H10: the first grid search had a loop bug (one imaginary start per real part) and overflowed. It was moved to `check_kappa.py` with a coarser full grid; the output before the fix is not used. (e) H9: both the printed constant and the alternative named in the frozen rule are refuted by the rule. The value the computation supports, γ/h + h2/(2h²) − 1, is recorded as observed, not as a pre-registered hypothesis.
+3. Rendered page 385 was read for (7.6.3); the extraction of the constant was ambiguous.
+
+## Results (verdicts under the frozen rules)
+
+- H1 confirmed. On all 27 frozen pattern-source cases, the n^d and n^{d−1} coefficients agree exactly (memoryless) or to 1e-12 (Markov). The 120 random cases agree too.
+- H2 refuted under both frozen readings. The smallest failure is W = ({aa}), uniform: 5/16 against 3/16. The post-freeze "placements" reading matches all 27 + 120 cases. "Ordered" fails exactly on the containment cases (34 of 120 random, plus P7).
+- H3 confirmed (exact).
+- H4 confirmed: 226 (k, i) pairs, no formula mismatch, no bound violation.
+- H5 confirmed for k ≤ 14 on the panel. The tightest case for (a) is k = 14 uniform, 0.01416 against 0.015625.
+- H6 refuted as printed under both readings (first failure aa). The repaired form (q − 1) holds on all 8 188 words and is proved in the library record.
+- H7: expansions confirmed (scaled error ≤ 0.94). The root in |z| ≤ 1.2 is unique for every word from k = 5 (8 exceptions at k ≤ 4).
+- H8 confirmed: 12 of 12.
+- H9: the printed constant γ/h + h2/h² is refuted (2.1704 against 0.5386 at p_a = 1/3, and against 0.528 ± 0.007 by Monte Carlo, 221 s.e.). The alternative γ/h + h2/(2h²) is refuted too (136 s.e.). Observed: γ/h + h2/(2h²) − 1, to 1e-6 at both laws. Both variance statements confirmed.
+- H10: proved for real u > 0. No root left of κ in 8 cases.
+
+## What remains
+
+- A proof of Theorem 7.5.1(ii) with the repaired d(B, C) (Exercise 7.5.3). The covariance decomposition in the library record is a sketch, not a proof.
+- Whether the three defects are inherited from the cited papers (Bourdon and Vallée 2002; Jacquet and Szpankowski 1994) is unknown. Those papers were not consulted.
+- law.pattern-occurrence-generating-functions records Theorem 7.6.2 as source-stated with the printed constant. It should point to this correction. That file is outside this investigation's declared paths and was not edited.
+- No second reader.
