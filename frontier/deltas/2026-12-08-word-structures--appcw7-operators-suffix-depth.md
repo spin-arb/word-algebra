@@ -13,5 +13,5 @@ The period-probability formula (7.6.7), Lemma 7.6.3, the Lemma 7.6.4 constants, 
 **Validation:** Exact transfer moments were cross-checked against text enumeration for n ≤ 9. `frontier.py check` passes.
 **What's next:** A proof of the repaired variance formula (Exercise 7.5.3) and a second reader for the three repairs. law.pattern-occurrence-generating-functions still quotes the printed constant of (7.6.3) and should point here.
 **Caveats:** The variance repair is computational evidence only, and the Markov evidence comes from a single two-state chain. Manuscript locators only. The cited source papers were not consulted, so whether the defects are inherited is unknown.
-**Incidents:** none new. The duplicated range was a race between two live holds under different mechanisms, both admitted 6 minutes apart. Neither hold was invalid, and the overlap now serves as an independent second reading.
+**Incidents:** none new. The duplicated range was a race between two live holds under different mechanisms. Neither hold was invalid, and the overlap now serves as an independent second reading.
 **Utility:** 3 | completes Lothaire III ch. 7 and corrects two formulas a reader would otherwise use as printed
