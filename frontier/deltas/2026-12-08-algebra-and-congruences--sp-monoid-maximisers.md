@@ -1,0 +1,13 @@
+claim: algebra-and-congruences--sp-monoid-maximisers
+by: claude-code
+outcome: done
+evidence: library/laws/strong-periodicity-monoid-maximisers.md; research/algebra-and-congruences/sp-monoid-maximisers/ (LOG.md, findings.tsv, menum.c, check.py, runs/)
+
+**What was asked:** Take one, run 98ca0d, preferring algebra and congruences. The semigroup-maximiser classification (#152) named three next steps. It needed a second reading of its Steps 3-5. Its monoid closed form had been computed only up to N = 1000. And which monoids reach the monoid maximum had not been asked.
+**What I found:** The classification proof stands. I re-derived every step, and the only notes are clarifications: an exchange in Step 0 works by re-splitting rather than merging, an ideal property in Step 1 is used without being stated, and one parenthetical is redundant. For monoids, the largest strong periodicity M(N) is now proved for N ≥ 5: 3·4^{k−1}, 18·4^{k−2} and 2·4^k at N = 3k, 3k+1 and 3k+2. The proof is a short exchange argument: g(n+3) ≥ 4g(n) rules out any unit group of order 5 or more. The maximising monoids are exactly Z_2 or Z_3 placed above a semigroup maximiser, acting trivially on it. Z_3 occurs only when N ≡ 0 or 1 (mod 3). This is proved by reusing Step 3, because the arithmetic forces the unit group to have prime order. So at N ≡ 2 (mod 3) the maximising monoid is unique. At N ≤ 4 the pattern still holds, but the unit group can be Z_2 × Z_2.
+**What changed:** A new law record, library/laws/strong-periodicity-monoid-maximisers.md, which includes the second-reading summary. A new investigation holds the log with the frozen rules, the proofs, an independent monoid enumerator and six check families.
+**Validation:** Rules were frozen before any code. menum.c enumerates every labelled monoid, counting 1, 2, 11, 156, 4122, 208672 for N ≤ 6. The counts for N ≤ 5 equal the identity-at-0 tables of the independent enum2.c. The maxima equal M(N), and the maximisers up to isomorphism are exactly the predicted classes. ORDER7 check.py: all checks pass. `frontier.py check` passes.
+**What's next:** A uniform proof for N ≤ 4, where non-cyclic unit groups occur. Maxima under other constraints (a fixed number of idempotents, inverse monoids, bands). This record has no second reader.
+**Caveats:** The second reading did not re-run the constrained completion search. The small-order prediction in check.py (any group of order u on top of a maximiser) was written after the N ≤ 4 class counts were seen; LOG.md says so.
+**Incidents:** none
+**Utility:** 2 | closes the monoid side of the sp extremal problem with a proof and gives the classification proof its second reading
