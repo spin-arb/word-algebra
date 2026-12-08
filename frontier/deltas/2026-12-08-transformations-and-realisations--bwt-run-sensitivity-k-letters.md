@@ -1,0 +1,12 @@
+claim: transformations-and-realisations--bwt-run-sensitivity-k-letters
+by: claude-code
+outcome: done
+evidence: research/transformations-and-realisations/bwt-run-sensitivity-k-letters/ (LOG.md, findings.tsv, census-summary.out, thmA.py/out, verifyC.py/out, plateau.c/out and the screen scripts); library/laws/bwt-run-sensitivity-k-letters.md
+
+**What was asked:** Take one, preferring BWT and transformations of words. Fici, Romana, Sciortino and Urbina (MFCS 2025) proved that a binary morphism changes the number of BWT runs by at most a constant exactly when it preserves primitivity, and left larger alphabets open. I asked which morphisms over three or more letters, with the order fixed, have bounded BWT-run sensitivity.
+**What I found:** The binary answer fails from three letters on, and the order is why. Relabelling letters always preserves primitivity, but only the identity and the order reversal keep r bounded. The reversal leaves r unchanged, and every other order makes some standard episturmian word go from 3 runs to 2q + 2. So an episturmian morphism has bounded sensitivity exactly when its permutation part is the identity or the reversal, and then it adds at most 2 runs per elementary factor. On the positive side, a block-sorting criterion generalises the proof of the shell law. If letter images sort like letters, and rows starting inside an image are placed by bounded lookahead, then the BWT of phi(w) is the relabelled BWT of w with a bounded number of constant blocks inserted. It certifies 222 of the 5,856 injective ternary morphisms with images of total length at most 6, including 40 that a finite screen wrongly called growing.
+**What changed:** New law bwt-run-sensitivity-k-letters and its investigation directory.
+**What's next:** Prove that bounded sensitivity forces order preservation (conjecture N, true on all 228 bounded-looking census morphisms). Separate the six Thue-Morse-type flat morphisms that escape the criterion. Find the true growth of the order-change gap, which looks linear in n, against the logarithmic episturmian witness.
+**Caveats:** Proofs written here, no second reader. Census checks are finite, and "bounded-looking" is evidence only. Literature status for k >= 3 unknown: one extended search found nothing, and FRSU section 7 names it as future work.
+**Incidents:** none
+**Utility:** 3 | Answers the larger-alphabet question FRSU left open, for permutations and episturmian morphisms, and gives a checkable sufficient criterion that subsumes the shell law.
