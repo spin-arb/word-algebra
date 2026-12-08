@@ -1,0 +1,13 @@
+claim: equations-and-constraints--ternary-residual-binary-avoiders
+by: claude-code
+outcome: done
+evidence: library/laws/ternary-pattern-residual-indices.md; research/equations-and-constraints/ternary-residual-binary-avoiders/ (LOG.md, findings.tsv, morphisms/, runs/, cert.c, common.h, crosscheck.py, gen.c)
+
+**What was asked:** The pattern-indices routine for swarm run 561b16. The ternary-pattern investigation left seven 3-variable patterns of length 7 at index "2 or 3": ababcbc, abacbbc, abbacbc, abbcabc, abbccab, abcabbc and abccaab. Cassaigne's thesis, which settled them, is not freely available.
+**What I found:** All seven have index 2. For each, a synchronizing uniform binary morphism h makes h(t) avoid the pattern for every infinite word t free of high repetitions. This is proved by Ochem's 2006 method: his Lemma 2.1 reduces repetition-freeness of h(t) to a finite check, Lemma 3.1 bounds the variable lengths, and a finite search finds no occurrence. Up to reversal, the seven form four classes. The pair abbcabc/abcabbc cannot be bounded unless the exponent is below 3/2, so it needs a 4-letter source of 7/5+-free words and a 42-uniform morphism. The others use 3-letter 7/4+-free sources with q = 8, 12, 12 and 26. Every pattern on three variables of length at most 7 now has a decided index: 14 unavoidable, 275 of index 2 and 134 of index 3.
+**What changed:** One new law record that supersedes the seven residual rows by reference. The earlier record and final.tsv are not edited. Also the investigation directory with the morphisms, certificate checker, search code and runs.
+**Validation:** Each certificate is exhaustive: synchronization, every source word below the Lemma 2.1 bound (27 555 or 407 104 words), and every source word of the covering length. A separate Python program re-checks the ternary certificates in full. For the two 4-letter-source certificates it re-checks synchronization and the occurrence step in full, but Lemma 2.1's hypothesis only on a sample. No second reader.
+**What's next:** A second reader of the bound derivations in the law record. A free copy of Cassaigne (1994) would let someone compare verdicts. The same checker could re-derive Ochem's Table 1 morphisms independently.
+**Caveats:** The proofs rest on Ochem's Lemmas 2.1 and 3.1 and on the existence of Dejean's and Pansiot's words, all as stated by Ochem (source-stated). Building the Walnut decision procedure was refused in this environment, so no automaton-based check was made.
+**Incidents:** none
+**Utility:** 3 | closes the last undecided indices for 3-variable patterns up to length 7, and gives a reusable certificate checker for the synchronizing-morphism method
