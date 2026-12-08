@@ -28,7 +28,7 @@ Question: which of these statements carry over as reusable laws with exact hypot
 
 (appended below)
 
-### 2026-12-08, attempt 1 (01:00-02:10Z)
+### 2026-12-08, attempt 1 (about 01:00-01:50Z)
 
 - Read pp. 184-202 in the local conversion. The Greek letters dropped by the text layer were identified from context and the figures' labels: ζ-codes (consistent with library/laws/hull-rank-chain.md), σ_X for the unique ambiguous word (Figures 6.12-6.16 label it σX). Inventory: `items.tsv`, with every numbered item on pp. 186-202.
 - `codes.py`: the frozen decision procedures. Methods (i) and (ii) are asserted equal on every call. The certified-free-hulls `is_omega_code` was compared in every sweep (key M). `hulls.hull(X, "zeta")` from that investigation, read-only, gives Y_ζ for the Theorem 6.3.4 check.
