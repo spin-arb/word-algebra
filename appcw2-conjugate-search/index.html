@@ -1,0 +1,7011 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research on words, periods, tableaux and the operations that connect them.">
+      
+      
+      
+        <link rel="canonical" href="https://spin-arb.github.io/word-algebra/appcw2-conjugate-search/">
+      
+      
+      
+        <link rel="prev" href="../prefix-suffix-composed-codes/">
+      
+      
+        <link rel="next" href="../partial-period-histories/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/mark.svg">
+      <meta name="generator" content="zensical-0.0.71">
+    
+    
+      
+        <title>Real-time matching statistics and the search for conjugates (Lothaire III, sec. 2.8.2-2.8.3) - Word algebra</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.68ef4dbf.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/vendor/katex.min.css">
+    
+      <link rel="stylesheet" href="../assets/site.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Word algebra" class="md-header__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Word algebra
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Real-time matching statistics and the search for conjugates (Lothaire III, sec. 2.8.2-2.8.3)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Word algebra" class="md-nav__button md-logo" aria-label="Word algebra" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Word algebra">
+
+    </a>
+    Word algebra
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Word algebra
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Catalogue
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Structures
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Structures
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appcw8-hamming-repetitions-and-runs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Approximate repetitions under Hamming distance: K-repetitions and K-runs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../automatic-sequences-and-kernels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Automatic sequences and their kernels
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../central-local-periods-of-infinite-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central and left local periods of infinite words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclage-charge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cyclage, cocharge and charge: the rooted trees on tableaux of fixed evaluation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binoids-infinite-word-monoids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Finite and infinite words, binoids and factor graphs (Lothaire II, secs. 1.2 and 1.3.4)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cow10-flow-and-circuit-monoids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Flow and circuit monoids (cow ch. 10, sections 10.3-10.4)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appcw8-maximal-repetitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Maximal repetitions (runs)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Period sets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plactic-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plactic monoid
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recursive-transition-network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Recursive transition networks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../suffix-index-structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Suffix index structures: trie, tree, automaton and their compact forms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tiling-motif-basis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The basis of tiling motifs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sequential-transducer-hierarchy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The sequential-transducer ladder of Lothaire III ch. 3
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operators
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Operators
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coplactic-operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Coplactic operations: e_i, f_i, σ_i on words, and the crystal graph of coplactic classes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guarded-first-return-pullback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guarded first-return pullback and exact linearity classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../suffix-index-operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Index operations on suffix structures
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schur-guarded-first-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operator: Schur-Complement Guarded First-Return Transfer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schensted-insertion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Schensted insertion
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Constructions
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Constructions
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-order-assembly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Assembly of local first-return cyclic orders into a primitive necklace
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appcw1-automata-constructions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Automata constructions of Lothaire III, chapter 1
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bi-ideal-sequences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Bi-ideal sequences, canonical factorisations and n-divisions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bimachine-commutative-product/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Bimachines and their commutative product
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-realisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Binary realisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-commutation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Biword commutation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-block-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Block refinement, canonical cut insertion, and exact assembly for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../blossoming-tree-closure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Blossoming trees, closure and opening: coding planar maps by words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../word-equation-boolean-encodings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Boolean encodings of word equations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cow1-border-and-delay-algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Borders, periods and the KMP delay (cow Problems 1.1.3, 1.3.4, 1.3.5)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../makanin-generalized-equations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Boundary equations and Makanin's transport rules
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalan-factorisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Catalan's factorisation of one-dimensional walks
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-period/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central local period
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../central-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Central words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../certified-free-hull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Certified hull rewriting: free, ω-free, ζ-free and right-unitary hulls of a finite set of words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appcw6-clumps-and-principal-periods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Clumps, principal periods and the clump decomposition of occurrences
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../derivation-branching-poset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compatible-Cut Derivation, Branching Posets, and Boundary-Annotated Linear Derivation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../weighted-transducer-composition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Composition of weighted transducers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appcw8-local-periods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Computing local periods
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appcw2-suffix-structure-construction-algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Construction algorithms for suffix tries, suffix trees and suffix automata (Lothaire III, ch. 2)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../singer-transvection-first-return-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Construction: Singer+Transvection First-Return Prefix Code
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../context-family-enrichment-reconstruction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Constructive Bijections, O(N) Enrichment Reconstructions, and Return-Rank Fibre Enumeration for the Canonical Context Family
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-overlap-assembly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Constructive O(N) overlap assembly for ternary local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../universal-catalysis-and-brunnian-assembly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Constructive operators for block inflation, universal catalysis, and k-ary Brunnian assembly
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overlap-splice-and-compatibility-assembly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Constructive Overlap Assembly, Monotone Middle-Letter Lifts, and Extreme-Rank Contraction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../critical-factorisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Critical factorisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-bifix-cut-advance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cut-advance permutations, cyclic derived bifix codes, coset automata, and internal-transformation surgery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unavoidable-set-deciders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Deciding unavoidability of a finite set of words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ebwt-swap-surgery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  eBWT Adjacent-Swap Surgery and Closed-Form Binary Fibre Reconstruction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-period-transitions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact binary period sets before and after appending
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../derived-ebwt-branching-oracle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact Derived-eBWT, Zero-Extra-Depth Branching Oracle, and O(n) k-Bonacci BWT-RLE Constructions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cycle-fibre-enumeration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact inversion and fibre enumeration for local first-return cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-observation-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact observation-space return constructions and affine-induction classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automata-normaliser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fibonacci normalisation: minimal letter-to-letter normalisers, the source figures, and two-sided non-sequentiality
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appcw8-gapped-repeats-and-k-runs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fixed-gap repeats, local periods and Hamming runs: the frontier construction end to end
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cow10-fundamental-transformations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Foata's fundamental transformations and the Sparre-Andersen bijection (cow ch. 10)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bi-ideal-canonical-factorisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Four presentations of a sesquipower
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../avoidance-automaton-from-forbidden-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  From a word to its forbidden words and back
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gessel-normalisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gessel normalisation: words of a given type and the eBWT FL-map
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../acow13-independent-system-constructions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Large independent systems of word equations: the selection lemma and its instances (acow ch. 13, secs. 13.3-13.4)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lemma-difference-dictionary-automaton/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lemma-difference dictionary automata
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../acow13-hd0l-long-agreement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Long agreement of HD0L systems from subset families (acow ch. 13, Problems 13.2.5 and 13.2.6)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appcw8-longest-extension-frontier/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Longest extensions at a frontier, and the maximal-repetition algorithm
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../acow10-macmahon-verfahren-and-insertion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  MacMahon's Verfahren, the symmetry swap and marked insertion (acow ch. 10, sections 10.2-10.3)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maximal-suffix-critical-cut/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Maximal-suffix cut
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../constrained-spacer-expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Network expressions with constrained spacers, and what Smile computes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../occurrence-language-decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Occurrence languages: first occurrence, minimal gaps, tail
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gst-output-shifting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Output shifting to a generalized sequential transducer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prefix-suffix-composed-codes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Prefix-suffix composed codes: a decision procedure and Problems 6.2.10-6.2.11 of Lothaire II
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Real-time matching statistics and the search for conjugates (Lothaire III, sec. 2.8.2-2.8.3)
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Real-time matching statistics and the search for conjugates (Lothaire III, sec. 2.8.2-2.8.3)
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-optimised-suffix-link-f-hat-sec-282-pp-149-150" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. The optimised suffix link f-hat (sec. 2.8.2, pp. 149-150)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-matching-statistics-as-a-similarity-measure-sec-283-p-150" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Matching statistics as a similarity measure (sec. 2.8.3, p. 150)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-searching-for-conjugates-sec-283-pp-150-151" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Searching for conjugates (sec. 2.8.3, pp. 150-151)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-problem-282-conjugates-from-sx-x-c-y-p-153" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Problem 2.8.2: conjugates from S(x x c y) (p. 153)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-problems-271-and-272-on-ay-p-153" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Problems 2.7.1 and 2.7.2 on A(y) (p. 153)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-notes-pp-151-153-154" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Notes (pp. 151, 153-154)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boundary-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Boundary cases
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#not-covered" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Not covered
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../partial-period-histories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reconstructing a partially observed period history
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../period-history-observation-bases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reconstructing after erasing prefix observations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../episturmian-rle-bwt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Run-length BWT of standard episturmian words without building them
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conjugation-and-rejection-samplers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Samplers from word codes: conjugation, separator surgery and rejection
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appcw6-remainder-exceptional-word-scores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Scoring exceptional words against a fitted Markov model (appcw ch. 6, sec. 6.7.1)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rational-system-solution-potentials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Solutions of rational systems by free-group potentials
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../standard-sturmian-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Standard pairs, central words and standard sequences
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../star-expression-occurrence-extension/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Star-expression inference by occurrence extension
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bijective-bwt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The bijective Burrows-Wheeler transform, assembled from the trilogy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-return-morphism-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The Finite Return-Morphism (S-adic) Graph and Exact Free-Group Algorithms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../free-hull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The free hull, computed: flattening, hull factorisation and transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lyndon-descent-derivation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The Lyndon descent derivation (proof of acow Theorem 4.4.4)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automata-skew-binary-counterexample/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The minimal-polynomial hypothesis cannot be dropped: skew binary (canonical system of beta = 2)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../p-stable-normal-form/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The p-stable normal form and maximal p-runs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../speech-recognition-transducer-cascade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The speech-recognition transducer cascade
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../substring-parsimony-table/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The substring-parsimony table
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../universal-pattern-avoider/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The universal avoider w(k)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../acow3-universal-pattern-avoider/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The universal avoider w(k): Toeplitz structure and what w(1) avoids
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zimin-reduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The Zimin reduction of a pattern
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-envelope-return-decomposition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three-envelope return decomposition, Krylov return operation, and dimension vs. cost
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tandem-array-train-tests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Train tests for tandem-array inference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appcw1-transducer-constructions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Transducer constructions of Lothaire III, chapter 1
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tribonacci-numeration-and-rauzy-fractal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tribonacci numeration, the Rauzy fractal and a toral translation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../universal-catalysed-cycle-assembly/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Universal catalysed assembly, catalyst inflation, and threshold certification for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../weighted-determinization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Weighted determinization and the twins property
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appcw1-word-algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Word algorithms of Lothaire III, chapter 1
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numeration-zero-automata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Zero automata of linear numeration systems: carry states, the Fibonacci window, minimality and normalisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Laws
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adaptive-period-history-query-complexity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  A word that forces every adaptive prefix query
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adaptive-period-history-witness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Adaptive reconstruction from prefix period sets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../four-variable-pattern-avoidability-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Avoidability index of patterns on four variables (acow ch. 3, beyond sec. 3.3)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ternary-pattern-avoidability-index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Avoidability index of patterns on three variables (acow ch. 3, beyond sec. 3.3.2)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../beta-shift-parry-characterisation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Beta-expansions and the beta-shift: greedy expansions, the Parry characterisation, the coding prefix code, entropy, soficity and finite type
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-pattern-avoidability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Binary patterns and the avoidability index
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../avoidability-index-bounds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Bounds on avoidability indices and on 2-avoidable lengths
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../finite-maximal-code-cardinality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cardinality of finite maximal codes that are neither prefix nor suffix
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aligned-intersection-and-cascades/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cascades, two-level intersection and constraint intersection
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../acow3-chop-avoidability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chops of patterns: 2-chops are unavoidable or 4-avoidable
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../christol-algebraic-automatic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Christol's theorem and three transcendence arguments
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../episturmian-bwt-run-count-closure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Closing the episturmian run-count law: any seed, the first period, and every letter used
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../return-boundary-prefix-thresholds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Common prefixes of derived rotations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../acow13-compactness-necessary-conditions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compactness in general semigroups: closure, necessary conditions, varieties (acow sec. 13.5)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-dendric-bifix-codes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Complete bifix codes, finite-index bases, and multi-orbit decoding on finite cyclic dendric words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conjugacy-equation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Conjugacy equations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zipf-rank-frequency-consequences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Consequences of Zipf's rank-frequency law
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../copy-and-factor-complexity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Copy complexity and factor complexity
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../numeration-representation-counts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Counting representations in the Fibonacci system: an ℕ-linear representation on normal forms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appcw8-repetition-counts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Counting squares and maximal repetitions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../defect-theorem-graph-bound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Defect along flattening: the dependency-graph bound, refined and delimited
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cyclic-dendric-return-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dendric Languages and Return-Word Theory on Finite Cyclic Words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ehrenfeucht-compactness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ehrenfeucht compactness for word equations, by a matrix embedding
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../acow6-elementary-sets-and-decoding-delay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Elementary sets and decoding delay: Problems 6.1.2-6.1.4, 6.2.6-6.2.9 and 6.4.2 of Lothaire II
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bbwt-ends-and-fixed-points/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  End letters, rank laws and fixed points of the bijective BWT
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../acow10-euler-mahonian-statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Euler-Mahonian statistics and the Schur-function route (acow ch. 10, Problems 10.4.3-10.5.1)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../evacuation-reverse-complement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Evacuation and reverse-complement: Q(w#) = evac Q(w), proved from insertion, Knuth and Greene
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../context-family-fibres-and-enrichment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact Fibre Classification, Structural Decomposition, and Information-Preserving Enrichment for the Canonical Context Family
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../biword-sorting-coherence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exactly when biword sorting schedules agree
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-zero-automaton-states/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fibonacci zero automata: signed phi-polynomials as a model set, a second proof of the window, and the exact state count
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../field-dependent-polynomial-lifts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Field-dependent Koopman observation spaces and Frobenius-twist polynomial lifts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fine–Wilf and period graphs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../semigroup-finiteness-conditions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Finiteness conditions for finitely generated semigroups
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sturmian-copy-factorisations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Forced copy phrases of Sturmian words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../binary-interior-tight-critical-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gaps of p − 2 between critical points: only two letters, only one isolated letter
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appcw7-generating-operators-and-suffix-depth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Generalized subsequence counts and the depth of a random suffix trie (second reading)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../code-generating-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Generating series of codes and rational sets (Lothaire II, sec. 1.4)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subsequence-occurrence-moments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Hidden (subsequence) patterns: mean, variance and the correlation coefficient
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../higher-order-marginal-compatibility-and-catalysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Higher-order marginal compatibility, universal catalysis, and superlinear catalysis bounds for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../episturmian-bwt-shells/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How episturmian morphisms transform the Burrows-Wheeler transform
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ehrenfeucht-silberger-extremal-lengths/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How long can a word stay locally unstructured? Exact Ehrenfeucht-Silberger lengths
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../episturmian-bwt-run-count/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  How many runs the BWT of a standard episturmian word has
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trace-swap-path-coherence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Independent-letter swaps: normal forms and path coherence
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operation-preserving-forgetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Knuth equivalence and forgetting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compatible-cut-derivation-composition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws of Compatible-Cut Return Derivation, Composition, and Branching
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../module-rigidity-and-hankel-return-blowup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws: (U, P_B)-Module Rigidity, Noncommutative Hankel Blowup, and Envelope Separations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reducible-pattern-length-bound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Length of reducible patterns and their complete enumeration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../infinite-word-local-period-characterisations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Local periods characterise periodic, recurrent and eventually periodic infinite words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../acow3-locked-patterns-phase-descent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Locked patterns and phase descent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-letter-local-cyclic-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-letter compatibility, catalysis, and obstructions of local first-return cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multiletter-local-cycle-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-letter local cyclic orders: injectivity, compatibility, catalysis, and splicing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ebwt-multi-necklace-first-return/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multi-Necklace (eBWT) Local First-Return Realisability and Fibre Laws
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n-division-adjacent-criterion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  n-divisions are sorted by omega-value
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gaussian-integer-numeration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Numeration in Gaussian-integer and algebraic bases: residue systems, the bases -n +/- i, representability of the plane
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pattern-occurrence-generating-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Occurrence counts of a pattern: generating functions, moments, limit laws
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appcw6-occurrence-statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Occurrence statistics of a word in a Markov text
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reduced-pattern-set-occurrences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Occurrences of a set of patterns: correlation matrices and the de Bruijn automaton
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appcw6-s6-multiple-patterns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Occurrences of several words in a Markov text (appcw sec. 6.6)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../omega-code-reversal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  One-sided ambiguity of finite codes: the word σ_X, the ζ-defect of two and three-element codes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-overlap-compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overlap compatibility, constructive splicing, and obstructions for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pbr-global-compatibility-and-obstructions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pairwise vs. Adjacent Binary Realisability, Higher-Order Obstructions, and Constructive Overlap Assembly
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bijective-bwt-peeling-and-orbits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Peeling, fixed points and orbits of the bijective BWT
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appcw1-perron-frobenius-and-entropy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Perron-Frobenius, entropy and waiting times in Lothaire III, chapter 1
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plactic-schur-littlewood-richardson/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Plactic Schur functions and the Littlewood–Richardson rule as factorisation counting
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../polynomial-lifts-and-stable-envelopes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Polynomial lifting, finite-rank observation spaces, and stable envelopes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../acow10-q-counting-and-equidistribution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  q-counting of rearrangement classes by (des, maj) (acow ch. 10, sections 10.1-10.4)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cyclic-order-realisability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Realisability, obstructions, and counting for local cyclic orders
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cow10-rearrangement-laws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Rearrangement laws of cow ch. 10
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../acow1-recognisability-and-syntactic-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Recognisability, residuals and the syntactic congruence (Lothaire II, secs. 1.1 and 1.3.1-1.3.3)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appcw6-spectrum-recoverability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Recovering a word from its l-spectrum
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../return-derivation-branching-bwt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Return-Word Derivation Functoriality, Context Branching, eBWT Run Monotonicity, and Dendric-vs-BWT Separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bounded-delay-maximal-code-prefix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Schützenberger's theorem: a finite maximal code of bounded deciphering delay is prefix
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appcw6-remainder-multiple-pattern-statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Several patterns: covariances, competing renewals, mixed clumps (appcw ch. 6, sec. 6.6 and the remaining pages)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shape-determinant-equidistribution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shape determinants and the inv/imaj equidistribution
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../suffix-automaton-size-bounds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Size laws for suffix structures
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../acow13-independent-system-bounds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sizes of independent systems: D_t(n) lower bounds, superadditivity, and the depth-3 ceiling of symmetric selection
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../star-and-clique-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Star model and clique model
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statistic-transport/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistic transport
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sturmian-characterisations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sturmian words: complexity, balance, mechanical words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sofic-subshift-entropy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Subshifts, sofic systems and entropy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cow8-critical-factorization-theorem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The Critical Factorization Theorem in Lothaire I (1983), with its structure lemmas and the X-degree bound
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cycle-lemma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The cycle lemma and its k-fold form
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sesquipower-degree/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The degree of a word is read off its border set
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sturmian-e-lengths-recurrence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The E-lengths of a Sturmian word: standard words, recurrence and external squares
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../makanin-exponent-of-periodicity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The exponent of periodicity in Makanin's algorithm
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appcw7-generating-operator-calculus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The generating-operator calculus of Lothaire III ch. 7, and the suffix-trie depth argument
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hull-rank-chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The hull rank chain r ≤ r_u ≤ r_ω ≤ r_f ≤ Card(X), its strictness and its transports
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../acow8-remaining-problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The last four Problems of the periodicity chapter: where local repetitions stop constraining
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../acow8-left-local-period-theorem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The left-local-period theorem: a one-pass witness of the period of a prefix
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sturmian-morphisms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The monoid of Sturmian morphisms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fibonacci-recurrence-function/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The recurrence function of the Fibonacci word: R(n) = n + G_{i+2} − 1
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../acow8-chapter-problems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The remaining Problems of the periodicity chapter: four defects and an exact square-suffix threshold
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ternary-pattern-residual-indices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The seven residual ternary patterns have index 2
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../seven-block-es-words/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The seven-block Ehrenfeucht-Silberger words, proved
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unavoidable-set-structure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The structure of unavoidable sets of fixed cardinality
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adaptive-period-history-queries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The three-run threshold for adaptive prefix-period queries
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../return-order-perfection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The two dictionary orders of a derived BWT
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../three-period-fine-wilf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Three periods
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appcw6-s6-tools-and-dna-applications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tools and DNA applications of word statistics (appcw secs. 6.7.1, 6.8)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../acow8-golden-ratio-and-prefix-squares/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Two periods below |w|/φ force long end repetitions; prefix squares grow like Fibonacci numbers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../two-element-code-ambiguity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Two-element codes: the ambiguity set is Pref(xy ∧ yx) (acow Problem 6.3.5)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sesquipower-unavoidability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Unavoidability of sesquipowers and the strengthened Shirshov theorem
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-cycle-catalysis-thresholds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Universal catalysis thresholds, position polarity, superlinear scaling, and multi-catalyst synergy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lattice-walk-sector-counts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Walks in sectors of the plane, coded as words
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../weak-permutability-separation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Weak permutability does not imply permutability
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../weight-pushing-and-weighted-minimization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Weight pushing and weighted minimization
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zero-automaton-recognisability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  When is the zero automaton of a linear numeration system finite?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../forbidden-word-automaton-minimality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  When the trie of minimal forbidden words is a minimal automaton
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sturmian-bispecial-thresholds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Which bispecial lengths the Fibonacci thresholds measure
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bwt-run-sensitivity-k-letters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Which morphisms keep the BWT run count within a constant, over any alphabet
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strong-periodicity-maximisers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Which semigroups attain the maximum strong periodicity
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../single-variable-word-equations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Word equations in one variable
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../acow3-avoidability-index-bounds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Zimin divisibility, a second check of the index bounds, and a proof slip (acow ch. 3, pp. 108-116)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Derivations
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Derivations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-12-08-transformations-and-realisations-evaluation-quotient-locality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Evaluation quotients on BWT floors: when they keep their geometry
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-12-08-explore-synthesis-51c970/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Forward and backward fibre prefixes: why the past is an interval and the future is not
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multipattern-correlation-matrix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  One placement matrix for the multi-pattern repairs of Lothaire III ch. 6 and ch. 7
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-12-08-explore-synthesis-b9716c/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pointwise against collective evaluation: skeletons, fillings and standardisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../robinson-schensted/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Robinson–Schensted
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-12-08-evacuation-reverse-complement-successor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Successor note to synthesis-561b16 R1: the recalled evacuation theorem is proved
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-12-08-explore-synthesis-ab2bff/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The ambiguity of two-word codes is a Euclid descent, and its extremal codes are standard pairs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-12-08-explore-synthesis-4d8db8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  The bispecial chain of a characteristic Sturmian word is its copy factorisation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-12-08-explore-synthesis-561b16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  What tonight's records do together: three compositions and a dictionary
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-12-08-explore-bwt-marked-morphism-keys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  When the BWT of a morphic image factors through the BWT of the preimage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-12-08-explore-synthesis-98ca0d/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Where a Christoffel word can be cut: its two critical factorisations and the order of its standard pair
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Realisations
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Realisations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appcw7-markov-generating-operators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Generating operators of a Markov source, as matrices
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sources and standing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-optimised-suffix-link-f-hat-sec-282-pp-149-150" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. The optimised suffix link f-hat (sec. 2.8.2, pp. 149-150)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-matching-statistics-as-a-similarity-measure-sec-283-p-150" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Matching statistics as a similarity measure (sec. 2.8.3, p. 150)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-searching-for-conjugates-sec-283-pp-150-151" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Searching for conjugates (sec. 2.8.3, pp. 150-151)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-problem-282-conjugates-from-sx-x-c-y-p-153" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Problem 2.8.2: conjugates from S(x x c y) (p. 153)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-problems-271-and-272-on-ay-p-153" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Problems 2.7.1 and 2.7.2 on A(y) (p. 153)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-notes-pp-151-153-154" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Notes (pp. 151, 153-154)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#boundary-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Boundary cases
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#not-covered" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Not covered
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="real-time-matching-statistics-and-the-search-for-conjugates-lothaire-iii-sec-282-283">Real-time matching statistics and the search for conjugates (Lothaire III, sec. 2.8.2-2.8.3)<a class="headerlink" href="#real-time-matching-statistics-and-the-search-for-conjugates-lothaire-iii-sec-282-283" title="Permanent link">&para;</a></h1>
+<div class="record-statement">
+<p>The matching-statistics scan of y on A(x) (LengthsOfFactors) becomes a real-time searcher when its failure link skips states with the same outgoing letters (f-hat[p] = f[p] if deg(p) != deg(f[p]), else f-hat[f[p]]): at most k + 1 link moves per letter, against m + 1 with f. Run on A(x x) and reporting every i with l_i &gt;= m, the same scan locates all occurrences of all conjugates of x in y in O(n log Card A) time and O(m) space (Prop. 2.8.3); the automaton has at most 3m + 1 - k states, while the trie of the conjugates can have 3m^2/4 + m/2 + 1 nodes. The maximum of the l_i is LCF(x, y), and |x| + |y| - 2 LCF(x, y) is a metric on A*.</p>
+<p class="record-standing"><strong>Standing</strong> source-stated (appcw ch. 2, secs. 2.8.2-2.8.3, appcw-ms pp. 149-151; Problems 2.7.1-2.7.2, 2.8.1-2.8.2, p. 153; Notes pp. 153-154); independently-proved here (the inclusion Next(p) in Next(f[p]); the exact delay bound k + 1; d is a metric; the shortest prefix of x^2 holding every conjugate; |A(xx)| = 2m + 1 + (cyclic left-special count) &lt;= 3m + 1 - k; the quadratic family for Problem 2.8.1; solutions to Problems 2.7.1, 2.7.2, 2.8.2); computational-evidence (every computable statement checked against definitional oracles on finite exhaustive ranges, 0 failures); no second reader</p>
+</div>
+
+<p>The suffix automaton A(x), its suffix link f and length table L are recorded in <a href="../suffix-index-structures/">suffix-index-structures</a>; the scan LengthsOfFactors (p. 148) that computes the matching statistics l_0, …, l_{n−1} of y against x, and Theorem 2.8.1 (fewer than 2|y| link and edge moves), are recorded there too. This record covers what the chapter builds on that scan in its last two sections. Pages are <code>appcw-ms</code> manuscript pages; printed locators are unknown. Evidence: <a href="https://github.com/spin-arb/word-algebra/blob/2879968037005c95d18d54eab469a5ef358e0138/research/transformations-and-realisations/appcw2-conjugate-search/LOG.md">LOG</a>, <a href="https://github.com/spin-arb/word-algebra/blob/2879968037005c95d18d54eab469a5ef358e0138/research/transformations-and-realisations/appcw2-conjugate-search/findings.tsv">findings</a>, <a href="https://github.com/spin-arb/word-algebra/blob/2879968037005c95d18d54eab469a5ef358e0138/research/transformations-and-realisations/appcw2-conjugate-search/conj.py">conj.py</a>.</p>
+<h2 id="1-the-optimised-suffix-link-f-hat-sec-282-pp-149-150">1. The optimised suffix link f-hat (sec. 2.8.2, pp. 149-150)<a class="headerlink" href="#1-the-optimised-suffix-link-f-hat-sec-282-pp-149-150" title="Permanent link">&para;</a></h2>
+<p>The scan's <em>delay</em> is the most work it does on one letter of y; with f it is the length of a run of failed link moves. The section shortens these runs.</p>
+<p><strong>Construction (source-stated, p. 149).</strong> For a state p let Next(p) be the set of letters on its outgoing edges. Put f-hat[p] = f[p] when Next(p) is strictly contained in Next(f[p]); otherwise f-hat[p] = f-hat[f[p]], which may be undefined. The reason (p. 150): the link is only followed after a letter a outside Next(p) fails, and if Next(f[p]) ⊆ Next(p) then a fails at f[p] too, so that state can be skipped.</p>
+<p><strong>Lemma (source-stated, p. 150; argument here).</strong> In A(x), Next(p) ⊆ Next(f[p]) whenever f[p] is defined. <em>Proof.</em> Let u be a word of state p and v the longest word of f[p]; v is a suffix of u. If ua is a factor of x then so is its suffix va. ∎ Hence strict inclusion is the same as deg(p) ≠ deg(f[p]), so f-hat can be computed by comparing out-degrees, in one pass over the states in increasing L (p. 150). <em>Checked:</em> the inclusion and the agreement of the two definitions on 3 883 words (H1-H2, <code>runs/h1_h2.txt</code>).</p>
+<p><strong>Correctness (implicit in the source).</strong> Replacing f by f-hat leaves the outputs l_i unchanged: a skipped state q has Next(q) = Next(p') for the state p' it is skipped from, so the failing letter fails at q too, and the state finally reached is the same; if the f-hat chain ends undefined then every state on the f chain, root included, has the same Next as the start, and Next(root) = alph(x), so the letter is outside alph(x) and the reset to (0, initial) is what f would also reach. <em>Checked:</em> l_i with f, with f-hat and from the factor set agree on 10 643 476 pairs (H3).</p>
+<p><strong>Prop. 2.8.2 (source-stated, p. 150), with its exact constant.</strong> With f-hat each letter costs O(Card alph(x)). <em>Sharpened (independently proved):</em> at most k + 1 executions of line 5 (link moves), k = Card alph(x). <em>Proof.</em> Each defined state s_1, s_2, … visited along f-hat satisfies Next(p) ⊊ Next(s_1) ⊊ Next(s_2) ⊊ … ⊆ alph(x), so at most k of them are visited, the sizes running through distinct values in 1..k; one further move can only land on "undefined". ∎ The (k + 1)-th move needs Next(p) = ∅, which for <span class="arithmatex">\(m \ge  1\)</span> happens only at the state of x itself (the words occurring only as suffixes of x), a chain whose Next sizes are exactly 1, 2, …, k, and a letter outside alph(x). With f the delay can be m + 1: x = a^m, y = a^m e. <em>Measured maxima (H4, <code>runs/h3_h6.txt</code>):</em> with f-hat, 2, 3, 4 moves for <span class="arithmatex">\(k = 1\)</span>, 2, 3 (witnesses (a^m, a^m e), (a^{m−2}bb, bbe), (aabcaa, caae)); with f, m + 1 for x = a^m wherever <span class="arithmatex">\(|y| \ge  m + 1\)</span> is in range.</p>
+<h2 id="2-matching-statistics-as-a-similarity-measure-sec-283-p-150">2. Matching statistics as a similarity measure (sec. 2.8.3, p. 150)<a class="headerlink" href="#2-matching-statistics-as-a-similarity-measure-sec-283-p-150" title="Permanent link">&para;</a></h2>
+<p><strong>LCF (source-stated).</strong> LCF(x, y), the greatest length of a common factor, is max_i l_i, so it costs one scan: linear time on a fixed alphabet. <em>Checked</em> against the factor sets on every pair of H3.</p>
+<p><strong>The distance (source-stated definition; metric property proved here).</strong> d(x, y) = |x| + |y| − 2 LCF(x, y). The source calls it a distance without argument. <em>Proof that it is a metric.</em> <span class="arithmatex">\(d \ge  0\)</span> since LCF ≤ min(|x|, |y|); d(x, y) = 0 forces LCF = <span class="arithmatex">\(|x| = |y|\)</span>, so <span class="arithmatex">\(x = y\)</span>; symmetry is clear. For the triangle inequality d(x, z) ≤ d(x, y) + d(y, z) it suffices that LCF(x, y) + LCF(y, z) ≤ |y| + LCF(x, z). Take factors u, v of y of lengths LCF(x, y), LCF(y, z), common with x and z respectively. If <span class="arithmatex">\(|u| + |v| \le  |y|\)</span> there is nothing to prove. Otherwise, any occurrences of u and v in y overlap in at least |u| + |v| − |y| positions, and the overlap is a factor of u (so of x) and of v (so of z). ∎ <em>Checked:</em> every triple of 88 words (binary to length 5, ternary to length 3), 681 472 triples, 0 failures; 61 424 distinct triples are tight (H5, <code>runs/h5.txt</code>).</p>
+<h2 id="3-searching-for-conjugates-sec-283-pp-150-151">3. Searching for conjugates (sec. 2.8.3, pp. 150-151)<a class="headerlink" href="#3-searching-for-conjugates-sec-283-pp-150-151" title="Permanent link">&para;</a></h2>
+<p><strong>Problem (source-stated, p. 150).</strong> Given x of length m, locate in y every occurrence of every conjugate vu of <span class="arithmatex">\(x = uv\)</span>.</p>
+<p><strong>Baseline (source-stated, p. 151).</strong> Build the trie of the conjugates and run a multi-pattern search: time proportional to n on a fixed alphabet, but the trie can be quadratic. <strong>Problem 2.8.1</strong> asks for an infinite family with quadratic tries. <em>Solution (independently proved):</em> x = a^h b^h (m = 2h) has trie size 3h² + h + 1 = 3m²/4 + m/2 + 1. <em>Proof.</em> The 2h conjugates are a^i b^h a^{h−i} and b^i a^h b^{h−i} (<span class="arithmatex">\(1 \le  i \le  h\)</span>). The nonempty prefixes beginning with a are a^t (h of them), a^i b^s with <span class="arithmatex">\(1 \le  s \le  h\)</span> (h²) and a^i b^h a^r with <span class="arithmatex">\(1 \le  r \le  h - i\)</span> (h(h−1)/2); the same count holds for b; add the root. ∎ <em>Checked</em> for h = 1..12 (H7, <code>runs/h7.txt</code>). Among all binary words of length <span class="arithmatex">\(m \le  16\)</span> the maximum trie is somewhat larger (223 nodes at <span class="arithmatex">\(m = 16\)</span>, against 201 for a^8 b^8); no closed form is claimed.</p>
+<p><strong>Construction (Prop. 2.8.3, source-stated, p. 151).</strong> Run the scan on A(x x) and report each i with l_i ≥ m: then y[i−m+1..i] is a length-m factor of x x, i.e. a conjugate of x, and conversely every conjugate is a factor of x x. Time O(n log Card A), space O(m). <em>Checked:</em> the reported positions equal the conjugate end positions found from the explicit list of conjugates, with f-hat, on every pair of H3 with <span class="arithmatex">\(m \ge  1\)</span> (0 failures). <em>Boundary:</em> for <span class="arithmatex">\(x = \varepsilon\)</span> nothing is reported, while ε occurs at every cut; the statement implicitly takes <span class="arithmatex">\(m \ge  1\)</span>.</p>
+<p><strong>The shorter text x · w A^{−1} (source remark, p. 151).</strong> The source notes one may use x followed by the primitive root w with its last letter removed, "without changing the result". <em>Proved here:</em> this is the shortest prefix of x x holding all conjugates. <em>Proof.</em> x = w^e, and the conjugates of x are the m-length factors of x x starting at positions 0..|w| − 1 (positions differing by |w| give the same word, and w primitive gives |w| distinct ones); the last of them ends at |w| − 1 + m. ∎ <em>Checked:</em> scanning A(x · wA^{−1}) with f gives the same positions on every H3 pair; the minimal-prefix length is m + |w| − 1 on 3 879 words (H6).</p>
+<p><strong>Size of A(x x) (independently proved).</strong> |A(x x)| = 2m + 1 + C, where C is the number of left-special factors of the circular word x of lengths 1..m − 1 that are not prefixes of x x; hence |A(x x)| ≤ 3m + 1 − k, so at most 3m − 1 for <span class="arithmatex">\(m \ge  2\)</span>, and the bound is attained for every <span class="arithmatex">\(k \le  m\)</span> in range (for instance by a b^{m−1}). <em>Proof.</em> By the left-special description of the states (<a href="../suffix-index-structures/#left-special-description-of-the-states-independently-proved">suffix-index-structures</a>), the states of A(t) correspond to the prefixes of t (2m + 1 for <span class="arithmatex">\(t = x\)</span> x) together with the left-special factors of t that are not prefixes. A factor of x x of length ≥ m has all its non-initial occurrences congruent modulo |w|, and x x has period |w|, so it has a single left letter: it is not left-special. For length ℓ ≤ m − 1 the occurrences starting at 1..m already run through all positions of the circular word with the same left letters, so the left-special factors of x x are those of the circular word. For each ℓ, the number of left-special factors of length ℓ is at most Σ(left degree − 1) = s(ℓ+1) − s(ℓ), s the circular factor complexity; summing over ℓ = 1..m−1 telescopes to s(m) − s(1) ≤ m − k. ∎ <em>Checked:</em> the exact formula and the bound on 3 875 words (H7b, <code>runs/h7b.txt</code>). This is sharper than the 2|t| − 1 = 4m − 1 that the general size law would give for <span class="arithmatex">\(t = x\)</span> x, and it makes the source's O(|x|) memory explicit.</p>
+<h2 id="4-problem-282-conjugates-from-sx-x-c-y-p-153">4. Problem 2.8.2: conjugates from S(x x c y) (p. 153)<a class="headerlink" href="#4-problem-282-conjugates-from-sx-x-c-y-p-153" title="Permanent link">&para;</a></h2>
+<p><em>Solution (independently proved).</em> With c a letter outside alph(x y), build S(t), <span class="arithmatex">\(t = x\)</span> x c y. Mark every node whose subtree holds a suffix of t starting at a position <span class="arithmatex">\(s \le  m\)</span>. For a position j of y, the length of the longest common prefix of t[2m+1+j..] with the marked suffixes is the string depth of the lowest marked node on its path (the explicit lowest common ancestor of two suffixes in S(t) is a fork or one of the suffixes); a conjugate starts at j iff that depth is at least m, since such a common prefix of length m lies inside x x and is a conjugate. Marking is one bottom-up pass and the answers one top-down pass: O(|x| + |y|) nodes, O((|x| + |y|) log Card A) time with the construction of sec. 2.2.</p>
+<p><em>What c does.</em> If every suffix starting in x x is marked (s &lt; 2m, the natural reading of the problem), c is what stops a common prefix from running past x x into y; without it <span class="arithmatex">\(x = aa\)</span>, y = eae reports a false conjugate "ae" (from the suffix a·eae). With the position test <span class="arithmatex">\(s \le  m\)</span>, c is not needed. <em>Checked:</em> both markings with c, and the <span class="arithmatex">\(s \le  m\)</span> marking without c, agree with the conjugate list on 300 385 pairs (<span class="arithmatex">\(m \le  6\)</span>, <span class="arithmatex">\(|y| \le  6\)</span>); the all-suffix marking without c fails first at (aa, eae) (H8, <code>runs/h8.txt</code>).</p>
+<h2 id="5-problems-271-and-272-on-ay-p-153">5. Problems 2.7.1 and 2.7.2 on A(y) (p. 153)<a class="headerlink" href="#5-problems-271-and-272-on-ay-p-153" title="Permanent link">&para;</a></h2>
+<p><em>Solutions (independently proved).</em> Card endpos(p) is 1 on each state reached by a nonempty prefix of y and is summed up the suffix-link tree (children before parents, i.e. by decreasing L). <strong>2.7.1:</strong> the factors occurring at least k times are the words of the states p with that count ≥ k, namely the suffixes of the longest word of p with lengths L[f[p]] + 1..L[p]. <strong>2.7.2:</strong> let e_min(p), e_max(p) be the least and greatest end positions, propagated in the same pass; a word of p of length ℓ has two non-overlapping occurrences iff ℓ ≤ e_max(p) − e_min(p), and shorter words of the same end-set lie in ancestors with wider spread, so the answer is max_p min(L[p], e_max(p) − e_min(p)). Both are linear in |A(y)|. <em>Checked:</em> against the factor set and end-position sets on 3 878 words, every threshold k, 0 failures (H9, <code>runs/h9.txt</code>).</p>
+<h2 id="6-notes-pp-151-153-154">6. Notes (pp. 151, 153-154)<a class="headerlink" href="#6-notes-pp-151-153-154" title="Permanent link">&para;</a></h2>
+<p>The chapter's Notes give provenance only: data-retrieval texts; Gusfield for problems from molecular biology; the DCA compression method as the use of forbidden words (sec. 2.7.2); suffix automata as search machines from Crochemore 1987; the position tree from Weiner 1973, the sec. 2.2 algorithm from McCreight 1976, the on-line version from Ukkonen 1995; linear-size suffix DAWGs from Blumer et al. 1983, their minimality and the factor automaton from Crochemore 1986; compact suffix automata (Blumer-Ehrenfeucht-Haussler 1989, Crochemore-Vérin 1997, Inenaga et al. 2001); average sizes (Szpankowski, Jacquet-Szpankowski correcting Blumer et al., Raffinot); integer-alphabet suffix trees (Farach 1997); suffix arrays (Manber-Myers 1993) and their three linear-time constructions of 2003. None of the cited works was read.</p>
+<h2 id="boundary-cases">Boundary cases<a class="headerlink" href="#boundary-cases" title="Permanent link">&para;</a></h2>
+<ul>
+<li><span class="arithmatex">\(x = \varepsilon\)</span>: A(x) is one state with no edges; every l_i = 0; f and f-hat are undefined on it, so each letter of y costs one link move. The conjugate search reports nothing (see above).</li>
+<li>A letter of y outside alph(x) always resets the scan; it is the only way the f-hat chain ends undefined.</li>
+<li>x a power w^e: A(x x) = A(w^{2e}); the smaller text x · w A^{−1} suffices.</li>
+</ul>
+<h2 id="not-covered">Not covered<a class="headerlink" href="#not-covered" title="Permanent link">&para;</a></h2>
+<p>Theorem 2.8.1's exact maximum number of moves (≤ 2|y|, observed 1.9|y| in the earlier record) is not settled here. The searches over S(x x c y) and A(y) for Problems 2.7.1-2.7.2 and 2.8.2 are this record's own solutions; the source gives only the statements. The source's time bounds were not measured.</p>
+<h2 id="record-details">Record details<a class="headerlink" href="#record-details" title="Permanent link">&para;</a></h2>
+<dl class="record-meta">
+<dt>Library identifier</dt><dd><a href="/word-algebra/appcw2-conjugate-search/">construction.appcw2-conjugate-search</a></dd>
+<dt>Record type</dt><dd>construction</dd>
+<dt>Notation</dt><dd>x, y words over A, m = |x|, n = |y|, positions 0-based; A(x) the suffix automaton of x with transition function delta, suffix link f, length table L (longest word of a state); Next(p) = {a in A : delta(p, a) defined}, deg(p) = Card Next(p); f-hat the optimised suffix link; l_i the length of the longest factor of x ending at position i of y (matching statistics); LCF(x, y) the maximum length of a common factor; w the primitive root of x; S(t) the compact suffix tree of t; k = Card alph(x)</dd>
+<dt>Hypotheses</dt><dd><ul><li>Prop. 2.8.2 counts executions of line 5 of LengthsOfFactors (link moves) per letter of y; the source&#x27;s O(Card alph(x)) holds with the exact constant k + 1, attained for k = 1, 2, 3 in range</li><li>Prop. 2.8.3 reports end positions i with l_i &gt;= |x|; for x = epsilon the scan reports nothing, although epsilon occurs at every cut (boundary case outside the source&#x27;s statement)</li><li>the trie-of-conjugates baseline on p. 151 is said to have size O(n^2); in context the size depends on the pattern, so this record reads it as O(m^2) (the letter n is the text length in the problem statement on p. 150)</li><li>the surface row and an earlier delta called the conjugate search sec. 2.8.2; on the manuscript sec. 2.8.2 is the suffix-link optimisation and the conjugate search is sec. 2.8.3</li></ul></dd>
+<dt>Source locators</dt><dd><ul><li>appcw; appcw-ms (gzip sha256 a9303114c7ce5dd810d7d0af8c039856d4ba6ed63d037e1e629f57b010f10825); manuscript pp. 149-150; ch. 2, sec. 2.8.2; Next(p), the two definitions of f-hat, the inclusion Next(p) in Next(f[p]), linear-time computation by out-degrees, Prop. 2.8.2 and its proof</li><li>appcw; appcw-ms; manuscript pp. 150-151; ch. 2, sec. 2.8.3; LCF(x, y) from the l_i, the distance d(x, y) = |x| + |y| - 2 LCF(x, y), the conjugate-search problem, the trie-of-conjugates baseline, A(x x) and the x . w A^{-1} remark, Prop. 2.8.3 and its proof</li><li>appcw; appcw-ms; manuscript p. 153; Problems 2.7.1, 2.7.2, 2.8.1, 2.8.2 (exercise statements)</li><li>appcw; appcw-ms; manuscript pp. 151, 153-154; Notes (Baeza-Yates and Ribeiro-Neto 1999, Salton 1989, Apostolico 1985, Gusfield 1997, Crochemore-Mignosi-Restivo-Salemi 2000, Crochemore 1987, Weiner 1973, McCreight 1976, Ukkonen 1995, Berstel 1979, Pin 1986, Blumer et al. 1983 and 1985, Crochemore 1986, Blumer-Ehrenfeucht-Haussler 1989, Crochemore-Verin 1997, Inenaga et al. 2001, Szpankowski 1993b, Jacquet-Szpankowski 1994, Raffinot 1997, Sedgewick-Flajolet 1995, Farach 1997, Manber-Myers 1993, Karkkainen-Sanders 2003, Kim-Sim-Park-Park 2003, Ko-Aluru 2003); the works cited are named only, not read</li><li>Printed (2005) locators unknown; manuscript page numbers only</li></ul></dd>
+<dt>Dependencies</dt><dd><ul><li><a href="/word-algebra/suffix-index-structures/">library/structures/suffix-index-structures.md</a></li><li><a href="/word-algebra/appcw2-suffix-structure-construction-algorithms/">library/constructions/appcw2-suffix-structure-construction-algorithms.md</a></li><li><a href="/word-algebra/suffix-automaton-size-bounds/">library/laws/suffix-automaton-size-bounds.md</a></li><li><a href="/word-algebra/suffix-index-operations/">library/operators/suffix-index-operations.md</a></li></ul></dd>
+<dt>Evidence locators</dt><dd><ul><li><a href="https://github.com/spin-arb/word-algebra/blob/2879968037005c95d18d54eab469a5ef358e0138/research/transformations-and-realisations/appcw2-conjugate-search/LOG.md">research/transformations-and-realisations/appcw2-conjugate-search/LOG.md</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/2879968037005c95d18d54eab469a5ef358e0138/research/transformations-and-realisations/appcw2-conjugate-search/findings.tsv">research/transformations-and-realisations/appcw2-conjugate-search/findings.tsv</a></li><li><a href="https://github.com/spin-arb/word-algebra/blob/2879968037005c95d18d54eab469a5ef358e0138/research/transformations-and-realisations/appcw2-conjugate-search/conj.py">research/transformations-and-realisations/appcw2-conjugate-search/conj.py</a></li><li><a href="https://github.com/spin-arb/word-algebra/tree/2879968037005c95d18d54eab469a5ef358e0138/research/transformations-and-realisations/appcw2-conjugate-search/runs">research/transformations-and-realisations/appcw2-conjugate-search/runs/</a></li></ul></dd>
+</dl>
+
+<p><a href="https://github.com/spin-arb/word-algebra/blob/2879968037005c95d18d54eab469a5ef358e0138/library/constructions/appcw2-conjugate-search.md">Library file at its recorded revision</a> · <a href="https://github.com/spin-arb/word-algebra/pull/161">Integration #161</a> · <a href="../sources/">Sources and standing</a></p>
+<h2 id="computational-realisations-and-evidence">Computational realisations and evidence<a class="headerlink" href="#computational-realisations-and-evidence" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/2879968037005c95d18d54eab469a5ef358e0138/research/transformations-and-realisations/appcw2-conjugate-search/LOG.md">LOG.md</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/2879968037005c95d18d54eab469a5ef358e0138/research/transformations-and-realisations/appcw2-conjugate-search/findings.tsv">findings.tsv</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/blob/2879968037005c95d18d54eab469a5ef358e0138/research/transformations-and-realisations/appcw2-conjugate-search/conj.py">conj.py</a></li>
+<li><a href="https://github.com/spin-arb/word-algebra/tree/2879968037005c95d18d54eab469a5ef358e0138/research/transformations-and-realisations/appcw2-conjugate-search/runs">runs/</a></li>
+</ul>
+<h2 id="read-alongside">Read alongside<a class="headerlink" href="#read-alongside" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../suffix-index-structures/">Suffix index structures: trie, tree, automaton and their compact forms</a></li>
+<li><a href="../appcw2-suffix-structure-construction-algorithms/">Construction algorithms for suffix tries, suffix trees and suffix automata (Lothaire III, ch. 2)</a></li>
+<li><a href="../suffix-automaton-size-bounds/">Size laws for suffix structures</a></li>
+<li><a href="../suffix-index-operations/">Index operations on suffix structures</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Word algebra · Independent mathematical research
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.top","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      
+        <script src="../assets/vendor/katex.min.js"></script>
+      
+        <script src="../assets/math.js"></script>
+      
+    
+  </body>
+</html>
