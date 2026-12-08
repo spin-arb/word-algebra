@@ -8423,6 +8423,49 @@ class TestResearchInvestigations(unittest.TestCase):
         rescue = self._investigate(a, "spc-run-skip", "selective-contraction:run-skip")
         self.assertEqual(rescue.returncode, 0, rescue.stdout + rescue.stderr)
 
+    def test_same_source_range_and_checkpoint_are_named_not_refused(self) -> None:
+        """Incidents 380bfe, 9ca6d3, de7ecd, f8e4db: one chapter entered under different names."""
+        seed = self.sb.seed
+        _git(seed, "pull", "-q", "origin", "master")
+        (seed / "sources").mkdir(exist_ok=True)
+        (seed / "sources/registry.tsv").write_text("id\ttitle\ncow\tA\nacow\tB\n")
+        _git(seed, "add", "sources")
+        _git(seed, "commit", "-m", "registry")
+        _git(seed, "push", "origin", "master")
+        a = self.sb.clone("range-a")
+        first = self._investigate(a, "bi-ideal", "acow-4-bi-ideal-sequences",
+                                  "--checkpoint", "work/acow4")
+        self.assertEqual(first.returncode, 0, first.stdout + first.stderr)
+        self.assertNotIn("note: live hold", first.stdout)
+        b = self.sb.clone("range-b")
+        second = self._investigate(b, "sesquipowers", "acow4-sesquipowers",
+                                   "--checkpoint", "work/acow4")
+        self.assertEqual(second.returncode, 0, second.stdout + second.stderr)
+        self.assertIn(f"note: live hold {SPC}--bi-ideal also reads acow-4", second.stdout)
+        self.assertIn("checkpoints to the same branch work/acow4", second.stdout)
+        colon = self._investigate(b, "zimin", "acow:ch4:zimin-images", "--checkpoint", "work/z")
+        self.assertEqual(colon.returncode, 0, colon.stdout + colon.stderr)
+        self.assertIn("also reads acow-4", colon.stdout)
+        self.assertNotIn("same branch", colon.stdout)
+        # Another chapter, a multi-digit chapter and another registry stay silent.
+        for slug, mech in (("q-calculus", "acow10-q-calculus"), ("words", "cow-4-words"),
+                           ("free", "free-monoid-4")):
+            r = self._investigate(b, slug, mech, "--checkpoint", f"work/{slug}")
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertNotIn("note: live hold", r.stdout, slug)
+        # The note never weakens exclusion: an exact mechanism is still refused.
+        dup = self._investigate(b, "bi-ideal-again", "acow-4-bi-ideal-sequences",
+                                "--checkpoint", "work/again")
+        self.assertNotEqual(dup.returncode, 0, dup.stdout)
+
+    def test_source_ranges_read_registry_ids_at_the_head_of_mechanisms(self) -> None:
+        mod = _load_frontier_module(self.sb.seed)
+        reg = ["appcw", "acow", "cow"]
+        got = mod.source_ranges(["acow3-sec-3-2-3", "appcw7-ops", "cow1-words", "acow:ch7:x",
+                                 "proof-acow-6", "acow10-y", "acowz"], reg)
+        self.assertEqual(set(got), {"acow-3", "appcw-7", "cow-1", "acow-7", "acow-10"})
+        self.assertEqual(mod.source_ranges(["acow-4-x"], []), {})
+
     def test_receipt_files_are_declarable_but_not_whole_receipt_directories(self) -> None:
         seed = self.sb.seed
         _git(seed, "pull", "-q", "origin", "master")
