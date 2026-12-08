@@ -44,3 +44,7 @@ The law record needs: statement (ii) 24 rows of index 4 in twelve reversal class
 ## Integration handoff (12:40Z)
 
 Opening the pull request for this branch was refused by the session's permission check, twice, after the custody deadline of run 049552 (12:16Z) had passed. The record is complete and pushed on `claude/project-thread-bcxgwq`; the claim is released. Next action for whoever integrates: open a PR from that branch with first line `Claim: equations-and-constraints--acow3-bcbac-cbcac-trees`, then merge under the gates in frontier/OPERATIONS.md.
+
+## Law-record update, revised after #148 (12:55Z)
+
+#148 (master 12ab16ab) proved index 3 for ab.cacbc and aba.bcac and released the law path. With this investigation's finite trees, the law record becomes: (ii) 24 rows of index 4 in twelve reversal classes (adding abacbdca/abcdbada, abcacdcb/abcbdbad, abacadcb/abcdbdad); (iii) 803 index 3, 24 index 4, 0 index 3 or 4; statement (vi), the "other two classes stay at 3 or 4" paragraph and the first open-list bullet are removed; the length-8 table's "3 or 4" column is empty; this final.tsv joins the standing chain.
