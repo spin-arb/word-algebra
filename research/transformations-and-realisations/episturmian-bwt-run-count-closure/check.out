@@ -1,0 +1,65 @@
+== C2: maximum r over delta of length m with alph(delta) = A (via R1, letter seeds, all orders by relabelling) ==
+  k=2: m=1: -, m=2: 2, m=3: 2, m=4: 2, m=5: 2, m=6: 2, m=7: 2, m=8: 2, m=9: 2, m=10: 2
+     m=2: r=2 e.g. delta=ab z=a
+     m=3: r=2 e.g. delta=aab z=a
+     m=4: r=2 e.g. delta=aaab z=a
+     m=5: r=2 e.g. delta=aaaab z=a
+     m=6: r=2 e.g. delta=aaaaab z=a
+     m=7: r=2 e.g. delta=aaaaaab z=a
+     m=8: r=2 e.g. delta=aaaaaaab z=a
+     m=9: r=2 e.g. delta=aaaaaaaab z=a
+     m=10: r=2 e.g. delta=aaaaaaaaab z=a
+  k=3: m=1: -, m=2: -, m=3: 5, m=4: 6, m=5: 8, m=6: 9, m=7: 10, m=8: 12, m=9: 13, m=10: 14, m=11: 16, m=12: 17
+     m=3: r=5 e.g. delta=abc z=a
+     m=4: r=6 e.g. delta=abac z=b
+     m=5: r=8 e.g. delta=bacba z=c
+     m=6: r=9 e.g. delta=abacba z=c
+     m=7: r=10 e.g. delta=abacbab z=c
+     m=8: r=12 e.g. delta=bacbacba z=c
+     m=9: r=13 e.g. delta=abacbacba z=c
+     m=10: r=14 e.g. delta=abacbacbab z=c
+     m=11: r=16 e.g. delta=bacbacbacba z=c
+     m=12: r=17 e.g. delta=abacbacbacba z=c
+  k=4: m=1: -, m=2: -, m=3: -, m=4: 7, m=5: 9, m=6: 11, m=7: 13, m=8: 15
+     m=4: r=7 e.g. delta=abcd z=a
+     m=5: r=9 e.g. delta=abcbd z=a
+     m=6: r=11 e.g. delta=abcbcd z=a
+     m=7: r=13 e.g. delta=abcbcbd z=a
+     m=8: r=15 e.g. delta=abcbcbcd z=a
+  k=5: m=1: -, m=2: -, m=3: -, m=4: -, m=5: 9, m=6: 11, m=7: 13
+     m=5: r=9 e.g. delta=abcde z=a
+     m=6: r=11 e.g. delta=abcbde z=a
+     m=7: r=13 e.g. delta=abcbcde z=a
+  extremal family k>=4: delta = k v 1, z = k, v alternating middle letters covering all of them (naive BWT for small m)
+   k=4 m=4 delta=dbca z=d: R1 r=7, naive r=7, 2m-1=7 ok
+   k=4 m=5 delta=dbcba z=d: R1 r=9, naive r=9, 2m-1=9 ok
+   k=4 m=6 delta=dbcbca z=d: R1 r=11, naive r=11, 2m-1=11 ok
+   k=4 m=7 delta=dbcbcba z=d: R1 r=13, naive r=13, 2m-1=13 ok
+   k=4 m=8 delta=dbcbcbca z=d: R1 r=15, naive r=15, 2m-1=15 ok
+   k=4 m=9 delta=dbcbcbcba z=d: R1 r=17, naive r=17, 2m-1=17 ok
+   k=5 m=5 delta=ebcda z=e: R1 r=9, naive r=9, 2m-1=9 ok
+   k=5 m=6 delta=ebcdba z=e: R1 r=11, naive r=11, 2m-1=11 ok
+   k=5 m=7 delta=ebcdbca z=e: R1 r=13, naive r=13, 2m-1=13 ok
+   k=5 m=8 delta=ebcdbcda z=e: R1 r=15, naive r=15, 2m-1=15 ok
+   k=5 m=9 delta=ebcdbcdba z=e: R1 r=17, naive r=17, 2m-1=17 ok
+   k=5 m=10 delta=ebcdbcdbca z=e: R1 r=19, naive r=19, 2m-1=19 ok
+   k=6 m=6 delta=fbcdea z=f: R1 r=11, naive r=11, 2m-1=11 ok
+   k=6 m=7 delta=fbcdeba z=f: R1 r=13, naive r=13, 2m-1=13 ok
+   k=6 m=8 delta=fbcdebca z=f: R1 r=15, naive r=15, 2m-1=15 ok
+   k=6 m=9 delta=fbcdebcda z=f: R1 r=17, naive r=17, 2m-1=17 ok
+   k=6 m=10 delta=fbcdebcdea z=f: R1 r=19, naive r=19, 2m-1=19 ok
+   k=6 m=11 delta=fbcdebcdeba z=f: R1 r=21, naive r=21, 2m-1=21 ok
+   k=7 m=7 delta=gbcdefa z=g: R1 r=13, naive r=13, 2m-1=13 ok
+   k=7 m=8 delta=gbcdefba z=g: R1 r=15, naive r=15, 2m-1=15 ok
+   k=7 m=9 delta=gbcdefbca z=g: R1 r=17, naive r=17, 2m-1=17 ok
+   k=7 m=10 delta=gbcdefbcda z=g: R1 r=19, naive r=19, 2m-1=19 ok
+   k=7 m=11 delta=gbcdefbcdea z=g: R1 r=21, naive r=21, 2m-1=21 ok
+   k=7 m=12 delta=gbcdefbcdefa z=g: R1 r=23, naive r=23, 2m-1=23 ok
+== C1: junction defect, naive BWT ==
+  k=3 |u|<=4 |p|<=2 seeds len<=2, N=1..3, all orders: 168480 cases, 0 failures; D histogram {-1: 1008, 0: 53604, 1: 1548}; D!=0 with m,M in p+s: 0 (158.9s)
+  k=4 |u|<=3 |p|<=1 seeds len<=2, N=1..3, all orders: 302400 cases, 0 failures; D histogram {-1: 2832, 0: 92784, 1: 5184}; D!=0 with m,M in p+s: 0 (26.2s)
+  witness u=ab p='' z=c (a<b<c): 1 [3, 6, 8, 10]
+== C3: general primitive seed, naive BWT ==
+  k=3 |delta|<=6 seeds=32 (primitive necklaces, length<=4) all orders: 209856 cases, 0 failures (7.8s)
+  k=4 |delta|<=5 seeds=30 (primitive necklaces, length<=3) all orders: 982800 cases, 0 failures (31.1s)
+total 236.2s
