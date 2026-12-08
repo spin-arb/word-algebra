@@ -1,0 +1,13 @@
+# gate for fdeep.c (final build, gcc -O3), against the parent's ftree2.c (fcount = ftree2.c with a per-depth node counter and no stop at the depth cap)
+## ab.cacbc: nodes per depth to 16, SYM=1
+fdeep : 1:1 2:2 3:5 4:14 5:38 6:103 7:267 8:668 9:1616 10:3787 11:8601 12:19040 13:41332 14:88402 15:186520 16:388388 
+ftree2: 1:1 2:2 3:5 4:14 5:38 6:103 7:267 8:668 9:1616 10:3787 11:8601 12:19040 13:41332 14:88402 15:186520 16:388388 
+## ab.cacbc: lexicographic DFS with SYM=1 to depth 300 (status nodes maxlen witness-prefix)
+fdeep : ab.cacbc 3 depthcap 129521 300 00100102112001121220112002201221120011212201120022012211200
+ftree2: ab.cacbc 3 depthcap 129521 300 00100102112001121220112002201221120011212201120022012211200
+## aba.bcac: nodes per depth to 16, SYM=1
+fdeep : 1:1 2:2 3:5 4:13 5:36 6:94 7:237 8:575 9:1321 10:2893 11:6114 12:12636 13:25569 14:50730 15:98612 16:188534 
+ftree2: 1:1 2:2 3:5 4:13 5:36 6:94 7:237 8:575 9:1321 10:2893 11:6114 12:12636 13:25569 14:50730 15:98612 16:188534 
+## aba.bcac: lexicographic DFS with SYM=1 to depth 300 (status nodes maxlen witness-prefix)
+fdeep : aba.bcac 3 depthcap 2393 300 0001002001100220010020110200100210020011220010020110220011002
+ftree2: Terminated

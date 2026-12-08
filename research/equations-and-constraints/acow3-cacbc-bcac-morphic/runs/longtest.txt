@@ -1,0 +1,28 @@
+# Added cross-check (evidence only): desub_run.py LEVEL F --long (every image long at the start state) against bf.search with every image of at least L letters (L = 7 for hb4a, 9 for hb4c), 400-letter prefix, images up to 24
+## desub_run.py hb4a aa --long
+formula aa level hb4a
+level b4 q 2 sync length 1 L 3
+closure states 33 edges 65
+PROVED: no terminal state passes; the formula is avoided
+## desub_run.py hb4c aa --long
+formula aa level hb4c
+level b4 q 2 sync length 1 L 3
+closure states 33 edges 65
+PROVED: no terminal state passes; the formula is avoided
+## desub_run.py hb4a aba --long
+formula aba level hb4a
+level b4 q 2 sync length 1 L 3
+closure states 781 edges 2817
+TERMINAL states passing the factor test: 1
+   b4:
+## desub_run.py hb4c aba --long
+formula aba level hb4c
+level b4 q 2 sync length 1 L 3
+closure states 781 edges 2817
+TERMINAL states passing the factor test: 1
+   b4:
+## bf.search
+hb4a aa all images >= 7 None
+hb4c aa all images >= 9 None
+hb4a aba all images >= 7 {'a': '0121002', 'b': '200110212'}
+hb4c aba all images >= 9 {'a': '221120011', 'b': '00210201220'}

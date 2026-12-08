@@ -1,0 +1,114 @@
+# Screening (evidence only). Sources: src.* written by gensrc.py (b3 = fixed point of 0->012,1->02,2->1; b4; tm = Thue-Morse; d4 = 7/5+-free 4-letter and d5 = 5/4+-free 5-letter words by seeded backtracking).
+## 1. the parent's committed gensearch.c (compiled with -I the parent directory, against its ftree2.c):
+SRCW=<b4 prefix 1000> gensearch ab.bacbc 5 8 800 1 -> Segmentation fault, exit 139 (also exit 139 on every one of 56 jobs of section 2 before the fix)
+## 2. gensearch2.c (fixed copy), q-uniform images, prefix 800, timeout 150 s per job; columns: formula.source.q, candidate count, exit (0 = exhausted, 124 = timeout), number of morphisms passing the source-factor filter, best prefix
+ab.cacbc.b3.10 candidates 22722 exit 124 passed=0 best=none avoids=0
+ab.cacbc.b3.3 candidates 27 exit 0 passed=0 best=none avoids=0
+ab.cacbc.b3.4 candidates 81 exit 0 passed=0 best=none avoids=0
+ab.cacbc.b3.5 candidates 228 exit 0 passed=0 best=none avoids=0
+ab.cacbc.b3.6 candidates 618 exit 0 passed=0 best=none avoids=0
+ab.cacbc.b3.7 candidates 1602 exit 124 passed=0 best=none avoids=0
+ab.cacbc.b3.8 candidates 4008 exit 124 passed=0 best=none avoids=0
+ab.cacbc.b3.9 candidates 9696 exit 124 passed=0 best=none avoids=0
+ab.cacbc.d4.2 candidates 9 exit 0 passed=0 best=none avoids=0
+ab.cacbc.d4.3 candidates 27 exit 0 passed=0 best=none avoids=0
+ab.cacbc.d4.4 candidates 81 exit 0 passed=48 best=59 avoids=0
+ab.cacbc.d4.5 candidates 228 exit 0 passed=168 best=74 avoids=0
+ab.cacbc.d4.6 candidates 618 exit 124 passed=120 best=89 avoids=0
+ab.cacbc.d4.7 candidates 1602 exit 124 passed=24 best=104 avoids=0
+ab.cacbc.d4.8 candidates 4008 exit 124 passed=28 best=119 avoids=0
+ab.cacbc.d5.2 candidates 9 exit 0 passed=0 best=none avoids=0
+ab.cacbc.d5.3 candidates 27 exit 0 passed=0 best=none avoids=0
+ab.cacbc.d5.4 candidates 81 exit 0 passed=0 best=none avoids=0
+ab.cacbc.d5.5 candidates 228 exit 0 passed=0 best=none avoids=0
+ab.cacbc.d5.6 candidates 618 exit 124 passed=0 best=none avoids=0
+ab.cacbc.d5.7 candidates 1602 exit 124 passed=0 best=none avoids=0
+ab.cacbc.tm.10 candidates 22722 exit 124 passed=0 best=none avoids=0
+ab.cacbc.tm.4 candidates 81 exit 0 passed=0 best=none avoids=0
+ab.cacbc.tm.5 candidates 228 exit 0 passed=0 best=none avoids=0
+ab.cacbc.tm.6 candidates 618 exit 0 passed=0 best=none avoids=0
+ab.cacbc.tm.7 candidates 1602 exit 0 passed=0 best=none avoids=0
+ab.cacbc.tm.8 candidates 4008 exit 0 passed=0 best=none avoids=0
+ab.cacbc.tm.9 candidates 9696 exit 124 passed=0 best=none avoids=0
+aba.bcac.b3.10 candidates 17358 exit 124 passed=0 best=none avoids=0
+aba.bcac.b3.3 candidates 27 exit 0 passed=0 best=none avoids=0
+aba.bcac.b3.4 candidates 78 exit 0 passed=0 best=none avoids=0
+aba.bcac.b3.5 candidates 216 exit 0 passed=0 best=none avoids=0
+aba.bcac.b3.6 candidates 564 exit 0 passed=0 best=none avoids=0
+aba.bcac.b3.7 candidates 1422 exit 124 passed=0 best=none avoids=0
+aba.bcac.b3.8 candidates 3450 exit 124 passed=0 best=none avoids=0
+aba.bcac.b3.9 candidates 7926 exit 124 passed=0 best=none avoids=0
+aba.bcac.d4.2 candidates 9 exit 0 passed=0 best=none avoids=0
+aba.bcac.d4.3 candidates 27 exit 0 passed=0 best=none avoids=0
+aba.bcac.d4.4 candidates 78 exit 0 passed=0 best=none avoids=0
+aba.bcac.d4.5 candidates 216 exit 0 passed=0 best=none avoids=0
+aba.bcac.d4.6 candidates 564 exit 0 passed=0 best=none avoids=0
+aba.bcac.d4.7 candidates 1422 exit 124 passed=0 best=none avoids=0
+aba.bcac.d4.8 candidates 3450 exit 124 passed=0 best=none avoids=0
+aba.bcac.d5.2 candidates 9 exit 0 passed=0 best=none avoids=0
+aba.bcac.d5.3 candidates 27 exit 0 passed=0 best=none avoids=0
+aba.bcac.d5.4 candidates 78 exit 0 passed=0 best=none avoids=0
+aba.bcac.d5.5 candidates 216 exit 0 passed=0 best=none avoids=0
+aba.bcac.d5.6 candidates 564 exit 0 passed=0 best=none avoids=0
+aba.bcac.d5.7 candidates 1422 exit 124 passed=0 best=none avoids=0
+aba.bcac.tm.10 candidates 17358 exit 124 passed=0 best=none avoids=0
+aba.bcac.tm.4 candidates 78 exit 0 passed=0 best=none avoids=0
+aba.bcac.tm.5 candidates 216 exit 0 passed=0 best=none avoids=0
+aba.bcac.tm.6 candidates 564 exit 0 passed=0 best=none avoids=0
+aba.bcac.tm.7 candidates 1422 exit 0 passed=0 best=none avoids=0
+aba.bcac.tm.8 candidates 3450 exit 0 passed=0 best=none avoids=0
+aba.bcac.tm.9 candidates 7926 exit 0 passed=0 best=none avoids=0
+## 3. fpgen.c: fixed points of ternary morphisms, |g(a)| in 1..LMAX, prefix 100 then 600
+fp4.ab.cacbc.err: tested 439200 found 0 ; avoiders printed: 0
+fp4.aba.bcac.err: tested 439200 found 0 ; avoiders printed: 0
+fp5.ab.cacbc.err: tested 14114892 found 0 ; avoiders printed: 0
+fp5.aba.bcac.err: tested 14114892 found 0 ; avoiders printed: 0
+## 4. gensearch2.c, second batch (b4 q 6..10 LS 14; d4 q 6..8 LS 12), prefix 1000, timeout 420 s; stopped early once section 5 found candidates
+ab.cacbc.b4.10 candidates 22722 exit 124 avoids=0
+ab.cacbc.b4.6 candidates 618 exit 124 avoids=0
+ab.cacbc.b4.7 candidates 1602 exit 124 avoids=0
+ab.cacbc.b4.8 candidates 4008 exit 124 avoids=0
+ab.cacbc.b4.9 candidates 9696 exit 124 avoids=0
+ab.cacbc.d4.6 candidates 618 exit 124 avoids=0
+ab.cacbc.d4.7 candidates 1602 exit 124 avoids=0
+ab.cacbc.d4.8 candidates 4008 exit 124 avoids=0
+aba.bcac.b4.10 candidates 17358 exit 124 avoids=0
+aba.bcac.b4.4 candidates 78 exit 143 avoids=0
+aba.bcac.b4.5 candidates 216 exit 143 avoids=0
+aba.bcac.b4.6 candidates 564 exit 124 avoids=0
+aba.bcac.b4.7 candidates 1422 exit 124 avoids=0
+aba.bcac.b4.8 candidates 3450 exit 124 avoids=0
+aba.bcac.b4.9 candidates 7926 exit 124 avoids=0
+aba.bcac.d4.6 candidates 564 exit 124 avoids=0
+aba.bcac.d4.7 candidates 1422 exit 124 avoids=0
+aba.bcac.d4.8 candidates 3450 exit 124 avoids=0
+## 5. ngensearch.c (matcher of fdeep.c), images of b4; command for ab.cacbc: SRCW=<b4 prefix 1000> UNI=1 LMIN=5 ngensearch ab.cacbc 5 8 800 1
+h=00110,02102,01220,22112 prefix 800/800 AVOIDS   (ab.cacbc, q=5; first found, chosen as h_c)
+# ngjob.sh: SRCW=<prefix 1000> UNI LMIN timeout 300 ngensearch F LMAX LS 800 3; files ng/F.source.UNI.LMIN.LMAX
+== aba.bcac.b3.1.3.3: done found 0 exit 0 
+== aba.bcac.b3.1.4.4: done found 0 exit 0 
+== aba.bcac.b3.1.5.5: done found 0 exit 0 
+== aba.bcac.b3.1.6.6: 
+== aba.bcac.b3.1.7.7: 
+== aba.bcac.b3.1.8.8: 
+== aba.bcac.b4.1.4.4: done found 3 exit 0 
+h=0011,0022,0121,0212 prefix 800/800 AVOIDS
+h=0011,0212,0121,0022 prefix 800/800 AVOIDS
+h=0012,0112,1102,1002 prefix 800/800 AVOIDS
+== aba.bcac.b4.1.5.5: done found 3 exit 0 
+h=00110,02112,01210,21212 prefix 800/800 AVOIDS
+h=00110,02212,20010,22112 prefix 800/800 AVOIDS
+h=00110,21212,01210,02112 prefix 800/800 AVOIDS
+== aba.bcac.b4.1.6.6: done found 3 exit 0 
+h=001100,201212,100112,211012 prefix 800/800 AVOIDS
+h=001100,201212,200112,211012 prefix 800/800 AVOIDS
+h=001100,210112,001220,211022 prefix 800/800 AVOIDS
+== aba.bcac.b4.1.7.7: done found 3 exit 0 
+h=0010021,1022112,2100201,2200112 prefix 800/800 AVOIDS
+h=0010021,2200112,2100201,1022112 prefix 800/800 AVOIDS
+h=0010022,0100212,2001122,0102112 prefix 800/800 AVOIDS
+== aba.bcac.b4.1.8.8: done found 3 exit 0 
+h=00100201,10022112,20112001,10210012 prefix 800/800 AVOIDS
+h=00100201,10210012,20112001,10022112 prefix 800/800 AVOIDS
+h=00100220,10210012,20011220,11002112 prefix 800/800 AVOIDS
+# empty entries above: jobs stopped (not exhausted) when the b4 candidates had been found
