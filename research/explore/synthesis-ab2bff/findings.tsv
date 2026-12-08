@@ -1,0 +1,6 @@
+kind	finding	evidence	standing
+law	|xy ∧ yx| = S + |x_f ∧ y_f| where the Euclid descent (strip the shorter word off the longer while it is a prefix) strips S letters and stops at (x_f, y_f)	check.py C1; check.out	proved here (unrolls the #119 lemma); exhaustive binary |x|+|y|<=16, ternary <=10
+law	|xy ∧ yx| <= |x|+|y|-gcd-1 without Fine-Wilf, with equality iff (x,y) = θ(s,t), (s,t) a standard pair, θ: 0->uα, 1->uβ, |u| = gcd-1, α≠β; k^gcd(k-1) extremal ordered pairs per (|x|,|y|)	check.py C2; check.out	proved here; exhaustive same ranges
+derivation	Fine-Wilf and its extremal words (d-1 constant columns plus a central word on column d-1) follow from the two-element-code lemma; the extremal words are x^ω ∧ y^ω for the pairs above	check.py C3, C3b	proved here; C3 frozen form failed on the p|q cases (rule defect, kept), agrees elsewhere
+construction	A standard pair other than (0,1) is (z[:k], z[:m-k]) for its central word z = xy ∧ yx, m = |x|+|y|, k = (|z|_1+1)^{-1} mod m (when both lengths >= 2); answers the open item of central-words.md	check.py C4, C4b	proved here except the order rule (C4b: computational evidence, |x|+|y|<=124)
+law	Binary, coprime lengths: maximal ambiguity iff 0->x, 1->y is a standard Sturmian morphism	check.py C5	proved here from Prop. 2.3.11 (source-stated); exhaustive |x|+|y|<=16
