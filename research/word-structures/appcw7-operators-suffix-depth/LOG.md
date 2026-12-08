@@ -57,3 +57,22 @@ Budget: about 2.5 h wall clock in this session, single core Python standard libr
 - Whether the three defects are inherited from the cited papers (Bourdon and Vallée 2002; Jacquet and Szpankowski 1994) is unknown. Those papers were not consulted.
 - law.pattern-occurrence-generating-functions records Theorem 7.6.2 as source-stated with the printed constant. It should point to this correction. That file is outside this investigation's declared paths and was not edited.
 - No second reader.
+
+## Reconciliation with a concurrent reading (appended 2026-12-08T02:50Z)
+
+While this investigation ran, `transformations-and-realisations--appcw7-generating-operators` read the same pages under a different mechanism and merged first, as #106 (master 7b8312c). That investigation is `research/transformations-and-realisations/appcw7-generating-operators/`, recorded in `library/laws/appcw7-generating-operator-calculus.md`. Neither investigation saw the other's work before measuring. The frozen verdicts above are unchanged. The comparison:
+
+- **Agreements, now two independent readings:**
+  - Theorem 7.5.1(i).
+  - The containment repair of 7.5.1(ii). Its R4 is this investigation's "placements" reading and its R2 is "ordered". Both investigations independently found W = ({aba}, {b}) as the containment witness.
+  - (7.6.7), its bound, the Lemma 7.6.4 constants, Lemma 7.6.3 and the Lemma 7.6.7 expansions.
+  - The slips B×A^k×B, r for d, and D_w/E_w.
+- **New here:**
+  - The Lemma 7.6.6 identity (exponent q − 1), which #106 left as a source-stated argument.
+  - The constant of (7.6.3); #106 kept Theorem 7.6.2 as source-stated.
+  - Proofs of (7.6.7) and of Problem 7.6.3 for real u.
+  - The 60-pattern seeded random panel.
+  - The Var checks of Theorem 7.6.2.
+- **New there, not repeated here:** the p. 384 window count, the κ sign slips of Lemma 7.6.11 and (7.6.10), the p. 378 eigenvalue remark, and the Lemma 7.6.8 residue.
+
+The library record was reframed as a second reading. The surface row keeps #106's text and appends this reading.

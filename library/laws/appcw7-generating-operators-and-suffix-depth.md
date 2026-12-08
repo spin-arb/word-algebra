@@ -13,13 +13,26 @@ sources = [
   "appcw; appcw-ms; manuscript pp. 386-394; ch. 7, sec. 7.6.2; Lemma 7.6.3, (7.6.5), Lemma 7.6.4 ((7.6.6), (7.6.7)), Lemmas 7.6.5-7.6.11, (7.6.8)-(7.6.10)",
   "appcw; appcw-ms; manuscript pp. 394-397; ch. 7, Problems 7.2.1-7.6.3 and Notes",
 ]
-dependencies = ["library/laws/pattern-occurrence-generating-functions.md", "library/laws/subsequence-occurrence-moments.md", "library/structures/period-set/period-set.md", "library/structures/suffix-index-structures.md"]
+dependencies = ["library/laws/appcw7-generating-operator-calculus.md", "library/realisations/appcw7-markov-generating-operators.md", "library/laws/pattern-occurrence-generating-functions.md", "library/laws/subsequence-occurrence-moments.md", "library/structures/period-set/period-set.md", "library/structures/suffix-index-structures.md"]
 evidence = ["research/word-structures/appcw7-operators-suffix-depth/LOG.md", "research/word-structures/appcw7-operators-suffix-depth/findings.tsv", "research/word-structures/appcw7-operators-suffix-depth/runs/"]
 +++
 
-# Generalized subsequence counts and the depth of a random suffix trie
+# Generalized subsequence counts and the depth of a random suffix trie (second reading)
 
-Locators are `appcw-ms` manuscript pages; printed locators are unknown. Statements are paraphrased in the notation of the header. This record finishes chapter 7 of Lothaire III after law.pattern-occurrence-generating-functions, which recorded secs. 7.0-7.4 item by item but left sec. 7.5 and the proofs of sec. 7.6 as pointers.
+Locators are `appcw-ms` manuscript pages; printed locators are unknown. Statements are paraphrased in the notation of the header.
+
+**Relation to the first reading.** This is an independent second reading of pp. 377-397. It was made concurrently with law.appcw7-generating-operator-calculus (library/laws/appcw7-generating-operator-calculus.md, merged first as #106), without seeing it. That record stays the primary account of sec. 7.5 and of the sec. 7.6 reduction. Where the two readings meet, they agree:
+- the mean of Theorem 7.5.1(i);
+- the need to count strict containment in the overlap term of 7.5.1(ii). The "placements" reading here is that record's R4, and the "ordered" reading is its R2.
+- (7.6.7), Lemma 7.6.3, the Lemma 7.6.4 constants and the Lemma 7.6.7 expansions.
+
+This record adds the following, all new relative to the first reading:
+- the Lemma 7.6.6 identity defect (sec. 2);
+- the constant of (7.6.3) (sec. 3);
+- proofs of (7.6.7) and of Problem 7.6.3 for real u;
+- a seeded random panel for the variance repair.
+
+The first reading's corrections are not repeated here: the window count on p. 384, the sign of κ in Lemma 7.6.11 and (7.6.10), and the p. 378 eigenvalue remark. Throughout, κ(u) denotes the real root of u Σ p_a^{1−κ} = 1, as there.
 
 ## 1. Generalized subsequences (sec. 7.5)
 
@@ -48,7 +61,7 @@ So x starting first, y starting first and the coincident placement are counted s
 
 ## 2. Self-repetitive pattern matching (sec. 7.6)
 
-The section studies D_n, the typical depth of a suffix in the (compact) suffix trie of one random memoryless text. Its main tool is D^T_n, the typical depth in a trie of n independent texts (pp. 383-386). Lemma 7.6.1 and the identity P(D_n ≥ k) = 1 − (1/n)Σ N′_{n,w}(0) were recorded and checked by law.pattern-occurrence-generating-functions. That record found the identity off by (k − 1)/n near the end of the text.
+The section studies D_n, the typical depth of a suffix in the (compact) suffix trie of one random memoryless text. Its main tool is D^T_n, the typical depth in a trie of n independent texts (pp. 383-386). Lemma 7.6.1 and the identity P(D_n ≥ k) = 1 − (1/n)Σ N′_{n,w}(0) were recorded by law.pattern-occurrence-generating-functions. The window-count correction is in law.appcw7-generating-operator-calculus.
 
 **Lemma 7.6.3 (p. 386).** P(D^T_n(i) < k) = Σ_{|w|=k} P(w)(1 − P(w))^{n−1}. Hence D^T_n(u) = ((1 − u)/u) Σ_w u^{|w|} P(w)(1 − P(w))^{n−1} and D^T(z, u) = ((1 − u)/u) Σ_w u^{|w|} zP(w)/(1 − z + P(w)z)². *Checked* exactly by enumerating n truncated texts, for n ≤ 4 and k ≤ 4 with p_a = 1/3.
 
@@ -70,7 +83,7 @@ which holds for all 8 188 binary words of length 2 to 12 at p_a = 1/3. *Proof (o
 
 The prose calls the second derivative D_w, the display E_w. *Proof of the expansions (ours).* Treat P(w) as a parameter ε in (1 − z)S(z) + εz^k. Then z = 1 + ε/S(1) + O(ε²), and substituting into D′ and D″ gives the three lines. *Checked* numerically for all binary words with 2 ≤ k ≤ 14 at p_a = 1/3: every error is at most 0.94 P(w)² k³. At ρ′ = 1.2 (pρ′ = 0.8), every such word with k ≥ 5 has exactly one root of D_w in the disc, and 8 words with k ≤ 4 do not.
 
-**Lemmas 7.6.8-7.6.11 (pp. 390-393): pointers.** Q_n(u) = (u/(1 − u))(D_n(u) − D^T_n(u)) has the residue expansion of Lemma 7.6.8 (the printed |W| is |w|) and is (1 − u)O(n^{−ε}) uniformly on |u| ≤ β (Lemma 7.6.9, by a Mellin transform whose analyticity strip is Lemma 7.6.10). Lemma 7.6.11 then gives D^T_n(u) = (1 − u)n^{κ(u)}(Γ(κ(u)) + periodic) + O(n^{−ε}), with κ(u) the real root of u Σ p_a^{1−κ} = 1 and κ(e^t) = t/h + ((h2 − h²)/h³) t²/2 + O(t³) (7.6.9)-(7.6.10). The source attributes the lemma to Jacquet and Régnier (1986) and Theorem 7.6.2 to Jacquet and Szpankowski (1994) (Notes, p. 397). None of these were checked line by line.
+**Lemmas 7.6.8-7.6.11 (pp. 390-393): pointers.** Q_n(u) = (u/(1 − u))(D_n(u) − D^T_n(u)) has the residue expansion of Lemma 7.6.8 (the printed |W| is |w|) and is (1 − u)O(n^{−ε}) uniformly on |u| ≤ β (Lemma 7.6.9, by a Mellin transform whose analyticity strip is Lemma 7.6.10). Lemma 7.6.11 then gives D^T_n(u) ≈ (1 − u)Γ(κ)n^{±κ(u)}/h(u) with the expansion (7.6.10) of κ(e^t). For the sign slips in both, see law.appcw7-generating-operator-calculus. The source attributes the lemma to Jacquet and Régnier (1986) and Theorem 7.6.2 to Jacquet and Szpankowski (1994) (Notes, p. 397). None of these were checked line by line.
 
 **Problem 7.6.3 (p. 395), for real u > 0 (ours, proved).** If u Σ p_a^{1−s} = 1 then 1 ≤ u Σ p_a^{1−Re s}. The map x ↦ Σ p_a^{1−x} is increasing, so Re s ≥ κ(u). Newton searches from 9 600 complex starts, at 4 values of u and two laws, found no root left of κ (runs/check_kappa.out). For complex u the claim needs a definition of κ(u), which the problem does not give (unknown).
 

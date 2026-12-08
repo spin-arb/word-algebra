@@ -9,9 +9,9 @@ evidence: library/laws/appcw7-generating-operators-and-suffix-depth.md; research
 - **The autocorrelation identity in the proof of Lemma 7.6.6** has exponent q where q − 1 is meant. As printed it fails for every word; the repair is proved.
 - **The constant in the mean depth of a random suffix trie (7.6.3)** is printed as γ/h + h2/h². For the depth as the book defines it, the correct constant is γ/h + h2/(2h²) − 1. The exact trie law agrees to 10⁻⁶, and a suffix-trie Monte Carlo puts the printed value 221 standard errors away.
 The period-probability formula (7.6.7), Lemma 7.6.3, the Lemma 7.6.4 constants, the Lemma 7.6.7 expansions and both variance laws of Theorem 7.6.2 check out. Problem 7.6.3 is proved for real u.
-**What changed:** One law record and one investigation record. The appcw-7 surface row goes from 53 to 69 of 70 pages; p. 398 is blank.
+**What changed:** A concurrent reading of the same pages merged first (#106). This PR was therefore reframed as an independent second reading. It agrees with #106 on the mean, on the containment repair of the variance and on the sec. 7.6 lemmas it checked. It adds the Lemma 7.6.6 and (7.6.3) defects, two proofs and a random panel. One law record and one investigation record; the appcw-7 surface row keeps 69 of 70 pages and gains the second-reading evidence.
 **Validation:** Exact transfer moments were cross-checked against text enumeration for n ≤ 9. `frontier.py check` passes.
 **What's next:** A proof of the repaired variance formula (Exercise 7.5.3) and a second reader for the three repairs. law.pattern-occurrence-generating-functions still quotes the printed constant of (7.6.3) and should point here.
 **Caveats:** The variance repair is computational evidence only, and the Markov evidence comes from a single two-state chain. Manuscript locators only. The cited source papers were not consulted, so whether the defects are inherited is unknown.
-**Incidents:** none new
+**Incidents:** none new. The duplicated range was a race between two live holds under different mechanisms, both admitted 6 minutes apart. Neither hold was invalid, and the overlap now serves as an independent second reading.
 **Utility:** 3 | completes Lothaire III ch. 7 and corrects two formulas a reader would otherwise use as printed
