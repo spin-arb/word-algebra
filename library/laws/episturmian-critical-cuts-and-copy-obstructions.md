@@ -38,24 +38,29 @@ All proofs below are self-contained. "Checked" refers to `check.py` / `check.out
 
 Let $A$ be a finite alphabet. For $x \in A$, define the left and right episturmian morphisms $\mu_x, \tau_x : A^* \to A^*$ by
 $$\mu_x(x) = x, \quad \mu_x(y) = x y \;\; (y \neq x); \qquad \tau_x(x) = x, \quad \tau_x(y) = y x \;\; (y \neq x).$$
-For every $u \in A^*$, an immediate induction on $|u|$ gives the intertwining identity
-$$\mu_x(u)\, x = x\, \tau_x(u). \tag{1}$$
+For every $u \in A^*$, an immediate induction on $|u|$ gives the **intertwining identity**
+
+$$\mu_x(u)\, x = x\, \tau_x(u).$$
+
 Both $\mu_x$ and $\tau_x$ are injective on $A^*$: in any word $Y \in \mu_x(A^*)$ each letter $y \neq x$ pairs uniquely with the $x$ immediately preceding it, and every remaining $x$ is a 1-letter block; symmetrically, in $\tau_x(A^*)$ each $y \neq x$ pairs uniquely with the $x$ immediately following it.
 
 **Lemma 1 (Primitivity preservation).** *If $v \in A^+$ is primitive and $|v| \ge 2$, then $w = \mu_x(v)$ is primitive.*
 
 *Proof.* Since $v$ is primitive and $|v| \ge 2$, $v$ contains a letter $y \neq x$, so $|w| \ge 2$. Suppose $w = u^e$ with $e \ge 2$ and $u \in A^+$. Because $\mu_x(a)$ begins with $x$ for every $a \in A$, $w$ begins with $x$, hence $u$ begins with $x$. Consequently, at every boundary between consecutive copies of $u$ in $u^e$, the next copy begins with $x$, so the last letter of $u$ cannot be the leading $x$ of a 2-letter $\mu_x$-block $x y$ ($y \neq x$). Every $y \neq x$ in $u$ is preceded by $x$ inside $u$, so $u \in \mu_x(A^+)$, say $u = \mu_x(u')$. By injectivity of $\mu_x$, $v = (u')^e$, contradicting primitivity of $v$. ∎
 
-Now let $v$ be primitive of length $m \ge 2$, $V = v^{\mathbb{Z}}$, $w = \mu_x(v)$ of length $n = 2m - |v|_x$, and $W = w^{\mathbb{Z}}$. Define block start positions $s : \mathbb{Z} \to \mathbb{Z}$ by $s(0) = 0$ and $s(j+1) - s(j) = |\mu_x(V[j])| \in \{1, 2\}$, so $s(j + m) = s(j) + n$. Each position $j$ of $V$ yields a **block-boundary cut** $s(j)$ in $W$ (straddling $V[j-1] \mid x$) and, when $V[j] \neq x$, an **internal cut** $s(j) + 1$ (straddling $x \mid V[j]$). By (1), the $\tau_x$-blocks of $V$ tile $W$ shifted by $+1$: for every $j \in \mathbb{Z}$, the $\tau_x$-block of $V[j]$ is $W[s(j)+1, s(j+1)+1)$.
+Now let $v$ be primitive of length $m \ge 2$, $V = v^{\mathbb{Z}}$, $w = \mu_x(v)$ of length $n = 2m - |v|_x$, and $W = w^{\mathbb{Z}}$. Define block start positions $s : \mathbb{Z} \to \mathbb{Z}$ by $s(0) = 0$ and $s(j+1) - s(j) = |\mu_x(V[j])| \in \{1, 2\}$, so $s(j + m) = s(j) + n$. Each position $j$ of $V$ yields a **block-boundary cut** $s(j)$ in $W$ (straddling $V[j-1] \mid x$) and, when $V[j] \neq x$, an **internal cut** $s(j) + 1$ (straddling $x \mid V[j]$). By the intertwining identity, the $\tau_x$-blocks of $V$ tile $W$ shifted by $+1$: for every $j \in \mathbb{Z}$, the $\tau_x$-block of $V[j]$ is $W[s(j)+1, s(j+1)+1)$.
 
 **Theorem 1 ($\mu_x$ critical-cut lifting law).** *For every primitive word $v \in A^+$ with $|v| \ge 2$ and every $x \in A$, the critical residues of $W = \mu_x(v)^{\mathbb{Z}}$ (modulo $n = |\mu_x(v)|$) are exactly*
+
 $$\mathrm{Crit}(W) \;=\; \{\, s(i) \bmod n : i \in \mathrm{Crit}(V),\; V[i-1] \neq x \,\} \;\sqcup\; \{\, (s(i) + 1) \bmod n : i \in \mathrm{Crit}(V),\; V[i] \neq x \,\}.$$
+
 *In particular, since $V[i-1] \neq V[i]$ at every $i \in \mathrm{Crit}(V)$ (otherwise $\rho(V, i) = 1 < m$), each critical cut $i$ of $V$ lifts to one critical cut of $W$ if $x \in \{V[i-1], V[i]\}$ and splits into two critical cuts of $W$ if $x \notin \{V[i-1], V[i]\}$, giving*
+
 $$|\mathrm{Crit}(\mu_x(v)^{\mathbb{Z}})| \;=\; |\mathrm{Crit}(v^{\mathbb{Z}})| + \#\{\, i \in \mathrm{Crit}(v^{\mathbb{Z}}) : x \notin \{V[i-1], V[i]\} \,\}.$$
 
 *Proof.* Every cut of $W$ is either $s(i)$ or (when $V[i] \neq x$) $s(i) + 1$ for a unique $i \in \mathbb{Z}/m\mathbb{Z}$.
 
-1. *Non-critical cuts of $V$ never lift to critical cuts of $W$.* First, if $V[i-1] = x$, then $W[s(i)-1] = x = W[s(i)]$, so $\rho(W, s(i)) = 1 < n$ and $s(i)$ is non-critical. Second, if $i \notin \mathrm{Crit}(V)$, then $V$ has a square $U U$ centred at cut $i$ of half-length $1 \le p < m$. Then $\mu_x(U) \mu_x(U)$ is a square centred at $s(i)$ in $W$ of half-length $P = |\mu_x(U)|$. Since $1 \le p < m$, we have $1 \le P < |\mu_x(v)| = n$ (if $P \ge n$ then $p \ge m$ since $V$ is $m$-periodic). Thus $s(i)$ is non-critical. Moreover, because every $\mu_x$-block starts with $x$, we have $W[s(i) + P] = x$ and $\mu_x(U)$ starts with $x$; by (1), $\mu_x(U)\mu_x(U) x = x\,\tau_x(U)\tau_x(U)$, so $\tau_x(U)\tau_x(U)$ is a square of the same half-length $P < n$ centred at $s(i) + 1$. Thus $s(i) + 1$ is also non-critical.
+1. *Non-critical cuts of $V$ never lift to critical cuts of $W$.* First, if $V[i-1] = x$, then $W[s(i)-1] = x = W[s(i)]$, so $\rho(W, s(i)) = 1 < n$ and $s(i)$ is non-critical. Second, if $i \notin \mathrm{Crit}(V)$, then $V$ has a square $U U$ centred at cut $i$ of half-length $1 \le p < m$. Then $\mu_x(U) \mu_x(U)$ is a square centred at $s(i)$ in $W$ of half-length $P = |\mu_x(U)|$. Since $1 \le p < m$, we have $1 \le P < |\mu_x(v)| = n$ (if $P \ge n$ then $p \ge m$ since $V$ is $m$-periodic). Thus $s(i)$ is non-critical. Moreover, because every $\mu_x$-block starts with $x$, we have $W[s(i) + P] = x$ and $\mu_x(U)$ starts with $x$; by the intertwining identity, $\mu_x(U)\mu_x(U) x = x\,\tau_x(U)\tau_x(U)$, so $\tau_x(U)\tau_x(U)$ is a square of the same half-length $P < n$ centred at $s(i) + 1$. Thus $s(i) + 1$ is also non-critical.
 
 2. *Critical cuts of $V$ lift as stated.* Suppose $s(i)$ with $V[i-1] \neq x$ is non-critical in $W$, carrying a square $Y Y$ of half-length $1 \le P < n$. Then $Y$ begins with $W[s(i)] = x$ and ends with $W[s(i) - 1] = V[i-1] \neq x$. In $W = \mu_x(V)$, every occurrence of $x$ is the start of a $\mu_x$-block (no 2-letter block ends in $x$) and every occurrence of a letter $\neq x$ is the end of a 2-letter $\mu_x$-block. Hence both the left occurrence $W[s(i)-P, s(i))$ and the right occurrence $W[s(i), s(i)+P)$ of $Y$ start and end on $\mu_x$-block boundaries, so $Y = \mu_x(U_L) = \mu_x(U_R)$ where $U_L$ ends at cut $i$ and $U_R$ begins at cut $i$ in $V$. Injectivity of $\mu_x$ gives $U_L = U_R$, yielding a square in $V$ centred at $i$ of half-length $p = |U_L|$. Since $1 \le P < n$, we must have $1 \le p < m$ (if $p \ge m$ then $U_L$ contains a full period $v$, forcing $P = |\mu_x(U_L)| \ge |\mu_x(v)| = n$). Thus $i \notin \mathrm{Crit}(V)$.
 
@@ -80,14 +85,18 @@ Since $k - 2$ fresh letters are introduced after $w_1$, $|\mathrm{Crit}(w^{\math
 *Separation from $2(k-1)$ at $k = 4$.* The non-episturmian primitive word $r = 010203 = \mu_0(123)$ (not reversal-invariant) has separating letter $0$ and $|\mathrm{Crit}(r^{\mathbb{Z}})| = 6 = 2(4-1) < 8 = 2^{4-1}$ (`check.out` K2). Thus the jump from $2(k-1)$ to $2^{k-1}$ is specifically a consequence of iterated episturmian lifting.
 
 **Corollary 1B ($O(|\delta| k)$ bigram counter and Tribonacci $2 F_{m+1}$ explosion).** *By Theorem 1, tracking the multiset $M$ of directed straddling bigrams $(a, b)$ across critical cuts of $v^{\mathbb{Z}}$ updates under $\mu_x$ by*
-$$(a, b) \;\longmapsto\; [a \neq x]\cdot (a, x) \;+\; [b \neq x]\cdot (x, b). \tag{2}$$
-*Starting from $M_1 = \{(z, x_0): 1, (x_0, z): 1\}$, rule (2) computes the exact directed straddling-bigram multiset and total count $|\mathrm{Crit}(\sigma_\delta(z)^{\mathbb{Z}})|$ in $O(|\delta| k)$ integer additions without materialising $\sigma_\delta(z)$ (each intermediate multiset is supported on at most $2(k-1)$ bigrams incident to the current separating letter).*
+
+$$(a, b) \;\longmapsto\; [a \neq x]\cdot (a, x) \;+\; [b \neq x]\cdot (x, b).$$
+
+*Starting from $M_1 = \{(z, x_0): 1, (x_0, z): 1\}$, this update rule computes the exact directed straddling-bigram multiset and total count $|\mathrm{Crit}(\sigma_\delta(z)^{\mathbb{Z}})|$ in $O(|\delta| k)$ integer additions without materialising $\sigma_\delta(z)$ (each intermediate multiset is supported on at most $2(k-1)$ bigrams incident to the current separating letter).*
 
 *Application to Tribonacci.* Let $T_m = \sigma_{012012\dots(m\text{ letters})}(m \bmod 3)$ ($m \ge 2$) be the $m$-th Tribonacci standard word (so $T_2 = 0102$, $T_3 = 0102010$, $|T_m| = 4, 7, 13, 24, 44, 81, 149, 274, 504, \dots$, growing as $\tau^m$ with $\tau \approx 1.8393$). Write $c_1, c_2$ for the multiplicities of the critical bigrams $(x, u)$ and $(x, y)$ where $x$ is the current separating letter, $u$ the previous separating letter, and $y$ the third letter (by reversal symmetry, $(u, x)$ has multiplicity $c_1$ and $(y, x)$ has multiplicity $c_2$). At the next cyclic step $\mu_y$: $(x, y)$ and $(y, x)$ each map to $(y, x)$ and $(x, y)$ (count $c_2$), while $(x, u)$ and $(u, x)$ each split into one bigram involving $\{y, x\}$ and one involving $\{y, u\}$ (count $c_1$ each). Thus $(c_1, c_2) \mapsto (c_1 + c_2, c_1)$. Starting from $(c_1, c_2) = (1, 1) = (F_2, F_1)$ at $T_2 = 0102$, induction gives $(c_1, c_2) = (F_m, F_{m-1})$ for all $m \ge 2$, so
+
 $$|\mathrm{Crit}(T_m^{\mathbb{Z}})| = 2(F_m + F_{m-1}) = 2 F_{m+1} \sim \frac{2}{\sqrt{5}} \phi^{m+1} \asymp |T_m|^{\log \phi / \log \tau} \approx |T_m|^{0.790},$$
+
 with `0|1` and `1|0` each occurring $F_m$ times and `0|2` and `2|0` each occurring $F_{m-1}$ times per period. ∎
 
-**Check (K1, K2 in `check.out`, 0 failures):** Theorem 1 verified on all 1,874 `(primitive Lyndon class, x)` pairs for binary ($2 \le m \le 10$, $x \in \{0,1,2\}$), ternary ($2 \le m \le 6$, $x \in \{0,1,2,3\}$), and quaternary ($2 \le m \le 4$, $x \in \{0,1,2,3,4\}$). Rule (2) and Corollary 1A verified on 5,133 standard episturmian words ($k = 2, 3, 4$, $|w| \le 800$), with minima `{2: 2, 3: 4, 4: 8, 5: 16}`; reflection parity verified on all 261 reversal-invariant binary classes ($n \le 12$); Tribonacci exact counts verified for $m = 2 \dots 10$.
+**Check (K1, K2 in `check.out`, 0 failures):** Theorem 1 verified on all 1,874 `(primitive Lyndon class, x)` pairs for binary ($2 \le m \le 10$, $x \in \{0,1,2\}$), ternary ($2 \le m \le 6$, $x \in \{0,1,2,3\}$), and quaternary ($2 \le m \le 4$, $x \in \{0,1,2,3,4\}$). The bigram update rule and Corollary 1A verified on 5,133 standard episturmian words ($k = 2, 3, 4$, $|w| \le 800$), with minima `{2: 2, 3: 4, 4: 8, 5: 16}`; reflection parity verified on all 261 reversal-invariant binary classes ($n \le 12$); Tribonacci exact counts verified for $m = 2 \dots 10$.
 
 ---
 
