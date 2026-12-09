@@ -1,0 +1,25 @@
+=== Diag K2: Minimal zero-hit blackout & 00011 miss+multi-hit ===
+  00011 (n=5,h=2,q=3): crit=[0, 3], L=[2, 3, 4] (misses cut 0 & multi-hits), U=[0, 1, 4]
+  minimal zero-hit: n=9, w=000000101, h=2, q=5, crit=[0, 6], L=[], U=[]
+
+=== Diag K6: Complete misaligned grammar-token witnesses W1, W2a, W2b, W3, W4a, W4b ===
+  W1  (Chr 00101):        |T|=27, copy=(2,15,L=10), disjoint=([1, 4, 7] vs [2, 5, 8]), L=[7]/[20]->rec=(2, 15, 10), rho>=5=[7]/[20]->rec=(2, 15, 10)
+  W2a (NonChr 00011):     |T|=30, copy=(2,16,L=12), disjoint=([1, 4, 7, 10] vs [2, 5, 8, 11]), L_5_3=[5, 6, 9, 10, 11] (misses cut 7 & multi-hits; spurious=(5, 20, 1)), rho>=5=[7, 10]/[21, 24]->rec=(2, 16, 12)
+  W2b (NonChr 000000101): |T|=54, copy=(2,28,L=24), disjoint=([1, 4, 7, 10, 13, 16, 19, 22] vs [2, 5, 8, 11, 14, 17, 20, 23]), L_9_5=[] U_9_5=[] [BLACKOUT], rho>=9=[11, 17]/[37, 43]->rec=(2, 28, 24)
+  W3  (NonChr 001011):    |T|=38, copy=(2,20,L=16), disjoint=([1, 4, 7, 10, 13] vs [2, 5, 8, 11, 14]), rho>=6_occ1=[(8, '1|0'), (10, '0|1'), (12, '0|1')], 0|1_collision=(10,30)->spurious=(9, 29, 2) vs true=(2, 20, 16)
+  W4a (All-crit 0102):    |T|=30, copy=(2,16,L=12), disjoint=([1, 4, 7, 10] vs [2, 5, 8, 11]), crit_in_safe=7/7 (100% density)
+  W4b (SqFree ternary):   |T|=31, v='01202101210201', copy=(1,16,L=14), disjoint=([1, 4, 7, 10, 13] vs [2, 5, 8, 11]), runs_exp>=2=0, forced=0
+
+=== K7: Mutants M1-M3 (each MUST produce failures > 0) ===
+
+=== M1 (mutant q+1): 4-letter rotation probes L_{n,q}, U_{n,q}, sharp L_min, and non-Christoffel census ===
+M1 summary: chr_checked=4384, failures=4384
+
+=== M2 (mutant floor(n/2)-1): Binary critical-cut ceiling floor(n/2) & pigeonhole collision (3 <= n <= 16) ===
+M2 (mutant floor(n/2)-1) summary: total_classes=8797, failures=39
+
+=== M3 (mutant c == 2^(k-1)): Standard episturmian |L(w)| = 2^(k-1), O5 lower bound, and 100%-critical families ===
+M3 summary: failures=2064
+
+=== DIAG SUMMARY ===
+Diag_K2=0, Diag_K6=0, Mutants_caught=(M1=4384, M2=39, M3=2064, all=True)
