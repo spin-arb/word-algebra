@@ -1,0 +1,65 @@
+=== K1: One-arc & two-arc rigidity on primitive binary necklaces (3 <= n <= 15) ===
+K1 summary: classes=4717, christoffel=70, failures=0
+
+=== K2: 4-letter rotation probes L_{n,q}, U_{n,q}, sharp L_min, and non-Christoffel census ===
+  FAIL witness 00011: cr=[0, 3] L=[2, 3, 4] U=[0, 1, 4]
+  witness 00011 (n=5,h=2,q=3): crit=[0, 3], L_5_3=[2, 3, 4], U_5_3=[0, 1, 4]
+  witness 0000101 (n=7,h=2,q=4): crit=[0, 4], L_7_4=[4], U_7_4=[0]
+  witness 00001011 (n=8,h=3,q=3): crit=[0, 4, 6], L_8_3=[2] (rho=1), U_8_3=[7] (rho=1)
+  non-Christoffel census (n=3..14): {'gcd_gt_1': 1135, 'multi_hit': 1046, 'unique_non_crit_hijack': 154, 'unique_on_crit': 60, 'zero_hit': 78}
+K2 summary: chr_checked=4384, sharp_checked=1100, failures=1
+
+=== K3: Binary critical-cut ceiling floor(n/2) & pigeonhole collision (3 <= n <= 16) ===
+  n= 3: classes=    2, c=2:   2, c>=3:    0, max_c= 2 (floor(n/2)=1), ex=001
+  n= 4: classes=    3, c=2:   3, c>=3:    0, max_c= 2 (floor(n/2)=2), ex=0001
+  n= 5: classes=    6, c=2:   6, c>=3:    0, max_c= 2 (floor(n/2)=2), ex=00001
+  n= 6: classes=    9, c=2:   7, c>=3:    2, max_c= 3 (floor(n/2)=3), ex=001011
+  n= 7: classes=   18, c=2:  14, c>=3:    4, max_c= 3 (floor(n/2)=3), ex=0001011
+  n= 8: classes=   30, c=2:  17, c>=3:   13, max_c= 4 (floor(n/2)=4), ex=00101101
+  n= 9: classes=   56, c=2:  24, c>=3:   32, max_c= 4 (floor(n/2)=4), ex=000101101
+  n=10: classes=   99, c=2:  34, c>=3:   65, max_c= 4 (floor(n/2)=5), ex=0000101101
+  n=11: classes=  186, c=2:  48, c>=3:  138, max_c= 5 (floor(n/2)=5), ex=00011001011
+  n=12: classes=  335, c=2:  53, c>=3:  282, max_c= 6 (floor(n/2)=6), ex=001011001101
+  n=13: classes=  630, c=2:  80, c>=3:  550, max_c= 6 (floor(n/2)=6), ex=0001011001101
+  n=14: classes= 1161, c=2:  98, c>=3: 1063, max_c= 6 (floor(n/2)=7), ex=00001011001101
+  n=15: classes= 2182, c=2: 110, c>=3: 2072, max_c= 7 (floor(n/2)=7), ex=000101101001011
+  n=16: classes= 4080, c=2: 155, c>=3: 3925, max_c= 8 (floor(n/2)=8), ex=0010110011010011
+  minimal c>=3: (6, '001011', [0, 2, 4], ['1|0', '0|1', '0|1'])
+  minimal both-type collision: (8, '00101101', [0, 2, 4, 6], ['1|0', '0|1', '0|1', '1|0'])
+K3 summary: total_classes=8797, failures=0
+
+=== K4: Standard episturmian |L(w)| = 2^(k-1), O5 lower bound, and 100%-critical families ===
+  k=3: tested=2538, min_crit=4 (2^(k-1)=4), max_density=1.000
+  k=4: tested=264, min_crit=8 (2^(k-1)=8), max_density=1.000
+  Zimin-type w_2: len=2, crit=2 (100% critical), prefix=01
+  Zimin-type w_3: len=4, crit=4 (100% critical), prefix=0102
+  Zimin-type w_4: len=8, crit=8 (100% critical), prefix=01020103
+  Zimin-type w_5: len=16, crit=16 (100% critical), prefix=0102010301020104
+  isolated-letter sqfree gap u.'3' (3<=|u|<=40): checked=38, all 100% critical
+K4 summary: failures=0
+
+=== K5: Off-periodic & off-Fibonacci obstructions (square-free ternary & Thue-Morse) ===
+  ternary 1-gap word (len 300): squares=0, prefix=012021012102012021020121012021
+  SAM vs brute-force agreement on TM shifts 0<=k<=10 (len 200): 0 mismatches
+  TM k=0 (len 3000): phrases=23, forced=0, boundaries=[1, 2, 3, 5, 6, 10, 13, 20, 26, 40, 52, 80, 104, 160, 208, 320, 416, 640, 832, 1280, 1664, 2560]
+  TM shifts 1<=k<=50 (len 3000): total_forced=0, shared_with_k0_beyond_k+20={27: [52], 28: [52], 29: [52], 30: [52], 31: [52]}
+  TM shifts 1<=k<=50 distinct boundary tails >=256: [(256, 384, 512, 768, 1024, 1536, 2048)]
+K5 summary: failures=0
+
+=== K6: Explicit misaligned grammar-token copy witnesses W1-W4 ===
+  W1 (Christoffel 00101): |T|=27, copy=(2,15,L=10), disjoint_bounds=([1, 4, 7] vs [2, 5, 8]), L_probe=([7],[20])->rec=(2, 15, 10), rho>=5=([7],[20])->rec=(2, 15, 10)
+  W2 (Non-Chr 2-cut 00011): |T|=30, copy=(2,16,L=12), disjoint_bounds=([1, 4, 7, 10] vs [2, 5, 8, 11]), L_probe=([5, 6, 9, 10, 11],[19, 20, 23, 24, 25]) [MISS], rho>=5=([7, 10],[21, 24])->rec=(2, 16, 12)
+Traceback (most recent call last):
+  File "/home/antigravity/spin-arb/peers/20261209T021723Z-1321ad-4/research/factorisation-and-periodicity/critical-cut-anchoring-rigidity/check.py", line 713, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/antigravity/spin-arb/peers/20261209T021723Z-1321ad-4/research/factorisation-and-periodicity/critical-cut-anchoring-rigidity/check.py", line 698, in main
+    f6 = run_K6()
+         ^^^^^^^^
+  File "/home/antigravity/spin-arb/peers/20261209T021723Z-1321ad-4/research/factorisation-and-periodicity/critical-cut-anchoring-rigidity/check.py", line 647, in run_K6
+    disj3, b3a, b3b = verify_disjoint_grammar_parse(T3, toks3, s3, t3, L3)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/spin-arb/peers/20261209T021723Z-1321ad-4/research/factorisation-and-periodicity/critical-cut-anchoring-rigidity/check.py", line 594, in verify_disjoint_grammar_parse
+    assert "".join(tokens) == T, "Token expansion does not match T!"
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: Token expansion does not match T!
