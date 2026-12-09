@@ -56,6 +56,7 @@ Hence $d = 1$. Put $h = q^{-1} \bmod n \in [1, n - 1]$ and define $g(t) = W[tq]$
 Given rotation data $(n, q)$ for a Christoffel periodic word $W = w_{h,n}^{\mathbb{Z}}$ ($n \ge 3$, $q = h^{-1} \bmod n$), define the two **4-letter rotation probes** at cut $i$:
 
 $$L_{n,q}(i) \iff \big(W[i - q] \neq W[i]\big) \;\land\; \big(W[i - 1] \neq W[i + n - q - 1]\big),$$
+
 $$U_{n,q}(i) \iff \big(W[i - (n - q)] \neq W[i]\big) \;\land\; \big(W[i - 1] \neq W[i + q - 1]\big).$$
 
 **Proposition 1b (4-letter probe isolation, sharp copy length, and off-Christoffel failure).**
