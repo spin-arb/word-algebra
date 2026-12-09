@@ -1,0 +1,22 @@
+=== DIAG H4b ===
+total=2216, raw_fails=109
+fails_when_bf_ge_n_minus_1=0
+fails_when_len1_ge_2n_minus_2=0
+all raw fails have bf_best <= n - 2 and b1 - s1 < n - 1? True
+sample fails:
+  {'n': 6, 'h': 5, 'len1': 6, 'len2': 17, 'b1_minus_s1': 1, 'pred_len': 1, 'bf_best': 4, 'phase_diff': 1}
+  {'n': 7, 'h': 2, 'len1': 7, 'len2': 16, 'b1_minus_s1': 2, 'pred_len': 2, 'bf_best': 4, 'phase_diff': 4}
+  {'n': 7, 'h': 5, 'len1': 8, 'len2': 9, 'b1_minus_s1': 2, 'pred_len': 2, 'bf_best': 5, 'phase_diff': 4}
+  {'n': 9, 'h': 7, 'len1': 9, 'len2': 24, 'b1_minus_s1': 1, 'pred_len': 1, 'bf_best': 4, 'phase_diff': 5}
+  {'n': 10, 'h': 1, 'len1': 10, 'len2': 12, 'b1_minus_s1': 5, 'pred_len': 5, 'bf_best': 6, 'phase_diff': 7}
+
+=== DIAG THUE-MORSE (prefix 4096, Christoffel runs p=2..99) ===
+max_len_by_p (Christoffel runs present): [(2, 4), (3, 6), (5, 8), (7, 8)]
+rho >= p hits (length >= 2p + M - 3, p >= 3) by p: [(3, 1024)]
+P_{q, p-q} hits (length >= 3M - 1, M >= 2) by p: [(3, 1024), (5, 340)]
+any rho hit for p >= 4: False
+any two_sq hit for p >= 4: True
+
+=== DIAG SPREAD SPECTRUM (2 <= n <= 14) ===
+primitive:     spread < n-1: 0, == n-1: 614, > n-1: 31860
+non-primitive: spread < n-1: 120, == n-1: 0, > n-1: 144
