@@ -210,7 +210,7 @@ def maximal_runs_naive(w: str) -> list[tuple[int, int, int]]:
 
 def recover_copy_from_run_anchors(w: str, sep_pos: int) -> list[tuple[int, int, int, tuple[int, int, int]]]:
     """Exact run-boundary copy locator across a boundary sep_pos:
-    Indexes maximal runs (l, r, p) in w[:sep_pos) by key (p, root = w[l:l+p], l_break_ch, r_break_ch)
+    Indexes maximal runs (l, r, p) in w[:sep_pos) by key (p, root = w[l:l+p])
     and also by right-break key (p, w[r-p:r], r_break_ch) for left-clipped runs.
     For each maximal run in w[sep_pos+1:], aligns matching anchor(s) and extends left & right
     within the respective blocks to recover maximal exact copies.
@@ -235,16 +235,16 @@ def recover_copy_from_run_anchors(w: str, sep_pos: int) -> list[tuple[int, int, 
         cands = set()
         for (l1, r1, _) in earlier_by_exact.get((p, root2), []):
             # Candidate alignment from left boundary (l1, l2)
-            cands.add(l2 - l1)
+            cands.add((l2 - l1, l2))
             # Candidate alignment from right boundary (r1, r2)
-            cands.add(r2 - r1)
+            cands.add((r2 - r1, r2 - 1))
         r_ch2 = w[r2] if r2 < n else None
         for (l1, r1, _) in earlier_by_right.get((p, w[r2 - p:r2], r_ch2), []):
-            cands.add(r2 - r1)
-        for delta in sorted(cands):
-            # Start from an interior point of run2: l2
-            a2 = l2
-            a1 = l2 - delta
+            cands.add((r2 - r1, r2 - 1))
+        for delta, seed in sorted(cands):
+            # A right-break match guarantees the final period, not the left end.
+            a2 = seed
+            a1 = seed - delta
             if not (0 <= a1 < sep_pos):
                 continue
             # Check match at anchor
@@ -255,8 +255,8 @@ def recover_copy_from_run_anchors(w: str, sep_pos: int) -> list[tuple[int, int, 
                 a1 -= 1
                 a2 -= 1
             # Extend right
-            b1 = l2 - delta
-            b2 = l2
+            b1 = seed - delta
+            b2 = seed
             while b1 < sep_pos and b2 < n and w[b1] == w[b2]:
                 b1 += 1
                 b2 += 1

@@ -1,0 +1,12 @@
+claim: factorisation-and-periodicity--episturmian-critical-copy-obstructions
+by: codex
+outcome: done
+evidence: library/laws/episturmian-critical-cuts-and-copy-obstructions.md; research/factorisation-and-periodicity/episturmian-critical-copy-obstructions/LOG.md; second-reading.py; second-reading.out; second-reading-before-fix.out; second-reading-original.out; second-reading-repaired.out
+
+**Second reading:** Re-read PR #167 at 2d0e6cb3a4c4b125f4842053f12b0bfc186d6728 and its dependencies. The critical-cut lifting, sharp episturmian bound, Tribonacci counter and Thue-Morse desynchronisation arguments check out. They transport known root/directive data; they do not themselves discover arbitrary repeated factors.
+**Correction:** The right-break locator seeded extension at a possibly exterior left endpoint. On `aab#aaab`, it misses the length-3 copy `aab` at starts 0 and 5. Carrying `(shift, r2-1)` for right-break candidates repairs recovery; left-boundary candidates retain their own seed. The original evidence and verdict remain preserved, with an explicit superseding correction.
+**Usable result:** Construction 3 enumerates runs and candidate keys from materialised text and needs no known copy shift or period. Completeness requires an interior or right-broken run in the target copy. The executable additionally takes a known separator and searches only its two blocks. Added this precise contract, a complete lifting example and the length-3 recovery example. No complexity or compressed-input claim is made. Excluded artificial terminal cuts from finite phrase-alignment statements.
+**Validation:** Original and repaired K1-K5: 0 failures, all three mutants caught. Independent oracles: 690 primitive-word/letter lifting cases and 3,844 binary block pairs, including 686 right-break shared-factor obligations, all pass after the repair; the old implementation fails the retained witness. `frontier.py check`: 0 errors, 0 warnings.
+**Recovery:** Ordinary original-investigation re-entry acquired the released PR after the review-handoff gate refused it; corrected the stale lease filename through release/re-acquisition before editing. Read the prior REST-limit incident; no gate bypassed.
+**Remaining:** Prove or refute Tribonacci and period-doubling shift synchronisation. The seed correction does not provide a universal copy finder on square-free words.
+**Utility:** 3 | Converts a reviewed theorem into an explicit input contract and fixes a missed-copy boundary case while preserving its original evidence.
