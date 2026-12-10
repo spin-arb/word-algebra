@@ -2,9 +2,9 @@
 id = "construction.christoffel-critical-cut-copy-localisation"
 kind = "construction"
 notation = "Binary alphabet {0, 1} (with a <-> 0, b <-> 1 when composing with Sturmian words). For n >= 3, h in [1, n - 1] with gcd(h, n) = 1: q = h^-1 mod n in [1, n - 1], M = max(q, n - q), theta_j = j h mod n, W = w^Z with W[j] = 1 iff theta_j >= n - h (0 otherwise), w = W[0..n) = 0 z 1 the lower Christoffel word. For a finite word v of length L and cut i in {1, ..., L - 1}, rho_free(v, i) is the central local period with letters outside v free, and rho_int(v, i) is the least r <= min(i, L - i) with v[i - r, i) = v[i, i + r) (infty if none). For a text T, rho(T, t) = rho_free(T, t). A_n^type(T) = {(t, T[t - 1, t + 1)) : 1 <= t < |T|, rho(T, t) >= n}. LCE_<-, LCE_-> denote longest common extension left and right of two cuts."
-standing = "independently-proved (Lemma 0, Theorems 1-5 and Corollary 4b, written proofs below; no second reader); computational-evidence (frozen checks K1-K6 with 0 failures and mutants m1-m4 all caught in research/factorisation-and-periodicity/christoffel-critical-copy-localisation/check.out and mutants.out)"
-statement = "The two critical cuts {0, n - q} mod n of a Christoffel periodic word W = (0 z 1)^Z (n >= 3, q = h^-1 mod n, M = max(q, n - q)) constructively locate an earlier copy of any repeated factor u = T[i_1, i_1 + L) = T[i_2, i_2 + L) containing a Christoffel-periodic core v = W[a, a + |v|), regardless of phrase or grammar boundary misalignment between the two occurrences. (1) Visibility threshold: |v| >= n + M - 1 guarantees least period p(v) = n and at least one context-invariant critical cut i* with rho(x v y, |x| + i*) >= n for every surrounding text x v y; the threshold is exact for every (n, h) (witnessed at n + M - 2 by a period-M factor). (2) M-margin interior separation: on the interior i in [M, |v| - M], rho(x v y, |x| + i) >= n iff a + i in {0, n - q} mod n in every surrounding context, with exact symmetric protection margin M (M - 1 always fails) and exact adjacent-letter typing 10 at residue 0 vs 01 at residue n - q; |v| >= 3M - 1 guarantees a clean interior anchor (density <= 2/n, 1/n per type) and |v| >= 2M + n - 1 guarantees both types. (3) Sturmian bridge to #159: for every characteristic Sturmian word c = lim s_n (p_n = |s_n| >= 3), the critical residues of s_n^Z are exactly {p_n - 1, p_{n-1} - 1} mod p_n (one letter after the B-chain boundaries), alternating types by parity of n; every Fibonacci prefix run f[0, F_{m+2} - 2) (m >= 4) exceeds 3 F_{m-1} - 1. (4) Construction A (typed threshold-n local-period anchors + LCE) and Construction B (maximal Christoffel-conjugate runs + rotation parameters (n, h, q, c_0) + boundary-pinned typed critical cuts + LCE) recover misaligned copies missed by whole-token matching (witnessed at length 30 under LZ78 and length 106 on the Fibonacci shift T^2 f under s-factorisation). (5) Off-family boundaries: below-threshold factors hide completely; non-Christoffel 2-critical binary roots retain r_prot <= max_gap (proved generally) but break the (0, n - q) rotation formula; multi-critical binary roots (>= 3 critical cuts, starting at 001011) always duplicate transition types and generically break r_prot <= max_gap; ternary episturmian roots (0102) and all-distinct roots have 100% critical cuts; square-free words give density 1 under Construction A and 0 runs under Construction B."
-hypotheses = ["binary Christoffel words w = 0 z 1 with n >= 3 and gcd(h, n) = 1 for Theorems 1, 2 and 4; n = 2 (w = 01) has M = 1 and every cut critical so offers no sparsification", "Theorem 3 covers characteristic Sturmian standard sequences s_{-1} = 1, s_0 = 0, s_n = s_{n-1}^{d_n} s_{n-2} with d_n >= 1 and p_n >= 3", "Lemma 0 (min) holds over every alphabet; Lemma 0 (max = rho_int) assumes an alphabet with at least two letters (or unbounded extensions where rho_int = infty)", "Construction B's 1-to-1 periodic-shift disambiguation (Corollary 4b) assumes the maximal run terminates on at least one side strictly inside the repeated factor u"]
+standing = "independently-proved (Lemma 0, Theorems 1-5 and Corollary 4b, written proofs below; independently reviewed with corrections on 2026-12-10, see the review section); computational-evidence (frozen checks K1-K6 with 0 failures and mutants m1-m4 all caught in research/factorisation-and-periodicity/christoffel-critical-copy-localisation/check.out and mutants.out)"
+statement = "The two critical cuts {0, n - q} mod n of a Christoffel periodic word W = (0 z 1)^Z (n >= 3, q = h^-1 mod n, M = max(q, n - q)) constructively locate an earlier copy of any repeated factor u = T[i_1, i_1 + L) = T[i_2, i_2 + L) containing a Christoffel-periodic core v = W[a, a + |v|), regardless of phrase or grammar boundary misalignment between the two occurrences. (1) Visibility threshold: |v| >= n + M - 1 guarantees least period p(v) = n and at least one context-invariant critical cut i* with rho(x v y, |x| + i*) >= n for every surrounding text x v y; the threshold is exact for every (n, h) (witnessed at n + M - 2 by a period-M factor). (2) M-margin interior separation: on the interior i in [M, |v| - M], rho(x v y, |x| + i) >= n iff a + i in {0, n - q} mod n in every surrounding context, with exact symmetric protection margin M (M - 1 always fails) and exact adjacent-letter typing 10 at residue 0 vs 01 at residue n - q; |v| >= 3M - 1 guarantees a clean interior anchor (limiting density 2/n, 1/n per type; finite intervals need endpoint rounding) and |v| >= 2M + n - 1 guarantees both types. (3) Sturmian bridge to #159: for every characteristic Sturmian word c = lim s_n (p_n = |s_n| >= 3), the critical residues of s_n^Z are exactly {p_n - 1, p_{n-1} - 1} mod p_n (one letter after the B-chain boundaries), alternating types by parity of n; every Fibonacci prefix run f[0, F_{m+2} - 2) (m >= 4) exceeds 3 F_{m-1} - 1. (4) Construction A (supplied scale n, computed typed local-period anchors + LCE) and Construction B (text-only maximal Christoffel-conjugate periodic intervals + rotation parameters (n, h, q, c_0) + boundary-pinned typed critical cuts + LCE) recover misaligned copies missed by whole-token matching; B completeness requires an interval endpoint strictly inside the copy (witnessed at length 30 under LZ78 and length 106 on the Fibonacci shift T^2 f under s-factorisation). (5) Off-family boundaries: below-threshold factors hide completely; non-Christoffel 2-critical binary roots retain r_prot <= max_gap (proved generally) but break the (0, n - q) rotation formula; multi-critical binary roots (>= 3 critical cuts, starting at 001011) always duplicate transition types and generically break r_prot <= max_gap; ternary episturmian roots (0102) and all-distinct roots have 100% critical cuts; square-free words give interior density 1 for the raw threshold detector of Construction A and 0 binary Christoffel intervals under Construction B."
+hypotheses = ["binary Christoffel words w = 0 z 1 with n >= 3 and gcd(h, n) = 1 for Theorems 1, 2 and 4; n = 2 (w = 01) has M = 1 and every cut critical so offers no sparsification", "Theorem 3 covers characteristic Sturmian standard sequences s_{-1} = 1, s_0 = 0, s_n = s_{n-1}^{d_n} s_{n-2} with d_n >= 1 and p_n >= 3", "Lemma 0 (min) holds over every alphabet; Lemma 0 (sup = rho_int) assumes an alphabet with at least two letters; infinity is a supremum over finite contexts", "Construction B's 1-to-1 periodic-shift disambiguation (Corollary 4b) assumes the maximal periodic interval terminates on at least one side strictly inside the repeated factor u"]
 sources = [
   "library/derivations/2026-12-08-explore--synthesis-98ca0d.md (#158, commit 2fc2a18f827b4d18e74e5f7db1d83067457ebe52); rotation identities (+)/(-), Theorems T1-T3, C4 and O5",
   "library/laws/sturmian-copy-factorisations.md (#159, commit 2fc2a18f827b4d18e74e5f7db1d83067457ebe52); F1-F4, Lemma A, Theorems 1, 8, 10 and Observation 5",
@@ -13,14 +13,14 @@ sources = [
   "library/laws/copy-and-factor-complexity.md; s-factorisation and LZ78 dictionary factorisation (appcw-ms pp. 82, 410-411)",
 ]
 dependencies = ["library/derivations/2026-12-08-explore--synthesis-98ca0d.md", "library/laws/sturmian-copy-factorisations.md", "library/laws/binary-interior-tight-critical-gaps.md", "library/constructions/critical-factorisation/critical-factorisation-theorem.md", "library/laws/copy-and-factor-complexity.md"]
-evidence = ["research/factorisation-and-periodicity/christoffel-critical-copy-localisation/LOG.md", "research/factorisation-and-periodicity/christoffel-critical-copy-localisation/check.py", "research/factorisation-and-periodicity/christoffel-critical-copy-localisation/check.out", "research/factorisation-and-periodicity/christoffel-critical-copy-localisation/mutants.out", "research/factorisation-and-periodicity/christoffel-critical-copy-localisation/findings.tsv"]
+evidence = ["research/factorisation-and-periodicity/christoffel-critical-copy-localisation/LOG.md", "research/factorisation-and-periodicity/christoffel-critical-copy-localisation/check.py", "research/factorisation-and-periodicity/christoffel-critical-copy-localisation/check.out", "research/factorisation-and-periodicity/christoffel-critical-copy-localisation/mutants.out", "research/factorisation-and-periodicity/christoffel-critical-copy-localisation/findings.tsv", "research/factorisation-and-periodicity/christoffel-critical-copy-localisation/review_check.py", "research/factorisation-and-periodicity/christoffel-critical-copy-localisation/review-check.out", "research/factorisation-and-periodicity/christoffel-critical-copy-localisation/review-original-suite.out"]
 +++
 
 # Locating misaligned earlier copies from Christoffel critical cuts
 
 When a repeated factor $u = T[i_1, i_1 + L) = T[i_2, i_2 + L)$ occurs twice in a text $T$ inside different surrounding contexts, deterministic phrase and grammar parses (such as LZ78, Crochemore's $s$-factorisation, or straight-line grammars) can cut the two occurrences at completely disjoint phrase boundaries. Matching whole tokens then misses the copy even when $u$ is long.
 
-This construction answers whether the two critical cuts of a Christoffel periodic word ([synthesis-98ca0d](../derivations/2026-12-08-explore--synthesis-98ca0d.md), #158) can serve as phrase-boundary-independent anchors that locate $i_1$ from $i_2$. The answer is **yes**, with exact, sharp length and margin thresholds governed by a single rotation parameter $M = \max(q, n - q)$, a direct bridge to the Sturmian standard-word prefix runs of [sturmian-copy-factorisations](../laws/sturmian-copy-factorisations.md) (#159), two concrete constructions (one using only local periods, one using maximal Christoffel runs and rotation data), small explicit examples missed by whole-token matching, and exact failure boundaries off the Christoffel family.
+This construction answers whether the two critical cuts of a Christoffel periodic word ([synthesis-98ca0d](../derivations/2026-12-08-explore--synthesis-98ca0d.md), #158) can serve as phrase-boundary-independent anchors that locate $i_1$ from $i_2$. The answer is **yes**, with exact, sharp length and margin thresholds governed by a single rotation parameter $M = \max(q, n - q)$, a direct bridge to the Sturmian standard-word prefix runs of [sturmian-copy-factorisations](../laws/sturmian-copy-factorisations.md) (#159), two concrete constructions (one using only local periods, one using maximal Christoffel periodic intervals and rotation data), small explicit examples missed by whole-token matching, and exact failure boundaries off the Christoffel family.
 
 ---
 
@@ -29,12 +29,12 @@ This construction answers whether the two critical cuts of a Christoffel periodi
 Embed a finite factor $v$ of length $L$ inside an arbitrary surrounding text $T = x v y$ at start position $s = |x|$. A cut $i \in \{1, \dots, L - 1\}$ inside $v$ becomes cut $t = s + i$ in $T$.
 
 **Lemma 0 (independently-proved).** For every finite word $v$ of length $L$ and every cut $i \in \{1, \dots, L - 1\}$:
-1. For every surrounding text $T = x v y$ over any alphabet, $\rho(x v y, |x| + i) \ge \rho_{\text{free}}(v, i)$, and equality is attained by some $x, y$ over the alphabet of $v$.
-2. If $\rho_{\text{int}}(v, i) < \infty$, then $\rho(x v y, |x| + i) \le \rho_{\text{int}}(v, i)$ for every $x, y$, with equality attained whenever non-matching letters exist outside $v$ (e.g. over any alphabet of size $\ge 2$ when the exterior comparisons can be broken). If $\rho_{\text{int}}(v, i) = \infty$, then $\rho(x v y, |x| + i)$ can exceed any prescribed bound when fresh or mismatching context letters are placed outside $v$.
+1. For every surrounding text $T = x v y$ over any alphabet, $\rho(x v y, |x| + i) \ge \rho_{\text{free}}(v, i)$, and equality is attained by some $x, y$ over the alphabet of $v$ (in particular by empty contexts).
+2. If $\rho_{\text{int}}(v, i) < \infty$, then $\rho(x v y, |x| + i) \le \rho_{\text{int}}(v, i)$ for every $x, y$, with equality attained over every alphabet of size $\ge 2$. If $\rho_{\text{int}}(v, i) = \infty$, then over such an alphabet $\rho(x v y, |x| + i)$ can exceed any prescribed finite bound. Thus the supremum over finite contexts equals $\rho_{\text{int}}$; infinity is not attained by a finite context.
 
 *Proof.* Fix $r \ge 1$. A central square of half-length $r$ centred at $t = |x| + i$ in $T = x v y$ is the conjunction of the $r$ equalities $T[t - r + k] = T[t + k]$ for $0 \le k \le r - 1$. Because $t - r + k < t \le t + k$, the left indices $\{t - r, \dots, t - 1\}$ and right indices $\{t, \dots, t + r - 1\}$ are disjoint, so the $r$ equalities pair $2r$ distinct positions into $r$ independent pairs.
 - If a pair has both endpoints inside $[s, s + L)$, its equality holds iff $v[i - r + k] = v[i + k]$. Hence any $r$ that produces a central square in $x v y$ is also a valid free-boundary central repetition of $v$ at $i$, giving $\rho(x v y, t) \ge \rho_{\text{free}}(v, i)$. Conversely, taking $r^* = \rho_{\text{free}}(v, i)$ and setting any outside endpoint of each of the $r^*$ pairs equal to its partner (or to a fixed letter of $v$ when both lie outside) produces $x, y$ with $\rho(x v y, t) \le r^*$.
-- If $v$ contains a complete interior square $v[i - r, i) = v[i, i + r)$ with $r \le \min(i, L - i)$, that square sits wholly inside $v$ regardless of $x, y$, so $\rho(x v y, t) \le \rho_{\text{int}}(v, i)$. Conversely, any $r < \rho_{\text{int}}(v, i)$ either fails on an interior pair or has at least one outside endpoint, which over a $\ge 2$-letter alphabet can be chosen to differ from its partner. ∎
+- If $v$ contains a complete interior square $v[i - r, i) = v[i, i + r)$ with $r \le \min(i, L - i)$, that square sits wholly inside $v$ regardless of $x, y$, so $\rho(x v y, t) \le \rho_{\text{int}}(v, i)$. Conversely, kill the candidate radii in increasing order up to $\rho_{\text{int}}-1$, or up to any finite bound when it is infinite. If the radius-$r$ window lies wholly inside $v$, it already fails. Otherwise at least one extreme position $i-r$ or $i+r-1$ is outside $v$ and has never appeared at a smaller radius. Assign that position a letter different from the fixed central partner $v[i]$ or $v[i-1]$, respectively. This breaks the radius-$r$ square without changing any earlier obstruction. Fill other exterior positions arbitrarily. This single simultaneous context proves the asserted equality or unboundedness. ∎
 
 Lemma 0 reduces adversarial context-invariance of cut anchors directly to the classical free-boundary local period $\rho_{\text{free}}$ (lower bound: protection against false suppression) and interior squares $\rho_{\text{int}}$ (upper bound: suppression of non-critical cuts).
 
@@ -73,8 +73,8 @@ Let $W = w^{\mathbb{Z}}$ ($n \ge 3$, $M = \max(q, n - q)$) and let $v = W[a, a +
 2. **Exact suppression at margin $M$:** Every cut $i \in [M, L - M]$ with $a + i \not\equiv 0, n - q \pmod n$ satisfies $\rho_{\text{int}}(v, i) \le M < n$, hence $\rho(T, s + i) \le M < n$ in every context.
 3. **Bijective typed classification on $[M, L - M]$:** For every $i \in [M, L - M]$ and every surrounding text $T = x v y$,
    $$\rho(T, s + i) \ge n \iff a + i \equiv 0 \text{ or } n - q \pmod n,$$
-   with adjacent-letter transition $T[s + i - 1, s + i + 1) = 10$ iff $a + i \equiv 0 \pmod n$ (lower Christoffel $0 z 1$) and $01$ iff $a + i \equiv n - q \pmod n$ (upper Christoffel $1 z 0$).
-4. **Clean interior existence:** Whenever $L \ge 3M - 1$, $[M, L - M]$ contains at least one clean context-invariant critical anchor (with density $\le 2/n$, or $1/n$ per type, across the interior). Whenever $L \ge 2M + n - 1$, $[M, L - M]$ contains anchors of both types $10$ and $01$.
+   and, among the selected critical cuts only, adjacent-letter transition $T[s + i - 1, s + i + 1) = 10$ iff $a + i \equiv 0 \pmod n$ (lower Christoffel $0 z 1$) and $01$ iff $a + i \equiv n - q \pmod n$ (upper Christoffel $1 z 0$).
+4. **Clean interior existence:** Whenever $L \ge 3M - 1$, $[M, L - M]$ contains at least one clean context-invariant critical anchor (with limiting density $2/n$, or $1/n$ per type). Whenever $L \ge 2M + n - 1$, $[M, L - M]$ contains anchors of both types $10$ and $01$.
 
 *Proof.*
 (1) Let $c \in \{0, n - q\}$ and consider the symmetric window $v_0 = W[c - M, c + M)$ of length $2M$ centred at cut $M$ (which lies inside $v$ whenever $i \in [M, L - M]$). We show $v_0$ has no free-boundary central repetition of half-length $p \in \{1, \dots, n - 1\}$ at cut $M$:
@@ -94,7 +94,7 @@ Thus $\rho_{\text{free}}(W[c - (M - 1), c + (M - 1)), M - 1) \le M < n$ in all c
 
 (3) Immediate from (1), (2), and #158 T2: $W[0..n) = 0 z 1$ gives $(W[-1], W[0]) = (1, 0)$, and $W[n - q .. 2n - q) = 1 z 0$ gives $(W[n - q - 1], W[n - q]) = (0, 1)$.
 
-(4) The closed interval $[M, L - M]$ contains $L - 2M + 1$ consecutive cuts. Since consecutive critical cuts are at most $M$ apart, $L - 2M + 1 \ge M \iff L \ge 3M - 1$ guarantees at least one critical cut in $[M, L - M]$. Since every $n$ consecutive cuts contain both residues $0$ and $n - q \pmod n$, $L - 2M + 1 \ge n \iff L \ge 2M + n - 1$ guarantees both types. ∎
+(4) The closed interval $[M, L - M]$ contains $L - 2M + 1$ consecutive cuts. On any $K$ consecutive cuts, each residue class appears either $\lfloor K/n\rfloor$ or $\lceil K/n\rceil$ times, accounting for finite endpoint rounding. Since consecutive critical cuts are at most $M$ apart, $L - 2M + 1 \ge M \iff L \ge 3M - 1$ guarantees at least one critical cut in $[M, L - M]$. Since every $n$ consecutive cuts contain both residues $0$ and $n - q \pmod n$, $L - 2M + 1 \ge n \iff L \ge 2M + n - 1$ guarantees both types. ∎
 
 **Remark (general 2-critical protection).** The proof of Case 1 and Case 2 of Theorem 2(1) uses only that $W = r^{\mathbb{Z}}$ has exactly two critical residues $c_0, c_1 \pmod n$ with larger cyclic gap $M_{\text{gap}} = \max((c_1 - c_0) \bmod n, (c_0 - c_1) \bmod n)$. Therefore symmetric margin $M_{\text{gap}}$ protects both critical cuts for *every* 2-critical periodic word over any alphabet (confirmed on all 384 binary 2-critical classes for $4 \le n \le 14$ in K6). What is special to Christoffel words is that $M_{\text{gap}} = \max(q, n - q)$ is determined from $(n, h)$ alone, simultaneously bounds all non-critical local periods, and is sharp at $M - 1$.
 
@@ -127,7 +127,28 @@ For (3): $F_{m+2} - 2 = F_{m+1} + F_m - 2 = (2 F_{m-1} + F_{m-2}) + F_m - 2 = 2 
 
 ## 4. Exact constructions for misaligned copies (Theorem 4)
 
-The constructions use **no grammar or phrase boundaries**. What they actually need is only local period data (Construction A) or maximal Christoffel-conjugate runs and their rotation parameters $(n, h, q, c_0)$ (Construction B).
+The constructions use **no grammar or phrase boundaries**. What they actually need is only local period data (Construction A) or maximal Christoffel-conjugate periodic intervals and their rotation parameters $(n, h, q, c_0)$ (Construction B).
+
+**Input and discovery contract.** Construction A requires the text and a supplied
+integer scale $n$; it does not infer the relevant period. It computes cuts rather
+than assuming a critical cut or an earlier occurrence. Construction B requires
+only the text, and explicitly enumerates and checks its periodic intervals,
+roots and rotations to obtain $(n,h,q,c_0)$. Neither construction needs a parse,
+an occurrence pair, a known core, or its endpoints as algorithm input. The core
+and internal-break hypotheses are conditions for the completeness proof, not
+inputs available to the search. The baseline global search pairs all eligible
+anchors and returns maximal equal intervals; a query may restrict later cuts to
+a supplied region. Many candidate pairs can remain, and no efficient index,
+unique earlier occurrence, or subquadratic search bound is claimed.
+
+Here a **maximal period-$n$ interval** is a factor with least period $n$ that
+cannot be extended left or right by one letter while preserving period $n$.
+Its required length is $n+M-1$, which may be less than $2n$. A conventional
+*run* additionally requires length at least $2n$; a standard run enumerator
+alone is therefore insufficient for Construction B at the advertised threshold.
+The preserved `check.py` calls these intervals `maximal_christoffel_runs` but
+implements the shorter threshold explicitly. The independent `review_check.py`
+uses `intervals` and accepts no supplied copy coordinates.
 
 ### Construction A (scale-$n$ local-period anchor-and-extend)
 
@@ -135,22 +156,22 @@ The constructions use **no grammar or phrase boundaries**. What they actually ne
 - **Index:** Scan cuts $t \in \{1, \dots, N - 1\}$; emit $(t, \tau)$ with $\tau = (T[t - 1], T[t])$ whenever $\rho(T, t) \ge n$ (tested up to half-length $n - 1$). Group emitted anchors by type $\tau \in \{(1, 0), (0, 1)\}$.
 - **Query / locate:** For each anchor $(t_2, \tau)$ in the current region and each earlier anchor $(t_1, \tau)$ of the same type ($t_1 < t_2$), compute $L_- = \text{LCE}_{\leftarrow}(T, t_1, t_2)$ and $L_+ = \text{LCE}_{\rightarrow}(T, t_1, t_2)$, returning the exact copy $T[t_1 - L_-, t_1 + L_+) = T[t_2 - L_-, t_2 + L_+)$.
 
-### Construction B (parameter-free maximal-run Christoffel extractor)
+### Construction B (parameter-free maximal-periodic-interval Christoffel extractor)
 
 - **Input:** Text $T[0, N)$.
-- **Index:** Extract every maximal run $R = T[\ell, r)$ of least period $n \ge 3$ whose root $r_0 = R[0..n)$ is conjugate to a lower Christoffel word $w_{h, n}$ (checked from $h = |r_0|_1$, $\gcd(h, n) = 1$, $q = h^{-1} \bmod n$, and the rotation offset $c_0 \in [\ell, \ell + n)$ where $R$ starts $0 z 1$) and whose length satisfies $r - \ell \ge n + M - 1$ ($M = \max(q, n - q)$). For each such run, compute its critical cuts strictly inside $(\ell, r)$ directly from the rotation formula:
+- **Index:** Extract every maximal periodic interval $R = T[\ell, r)$ of least period $n \ge 3$ whose root $r_0 = R[0..n)$ is conjugate to a lower Christoffel word $w_{h, n}$ (checked from $h = |r_0|_1$, $\gcd(h, n) = 1$, $q = h^{-1} \bmod n$, and the rotation offset $c_0 \in [\ell, \ell + n)$ where the periodic extension of $R$ starts $0 z 1$) and whose length satisfies $r - \ell \ge n + M - 1$ ($M = \max(q, n - q)$). For each such interval, compute its critical cuts strictly inside $(\ell, r)$ directly from the rotation formula:
   $$C_{10}(R) = \{t \in (\ell, r) : t \equiv c_0 \pmod n\}, \qquad C_{01}(R) = \{t \in (\ell, r) : t \equiv c_0 + n - q \pmod n\}.$$
-  Index each run under signature $(n, h)$ by its **boundary-pinned** critical cuts: $\min C_\tau(R)$ and $\max C_\tau(R)$ for $\tau \in \{10, 01\}$ (at most $4$ cuts per run, independent of run exponent!).
-- **Query / locate:** Pair runs $R_1, R_2$ of identical signature $(n, h)$ on their corresponding pinned cuts ($\min C_\tau(R_1) \leftrightarrow \min C_\tau(R_2)$ and $\max C_\tau(R_1) \leftrightarrow \max C_\tau(R_2)$) and extend via $(\text{LCE}_{\leftarrow}, \text{LCE}_{\rightarrow})$.
+  Index each interval under signature $(n, h)$ by its **boundary-pinned** critical cuts: $\min C_\tau(R)$ and $\max C_\tau(R)$ for $\tau \in \{10, 01\}$ (at most $4$ cuts per interval, independent of its length).
+- **Query / locate:** Pair intervals $R_1, R_2$ of identical signature $(n, h)$ on their corresponding pinned cuts ($\min C_\tau(R_1) \leftrightarrow \min C_\tau(R_2)$ and $\max C_\tau(R_1) \leftrightarrow \max C_\tau(R_2)$) and extend via $(\text{LCE}_{\leftarrow}, \text{LCE}_{\rightarrow})$.
 
 ### Theorem 4: soundness, completeness and run-boundary disambiguation (independently-proved; checked K3, K5)
 
 Let $u = T[i_1, i_1 + L) = T[i_2, i_2 + L)$ ($i_1 < i_2$) be any repeated factor of $T$, regardless of how any grammar or phrase parse cuts $[i_1, i_1 + L)$ and $[i_2, i_2 + L)$. Suppose $u$ contains a Christoffel-periodic core $v = T[i_1 + \delta, i_1 + \delta + |v|) = W[a, a + |v|)$ of period $n \ge 3$ and length $|v| \ge n + M - 1$.
-1. **Construction A completeness and sparsity:** By Theorem 1, $v$ contains a cut $i^* \in (0, |v|)$ with $\rho_{\text{free}}(v, i^*) = n$, so both $(i_1 + \delta + i^*, \tau)$ and $(i_2 + \delta + i^*, \tau)$ appear in $\mathcal{A}_n^{\text{type}}(T)$ with the same transition type $\tau \in \{10, 01\}$. Extending from this pair recovers a copy containing $[i_1, i_1 + L) = [i_2, i_2 + L)$ exactly. When $|v| \ge 3M - 1$, Theorem 2 guarantees zero non-critical anchors inside $[\delta + M, \delta + |v| - M]$, so interior anchor density is at most $2/n$ ($1/n$ per type).
-2. **Construction B run-boundary disambiguation (Corollary 4b):** Let $R_1 = T[\ell_1, r_1)$ and $R_2 = T[\ell_2, r_2)$ be the maximal period-$n$ runs in $T$ extending the core $v$ at $i_1 + \delta$ and $i_2 + \delta$. Both have signature $(n, h)$ and length $\ge |v| \ge n + M - 1$.
-   - If the period-$n$ run terminates on the left strictly inside $u$ (i.e. $i_1 < \ell_1$ and $i_2 < \ell_2$, so $\ell_2 - \ell_1 = i_2 - i_1$), then $\min C_\tau(R_2) - \min C_\tau(R_1) = i_2 - i_1$, giving a **1-to-1** match with zero $\bmod n$ shift ambiguity!
-   - Symmetrically, if the run terminates on the right strictly inside $u$ ($r_1 < i_1 + L$ and $r_2 < i_2 + L$), then $\max C_\tau(R_2) - \max C_\tau(R_1) = i_2 - i_1$, again 1-to-1!
-   - If neither endpoint lies strictly inside $u$ (so $R_1$ extends past both ends of $[i_1, i_1 + L)$ and $R_2$ extends past both ends of $[i_2, i_2 + L)$), then $u$ itself is wholly $n$-periodic of length $\ge n + M - 1$, so $u$ already has a periodic copy at distance $n$ (and any aligned pair in $C_\tau(R_1) \times C_\tau(R_2)$ gives offset $\equiv i_2 - i_1 \pmod n$).
+1. **Construction A completeness and sparsity:** By Theorem 1, $v$ contains a cut $i^* \in (0, |v|)$ with $\rho_{\text{free}}(v, i^*) = n$, so both $(i_1 + \delta + i^*, \tau)$ and $(i_2 + \delta + i^*, \tau)$ appear in $\mathcal{A}_n^{\text{type}}(T)$ with the same transition type $\tau \in \{10, 01\}$. Extending from this pair recovers a copy containing $[i_1, i_1 + L) = [i_2, i_2 + L)$ exactly. When $|v| \ge 3M - 1$, Theorem 2 guarantees zero non-critical anchors inside $[\delta + M, \delta + |v| - M]$, so its anchors are exactly the two critical residue classes. In an interval of $K$ consecutive eligible cuts, each type occurs between $\lfloor K/n\rfloor$ and $\lceil K/n\rceil$ times. Density $2/n$ ($1/n$ per type) is a limiting or full-period-block statement, not a bound for every finite interval.
+2. **Construction B internal-boundary disambiguation (Corollary 4b):** Let $R_1 = T[\ell_1, r_1)$ and $R_2 = T[\ell_2, r_2)$ be the maximal period-$n$ periodic intervals in $T$ extending the core $v$ at $i_1 + \delta$ and $i_2 + \delta$. Both have signature $(n, h)$ and length $\ge |v| \ge n + M - 1$.
+   - If the period-$n$ interval terminates on the left strictly inside $u$ (i.e. $i_1 < \ell_1$ and $i_2 < \ell_2$, so $\ell_2 - \ell_1 = i_2 - i_1$), then $\min C_\tau(R_2) - \min C_\tau(R_1) = i_2 - i_1$, fixing the displacement for this corresponding interval pair, with zero $\bmod n$ shift ambiguity (not a globally unique match)!
+   - Symmetrically, if the interval terminates on the right strictly inside $u$ ($r_1 < i_1 + L$ and $r_2 < i_2 + L$), then $\max C_\tau(R_2) - \max C_\tau(R_1) = i_2 - i_1$, again fixing this corresponding pair's displacement!
+   - If neither endpoint lies strictly inside $u$, then $u$ is wholly $n$-periodic. This guarantees only the internal equality $u[0,L-n)=u[n,L)$, not another full length-$L$ occurrence at distance $n$. The pinned-cut search remains sound, but no completeness for this particular occurrence pair is asserted without an internal endpoint. Same-type critical pairs have offset congruent to $i_2-i_1$ modulo $n$, which alone does not recover that displacement.
 
 *Proof.* (1) follows directly from Theorems 1 and 2 and the fact that $T[i_1, i_1 + L) = T[i_2, i_2 + L)$ forces $L_- \ge \delta + i^*$ and $L_+ \ge L - (\delta + i^*)$. (2) Because $R_1$ and $R_2$ both contain $v$ of length $\ge n + M - 1$, Theorem 1 ensures both have least period $n$ and Christoffel signature $(n, h)$. Since $u$ agrees at $i_1$ and $i_2$, if $T[\ell_1 - 1] \neq T[\ell_1 - 1 + n]$ occurs inside $u$ (i.e. $\ell_1 > i_1$), the exact same left mismatch occurs at $\ell_2 = \ell_1 + (i_2 - i_1) > i_2$, so $\ell_2 - \ell_1 = i_2 - i_1$, and the congruence class of $C_\tau$ shifts identically, making $\min C_\tau(R_2) = \min C_\tau(R_1) + (i_2 - i_1)$. The right-endpoint case is symmetric. ∎
 
@@ -179,7 +200,7 @@ where $T[0, 15) = T[15, 30)$ is an exact 15-letter copy containing $u$ at $i_1 =
 
 In the Fibonacci word $f = \texttt{0100101001001}\dots$, the factor `11` never occurs. Form the 106-letter binary text $T = f[0, 53) \cdot \texttt{11} \cdot f[2, 53)$, containing the 51-letter repeated factor $f[2, 53) = T[2, 53) = T[55, 106)$ (and maximal 52-letter copy $T[1, 53) = T[54, 106)$ including the preceding `1`).
 - **Whole-phrase $s$-factorisation (#159 Observation 5 & Theorem 10):** Before synchronisation at $B(10) = 53$, $f[0, 53)$ cuts at `[0, 1), [1, 2), [2, 3), [3, 6), [6, 11), [11, 19), [19, 32), [32, 53)` while $T^2 f[0, 51) = f[2, 53)$ cuts (in $f$-coordinates) at `[2, 3), [3, 4), [4, 5), [5, 8), [8, 14), [14, 24), [24, 53)` — **zero aligned multi-letter phrases** and **zero shared interior boundaries $> 3$** (`{6, 11, 19, 32}` vs `{4, 5, 8, 14, 24}`).
-- **Critical-cut localisation via Theorem 3:** By Theorem 3, the period-$8$ prefix run $f[0, 19)$ ($M = 5$) has critical cuts at $7 \pmod 8$ (`1|0`) and $4 \pmod 8$ (`0|1`), and the period-$13$ prefix run $f[0, 32)$ ($M = 8$) has critical cuts at $12 \pmod{13}$ (`0|1`) and $7 \pmod{13}$ (`1|0`). Inside $T$, Construction A at $n = 8$ matches $(7, 60)$ and $(12, 65)$, Construction A at $n = 13$ matches $(12, 65)$ and $(20, 73)$, and Construction B pairs the maximal Christoffel runs of periods $3, 5, 8, 13, 21$ — every matched pair recovers the full 52-letter copy $T[1, 53) = T[54, 106)$ containing $f[2, 53)$.
+- **Critical-cut localisation via Theorem 3:** By Theorem 3, the period-$8$ prefix run $f[0, 19)$ ($M = 5$) has critical cuts at $7 \pmod 8$ (`1|0`) and $4 \pmod 8$ (`0|1`), and the period-$13$ prefix run $f[0, 32)$ ($M = 8$) has critical cuts at $12 \pmod{13}$ (`0|1`) and $7 \pmod{13}$ (`1|0`). Inside $T$, Construction A at $n = 8$ matches $(7, 60)$ and $(12, 65)$, Construction A at $n = 13$ matches $(12, 65)$ and $(20, 73)$, and Construction B pairs the maximal Christoffel periodic intervals of periods $3, 5, 8, 13, 21$ — the 75 target-covering pairs reported by K5 recover the full 52-letter copy $T[1, 53) = T[54, 106)$ containing $f[2, 53)$.
 
 ---
 
@@ -195,7 +216,7 @@ Each hypothesis of Theorems 1–4 is necessary; dropping any one produces an exp
    - *Unique typing (proved by pigeonhole):* Every critical cut must sit at a letter transition ($0|1$ or $1|0$, since $0|0$ and $1|1$ have $\rho = 1$). Over a binary alphabet there are only two transition types, so **every** periodic word with $\ge 3$ critical residues must assign the same transition type to at least two distinct critical residues mod $n$, creating spurious cross-residue matches within one period (confirmed on all 2 149 multi-critical binary Lyndon classes for $4 \le n \le 14$).
    - *$M_{\text{gap}}$-margin protection breakdown:* Already at $n = 6$, $r = \texttt{001011}$ has 3 critical residues $\{0, 2, 4\}$ with transitions $(10, 01, 01)$ and $M_{\text{gap}} = 2$, yet **every** critical cut requires symmetric protection margin $4 = 2 M_{\text{gap}}$ (`r_prots = [4, 4, 4]`). At $n = 8$, $r = \texttt{00001011}$ has $M_{\text{gap}} = 4$ and **asymmetric** protection margins `[4, 4, 6]`, while $r = \texttt{00101101}$ has 4 critical cuts $\{0, 2, 4, 6\}$ (density $1/2$, duplicating both `10` and `01`). Across all 2 149 multi-critical binary Lyndon classes for $4 \le n \le 14$, 2 125 (`98.9%`) violate $r_{\text{prot}} \le M_{\text{gap}}$.
 4. **Larger alphabets (ternary standard episturmian and all-distinct roots) lose sparsification:** Over $|\Sigma| \ge 3$, the shortest ternary standard episturmian root $r = \texttt{0102}$ ($n = 4$, from #158 O5) has **all 4 cuts critical** ($\rho(W, i) = 4$ for $i = 0, 1, 2, 3$: density $1$). More generally, for every $k \ge 3$, the all-distinct root $r = 0\,1\cdots(k-1)$ has every cut critical ($\rho(W, i) = k$, since no letter repeats within distance $< k$).
-5. **Aperiodic / square-free regions:** On any square-free word (witnessed by a length-200 Thue-Morse gap-coded ternary square-free word), no interior cut has a square of any half-length $r \ge 1$. Consequently Construction A at scale $n = 5$ marks **every** interior cut (`191/191`, density $1.0$, zero sparsification), whereas Construction B finds **0** periodic runs (complete blindness).
+5. **Aperiodic / square-free regions:** On any square-free word (witnessed by a length-200 Thue-Morse gap-coded ternary square-free word), no interior cut has a square of any half-length $r \ge 1$. Consequently the raw local-period threshold detector of Construction A, before restricting to binary transition types, at scale $n = 5$ marks **every** cut at distance at least $n$ from both text ends (`191/191`, density $1.0$, zero sparsification), whereas Construction B finds **0** periodic runs (complete blindness).
 
 ---
 
@@ -210,6 +231,40 @@ All checks were frozen in [LOG.md](../../research/factorisation-and-periodicity/
 - **K6:** Off-family failure witnesses (below-threshold $w_{2,5}$, all primitive binary Lyndon classes $4 \le n \le 14$, ternary `0102`, $k = 3..8$, len-200 square-free word), 0 failures.
 
 **Not done / open:**
-- No second reader yet.
+- The original claims were independently read on 2026-12-10; corrections and the precise review scope are recorded below.
 - Exact characterisation of the non-Christoffel 2-critical binary classes (e.g. whether $\max_{i \text{ non-crit}} \rho(W, i) \le M_{\text{gap}}$ holds for all 2-critical binary periodic words, observed on all 494 classes up to $n = 15$ during pre-freeze exploration, remains unproved beyond the Christoffel family).
 - Direct construction from the Fibonacci shift $A$-chain / $B$-chain copy boundaries of #159 Theorem 10 without Christoffel run extraction is left open for separate investigation.
+
+
+## Independent review and corrected scope (2026-12-10)
+
+Reviewed PR #171 at `8a9587ef7726f8276099454412baf44e3e74b257`, including
+all written proofs and the used #158 rotation identities and standard-pair
+lemma. Theorems 1–3 and the general two-critical protection argument check
+out against those dependencies. The original suite was rerun unchanged with
+`TOTAL_FAILURES=0` (`review-original-suite.out`). Those checks are computational
+confirmation, not proofs of universal claims.
+
+The review supplies the simultaneous-extension argument in Lemma 0 (the original
+proof chose mismatches separately), replaces `max = infinity` over finite
+contexts by a supremum, corrects the finite-window density bound, and makes
+Construction B's interval convention and internal-endpoint completeness
+hypothesis explicit. For instance `0010100` has least period 5 and length 7,
+meeting $n+M-1$ for $(n,h,q,M)=(5,2,3,3)$, but is not a conventional run.
+In `0010100#0010100` there is no full length-7 copy at distance 5 despite the
+periodicity of each occurrence. The unconditional fallback formerly asserted
+in Theorem 4(2) is withdrawn. Construction A still has its completeness guarantee
+at the supplied scale without an internal break.
+
+Independent `review_check.py` verifies simultaneous contexts on 3,076 word/cut
+pairs, 262,560 finite per-type counts, and the examples just given. Its locators
+receive only `T` (B) or `T, n` (A) and find the 15-letter copy at starts 0 and 15
+in Example 1; the producer's `target_span` functions instead filter candidate
+results to score a known test occurrence. In Example 1 the six eligible cuts
+5 through 10 contain three anchors: $3/6 > 2/5$, disproving the former literal
+finite-density bound but agreeing with the corrected floor/ceiling count.
+
+The off-family enumerations retain computational standing at their stated bounds;
+no classification beyond those bounds or new efficient-search claim is added.
+The original log, findings and delta are preserved as historical evidence; this
+section and the appended review receipt supersede their overbroad clauses.

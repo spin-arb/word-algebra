@@ -80,3 +80,52 @@ Note on `check.py` runtime fixes (no change to any frozen mathematical check or 
 
 Complete proofs of Lemma 0 and Theorems 1-5 are written in `library/constructions/christoffel-critical-cut-copy-localisation.md`.
 
+
+## Independent review plan (2026-12-10, before new checks)
+
+Review pin: PR #171 at `8a9587ef7726f8276099454412baf44e3e74b257`;
+review session `cad2d69d43ac`. Budget: 60 minutes, local exact computations
+and proof reading, no external literature or new performance claim. Read the
+full construction and its written dependencies #158 T1-T3, #159 standard-word
+identities, and the Critical Factorisation Theorem. Re-run the frozen suite
+unchanged. Independently check the advertised finite-window count, the meaning
+of a maximal run, and the quantified context-extremal lemma; verify example
+coordinates from letters. Accept universal statements only with a complete
+argument. Retain original frozen rules/results and append corrections; a
+bounded enumeration is evidence only. Distinguish supplied scale from inferred
+run period and from a supplied pair of copy positions. Any detected gap must be
+proved, narrowed or explicitly left unknown before integration.
+
+## Independent review outcome (2026-12-10)
+
+The original suite reran unchanged: `review-original-suite.out`,
+`TOTAL_FAILURES=0`. Proof reading accepts Theorems 1–3 and the general
+2-critical protection argument on their stated dependencies. In Lemma 0 the
+simultaneous exterior assignments are now justified by increasing-radius
+extreme positions; infinity is a supremum over finite contexts. Review checks
+cover 3,076 binary word/cut pairs (lengths 2–8; finite interior period or radius
+10) and 262,560 finite residue-count cases (periods 3–25).
+
+Corrections superseding the corresponding original H2/H4 and findings clauses:
+- Finite per-type counts lie between floor(K/n) and ceil(K/n). Literal density
+  <=2/n is false on Example 1's six eligible cuts (three anchors, 3/6>2/5).
+- Construction B enumerates maximal periodic intervals, not only conventional
+  exponent-at-least-two runs. Its original executable already used the shorter
+  n+M-1 threshold; `0010100` has least period 5 and length 7.
+- B's completeness requires an interval endpoint strictly inside the repeated
+  factor. Without one, n-periodicity gives only the length L-n internal overlap;
+  the old full-copy-at-distance-n fallback is false (`0010100#0010100`).
+- A takes T and the supplied scale n, then discovers its cuts and earlier-copy
+  candidates. B takes only T and computes period/root/rotation data by explicit
+  enumeration. Neither needs the tested occurrence pair as an algorithm input.
+  New independent `review_check.py` accepts no `target_span` in either locator
+  and recovers starts 0 and 15, length 15, from Example 1. Original target-span
+  helpers are test scorers, not evidence of a parameter-free search API.
+- Typing's uniqueness is within one known Christoffel period and corresponding
+  interval pair; many global candidates remain. The raw square-free threshold
+  density is separate from subsequent binary transition filtering.
+
+`review-check.out` records all independent checks passing. Original check.py,
+outputs, frozen rules, findings rows and producer delta remain unchanged. The
+construction and appended review findings supersede their overbroad statements.
+No performance or source-novelty claim; no live claims or #55 were reviewed.
