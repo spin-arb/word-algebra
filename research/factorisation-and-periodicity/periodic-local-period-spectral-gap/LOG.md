@@ -107,3 +107,60 @@
   - **K6 & K6b:** `failures=0`, `K6b_failures=0` (O1 `4..60`, O2 binary collision at $n=6$ `001011`, ternary all-critical `0102`/`010212`/`01021012`, O3 square-free density `1.0`, K6b Thue-Morse exact odd-cut theorem for $r=2..128$ and all even cuts).
   - **K7:** `failures=0`, `mutant_failures=(174, 336, 912)`.
 
+
+## Independent review, 2026-12-10: frozen follow-up rule
+
+Reviewed input head: `3ae04a2521f3107b60b1e364a192bc5af58751a5` (PR #169).
+The existing investigation was reacquired through the programme handoff path;
+`take-review --recover` could not find a standalone claim card on master.
+The original K1–K7/K6b script was rerun unchanged and reported
+`TOTAL_FAILURES=0`. No prior verdict is superseded.
+
+Follow-up question: do the written proofs justify their universal statements,
+and what data turns the anchor consistency theorem into a copy finder?
+Review scope: Theorems 1–5, their cited #158 rotation/critical-cut arguments,
+and Examples A–B. Finite budget: one proof reading plus one independent stdlib
+checker (at most 20 minutes of further work, at most 30 seconds execution).
+Acceptance rule, frozen before the new checker: independently enumerate primitive
+binary roots through length 10 and ternary roots through length 6; verify the
+half-period gap and critical extraction at the universal dyadic radius; implement
+raw-text anchor-pair enumeration without supplied occurrences, offset, period or
+phase; recover Example A's maximal duplicate; check the wrong-scale triple
+`000101` as a counterexample to unconditional parameter inference. Preserve any
+failure. Clarifications must retain the original evidence and distinguish a
+finder, a conditional anchor theorem, and parameter recovery under a promise.
+
+Post-check scope clarification: inspection of frozen K5 shows Example A requested
+s-factorisation evidence as well as a codebook parse, while its implementation
+only checks the codebook parse. A single direct s-parse of the already fixed
+38-letter text will record the missing counts, under K5's original "or exact
+count reported" clause; no search for a replacement example and no relaxed rule.
+
+## Independent review verdict, 2026-12-10
+
+Theorems 1–5 pass second reading, with finite-density and input-contract
+qualifications appended to the law. The Euclidean descent uses only the periodic
+square equality; its two remainder cases and even half-period exclusion are
+valid. The floor identities in Theorem 2 respect both one-letter factors.
+Theorem 3's lower bound correctly transfers a hypothetical short square to the
+critical cut of the shorter Christoffel factor. Theorem 4's two thresholds count
+integer cuts, with the inclusive endpoint accounting for the minus one. Its
+parameter inference is conditional on the Christoffel/interiority/scale promise.
+Theorem 5's finite boundary example and Thue–Morse parity argument are valid,
+assuming classical overlap-freeness for the latter.
+
+The appendix provides an explicit exhaustive finder, instead of treating the
+known-offset equality in Theorem 4(3) as a search algorithm. The independent
+checker reports `REVIEW_FAILURES=0`: 3,002 roots, 23,530 cuts, every rotation's
+critical extraction, 62 valid maximal duplicate outputs on Example A including
+(2,18,21,37), and the wrong-scale triple counterexample. No input intervals,
+period, phase or offset are passed to its finder.
+
+Original-budget discrepancy retained: the original under-15-second target was
+missed by the recorded 17.4-second CPU/36.2-second wall run. Original K5 omitted
+s-parsing Example A; direct calculation supplies the missing boundary evidence
+without changing the example or accepting a different rule. Full s-parse:
+(0,1), (1,2), (2,4), (4,7), (7,9), (9,14), (14,18), (18,21), (21,37), (37,38).
+Relative interior boundaries are {2,5,7,12} and {}, hence zero shared interior
+boundaries and zero aligned whole phrases. The law now explicitly distinguishes
+this from inability of the s-parser to find the copy.

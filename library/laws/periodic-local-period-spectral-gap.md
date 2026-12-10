@@ -224,3 +224,86 @@ Although Theorem 1 and Theorem 4(2) still extract $C(W)$ at dyadic $r^*$ for eve
   - Characterising the exact set of all cuts attaining $\rho(W, i) = m$ in $w_{h,n}^{\mathbb{Z}}$ beyond the reflection pair $\{q, (n - 2q) \bmod n\}$ (in small examples, cuts $q$ and $n - 2q$ are often the only ones, or joined by periodic translates inside long runs).
   - Exact asymptotic anchor density of $\mathcal{A}_{2^k}(f)$ on the Fibonacci word $f$ and general Sturmian words $c$ as $k \to \infty$ (scaling as $O(1/2^k)$ along Fibonacci convergent periods $F_m$, contrasting sharply with Thue-Morse's constant $1/2$).
   - Sharp upper bound on $|C(W)|/n$ for primitive binary periodic words $W = r^{\mathbb{Z}}$ ($n \ge 4$): K6 observed $\max |C(W)| \le \lfloor n/2 \rfloor$ for $4 \le n \le 15$ (with exact values $4$ at $n = 10$ and $6$ at $n = 14$), not proved here.
+
+## Independent review and executable input contract (2026-12-10)
+
+This receipt updates the historical "no second reader" notices above. The second
+reading of input head `3ae04a2521f3107b60b1e364a192bc5af58751a5` accepts the
+arguments of Theorems 1–5 with the qualifications below. The existing finite
+checks were reproduced unchanged. An independent checker,
+`research/factorisation-and-periodicity/periodic-local-period-spectral-gap/review_check.py`,
+checks 3,002 primitive roots and 23,530 cuts (all binary roots of lengths 2–10
+and ternary roots of lengths 2–6), extraction for every rotation at the universal
+dyadic radius, and the raw-text copy example; `review_check.out` records zero
+failures. Enumeration is supporting evidence, not the universal proof.
+
+### Finding a copy versus extending an already matched pair
+
+Theorem 4(1)–(3) is first a **conditional consistency and coverage theorem**:
+its proof names two equal occurrences, and its displayed equation
+`c1 = c2 - (p2 - p1)` uses their offset. That equation alone does not find an
+unknown occurrence. The following exhaustive construction supplies the missing
+search step and requires only a finite text with exact letter access/equality:
+
+1. For every dyadic radius `r` with `2r <= |T|`, compute `A_r(T)` from the letters.
+2. Group anchors by their **entire exact** length-`2r` centred window. Enumerate
+   every distinct pair `a < b` in each group, including overlapping pairs.
+3. Extend left and right by direct letter comparisons (or exact LCE queries).
+   If the extensions have lengths `ell` and `d`, output the equal intervals
+   `[a-ell,a+d)` and `[b-ell,b+d)`. Deduplicate identical outputs if desired.
+
+No occurrence, period, cut, run, grammar, phrase boundary, or hash collision
+assumption is supplied. Every output is a verified maximal equal pair. For each
+copy satisfying Theorem 4's periodic hypothesis and length bound at an available
+dyadic operating radius, the theorem supplies an interior anchor pair with equal
+windows; step 2 enumerates it and step 3 returns a maximal extension containing
+that copy. The output need not recover the original, arbitrarily chosen endpoints
+of a non-maximal copy. An optional minimum output length is just a reporting
+filter. This construction proves completeness in the stated class, not an
+indexing speedup: there can be quadratically many anchor pairs at a scale, and
+this reference implementation materialises windows and uses direct comparisons.
+
+For Example A the input is just
+`10001001010010010111100100101001001010`. At radius 4, anchors 7 and 26 have the
+same window `01001010`; enumerating that bucket finds their offset 19 without
+being told it. Left extension is 5 and right extension is 11, so the output is
+`[2,18) = [21,37)`, the word `0010010100100101`. The checker finds this among 62
+maximal duplicate pairs over all dyadic scales. The parameters `n=8, q=3, m=3`
+explain its guarantee (`L=16 >= 12`); they are not inputs to the search.
+
+### What the three-anchor reconstruction assumes
+
+Theorem 4(4) requires a promise that all three anchors lie in the interior of
+one Christoffel-periodic factor, are consecutive there, and were extracted at
+one radius in its operating window. The letters use the fixed alphabet order
+`0 < 1`. Under those hypotheses the triple determines `(n,q,h)`. It is not an
+unconditional certificate that three arbitrary text anchors are critical cuts,
+or that the chosen scale is valid. The length bound guarantees a triple for
+every phase; a particular phase can contain one in a shorter factor.
+
+For example, in `T = (000101)^4`, radius 1 gives consecutive anchors 3, 4, 5
+with bits `1,0,1`. Applying the gap formula without its premises would infer
+`n=2`, although this text's primitive root has length 6 and its non-critical
+maximum is 2: radius 1 is outside `[2,5]`. This counterexample does not contradict
+Theorem 4(4); it identifies the missing promise in an attempted blind decoder.
+
+### Evidence and boundary qualifications
+
+- Example A's original K5 implementation checked the greedy codebook parse only.
+  Direct s-factorisation gives intervals `(0,1), (1,2), (2,4), (4,7), (7,9),
+  `(9,14), (14,18), (18,21), (21,37), (37,38)`. Its two occurrence interiors have
+  relative boundaries `{2,5,7,12}` and `{}`. Thus they also have zero shared
+  interior s-boundaries and zero aligned whole s-phrases. The second occurrence
+  is itself a single s-phrase; absence of whole-token alignment is not absence
+  of a copy known to the s-parser.
+- In Theorem 5(O3), the exact finite statement is "all odd cuts in the eligible
+  interval." Density `1/2` is the limiting density (or has an endpoint error of
+  at most one cut in a finite interval), not always an exact finite ratio. For
+  example the recorded length-4096, radius-2 count is `2046/4093`.
+- The record's original under-15-second execution budget was not achieved by
+  its recorded run (17.4 seconds CPU, 36.2 seconds wall). Its zero failure counts
+  remain valid computational evidence; they do not erase that budget miss.
+- The Thue–Morse proof continues to assume the classical overlap-free property;
+  this review does not claim to prove that source premise or a new literature
+  priority result. Example B's specific s-boundary formulas remain conditional
+  on the cited `sturmian-copy-factorisations` Theorem 10.
