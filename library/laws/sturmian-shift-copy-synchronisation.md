@@ -2,9 +2,9 @@
 id = "law.sturmian-shift-copy-synchronisation"
 kind = "law"
 notation = "Binary alphabet {a, b} for Sturmian words; arbitrary finite alphabet Sigma for Theorem 5. Standard sequence s_{-1} = b, s_0 = a, s_n = s_{n-1}^{d_n} s_{n-2} (d_n >= 1); characteristic Sturmian word c = lim s_n; p_n = |s_n|; i_n = p_n + p_{n-1} - 2 (n >= 1); Phi_n = c[i_n, i_{n+1}) of length d_{n+1} p_n; Fibonacci word f has d_n = 1 and B(m) = F_m - 2 = i_{m-3}. T is the shift; positions of u = T^k c are written in c-coordinates (u[x] sits at X = x + k). Extended window W~_m = [k + p_m, p_{m+1} - 2] (m >= 2). A maximal run (a, b, p) of w has b - a >= 2p, least period p, and breaks at a - 1 (when a >= 1) and b (when b <= |w| - 1)."
-standing = "independently-proved (Theorems 1, 2, 3, 4, 5 and the boundary-bleeding and square-free parts of Theorem 6; complete self-contained proofs below using only definitions and already-proved lemmas of law.sturmian-copy-factorisations and law.fine-wilf; no second reader yet); computational-evidence (K1-K5, K7, K9, K10 in research/word-structures/sturmian-shift-copy-synchronisation/ with 0 failures on all proved clauses; K3's original non-overlapping sub-clause was refuted on 269 cases and replaced by Theorem 4, verified by K10 with 0 unaccounted cases across 1,025 pairs; Thue-Morse and Tribonacci shift behaviours in Theorem 6 are computational evidence only on finite prefixes)"
+standing = "independently-proved (Theorems 1, 2, 3, 4, 5 and the boundary-bleeding and square-free parts of Theorem 6; complete self-contained proofs below using only definitions and already-proved lemmas of law.sturmian-copy-factorisations and law.fine-wilf; second-read 2026-12-10: Theorems 1–5 re-derived against the pinned dependencies; a false global-run claim in the surrounding duality discussion was removed, and the run-locator input contract clarified; see the review receipt below); computational-evidence (K1-K5, K7, K9, K10 in research/word-structures/sturmian-shift-copy-synchronisation/ with 0 failures on all proved clauses; K3's original non-overlapping sub-clause was refuted on 269 cases and replaced by Theorem 4, verified by K10 with 0 unaccounted cases across 1,025 pairs; Thue-Morse and Tribonacci shift behaviours in Theorem 6 are computational evidence only on finite prefixes)"
 statement = "(1) General Lemma P' and P: for every characteristic Sturmian word c(d_1, d_2, ...) and n >= 1, the least period of c[0, N) is p_n for all i_n < N <= i_{n+1}, and the occurrences of c[0, p_n - 1) in (0, p_{n+1}) are exactly r*p_n (1 <= r <= d_{n+1}). (2) General Sturmian shift synchronisation: for every k >= 0, let m_0 >= 3 be least with p_{m_0 - 2} >= k + 2 and M_bound = m_0 if d_{m_0 + 1} >= 2 else m_0 + 1; the overlapping s-factorisation of T^k c enters W~_{m*} at a least m* >= 2 with p_{m*} >= k + 2 and m* <= M_bound, ends that phrase at i_{m* + 1}, and thereafter equals Phi_n = c[i_n, i_{n+1}) (forced iff d_{n+1} >= 2). Consequently, T^k c has infinitely many forced overlapping s-phrases iff d_n >= 2 infinitely often (proving Conjecture 6 of law.sturmian-copy-factorisations for all shifts T^k c). (3) Refutation of Conjecture 6 for general Sturmian words of slope 1/phi^2: w_+ = ab*f and w_- = ba*f are Sturmian words with L(w_pm) = L(f) whose overlapping s-phrases from B(5) resp. B(6) onward are [B(2r+1), B(2r+3)) resp. [B(2r), B(2r+2)), every one forced, with z_s^no - z_s = Omega(log N). (4) Mersenne persistence and reset for non-overlapping s-factorisation: a phase defect r (1 <= r <= p_{n-1} - 2 - k) at i_n - r persists unchanged across level n + 1 iff d_{n+1} = 2^t - 1 is Mersenne, and resets to r = 0 at i_{n+1} for every non-Mersenne d_{n+1}; for d_1 >= 3, d_n = 1 (n >= 2), T^1 c stays permanently shifted at i_m - 1 forever. (5) Parse-independent run-break copy localisation: any maximal run u[a, b) of least period p with a >= 1 or b <= L - 1 preserves its interior break in any ambient text T under any phrase or grammar parse; anchor-and-extend from maximal run breaks recovers the exact maximal copy across disjoint s-phrase and Re-Pair grammar boundaries, complementing #158's periodic Christoffel critical cuts when high partial quotients suppress interior period-p_n breaks. (6) Exact failure modes off the families: boundary-bleeding spanning runs, non-overlapping Mersenne shifts, non-shift Sturmian intercepts ab*f and ba*f, ternary square-free words (0 maximal runs), and (computational) Thue-Morse shifts (0/32 synchronise with t; contrast Tribonacci shifts 50/50)."
-hypotheses = ["Theorems 1, 2, 4: characteristic Sturmian words c(d_1, d_2, ...) with every d_n >= 1 and shifts T^k c with k >= 0", "Theorem 3: Fibonacci word f (d_n = 1) and its Sturmian left extensions ab*f, ba*f", "Theorem 5: finite words T over any finite alphabet Sigma; locator requires at least one non-spanning maximal run (a >= 1 or b <= L - 1) inside the repeated factor u", "Theorem 6: Thue-Morse (k <= 32, prefix 20 000) and Tribonacci (k <= 50, prefix 6 000) shift statements are finite computational observations, not proofs"]
+hypotheses = ["Theorems 1, 2, 4: characteristic Sturmian words c(d_1, d_2, ...) with every d_n >= 1 and shifts T^k c with k >= 0", "Theorem 3: Fibonacci word f (d_n = 1) and its Sturmian left extensions ab*f, ba*f", "Theorem 5: finite words T over any finite alphabet Sigma, exact access to T and a complete maximal-run table with least periods; locator requires at least one non-spanning maximal run (a >= 1 or b <= L - 1) inside the repeated factor u", "Theorem 6: Thue-Morse (k <= 32, prefix 20 000) and Tribonacci (k <= 50, prefix 6 000) shift statements are finite computational observations, not proofs"]
 sources = [
   "library/laws/sturmian-copy-factorisations.md (at 2fc2a18f827b4d18e74e5f7db1d83067457ebe52): F1-F4, Lemmas A, B, C, E, Theorems 1-3, 8, 10, (Pairs), Conjecture 6",
   "library/derivations/2026-12-08-explore--synthesis-98ca0d.md (at 2fc2a18f827b4d18e74e5f7db1d83067457ebe52): Christoffel two critical cuts T1, T2, C4, O5",
@@ -25,7 +25,7 @@ Four main results emerge:
 1. **General Sturmian shift synchronisation (Theorems 1–2):** #159's Fibonacci shift synchronisation extends to **every** characteristic Sturmian word $c = c(d_1, d_2, \dots)$ and every shift $k \ge 0$, with an extended window $\widetilde{W}_m = [k + p_m, \; p_{m+1} - 2]$ that sharpens the bound by one level whenever $d_{m_0+1} \ge 2$. This proves Conjecture 6 of [law.sturmian-copy-factorisations](sturmian-copy-factorisations.md) for all shifts $T^k c$ of all slopes.
 2. **Refutation of Conjecture 6 for general Sturmian words of slope $1/\varphi^2$ (Theorem 3):** The Sturmian left extensions $w_+ = ab \cdot f$ and $w_- = ba \cdot f$ have the exact same language and slope $1/\varphi^2$ as the Fibonacci word $f$, yet jump two levels per phrase (`[B(2r+1), B(2r+3))` and `[B(2r), B(2r+2))`), giving infinitely many forced s-phrases and $z_s^{\text{no}} - z_s = \Omega(\log N)$.
 3. **Mersenne persistence and reset for non-overlapping s-factorisation (Theorem 4):** Unlike the overlapping s-factorisation, the non-overlapping s-factorisation of $T^k c$ can fail to synchronise with $c$ **forever**. A phase defect $r$ at $i_n - r$ persists across level $n + 1$ when $d_{n+1} = 2^t - 1$ is a Mersenne number ($1, 3, 7, \dots$), and resets to $0$ at $i_{n+1}$ at the first non-Mersenne partial quotient.
-4. **Parse-independent run-break copy localisation and exact failure modes (Theorems 5–6):** Matching same-period interior maximal-run breaks (`a >= 1` or `b <= L - 1`) and extending left/right recovers the exact maximal copy across disjoint s-phrase and Re-Pair grammar boundaries — witnessed on small binary words of lengths 44 and 56 with zero shared interior s-phrase boundaries and zero aligned Re-Pair top-level tokens — while failing cleanly on boundary-bleeding spanning runs, ternary square-free words, and (at period $p_n$) inside high-quotient purely periodic Sturmian runs where #158's two Christoffel critical cuts take over.
+4. **Parse-independent run-break copy localisation and exact failure modes (Theorems 5–6):** Matching same-period interior maximal-run breaks (`a >= 1` or `b <= L - 1`) and extending left/right recovers the exact maximal copy across disjoint s-phrase and Re-Pair grammar boundaries — witnessed on small binary words of lengths 44 and 56 with zero shared interior s-phrase boundaries and zero aligned Re-Pair top-level tokens — while failing cleanly on boundary-bleeding spanning runs, ternary square-free words, and (at period $p_n$) inside high-quotient purely periodic Sturmian runs where #158's two Christoffel critical cuts provide phase information.
 
 Every proof below uses only definitions and already-proved facts from [law.sturmian-copy-factorisations](sturmian-copy-factorisations.md) (F1–F4, Lemmas A and B, Theorems 1–3, `(Pairs)`) and [law.fine-wilf](fine-wilf.md).
 
@@ -135,7 +135,7 @@ Theorem 2 shows that the **overlapping** s-factorisation of $T^k c$ always synch
 *Step A (exact doubling pieces strictly below $i_{n+1}$):* Whenever $x_j + 2^j p_n < i_{n+1}$, the interval $[x_j, x_j + 2^j p_n)$ lies inside $c[0, i_{n+1})$ and has period $p_n$ by Lemma A. Copying from $s_0 \ge k$ gives a valid non-overlapping copy of length $2^j p_n$ (since $s_0 + 2^j p_n = x_j$). Suppose a non-overlapping copy of $c[x_j, x_j + 2^j p_n]$ (length $2^j p_n + 1 > p_n$) started at $s \in [k, x_j - 2^j p_n - 1]$. Since $x_j + 2^j p_n < i_{n+1}$, both occurrences lie inside $c[0, i_{n+1})$, so Lemma B forces $s \equiv x_j \equiv s_0 \pmod{p_n}$. Because $0 \le s_0 < p_n$ and $s \ge 0$, we must have $s \ge s_0 = x_j - 2^j p_n$, contradiction. Hence the greedy non-overlapping phrase at $x_j$ has length exactly $2^j p_n$ and ends at $x_{j+1}$.
 
 1. If $d_{n+1} = 2^t - 1$, then $x_{t-1} + 2^{t-1} p_n = X + (2^t - 1) p_n = i_n - r + d_{n+1} p_n = i_{n+1} - r < i_{n+1}$. Step A applies for all $j = 0, \dots, t - 1$, landing at $x_t = i_{n+1} - r$.
-2. If $2^{t-1} \le d_{n+1} \le 2^t - 2$, then for $0 \le j \le t - 2$ we have $x_j + 2^j p_n \le X + (2^{t-1} - 1) p_n \le i_{n+1} - p_n - r < i_{n+1}$, so Step A gives the first $t - 1$ phrases, reaching $x_{t-1} \le i_{n+1} - p_n - r$. At $x_{t-1}$, copying from $s_0 \ge k$ covers up to $x_{t-1} + 2^{t-1} p_n = i_n - r + (2^t - 1) p_n \ge i_n - r + (d_{n+1} + 1) p_n = i_{n+1} + (p_n - r) > i_{n+1}$ (since $r < p_{n-1} < p_n$), so the non-overlapping copy reaches $i_{n+1}$. Because $i_{n+1} - x_{t-1} \ge p_n + r > p_n$, no copy (even overlapping) can cross $i_{n+1}$ by Lemma B and Lemma A (as in Lemma D'). Thus the $t$-th phrase ends at exactly $i_{n+1}$. Once at $i_m$ with $p_{m-1} - 2 \ge k$, the proof of Theorem 3 of [law.sturmian-copy-factorisations](sturmian-copy-factorisations.md) applies verbatim inside $u$ (every source $i_m - p_m = p_{m-1} - 2 \ge k$ lies in $u$).
+2. If $2^{t-1} \le d_{n+1} \le 2^t - 2$, then for $0 \le j \le t - 2$ we have $x_j + 2^j p_n \le X + (2^{t-1} - 1) p_n \le i_{n+1} - p_n - r < i_{n+1}$, so Step A gives the first $t - 1$ phrases, reaching $x_{t-1} \le i_{n+1} - p_n - r$. At $x_{t-1}$, the non-overlap distance from $s_0 \ge k$ allows a copy to extend as far as $x_{t-1} + 2^{t-1} p_n = i_n - r + (2^t - 1) p_n \ge i_n - r + (d_{n+1} + 1) p_n = i_{n+1} + (p_n - r) > i_{n+1}$ (since $r < p_{n-1} < p_n$), so periodicity of $c[0,i_{n+1})$ supplies a non-overlapping copy through $i_{n+1}$ (no equality beyond that break is asserted). Because $i_{n+1} - x_{t-1} \ge p_n + r > p_n$, no copy (even overlapping) can cross $i_{n+1}$ by Lemma B and Lemma A (as in Lemma D'). Thus the $t$-th phrase ends at exactly $i_{n+1}$. Once at $i_m$ with $p_{m-1} - 2 \ge k$, the proof of Theorem 3 of [law.sturmian-copy-factorisations](sturmian-copy-factorisations.md) applies verbatim inside $u$ (every source $i_m - p_m = p_{m-1} - 2 \ge k$ lies in $u$).
 3. For $d_1 \ge 3$ and $d_n = 1$ ($n \ge 2$), $p_1 = d_1 + 1$, $p_2 = d_1 + 2$, $i_1 = d_1$, $i_2 = 2d_1 + 1$, $i_3 = 3d_1 + 3$, and $c[0, 3d_1 + 3) = a^{d_1} b a^{d_1 + 1} b a^{d_1} b$. In $T^1 c$ (starting at $1$): $c[1, d_1) = a^{d_1 - 1}$ parses up to the fresh $b$ at $d_1$; fresh $b$ is $[d_1, d_1 + 1)$; at $d_1 + 1$, $a^{d_1 - 1}$ copies from $1..d_1$ while $a^{d_1}$ has not occurred in $T^1 c$, landing at $2d_1 = i_2 - 1$. At $2d_1$, $c[2d_1, 3d_1 + 2) = a^2 b a^{d_1 - 1}$ (length $p_2$) copies non-overlapping from $c[d_1 - 2, 2d_1)$ (valid since $d_1 \ge 3 \implies d_1 - 2 \ge 1$), whereas $c[2d_1, 3d_1 + 2] = a^2 b a^{d_1}$ contains $a^{d_1}$ which does not occur in $c[1, 2d_1)$. Thus a boundary lands at $3d_1 + 2 = i_3 - 1$, where $1 \le r = 1 \le p_2 - 2 - 1 = d_1 - 1$. Repeated application of part 1 gives $[i_m - 1, i_{m+1} - 1)$ for all $m \ge 3$. ∎
 
 ---
@@ -151,13 +151,45 @@ Now consider an arbitrary word $T$ over a finite alphabet $\Sigma$, parsed into 
 1. *(Invariance)* Let $R_u = u[a, b)$ be any maximal run of $u$ of least period $p$ ($b - a \ge 2p$).
    - If $a \ge 1$ ($u[a - 1] \neq u[a - 1 + p]$), then both $y + a$ and $x + a$ are exact left endpoints of maximal runs of least period $p$ in $T$.
    - If $b \le L - 1$ ($u[b] \neq u[b - p]$), then both $y + b$ and $x + b$ are exact right endpoints of maximal runs of least period $p$ in $T$.
-2. *(Exact construction)* Given only the maximal-run boundary table $\mathcal{R}(T) = \{(A, B, p)\}$ of $T$ (retaining interior left breaks $A > 0$ and interior right breaks $B < |T|$, tagged by least period $p$), the **run-break anchor-and-extend locator** pairs every $(A_1, A_2)$ with $A_1 < A_2$ sharing period $p$ (and every $(B_1, B_2)$ with $B_1 < B_2$ sharing period $p$) and extends left and right in $T$ by direct comparison. Whenever $u$ contains at least one **non-spanning** maximal run ($a \ge 1$ or $b \le L - 1$), this construction recovers the **exact maximal common copy** $[y - \ell_L, y + L + \ell_R) = [x - \ell_L, x + L + \ell_R)$ containing $(y, x, L)$, independently of any phrase or grammar boundaries on $T$.
+2. *(Exact construction)* Given the text $T$ (or exact letter access to it) and its complete maximal-run boundary table $\mathcal{R}(T) = \{(A, B, p)\}$ of $T$ (retaining interior left breaks $A > 0$ and interior right breaks $B < |T|$, tagged by least period $p$), the **run-break anchor-and-extend locator** pairs every $(A_1, A_2)$ with $A_1 < A_2$ sharing period $p$ (and every $(B_1, B_2)$ with $B_1 < B_2$ sharing period $p$) and extends left and right in $T$ by direct comparison. Whenever $u$ contains at least one **non-spanning** maximal run ($a \ge 1$ or $b \le L - 1$), this construction recovers the **exact maximal common copy** $[y - \ell_L, y + L + \ell_R) = [x - \ell_L, x + L + \ell_R)$ containing $(y, x, L)$, independently of any phrase or grammar boundaries on $T$.
 
 *Proof.* By symmetry take $b \le L - 1$. In $T$, $[y + a, y + b)$ has period $p$ and length $\ge 2p$, so it extends to a unique maximal $p$-periodic interval $[A, B)$ in $T$. Since $T[y + b] = u[b] \neq u[b - p] = T[y + b - p]$, right extension stops at $B = y + b$. Any period $q < p$ of $T[A, B)$ would restrict to a period $q < p$ of $T[y + a, y + b) = u[a, b)$, contradicting that $p$ is the least period of $u[a, b)$. Hence $(A, y + b, p) \in \mathcal{R}(T)$, and identically $(A', x + b, p) \in \mathcal{R}(T)$. Pairing $B_1 = y + b$ with $B_2 = x + b$ anchors the exact offset $B_2 - B_1 = x - y$ inside the common factor, so maximal left/right letter extension recovers the exact maximal common copy. ∎
 
+### What is supplied, and what is found
+
+Theorem 5 is a **candidate-enumerating copy finder**. Its input is a finite text
+$T$, its length, exact access to its letters, and a complete table of maximal
+runs with their **least** periods. The table can itself be constructed from $T$
+by enumerating intervals, testing periods, and checking both extension letters;
+no target occurrence, source offset, phrase parse, or chosen period is required.
+For each least period and side (left or right), enumerate every pair of interior
+breaks, extend the equal letters maximally in both directions, and retain the
+resulting nonempty repeated intervals. False candidate offsets are rejected by
+letter comparison. Multiple earlier sources may remain: the theorem guarantees
+that every copy containing a non-spanning run is among the results, not that it
+returns a unique or earliest source. It gives no improved running-time bound.
+With $R$ runs, there are at most $O(R^2)$ anchor pairs and a direct extension costs
+$O(|T|)$ comparisons per pair, in addition to building the table.
+
+In contrast, Theorems 1–4 describe a **specified** characteristic Sturmian word
+and shift. Computing $p_n$, $i_n$, and the synchronisation bound needs the
+directive coefficients through the levels used and the already known shift
+$k$. Theorem 4 additionally assumes a non-overlapping parse boundary at
+$i_n-r$ with its stated margin. These are structure and synchronisation results;
+they do not infer the unknown shift or prove that an arbitrary text contains an
+earlier copy. Equality of whole phrases can produce candidates, but repeated
+phrase values alone do not choose a unique source offset.
+
+For the first example below, the table contains $(7,20,4)$ and $(28,41,4)$.
+Pairing their left breaks gives offset $28-7=21$. Letter comparison extends
+left by $2$ and right by $16$, producing $T[5,23)=T[26,44)$, the exact
+18-letter copy. The comparisons stop because $T[4]\ne T[25]$ on the left and
+the second occurrence reaches the end of $T$ on the right. Neither $y=5$ nor
+$x=26$ is an input to this enumeration.
+
 ### Small explicit examples missed by whole grammar tokens (checked K5, K9)
 
-In both binary examples below, $T = c[0, N) \cdot \texttt{bb} \cdot u$ with $u = c[k, k + L)$ (`bb` is forbidden in $c$ because $d_1 \ge 1$). Both occurrences of $u$ have **zero** shared interior s-phrase boundaries and **zero** aligned greedy Re-Pair top-level tokens, yet Theorem 5's run-break locator (restricted to $p \ge 2$) recovers the exact full copy:
+In the three binary examples below, $T = c[0, N) \cdot \texttt{bb} \cdot u$ with $u = c[k, k + L)$ (`bb` is forbidden in $c$ because $d_1 \ge 1$). Both occurrences of $u$ have **zero** shared interior s-phrase boundaries and **zero** aligned greedy Re-Pair top-level tokens, yet Theorem 5's run-break locator (restricted to $p \ge 2$) recovers the exact full copy:
 
 | Family | $\|T\|$ | $y, x, L$ | $T$ | Shared interior s-bounds | Aligned Re-Pair top tokens (max interior NT) | Run-break anchors ($p \ge 2$) recovering exact $(y, x, L)$ |
 |---|---|---|---|---|---|---|
@@ -167,10 +199,10 @@ In both binary examples below, $T = c[0, N) \cdot \texttt{bb} \cdot u$ with $u =
 
 ### Duality with #158 (Christoffel two critical cuts) on Sturmian factors
 
-A factor $u$ of length $L$ in a characteristic Sturmian word $c(d_1, d_2, \dots)$ sits in one of two complementary regimes at scale $p_n$:
+For a factor $u$ of a characteristic Sturmian word $c(d_1, d_2, \dots)$, inspect its actual runs at scale $p_n$. The prefix break $i_{n+1}$ is not a global bound on runs elsewhere in $c$. The useful distinction is:
 
-- **Small partial quotient ($d_{n+1} = 1, 2$; aperiodic / Fibonacci-like regime):** No single period-$p_n$ run can span $u$ once $L > i_{n+1} = (d_{n+1} + 1) p_n + p_{n-1} - 2$. Thus $u$ is not a single Christoffel periodic run of period $p_n$, while interior maximal-run breaks (Theorem 5) — and, above $i_{M^*+1} - k$ in shifted s-parses, synchronised $i_n$-boundaries (Theorem 2) — locate the exact copy offset.
-- **Large partial quotient ($d_{n+1} \ge 3$; periodic Christoffel regime):** A long factor $u$ of length $L \le d_{n+1} p_n$ can sit strictly inside a single prefix run $c[0, i_{n+1})$ of period $p_n$ (witnessed in K6/E5 on $d = (1, 1, 1, 5, 1, \dots)$, $p_3 = 5, i_4 = 31$, $u = c[2, 27)$ of length $25 = 5 p_3$: zero interior period-5 run breaks). At period $p_n$, run-break anchoring vanishes because the run spans all of $u$ — precisely the regime where $u$ is a periodic word with Christoffel-conjugate root $s_n$ and #158's two critical cuts (Theorem T1 & C4 of [synthesis-2026-12-08-christoffel-critical-residues](../derivations/2026-12-08-explore--synthesis-98ca0d.md)) supply parse-independent phase anchors.
+- **An interior run break is present:** Theorem 5 finds the exact offset by enumerating matching breaks and extending in the text. This requires a non-spanning run, not merely a small partial quotient or a length inequality. The former global claim was false: in the Fibonacci word, $p_2=3$, $i_3=6$, yet the maximal run $f[5,14)=\texttt{abaabaaba}$ has least period $3$ and length $9$. Lemma A only bounds the period-$p_n$ run beginning at the origin. Theorem 2 separately describes synchronised phrase boundaries when the characteristic word and its shift are specified.
+- **Large partial quotient ($d_{n+1} \ge 3$; periodic Christoffel regime):** A long factor $u$ of length $L \le d_{n+1} p_n$ can sit strictly inside a single prefix run $c[0, i_{n+1})$ of period $p_n$ (witnessed in K6/E5 on $d = (1, 1, 1, 5, 1, \dots)$, $p_3 = 5, i_4 = 31$, $u = c[2, 27)$ of length $25 = 5 p_3$: zero interior period-5 run breaks). At period $p_n$, run-break anchoring vanishes because the run spans all of $u$ — precisely the regime where $u$ is a periodic word with Christoffel-conjugate root $s_n$ and #158's two critical cuts (Theorem T1 & C4 of [synthesis-2026-12-08-christoffel-critical-residues](../derivations/2026-12-08-explore--synthesis-98ca0d.md)) supply parse-independent phase anchors. A phase anchor determines a residue modulo $p_n$; an exact source offset still needs boundary information or enumeration and letter verification of candidate offsets. This paragraph does not claim that critical residues alone identify a unique earlier occurrence.
 
 ---
 
@@ -197,7 +229,28 @@ A factor $u$ of length $L$ in a characteristic Sturmian word $c(d_1, d_2, \dots)
 
 ## Open
 
-- Second reading of Theorems 1–5 and of the refutation of Conjecture 6 in Theorem 3 (note: `library/laws/sturmian-copy-factorisations.md` was not edited here because it is outside this investigation's declared paths; a follow-up can cross-link Theorem 2 and Theorem 3 there).
+- Cross-link Theorems 2 and 3 into `library/laws/sturmian-copy-factorisations.md` (outside this investigation's declared paths). The second reading itself is complete below.
 - Exact sharpness of $m^*$ (an analogue of #159's Theorem 10 $A$-chain) for general directive sequences $(d_1, d_2, \dots)$.
 - Characterising *all* Sturmian intercepts $\rho$ of slope $1/\varphi^2$ (beyond $ab \cdot f$ and $ba \cdot f$) that have infinitely many forced s-phrases.
 - Proving the empirical Tribonacci synchronisation (50/50) and Thue–Morse non-synchronisation with $\mathbf{t}$ (0/32, locking onto $T^1 \mathbf{t}$).
+
+## Independent review receipt (2026-12-10)
+
+A different participant reviewed PR #170 at
+`64ef09cb0173ca01037bb72652c1cb7b0afaaa9f`, re-derived Theorems 1–5 using
+the pinned dependency statements, and agrees with those theorems. The finite
+checks corroborate them; they are not their proofs. The review corrected the
+false global run-length inference in the duality discussion using
+`f[5:14] = abaabaaba`, clarified the required text access and exhaustive
+candidate semantics in Theorem 5, and made the arithmetic/content distinction
+in Theorem 4's reset proof explicit. No primary-source attribution was added.
+
+An independent direct enumerator checked all binary texts of length at most 9:
+23,524 equal-factor pairs, 792 interior-break witnesses and 678 eligible copies,
+with no invariance or recovery failures. All three printed example anchors
+recover their exact maximal copies. See `review_check.py`, `review_check.out`,
+and the append-only `LOG.md` in the investigation directory. Rerunning the
+original scripts reproduced their historical rejected cases (K3=269, K8=8,
+and the incorrectly selected K10 witness=1); these remain visible and are not
+represented as all-green suites. Their corrected theorem clauses and the
+known-boundary hypothesis have been reviewed separately.

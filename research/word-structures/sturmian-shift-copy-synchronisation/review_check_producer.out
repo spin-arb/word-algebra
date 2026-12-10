@@ -1,0 +1,72 @@
+K1 (General Lemma P'): dirs=1024, N_checked=370652, failures=0, time=0.07s
+K2 (General Lemma P): cases=8133, failures=0, time=0.02s
+K3 NO FAIL missing sync_pt: dir=[3, 1] k=1 sync_pt=12
+K3 NO FAIL missing sync_pt: dir=[4, 1] k=1 sync_pt=15
+K3 NO FAIL missing sync_pt: dir=[5, 1] k=1 sync_pt=18
+K3 NO FAIL missing sync_pt: dir=[5, 1] k=2 sync_pt=18
+K3 NO FAIL missing sync_pt: dir=[5, 1] k=3 sync_pt=31
+K3 (BF check): cases=260, failures=0
+K3 (General Sync): shifts=12525 (25 dirs x 501 k), sync_failures=0, no_failures=269, tight_hits(m*==M_bound)=6864 (d>=2 hits=33), time=16.25s
+K4 (Run-Break Invariance & Locator): cases=500, non_spanning=500, inv_failures=0, loc_failures=0, bleed_counterexample_caught=True (runs=[(0, 5, 2), (0, 10, 5), (2, 8, 3), (4, 6, 1), (5, 11, 2)]), time=0.42s
+
+--- K5: Small Explicit Example ---
+[Sturmian (1,2,1,2,...)] |T|=53, y=3, x=32, copy_len=21, true_max=(3, 32, 21)
+  T = ababaababaabababaababaabababaabbbaababaabababaababaab
+  u = baababaabababaababaab
+  c-phrases inside u: [(2, 5), (5, 15), (15, 30)]
+  u-phrases (in c-coords): [(3, 4), (4, 5), (5, 6), (6, 8), (8, 15), (15, 24)]
+  shared interior s-phrase boundaries: [5, 15]
+  Re-Pair rules: {'X0': ('a', 'b'), 'X1': ('a', 'X0'), 'X2': ('X0', 'X1'), 'X3': ('X0', 'X2'), 'X4': ('X3', 'X2')}
+  Re-Pair top tokens in occ1: [(12, 24, 'X4')]
+  Re-Pair top tokens in occ2: [(32, 33, 'b'), (33, 36, 'X1'), (36, 41, 'X2'), (41, 53, 'X4')]
+  aligned Re-Pair top tokens: [(12, 24, 'X4')] (count=1)
+  max aligned Re-Pair nonterminal length: 12 (vs copy_len=21)
+  run-break locator (p>=2) recovered true_max=(3, 32, 21): True, anchors=[('L', 3, 7, 36), ('L', 3, 14, 43), ('L', 2, 5, 34), ('L', 2, 10, 39), ('L', 2, 17, 46)]
+[Fibonacci (1,1,1,...)] |T|=56, y=3, x=34, copy_len=22, true_max=(3, 34, 22)
+  T = abaababaabaababaababaabaababaababbababaabaababaababaabaa
+  u = ababaabaababaababaabaa
+  c-phrases inside u: [(3, 6), (6, 11), (11, 19), (19, 32)]
+  u-phrases (in c-coords): [(3, 4), (4, 5), (5, 8), (8, 14), (14, 24), (24, 25)]
+  shared interior s-phrase boundaries: []
+  Re-Pair rules: {'X0': ('a', 'b'), 'X1': ('X0', 'a'), 'X2': ('X1', 'X0'), 'X3': ('X2', 'X1'), 'X4': ('X3', 'X2')}
+  Re-Pair top tokens in occ1: []
+  Re-Pair top tokens in occ2: [(34, 36, 'X0'), (36, 39, 'X1'), (39, 44, 'X2'), (44, 52, 'X3'), (52, 55, 'X1'), (55, 56, 'a')]
+  aligned Re-Pair top tokens: [] (count=0)
+  max aligned Re-Pair nonterminal length: 8 (vs copy_len=22)
+  run-break locator (p>=2) recovered true_max=(3, 34, 22): True, anchors=[('L', 2, 11, 42), ('L', 2, 16, 47), ('L', 3, 5, 36), ('L', 3, 13, 44), ('L', 3, 18, 49)]
+
+--- K6: Off-Family Exploration (E1-E5) ---
+
+[E1] Non-shift Sturmian intercepts a*c and b*c:
+  Fib (1,1,...) a+c: tail_c_bounds=[375, 608, 985, 1595, 2582, 4179], diffs_from_i_n=[0, 0, 0, 0, 0, 0], #forced=1, last_forced=[(2, 6)]
+  Fib (1,1,...) b+c: tail_c_bounds=[375, 608, 985, 1595, 2582, 4179], diffs_from_i_n=[0, 0, 0, 0, 0, 0], #forced=0, last_forced=[]
+  Fib (1,1,...) aa+c: tail_c_bounds=[375, 608, 985, 1595, 2582, 4179], diffs_from_i_n=[0, 0, 0, 0, 0, 0], #forced=2, last_forced=[(-1, 1), (2, 6)]
+  Fib (1,1,...) ab+c: tail_c_bounds=[32, 87, 231, 608, 1595, 4179], diffs_from_i_n=[0, 0, 0, 0, 0, 0], #forced=8, last_forced=[(608, 1595), (1595, 4179)]
+  Fib (1,1,...) ba+c: tail_c_bounds=[19, 53, 142, 375, 985, 2582], diffs_from_i_n=[0, 0, 0, 0, 0, 0], #forced=7, last_forced=[(375, 985), (985, 2582)]
+  (1,2,1,2,...) a+c: tail_c_bounds=[39, 97, 237, 575, 1391, 3361], diffs_from_i_n=[0, 0, 0, 0, 0, 0], #forced=8, last_forced=[(575, 1391), (1391, 3361)]
+  (1,2,1,2,...) b+c: tail_c_bounds=[39, 97, 237, 575, 1391, 3361], diffs_from_i_n=[0, 0, 0, 0, 0, 0], #forced=8, last_forced=[(575, 1391), (1391, 3361)]
+  (1,2,1,2,...) aa+c: tail_c_bounds=[39, 97, 237, 575, 1391, 3361], diffs_from_i_n=[0, 0, 0, 0, 0, 0], #forced=9, last_forced=[(575, 1391), (1391, 3361)]
+  (1,2,1,2,...) ab+c: tail_c_bounds=[39, 97, 237, 575, 1391, 3361], diffs_from_i_n=[0, 0, 0, 0, 0, 0], #forced=8, last_forced=[(575, 1391), (1391, 3361)]
+  (1,2,1,2,...) ba+c: tail_c_bounds=[39, 97, 237, 575, 1391, 3361], diffs_from_i_n=[0, 0, 0, 0, 0, 0], #forced=7, last_forced=[(575, 1391), (1391, 3361)]
+  (2,2,...) a+c: tail_c_bounds=[56, 138, 336, 814, 1968, 4754], diffs_from_i_n=[0, 0, 0, 0, 0, 0], #forced=9, last_forced=[(814, 1968), (1968, 4754)]
+  (2,2,...) b+c: tail_c_bounds=[56, 138, 336, 814, 1968, 4754], diffs_from_i_n=[0, 0, 0, 0, 0, 0], #forced=8, last_forced=[(814, 1968), (1968, 4754)]
+  (2,2,...) aa+c: tail_c_bounds=[56, 138, 336, 814, 1968, 4754], diffs_from_i_n=[0, 0, 0, 0, 0, 0], #forced=9, last_forced=[(814, 1968), (1968, 4754)]
+  (2,2,...) ab+c: tail_c_bounds=[56, 138, 336, 814, 1968, 4754], diffs_from_i_n=[0, 0, 0, 0, 0, 0], #forced=8, last_forced=[(814, 1968), (1968, 4754)]
+  (2,2,...) ba+c: tail_c_bounds=[56, 138, 336, 814, 1968, 4754], diffs_from_i_n=[0, 0, 0, 0, 0, 0], #forced=8, last_forced=[(814, 1968), (1968, 4754)]
+
+[E2] Tribonacci shifts T^k tau:
+  tau (k=0): tail_bounds=[95, 176, 325, 599, 1103, 2030, 3735, 6871], #forced=0
+  Tribonacci k=1..50 (prefix 6000): synced_tail=50/50, unsynced_samples=[]
+
+[E3] Thue-Morse shifts T^k t:
+  t (k=0): tail_bounds=[416, 640, 832, 1280, 1664, 2560, 3328, 5120], #forced=0
+  Thue-Morse k=1..50 (prefix 5000): synced_tail=0/50, max_run_exp(500)=2.0, samples=[(1, [1024, 1536, 2048, 3072, 4096], 0), (2, [1024, 1536, 2048, 3072, 4096], 0), (3, [1024, 1536, 2048, 3072, 4096], 0), (4, [1024, 1536, 2048, 3072, 4096], 0), (5, [1024, 1536, 2048, 3072, 4096], 0)]
+
+[E4] Ternary square-free word (delta-coding of Thue-Morse):
+  |sqf|=2000, prefix=3213123212313213123132123213123212313212, #maximal_runs=0
+  T_sqf (|T|=131, copy_len=50): #runs_in_T=0, copies_found=0
+
+[E5] High-quotient Sturmian periodic regime (d=(1,1,1,5,1,...)):
+  d=(1,1,1,5,1), p_3=5, i_4=31, u_per=c[2:27] (len=25): all_p5_runs=[(0, 25, 5)], interior_p5_breaks=[]
+
+SUMMARY: K1=0, K2=0, K3=269, K4=0

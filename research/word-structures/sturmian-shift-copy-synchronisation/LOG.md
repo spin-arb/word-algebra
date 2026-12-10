@@ -111,3 +111,79 @@ Every check K1–K6 below tests a theorem proved by hand before running code. Pa
 - **K10.2:** `[1, 3, 1, 3]` ($d_n = 3 = 2^2 - 1$ tail) passed at both $k = 1$ and $k = 2$ (5 Mersenne levels with permanent $r = 2$). `[3, 7, 1, 7]` ($k = 1$) failed the guessed $r = 1$ only because $d_2 = 7$ already synchronised $k = 1$ to $r = 0$ at $i_2 = 31$ before level 3 (kept honestly in `check3.out`). Post-run witness `[3, 1, 1, 7]` ($k = 1$, where $d_2 = d_3 = 1$ establishes $r = 1$ at $i_3 - 1 = 11$ before $d_4 = 7$ starts): verified exact shifted 3-piece doubling $[11, 20, 38, 74]$, $[74, 142, 278, 550]$, $[550, 1035, 2005, 3945]$ landing on $i_m - 1$ ($74, 550, 3945$) across three $d = 7$ levels.
 - **K10.3:** Both reset witnesses `[3, 1, 1, 2, 1]` and `[3, 1, 1, 4, 1]` ($k = 1$) passed: $r = 1$ at $i_3 - 1 = 11$, exact reset to $r = 0$ at $i_4$ ($30$ and $48$), identical tail thereafter.
 - **K10.4:** Complete accounting of all 1,025 pairs (25 directives $\times$ $0 \le k \le 40$, prefix 50,000): `synced = 952`, `mersenne_shifted = 73`, `non_mersenne_shifted = 0`, `unaccounted = 0`.
+
+## Independent review contract (2026-12-10, before new checks)
+
+Review pin: PR #170 at `64ef09cb0173ca01037bb72652c1cb7b0afaaa9f`;
+review session `f99a7713d0dd`, independent of original session `395836b23894`.
+The scope is a second reading of Theorems 1–5, their declared dependencies at
+`2fc2a18f827b4d18e74e5f7db1d83067457ebe52`, and the copy-finding interface.
+Budget: at most 60 minutes of review work and 120 seconds of additional finite
+checks; preserve every original check and verdict. Accept universal claims only
+with a complete argument; finite checks corroborate and may refute them.
+
+New checks: independently enumerate runs and copy pairs in all binary texts of
+length at most 9, verifying Theorem 5's interior-endpoint invariance and recovery;
+recompute the three printed worked-example anchors by direct comparisons;
+inspect the claimed off-origin maximum period-run length against a generated
+Fibonacci prefix; rerun the submitted K1–K10 scripts within the remaining CPU
+budget if their execution setup is reproducible. Any failure is reported with
+its exact scope and a concrete witness, and a corrected statement must have a
+separate justification. Distinguish algorithms using T and an enumerated run
+table from structural theorems given an already known shift, cut, or period.
+
+## Independent review results (2026-12-10)
+
+**Proof verdict:** Theorems 1–5 agree after full second reading. For 1a,
+the period-d reduction is on exactly N-g letters and both Fine–Wilf length
+bounds hold; primitivity applies to divisor periods. Theorem 1b reduces the
+short return to the two consecutive least-prefix-period ranges. For Theorem 2,
+the half-open phrase containing i_m cannot end there; the cap/window cases
+therefore exclude Y <= p_m-2, and the remaining j cases establish the stated
+level bound. Lemmas D' and E require only the pinned prefix period and distinct
+conjugates. For Theorem 3, the increasing occurrences of pair_m followed by an
+arbitrarily long Fibonacci prefix prove language equality; translating a
+hypothetical longer phrase into a forbidden earlier Phi occurrence proves
+exactness. Length exceeding the start coordinate proves forcedness. For
+Theorem 4, the least possible congruent source s_0 gives the exact doubling
+bound; the non-Mersenne residual ends at the pinned periodicity break. Clarified
+that the arithmetic room beyond that break does not assert equal letters there.
+For Theorem 5, the interior mismatch prevents one-sided extension, and any
+smaller period of the enlarged run would restrict to the original run; pairing
+the two surviving breaks therefore includes the correct offset.
+
+**Material correction:** The original section 5 duality claimed that
+L > i_(n+1) rules out all period-p_n spanning runs when d_(n+1) is 1 or 2.
+This is false away from the origin. The Fibonacci maximal run f[5:14] is
+`abaabaaba`, least period 3, length 9, whereas p_2=3 and i_3=6. Replaced the
+claim with the actual interior-run-break condition; Lemma A is only a prefix
+statement. Critical cuts supply a residue class, not a unique exact offset.
+
+**Input/output contract:** Theorem 5 consumes T with exact letter access and
+its complete maximal-run table (computable from T). It enumerates candidate
+same-side, same-least-period break pairs and verifies by extension. No target
+source y, target x, shift k, or period is supplied; all eligible copies are
+included, without a uniqueness or efficiency claim. Theorems 1–4 instead assume
+the characteristic directive and (for shifted parses) known k; Theorem 4 also
+assumes the boundary and r. The worked 44-letter example pairs left breaks 7
+and 28 of least period 4, extends left 2/right 16, and outputs (5,26,18).
+
+**Independent checks:** `review_check.py` imports no producer code. All binary
+texts through length 9 give 23,524 equal-factor pairs, 792 interior-break
+witnesses, 678 eligible copies, and no failures. It reproduces all three printed
+anchors and exact maximal copies. The first new run preserved in
+`review_check.run1.out` correctly found [5,14), but its final assertion used a
+mistyped expected endpoint 13 and failed; only that expected endpoint was
+corrected before the successful run. The final script additionally reproduces
+the already-recorded corrected K10 witness [3,1,1,7,7,...], k=1, by direct
+non-overlapping factorisation: cuts (11,20,38,74), (74,142,278,550), and
+(550,1035,2005,3945), all exact.
+
+**Original-suite reproduction:** `review_check_producer.out`,
+`review_check2_producer.out`, and `review_check3_producer.out` reproduce the
+historical summaries K1=0, K2=0, K3=269, K4=0; K7=0, K8=8, K9=0; K10=1.
+K3/K8 rejected universal non-overlap synchronisation and K10's original guessed
+boundary was absent. These historical failures remain; no all-green-suite
+claim replaces them. Overlapping synchronisation, the revised conditional
+Mersenne theorem, and run-break recovery are independently justified above.
+No new literature or changes to frozen producer verdicts were required.
